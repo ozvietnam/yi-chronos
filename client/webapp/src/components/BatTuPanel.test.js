@@ -3776,6 +3776,303 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("nút Tải Báo Mệnh PDF (Ca 409): ẩn khi chưa có lá số, tải đúng payload phi định danh, revokeObjectURL, xử lý 422/500 và chặn race khi đổi hồ sơ", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const origCreateElement = document.createElement.bind(document);
+    const pdfCalls = [];
+    let pdfResponder = null;
+    const createObjectURL = vi.fn(() => "blob:mock-bao-menh");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const downloadedAnchors = [];
+    const createElementSpy = vi.spyOn(document, "createElement").mockImplementation((tag, opts) => {
+      const el = origCreateElement(tag, opts);
+      if (String(tag).toLowerCase() === "a") {
+        vi.spyOn(el, "click").mockImplementation(() => {
+          downloadedAnchors.push({ href: el.href, download: el.download, rel: el.rel, inDom: el.isConnected });
+        });
+      }
+      return el;
+    });
+
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/bao-menh-pdf")) {
+        const entry = {
+          url: String(url),
+          body: JSON.parse(opt.body || "{}"),
+          signal: opt.signal,
+        };
+        pdfCalls.push(entry);
+        return pdfResponder(entry);
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const flush = async () => {
+        for (let i = 0; i < 8; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      // 1. Khi mới mount, lá số đã có sẵn -> nút hiện; bấm reset() -> nút ẩn hoàn toàn
+      a.mount(h);
+      await flush();
+      let btn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(btn).not.toBeNull();
+      expect(btn.textContent).toContain("Tải Báo Mệnh PDF");
+
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await flush();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).toBeNull();
+
+      // Lập lại lá số -> nút hiện trở lại
+      h.querySelector("button.apply-btn").click();
+      await flush();
+      btn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(btn).not.toBeNull();
+
+      // 2. Tải thành công: kiểm disabled khi đang tải, đúng payload (không có birth_province/birth_longitude), filename phi định danh & revokeObjectURL
+      let resolveSuccess;
+      pdfResponder = () => new Promise((resolve) => {
+        resolveSuccess = () => resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => new Blob(["%PDF-1.4 mock"], { type: "application/pdf" }),
+        });
+      });
+
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(true);
+      expect(pdfCalls).toHaveLength(1);
+      expect(pdfCalls[0].body).toEqual({
+        birth_datetime_local: "1990-03-15T08:20",
+        timezone: "Asia/Ho_Chi_Minh",
+        gender: "nữ",
+      });
+      expect(pdfCalls[0].body).not.toHaveProperty("birth_province");
+      expect(pdfCalls[0].body).not.toHaveProperty("birth_longitude");
+
+      resolveSuccess();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(downloadedAnchors).toHaveLength(1);
+      expect(downloadedAnchors[0].download).toBe("bao-menh-bat-tu.pdf");
+      expect(downloadedAnchors[0].download).not.toMatch(/1990|03|15|08|20|Lá mẫu/i);
+      expect(downloadedAnchors[0].href).toBe("blob:mock-bao-menh");
+      expect(downloadedAnchors[0].inDom).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')).toBeNull();
+
+      // Chạy hẹn giờ thu hồi object URL -> revokeObjectURL được gọi đúng URL
+      vi.advanceTimersByTime(1000);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-bao-menh");
+
+      // 3. Lỗi 422 -> hiện câu tiếng Việt sạch, không gọi createObjectURL, nút hết disabled
+      pdfResponder = async () => ({
+        ok: false,
+        status: 422,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Ngày giờ sinh hoặc tham số không hợp lệ."}',
+      });
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')?.textContent?.trim()).toBe(
+        "Ngày giờ sinh hoặc tham số không hợp lệ.",
+      );
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+
+      // 4. Lỗi 500 -> hiện thông báo thân thiện, không lộ traceback
+      pdfResponder = async () => ({
+        ok: false,
+        status: 500,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Traceback secret"}',
+      });
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      const err500 = h.querySelector('[data-test="battu-bao-menh-pdf-error"]')?.textContent?.trim() || "";
+      expect(err500).toContain("Máy chủ đang bận");
+      expect(err500).not.toMatch(/Traceback|secret|HTTP 500/i);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+
+      // 5. Đổi activePerson trong lúc request PDF đang bay -> abort + reset lỗi + chặn blob cũ kích hoạt tải
+      let resolveStale;
+      pdfResponder = () => new Promise((resolve) => {
+        resolveStale = () => resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => new Blob(["%PDF-1.4 stale"], { type: "application/pdf" }),
+        });
+      });
+      btn.click();
+      await flush();
+      expect(pdfCalls).toHaveLength(4);
+      expect(pdfCalls[3].signal.aborted).toBe(false);
+
+      activePerson.value = {
+        person_key: "person_pdf_2",
+        relationship: "self",
+        display_name: "Người hai",
+        birth_datetime_local: "1992-07-10T09:15",
+        gender: "nam",
+      };
+      await flush();
+      expect(pdfCalls[3].signal.aborted).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')).toBeNull();
+      const newBtn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(newBtn?.disabled).toBe(false);
+
+      resolveStale();
+      await flush();
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(downloadedAnchors).toHaveLength(1);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+      createElementSpy.mockRestore();
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("chú thích trung thực nơi sinh cho Báo Mệnh PDF + hủy tải khi reset()/unmount() (Ca 409 V2)", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const createObjectURL = vi.fn(() => "blob:mock-v2");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const pdfCalls = [];
+    const pendingResolvers = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/bao-menh-pdf")) {
+        return new Promise((resolve) => {
+          pdfCalls.push({ signal: opt.signal });
+          pendingResolvers.push(() => resolve({
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/pdf" }),
+            blob: async () => new Blob(["%PDF-1.4 stale-v2"], { type: "application/pdf" }),
+          }));
+        });
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    let unmounted = false;
+    try {
+      const flush = async () => {
+        for (let i = 0; i < 8; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      // 1. Không có nơi sinh -> ẩn chú thích nơi sinh
+      activePerson.value = {
+        person_key: "pdf_loc_none",
+        relationship: "self",
+        display_name: "Không nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+      };
+      a.mount(h);
+      await flush();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+
+      // 2. Có birth_province = "Điện Biên" -> hiện đúng chú thích trung thực
+      activePerson.value = {
+        person_key: "pdf_loc_db",
+        relationship: "self",
+        display_name: "Có nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        birth_province: "Điện Biên",
+      };
+      await flush();
+      const note = h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]');
+      expect(note).not.toBeNull();
+      expect(note.textContent?.trim()).toBe(
+        "Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.",
+      );
+
+      // 3. Đang tải PDF rồi bấm reset() -> abort + ẩn nút + ẩn chú thích + chặn stale blob
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(1);
+      expect(pdfCalls[0].signal.aborted).toBe(false);
+
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await flush();
+      expect(pdfCalls[0].signal.aborted).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+      pendingResolvers[0]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+
+      // 4. Lập lại lá số, bấm tải PDF rồi unmount() khi đang bay -> abort + chặn stale blob
+      h.querySelector("button.apply-btn").click();
+      await flush();
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(2);
+      expect(pdfCalls[1].signal.aborted).toBe(false);
+
+      a.unmount();
+      unmounted = true;
+      expect(pdfCalls[1].signal.aborted).toBe(true);
+      pendingResolvers[1]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      if (!unmounted) a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);

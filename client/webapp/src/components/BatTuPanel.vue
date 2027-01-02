@@ -1,6 +1,6 @@
 <script setup>
 import { computed, h, onBeforeUnmount, ref, watch } from "vue";
-import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
+import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai, downloadBatTuBaoMenhPdf } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { saveCasting, activePerson, apiPersons } from "../stores/userDataStore.js";
@@ -642,9 +642,41 @@ function abortLuanGiai() {
   }
 }
 
+const BAO_MENH_PDF_FILENAME = "bao-menh-bat-tu.pdf";
+const baoMenhPdfLoading = ref(false);
+const baoMenhPdfError = ref("");
+let baoMenhPdfSeq = 0;
+let baoMenhPdfController = null;
+const canDownloadBaoMenhPdf = computed(() =>
+  Boolean(batTuData.value && String(inputBirth.value || "").trim()),
+);
+const hasBirthLocationForPdf = computed(() => {
+  const loc = activeBirthLocation();
+  return Boolean(
+    loc.birthProvince
+    || loc.birthLongitude !== null
+    || String(activeTrayProvince.value || "").trim(),
+  );
+});
+
+function abortBaoMenhPdf() {
+  if (baoMenhPdfController) {
+    baoMenhPdfController.abort();
+    baoMenhPdfController = null;
+  }
+}
+
+function resetBaoMenhPdfState() {
+  baoMenhPdfSeq += 1;
+  abortBaoMenhPdf();
+  baoMenhPdfLoading.value = false;
+  baoMenhPdfError.value = "";
+}
+
 onBeforeUnmount(() => {
   luanGiaiSeq += 1;
   abortLuanGiai();
+  resetBaoMenhPdfState();
 });
 
 function hasCausalText(raw) {
@@ -679,6 +711,7 @@ watch(() => activePerson.value?.person_key || "", () => {
   luanGiaiData.value = null;
   luanGiaiLoading.value = false;
   luanGiaiError.value = "";
+  resetBaoMenhPdfState();
 });
 const luuNienData = ref(null);
 const luuNienLoading = ref(false);
@@ -782,6 +815,7 @@ async function castAll() {
   const seq = (holisticSeq += 1);
   const lgSeq = (luanGiaiSeq += 1);
   abortLuanGiai();
+  resetBaoMenhPdfState();
   const { birthProvince, birthLongitude } = activeBirthLocation();
   try {
     const [bt, hl, hol] = await Promise.all([
@@ -848,6 +882,7 @@ function reset() {
   luanGiaiData.value = null;
   luanGiaiLoading.value = false;
   luanGiaiError.value = "";
+  resetBaoMenhPdfState();
   luuNienData.value = null;
   luuNienError.value = "";
   honNhanData.value = null;
@@ -893,6 +928,59 @@ async function loadLuanGiai({ silent = false } = {}) {
   } finally {
     if (luanGiaiController === controller) luanGiaiController = null;
     if (seq === luanGiaiSeq) luanGiaiLoading.value = false;
+  }
+}
+
+async function handleDownloadBaoMenhPdf() {
+  const birth = String(inputBirth.value || "").trim();
+  if (!birth || !batTuData.value || baoMenhPdfLoading.value) return;
+  const seq = (baoMenhPdfSeq += 1);
+  abortBaoMenhPdf();
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  baoMenhPdfController = controller;
+  baoMenhPdfLoading.value = true;
+  baoMenhPdfError.value = "";
+  const snapshotTimezone = inputTimezone.value;
+  const snapshotGender = inputGender.value;
+  try {
+    const blob = await downloadBatTuBaoMenhPdf({
+      birthDatetimeLocal: birth,
+      timezone: snapshotTimezone,
+      gender: snapshotGender,
+      signal: controller?.signal,
+    });
+    if (seq !== baoMenhPdfSeq || controller?.signal?.aborted) return;
+    if (typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+      throw new Error("Trình duyệt hiện tại chưa hỗ trợ tải tệp PDF.");
+    }
+    const objectUrl = URL.createObjectURL(blob);
+    let link = null;
+    let revokeScheduled = false;
+    try {
+      link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = BAO_MENH_PDF_FILENAME;
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      if (typeof URL.revokeObjectURL === "function") {
+        setTimeout(() => {
+          URL.revokeObjectURL(objectUrl);
+        }, 1000);
+        revokeScheduled = true;
+      }
+    } finally {
+      if (link?.parentNode) link.parentNode.removeChild(link);
+      if (!revokeScheduled && typeof URL.revokeObjectURL === "function") {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+  } catch (err) {
+    if (seq !== baoMenhPdfSeq || err?.name === "AbortError" || controller?.signal?.aborted) return;
+    baoMenhPdfError.value = err?.message || "Chưa tải được Báo Mệnh PDF lúc này. Xin thử lại sau ít phút.";
+  } finally {
+    if (baoMenhPdfController === controller) baoMenhPdfController = null;
+    if (seq === baoMenhPdfSeq) baoMenhPdfLoading.value = false;
   }
 }
 
@@ -2720,11 +2808,38 @@ const doiGio1943Note = computed(() => {
          Synthesizer engine — Thiệu Vĩ Hoa Q1 Chương 1-3 paradigm-tone narrative.
     -->
     <div v-if="batTuData" class="luan-giai-trigger">
-      <button v-if="!luanGiaiData" class="apply-btn lg-trigger-btn"
-        @click="loadLuanGiai()" :disabled="luanGiaiLoading">
-        {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận tổng hợp Tứ Trụ" }}
-      </button>
+      <div class="bt-lg-action-row">
+        <button v-if="!luanGiaiData" class="apply-btn lg-trigger-btn"
+          @click="loadLuanGiai()" :disabled="luanGiaiLoading">
+          {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận tổng hợp Tứ Trụ" }}
+        </button>
+        <button
+          v-if="canDownloadBaoMenhPdf"
+          type="button"
+          class="bt-bao-menh-pdf-btn"
+          data-test="battu-bao-menh-pdf-btn"
+          :disabled="baoMenhPdfLoading"
+          @click="handleDownloadBaoMenhPdf"
+        >
+          {{ baoMenhPdfLoading ? "Đang tạo Báo Mệnh PDF..." : "Tải Báo Mệnh PDF" }}
+        </button>
+      </div>
+      <p
+        v-if="canDownloadBaoMenhPdf && hasBirthLocationForPdf"
+        class="bt-bao-menh-pdf-location-note"
+        data-test="battu-bao-menh-pdf-location-note"
+      >
+        Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.
+      </p>
       <p v-if="luanGiaiError" class="status-message error" role="alert">{{ luanGiaiError }}</p>
+      <p
+        v-if="baoMenhPdfError"
+        class="bt-bao-menh-pdf-error"
+        role="alert"
+        data-test="battu-bao-menh-pdf-error"
+      >
+        {{ baoMenhPdfError }}
+      </p>
     </div>
 
     <template v-if="luanGiaiData">
@@ -3696,6 +3811,12 @@ const doiGio1943Note = computed(() => {
   flex-direction: column;
   gap: 6px;
 }
+.bt-lg-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .lg-trigger-btn {
   background: linear-gradient(135deg, var(--read-cite-bg), var(--read-note-bg));
   border-color: var(--read-border);
@@ -3706,6 +3827,49 @@ const doiGio1943Note = computed(() => {
 .lg-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.18);
   border-color: var(--read-border);
+}
+.bt-bao-menh-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.bt-bao-menh-pdf-btn:hover:not(:disabled) {
+  background: var(--read-surface);
+}
+.bt-bao-menh-pdf-btn:focus-visible {
+  outline: 2px solid var(--read-accent, var(--read-heading));
+  outline-offset: 2px;
+}
+.bt-bao-menh-pdf-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.bt-bao-menh-pdf-location-note {
+  margin: 0;
+  color: var(--read-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.bt-bao-menh-pdf-error {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-vermilion-text, var(--read-border));
+  background: var(--read-note-bg, var(--read-bg-soft));
+  color: var(--read-vermilion-text, var(--read-heading));
+  font-size: 0.84rem;
+  line-height: 1.45;
 }
 
 .lg-h {
