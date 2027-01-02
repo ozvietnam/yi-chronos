@@ -173,13 +173,13 @@ def test_doc_cung_va_dong_dang_khoa_noi_dung_nguoi_lon_cho_tre_em(bang, monkeypa
     assert doc_cung._tuoi_tre_em({"dai_van_hien_tai": {"age_mu": float("inf")}, "gender": "nam"}) is None
 
     # Khóa đồng dạng khi tuoi_mu < 18 kể cả thiếu giới tính hoặc qua nhánh y_dong
-    bang("menh", hien=["Hiền."])
+    bang("menh")
     monkeypatch.setitem(dong_dang.Y, "menh", [("người bạn đời khá giả", None), ("hiền hòa, nhân hậu", None)])
     cau_ydong = [
-        _c(1, "Hiền.", "Trung Châu, trang 1", y_dong=[("người bạn đời khá giả", "Lấy vợ giàu.")]),
-        _c(2, "Hiền.", "Hàm Số, trang 2", y_dong=[("người bạn đời khá giả", "Có chồng sang.")]),
-        _c(3, "Hiền.", "Trung Châu, trang 3", y_dong=[("hiền hòa, nhân hậu", "Tính hiền, yêu gia đình.")]),
-        _c(4, "Hiền.", "Hàm Số, trang 4", y_dong=[("hiền hòa, nhân hậu", "Sống chan hòa cùng bạn bè.")]),
+        _c(1, "Cấu trúc mệnh.", "Trung Châu, trang 1", y_dong=[("người bạn đời khá giả", "Lấy vợ giàu.")]),
+        _c(2, "Cấu trúc mệnh.", "Hàm Số, trang 2", y_dong=[("người bạn đời khá giả", "Có chồng sang.")]),
+        _c(3, "Cấu trúc mệnh.", "Trung Châu, trang 3", y_dong=[("hiền hòa, nhân hậu", "Tính hiền, yêu gia đình.")]),
+        _c(4, "Cấu trúc mệnh.", "Hàm Số, trang 4", y_dong=[("hiền hòa, nhân hậu", "Sống chan hòa cùng bạn bè.")]),
     ]
     ra_tre = gom(cau_ydong, "menh", {**LA, "gioi": ""}, "mao", tuoi_mu=9)
     assert [x["y"] for x in ra_tre] == ["hiền hòa, nhân hậu"]
