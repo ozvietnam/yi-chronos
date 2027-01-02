@@ -103,43 +103,50 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
         </header>
 
         <form @submit.prevent="submit" class="ob-form">
-          <label>
-            <span>Tên hiển thị</span>
-            <input v-model="form.name" type="text" placeholder="Vd: Nguyễn Văn A" />
-          </label>
+          <div class="ob-body">
+            <label>
+              <span>Tên hiển thị</span>
+              <input v-model="form.name" type="text" placeholder="Vd: Nguyễn Văn A" />
+            </label>
 
-          <div class="ob-field">
-            <span class="ob-nhan">Giới tính</span>
-            <div class="ob-seg" role="group" aria-label="Giới tính">
-              <button type="button" :class="{ active: form.gender === 'nam' }" :aria-pressed="form.gender === 'nam'" @click="form.gender = 'nam'">Nam</button>
-              <button type="button" :class="{ active: form.gender === 'nữ' }" :aria-pressed="form.gender === 'nữ'" @click="form.gender = 'nữ'">Nữ</button>
+            <div class="ob-field">
+              <span class="ob-nhan">Giới tính</span>
+              <div class="ob-seg" role="group" aria-label="Giới tính">
+                <button type="button" :class="{ active: form.gender === 'nam' }" :aria-pressed="form.gender === 'nam'" @click="form.gender = 'nam'">Nam</button>
+                <button type="button" :class="{ active: form.gender === 'nữ' }" :aria-pressed="form.gender === 'nữ'" @click="form.gender = 'nữ'">Nữ</button>
+              </div>
             </div>
+
+            <div>
+              <span class="ob-nhan">Ngày giờ sinh (chọn Dương lịch hoặc Âm lịch bên dưới)</span>
+              <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
+              <GioDongHo v-if="form.timezone === MUI_CHUNG" :sinh="form.sinh" chi-nho />
+            </div>
+
+            <label>
+              <span>Nơi sinh (tuỳ chọn)</span>
+              <input v-model="form.birth_place" type="text" placeholder="Vd: TP. Hồ Chí Minh" />
+            </label>
+
+            <label>
+              <span>Múi giờ</span>
+              <select v-model="form.timezone">
+                <option value="Asia/Ho_Chi_Minh">Việt Nam (GMT+7)</option>
+                <option value="Asia/Bangkok">Bangkok (GMT+7)</option>
+                <option value="Asia/Hong_Kong">Hong Kong (GMT+8)</option>
+                <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
+                <option value="UTC">UTC</option>
+              </select>
+            </label>
+
+            <p v-if="error" class="ob-error" role="alert">{{ error }}</p>
+            <p v-if="autoPipelineMsg" class="ob-success">{{ autoPipelineMsg }}</p>
+
+            <p class="ob-hint">
+              Thông tin này chỉ mình bạn xem được.
+              Muốn sửa thì vào mục <b>Hồ sơ</b>.
+            </p>
           </div>
-
-          <div>
-            <span class="ob-nhan">Ngày giờ sinh (chọn Dương lịch hoặc Âm lịch bên dưới)</span>
-            <ONgaySinh v-model="form.sinh" @loi="(l) => (loiSinh = l)" />
-            <GioDongHo v-if="form.timezone === MUI_CHUNG" :sinh="form.sinh" chi-nho />
-          </div>
-
-          <label>
-            <span>Nơi sinh (tuỳ chọn)</span>
-            <input v-model="form.birth_place" type="text" placeholder="Vd: TP. Hồ Chí Minh" />
-          </label>
-
-          <label>
-            <span>Múi giờ</span>
-            <select v-model="form.timezone">
-              <option value="Asia/Ho_Chi_Minh">Việt Nam (GMT+7)</option>
-              <option value="Asia/Bangkok">Bangkok (GMT+7)</option>
-              <option value="Asia/Hong_Kong">Hong Kong (GMT+8)</option>
-              <option value="Asia/Tokyo">Tokyo (GMT+9)</option>
-              <option value="UTC">UTC</option>
-            </select>
-          </label>
-
-          <p v-if="error" class="ob-error" role="alert">{{ error }}</p>
-          <p v-if="autoPipelineMsg" class="ob-success">{{ autoPipelineMsg }}</p>
 
           <div class="ob-actions">
             <button type="button" class="ob-skip" @click="skip">Để sau</button>
@@ -148,11 +155,6 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
             </button>
           </div>
         </form>
-
-        <p class="ob-hint">
-          Thông tin này chỉ mình bạn xem được.
-          Muốn sửa thì vào mục <b>Hồ sơ</b>.
-        </p>
       </div>
     </div>
   </Teleport>
@@ -164,28 +166,51 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
   background: rgba(0, 0, 0, 0.76);
   z-index: 3000;
   display: flex; justify-content: center; align-items: center;
-  padding: 1rem;
+  padding: 16px;
 }
 .ob-modal {
   background: var(--read-surface);
   border: 1px solid var(--read-border);
   border-radius: 10px;
-  padding: 1.6rem 1.8rem;
+  padding: 1.25rem 1.45rem;
   max-width: 520px; width: 100%;
   color: var(--read-text);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-  max-height: 92vh; overflow-y: auto;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.ob-modal header {
+  flex-shrink: 0;
 }
 .ob-modal header h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.4rem;
   font-family: var(--font-display);
   color: var(--read-heading);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 .ob-modal header p {
-  margin: 0 0 1rem; font-size: 0.9rem; color: var(--read-text-dim); line-height: 1.55;
+  margin: 0 0 0.85rem; font-size: 0.9rem; color: var(--read-text-dim); line-height: 1.5;
 }
-.ob-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.ob-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.ob-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0 2px 0.6rem 0;
+}
 .ob-form label {
   display: flex; flex-direction: column; gap: 0.25rem;
   font-size: 0.875rem; color: var(--read-text-dim);
@@ -248,16 +273,23 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
   margin: 0; font-size: 0.875rem;
 }
 .ob-actions {
-  display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 0.5rem;
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--read-border);
+  background: var(--read-surface);
 }
 .ob-skip {
-  min-height: 42px;
+  min-height: 44px;
   background: transparent; border: 1px solid var(--read-border); color: var(--read-text-dim);
   padding: 0.5rem 0.95rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
 }
 .ob-skip:hover { color: var(--read-heading); border-color: var(--read-rule); }
 .ob-submit {
-  min-height: 42px;
+  min-height: 44px;
   background: var(--read-btn-grad); border: 1px solid var(--read-rule);
   color: var(--read-btn-fg); padding: 0.5rem 1.2rem; border-radius: 6px;
   cursor: pointer; font-size: 0.9375rem; font-weight: 700;
@@ -267,11 +299,12 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
 .ob-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .ob-hint {
-  margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--read-border);
-  font-size: 0.84rem; color: var(--read-text-dim); line-height: 1.5;
+  margin: 0.25rem 0 0; padding-top: 0.65rem; border-top: 1px solid var(--read-border);
+  font-size: 0.84rem; color: var(--read-text-dim); line-height: 1.45;
 }
 
 @media (max-width: 600px) {
   .ob-row { grid-template-columns: 1fr; }
+  .ob-modal { padding: 1rem 1.05rem; }
 }
 </style>

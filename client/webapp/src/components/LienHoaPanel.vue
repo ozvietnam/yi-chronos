@@ -7,6 +7,7 @@ import LienHoaOnboardingDrawer from "./LienHoaOnboardingDrawer.vue";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
+import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { activePerson } from "../stores/userDataStore.js";
 
@@ -240,6 +241,91 @@ const summaryByLucThan = computed(() => {
   }
   return counts;
 });
+
+const LIEN_HOA_NGUON_LIST = [
+  {
+    kind: "book",
+    id: "mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd",
+    title: "Mai Hoa Dịch Số — Nguyên Bản Thể Dụng Quái Khí (Thiệu Khang Tiết)",
+    era: "Bắc Tống",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Định số Tiên Thiên Bát Quái (Càn 1 tới Khôn 8) và quy luật sinh khắc ngũ hành làm nền tảng lập quẻ.",
+  },
+  {
+    kind: "book",
+    id: "luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop",
+    title: "Lục Hào · Mai Hoa · Liên Hoa — Tổng Tập Thực Chứng v1.0",
+    era: "2026",
+    license: "tư liệu phạm vi công cộng",
+    quote: "Hợp nhất 4 chuyên khảo thực chứng tất định trên 3.840 bàn Lục Hào, 384 cấu hình Mai Hoa và 192 trạng thái Liên Hoa.",
+  },
+];
+
+const lienHoaDrawer = computed(() => {
+  const st = data.value;
+  if (!st) return null;
+  const list = Array.isArray(st.khong_thoi) ? st.khong_thoi : [];
+  const firstKt = list[0] || null;
+  const chanhName = firstKt?.chanh?.name_vi || "";
+  const hoName = firstKt?.ho?.name_vi || "";
+  const bienName = firstKt?.bien?.name_vi || "";
+  const kwIndex = firstKt?.chanh?.king_wen_index;
+  const hao = firstKt?.hao;
+  const taTrigram = st.ta_reference_trigram || "";
+  const taElement = st.ta_reference_element || "";
+  const dotCount = st.dot_count;
+  const ktCount = st.khong_thoi_count ?? (list.length || null);
+  const completed = st.completed;
+  const menhCungName = st.luan_su?.menh_cung_lt_name || "";
+  const chanhDang = formatChanhDang(st.luan_su?.chanh_dang_tien_de);
+
+  const summaryParts = [];
+  if (chanhName) {
+    summaryParts.push(`Quẻ Tiên đề ${chanhName}${kwIndex != null ? ` (số ${kwIndex})` : ""}${hao != null ? `, hào ${hao} động` : ""}.`);
+  }
+  if (taTrigram) {
+    summaryParts.push(`Quẻ Chủ tiên đề: ${taTrigram}${taElement ? ` (${taElement})` : ""}.`);
+  }
+  if (dotCount != null || ktCount != null) {
+    const statusTxt = completed === true
+      ? "Quẻ Chủ giành lại chủ sự cuối chuỗi"
+      : completed === false
+        ? "chuỗi chưa khép trọn chủ sự"
+        : "theo dõi diễn tiến từng chặng bên dưới";
+    summaryParts.push(`Trải ${dotCount ?? "—"} đợt độn (${ktCount ?? "—"} không thời sự), ${statusTxt}.`);
+  }
+
+  const chiTietNguyenLy = [];
+  const trio = [
+    chanhName ? `Chánh ${chanhName}` : "",
+    hoName ? `Hổ ${hoName}` : "",
+    bienName ? `Biến ${bienName}` : "",
+  ].filter(Boolean);
+  if (trio.length) {
+    chiTietNguyenLy.push(`Bộ ba quẻ Tiên đề: ${trio.join(" → ")}.`);
+  }
+  if (menhCungName) {
+    chiTietNguyenLy.push(`Mệnh cung Quẻ Chủ trích từ Hổ quái Tiên đề thuộc nhóm ${menhCungName}.`);
+  }
+  if (chanhDang) {
+    chiTietNguyenLy.push(`Dạng Chánh quái Tiên đề: ${chanhDang}.`);
+  }
+  if (firstKt?.chu_su_name) {
+    chiTietNguyenLy.push(`Chủ sự ở chặng đầu: ${firstKt.chu_su_name}.`);
+  }
+  chiTietNguyenLy.push("Nên đối chiếu thêm mục tỷ lệ nền 192 trạng thái gieo tay để đọc các lĩnh vực như đặc tính cấu trúc cổ pháp.");
+
+  return {
+    tieuDe: chanhName ? `Liên Hoa trong 10 giây — ${chanhName}` : "Liên Hoa trong 10 giây",
+    tomTat10s: summaryParts.join(" ") || "Bản Quái Kiện liên hoàn giúp quan sát nhịp chuyển giữa các chặng không thời sự.",
+    goiYHanhDong: taRefImagery.value?.cam_lai
+      ? `${taRefImagery.value.cam_lai} Đọc tiếp từng không thời sự bên dưới để thấy mạch chuyển.`
+      : "Đọc lần lượt từng không thời sự từ Tiên đề tới cuối chuỗi để nắm nhịp chuyển chủ sự.",
+    nguyenLy: "Liên Hoa Độn Pháp lấy hai con số tâm ý (tay Phải và tay Trái) trên Tiên Thiên Bát Quái, mở rộng thành chuỗi Không thời sự gồm Chánh, Hổ và Biến quái.",
+    chiTietNguyenLy,
+    nguonList: LIEN_HOA_NGUON_LIST,
+  };
+});
 </script>
 
 <template>
@@ -328,6 +414,18 @@ const summaryByLucThan = computed(() => {
           </strong>
         </div>
       </div>
+
+      <TruyXuat3LopDrawer
+        v-if="lienHoaDrawer"
+        class="lh-tx3l"
+        data-test="lien-hoa-tx3l-drawer"
+        :tieu-de="lienHoaDrawer.tieuDe"
+        :tom-tat10s="lienHoaDrawer.tomTat10s"
+        :goi-y-hanh-dong="lienHoaDrawer.goiYHanhDong"
+        :nguyen-ly="lienHoaDrawer.nguyenLy"
+        :chi-tiet-nguyen-ly="lienHoaDrawer.chiTietNguyenLy"
+        :nguon-list="lienHoaDrawer.nguonList"
+      />
 
       <div v-if="taRefImagery" class="lh-dual-imagery" data-test="lien-hoa-dual-imagery">
         <p class="lh-dual-kicker">Hình ảnh dễ liên tưởng · Quẻ {{ taRefImagery.ten }} ({{ taRefImagery.nhan }})</p>
@@ -585,6 +683,7 @@ const summaryByLucThan = computed(() => {
 
 <style scoped>
 .lh-panel { display: flex; flex-direction: column; gap: 14px; }
+.lh-tx3l { margin: 0; }
 
 .lh-note {
   font-size: 13px; color: var(--read-text-soft, var(--read-text-soft));

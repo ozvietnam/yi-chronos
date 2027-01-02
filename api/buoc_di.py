@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import sqlite3
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from api.auth import rate_limit_ip, require_owner
@@ -38,14 +38,15 @@ def _con_luot(request: Request, ten: str, moi_khach: int, ca_trang: int) -> bool
 
 
 @router.post("/api/buoc", status_code=204)
-def ghi_buoc(b: BuocIn, request: Request) -> None:
+def ghi_buoc(b: BuocIn, request: Request) -> Response:
     # Đếm hỏng thì thôi: khách không bao giờ thấy lỗi vì chuyện đếm của mình.
     if not _con_luot(request, "buoc", 120, 20000):
-        return
+        return Response(status_code=204)
     try:
         buoc_di.ghi(b.phien, b.buoc, b.may, b.nguon)
     except sqlite3.Error as exc:
         logger.warning("không ghi được bước đi: %s", type(exc).__name__)
+    return Response(status_code=204)
 
 
 @router.post("/api/gop-y")

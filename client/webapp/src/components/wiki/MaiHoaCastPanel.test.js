@@ -250,6 +250,110 @@ describe("MaiHoaCastPanel", () => {
     await cho();
     expect(det.querySelectorAll("tbody tr")).toHaveLength(0);
   });
+
+  it("gắn TruyXuat3LopDrawer với dữ liệu động và mở đúng 2 sách nguồn PD của Mai Hoa (decisions/0059)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { fileURLToPath } = await import("node:url");
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const vueSrc = fs.readFileSync(path.join(here, "MaiHoaCastPanel.vue"), "utf8");
+    expect(vueSrc).not.toContain("v-html");
+    expect(vueSrc).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+    expect(vueSrc).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/);
+    expect(vueSrc).not.toMatch(/\b(?:purple|violet|indigo|fuchsia|magenta)\b/i);
+    expect(vueSrc).not.toMatch(/SP_|urn:yi:/);
+
+    expect(host.querySelector('[data-test="mai-hoa-tx3l-drawer"]')).toBeNull();
+    nut("Gieo quẻ").click(); await cho();
+
+    const drawer = host.querySelector('[data-test="mai-hoa-tx3l-drawer"]');
+    expect(drawer).not.toBeNull();
+
+    const l1 = drawer.querySelector('[data-tier="1"]');
+    expect(l1).not.toBeNull();
+    const b = MAU.interpret.bai_doc;
+    expect(l1.textContent).toContain(`Quẻ ${b.loi_kinh.que.ten}`);
+    expect(l1.textContent).toContain(b.loi_kinh.ho.ten);
+    expect(l1.textContent).toContain(b.loi_kinh.bien.ten);
+    expect(l1.textContent).toContain(b.the_dung.the);
+    expect(l1.textContent).toContain(b.the_dung.dung);
+    expect(l1.textContent).toContain("Gợi ý ứng dụng:");
+    expect(l1.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN|undefined|\[object|null/i);
+
+    const l2 = drawer.querySelector('[data-tier="2"]');
+    expect(l2?.tagName).toBe("DETAILS");
+    expect(l2?.hasAttribute("open")).toBe(false);
+    l2.open = true;
+    await cho();
+    expect(l2.textContent).toContain(`hào ${MAU.interpret.cast.moving_line} động`);
+    expect(l2.textContent).toContain(`giờ ${MAU.interpret.cast.inputs.hour_chi}`);
+    expect(l2.textContent).toContain(b.the_dung.mua);
+
+    const l3 = drawer.querySelector('[data-tier="3"]');
+    expect(l3?.tagName).toBe("DETAILS");
+    expect(l3?.hasAttribute("open")).toBe(false);
+    l3.open = true;
+    await cho();
+    expect(l3.textContent).toContain("Mai Hoa Dịch Số — Quyển 3");
+    expect(l3.textContent).toContain("Bốc Pháp Tường Khảo");
+    expect(l3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+    const buttons = l3.querySelectorAll(".tx3l-open-btn");
+    expect(buttons).toHaveLength(2);
+
+    buttons[0].click(); await cho();
+    expect(goi.some(([u]) => String(u).includes("/api/library/restored-books/mai-hoa-dich-so-quyen-3-doan-chiem-tong-quyet-pd/content"))).toBe(true);
+    document.body.querySelector(".bsm-close")?.click(); await cho();
+
+    buttons[1].click(); await cho();
+    expect(goi.some(([u]) => String(u).includes("/api/library/restored-books/mai-hoa-boc-phap-tuong-khao-ho-hu-pd/content"))).toBe(true);
+    document.body.querySelector(".bsm-close")?.click(); await cho();
+  });
+
+  it("MaiHoaCastPanel hiển thị drawer an toàn khi thiếu trường phụ trong bai_doc", async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opt) => {
+      if (String(url).endsWith("/interpret")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            cast: {
+              chinh_quai: { upper: "Càn", lower: "Càn" },
+              ho_quai: { upper: "Càn", lower: "Càn" },
+              bien_quai: { upper: "Càn", lower: "Đoài" },
+              moving_line: 1,
+              formula_trace: [],
+              inputs: { hour_chi: "Tý", day: 1, month: 1, year_chi: "Ngọ", luc: "2026-01-01T00:00" },
+            },
+            tuong_loai_van_vat: { que: {}, source: "" },
+            bai_doc: {
+              loi_kinh: {
+                que: { ten: "Thuần Càn", nay: "Nguyên hanh lợi trinh." },
+                hao: { ten: "Thuần Càn", ten_hao: "hào một", nay: "Tiềm long vật dụng." },
+                tuong: { nay: "Trời vận hành mạnh mẽ." },
+                ho: {},
+                bien: { nay: "Lời biến." },
+              },
+              the_dung: { chung: [], vai: [], suc: [], dien_tien: [], sinh: [], khac: [], ung_ky: [] },
+              viec: { ma: "general", ten: "Hỏi chung", cau: [] },
+              vi_du: [],
+              khac_ung: { cau: [] },
+              dong_tinh: [],
+              loi_dan: [],
+              nguon: "Mai Hoa Dịch Số",
+            },
+          }),
+        };
+      }
+      return origFetch(url, opt);
+    });
+    nut("Gieo quẻ").click(); await cho();
+    const drawer = host.querySelector('[data-test="mai-hoa-tx3l-drawer"]');
+    expect(drawer).not.toBeNull();
+    expect(drawer.textContent).toContain("Thuần Càn");
+    expect(drawer.textContent).not.toMatch(/undefined|null|\[object Object\]/);
+  });
 });
 
 describe("CrossCastPanel", () => {

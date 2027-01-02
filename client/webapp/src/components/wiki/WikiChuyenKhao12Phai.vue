@@ -12,6 +12,7 @@ import WikiDebateGraph from "./WikiDebateGraph.vue";
 import WikiLexiconSearch from "./WikiLexiconSearch.vue";
 import WikiThuyetVanKinhTruyen from "./WikiThuyetVanKinhTruyen.vue";
 import Adr0002PolyphonicCard from "./Adr0002PolyphonicCard.vue";
+import { openBookSource, parseUrnLabel, replaceUrnsInText } from "../../utils/urnLabel.js";
 
 const props = defineProps({
   showWorkPackages: { type: Boolean, default: false },
@@ -55,7 +56,7 @@ const CLASSICAL_TITLE_VI = {
   "三命通會・人生傳舍": "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)",
 };
 
-const INTERNAL_TOKEN_RE = /(?:urn:yi:[a-z0-9:_/.-]+|\b(?:SP_[A-Z0-9_]+|ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
+const INTERNAL_TOKEN_RE = /(?:urn:yi:[a-z0-9_.:/\-]+|\b(?:SP_[A-Z0-9_]+|ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
 
 function formatSampleSpace(raw) {
   const s = String(raw || "").trim();
@@ -74,7 +75,13 @@ function formatSourceUrn(raw) {
   if (/urn:yi:wikisource:tang-san-boc-dich/i.test(s)) return "Tăng San Bốc Dịch (cổ thư phạm vi công cộng)";
   if (/urn:yi:wikisource:ditiansui/i.test(s)) return "Trích Thiên Tủy (cổ thư phạm vi công cộng)";
   if (/urn:yi:wikisource:yuanhai/i.test(s)) return "Uyên Hải Tử Bình (cổ thư phạm vi công cộng)";
-  if (/urn:yi:[a-z0-9:_/.-]+/i.test(s)) return "Cổ thư phạm vi công cộng";
+  if (/urn:yi:[a-z0-9_.:/\-]+/i.test(s)) {
+    const parsed = parseUrnLabel(s);
+    if (parsed.bookSlug && parsed.title) {
+      return `${parsed.title} (cổ thư phạm vi công cộng)`;
+    }
+    return "Cổ thư phạm vi công cộng";
+  }
   return s;
 }
 
@@ -166,7 +173,8 @@ function cleanClauseTokens(text) {
     .replace(/\bW\d{2}\.\.W\d{2}\b/gi, "kho tư liệu")
     .replace(/\bW\d{2}\b/gi, "")
     .replace(/(?:urn:yi:repo:|(?<![/a-z0-9_.-]))(?:engine|data|docs|scripts)\/[a-z0-9_/.-]+(?::L\d+(?:-L\d+)?)?/gi, "")
-    .replace(/urn:yi:[a-z0-9:_/.-]+/gi, "")
+    .replace(/urn:yi:repo:[a-z0-9_/.-]*(?::L\d+(?:-L\d+)?)?/gi, "")
+    .replace(/urn:yi:[a-z0-9_.:/\-]+/gi, (tok) => parseUrnsFallback(tok))
     .replace(/(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b/gi, "")
     .replace(/\b_CAP_[A-Z0-9_]+\b/g, "ngưỡng cấu hình")
     .replace(/\btrả None\b/g, "để trống")
@@ -174,6 +182,16 @@ function cleanClauseTokens(text) {
     .replace(/ ([:;,.])/g, "$1")
     .replace(/\( /g, "(")
     .trim();
+}
+
+function parseUrnsFallback(tok) {
+  return replaceUrnsInText(tok);
+}
+
+function detailBookMeta(d) {
+  if (d?.book_title_vi) return { title: d.book_title_vi, bookSlug: d.book_slug || null };
+  if (d?.cts_urn) return parseUrnLabel(d.cts_urn);
+  return { title: "", bookSlug: null };
 }
 
 function formatReaderText(raw) {
@@ -685,7 +703,15 @@ onMounted(loadOverview);
               {{ quoteTranslationVi(detail.source_quote_zh) }}
             </p>
             <cite data-test="ck12-quote-cite">
-              {{ formatClassicalSourceLabel(detail.title_zh, detail.cts_urn) }}
+              <button
+                v-if="!props.showWorkPackages && detailBookMeta(detail).bookSlug"
+                type="button"
+                class="ck12-book-link"
+                @click="openBookSource(detailBookMeta(detail).bookSlug, detailBookMeta(detail).title || formatClassicalSourceLabel(detail.title_zh, detail.cts_urn))"
+              >
+                {{ formatClassicalSourceLabel(detail.title_zh, detail.cts_urn) }}
+              </button>
+              <template v-else>{{ formatClassicalSourceLabel(detail.title_zh, detail.cts_urn) }}</template>
               <a class="ck12-source-link" href="/thu-vien">Xem tại thư viện</a>
               <template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template>
             </cite>
@@ -1043,6 +1069,17 @@ onMounted(loadOverview);
 .ck12-summary { margin: 0 0 10px; line-height: 1.6; color: var(--read-text, #efe5d4); }
 .ck12-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--read-accent, #f3c95b); background: var(--read-cite-bg, rgba(243, 201, 91, 0.11)); }
 .ck12-quote cite { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--read-text-dim, #baa78b); font-style: normal; }
+.ck12-book-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--read-han, #f3c95b);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ck12-book-link:hover { color: var(--read-heading, #fffaf0); }
 .ck12-quote-vi { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--read-text, #efe5d4); }
 .ck12-source-link { margin-left: 8px; color: var(--read-accent, #f3c95b); text-decoration: underline; font-weight: 600; }
 .ck12-han { color: var(--read-han, #f3c95b); font-size: 1.06em; }

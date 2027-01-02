@@ -71,7 +71,7 @@ _NHAN_NGAN_CUNG: dict[str, str] = {
     "dien_trach": "Nhà cửa",
     "quan_loc": "Sự nghiệp",
     "no_boc": "Cộng sự",
-    "thien_di": "Mở mang",
+    "thien_di": "Đi xa",
     "tat_ach": "Thể chất",
     "tai_bach": "Tài chính",
     "tu_tuc": "Con cái",
