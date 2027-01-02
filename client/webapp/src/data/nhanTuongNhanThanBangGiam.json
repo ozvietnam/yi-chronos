@@ -1,0 +1,974 @@
+{
+  "schema_version": "1.0.0",
+  "static_mode_cap_pct": 65,
+  "dynamic_mode_cap_pct": 100,
+  "pillars": [
+    {
+      "pillar_id": "dinh_quang",
+      "title_vi": "Định Quang — Độ tĩnh trục nhìn & Đồng pha hai mắt",
+      "classic_axis_vi": "Băng Giám · Thần Cốt & Động Tĩnh",
+      "mode_requirement": "multi_frame_dynamic",
+      "available_in_single_image": false,
+      "honest_limit_vi": "Một tấm ảnh tĩnh khóa hoàn toàn trụ Định Quang động; chỉ mở khi quay camera 4–5 giây đo phương sai vi dao động và đồng pha mắt–đầu.",
+      "weight_note_vi": "Thuộc tầng Thần (30%) · đặt dưới Tâm & Ngôn hành (40%)."
+    },
+    {
+      "pillar_id": "tang_than",
+      "title_vi": "Tàng Thần — Độ ôm mí & Kiểm tra Tam/Tứ Bạch",
+      "classic_axis_vi": "Ma Y Thần Tướng · Quan Mục Pháp",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Đo được trên ảnh tĩnh lẫn camera sau khi đã khử góc cúi/ngước, nhưng phải loại trừ cận thị phải nheo mắt, mỏi mí hay thiếu ngủ.",
+      "weight_note_vi": "Giao thoa Hình (10%) và Thần (30%) · không tách rời ngữ cảnh ánh sáng."
+    },
+    {
+      "pillar_id": "thanh_minh_thuy_quang",
+      "title_vi": "Thanh Minh & Thủy Quang — Hắc bạch phân minh & Điểm sáng giác mạc",
+      "classic_axis_vi": "Băng Giám & Ma Y · Luận Khí Thần Tròng Mắt",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Độ sắc nét biên tròng đen – lòng trắng và điểm phản quang giác mạc nhạy cảm mạnh với chói đèn, màn hình xanh và khô mắt tạm thời.",
+      "weight_note_vi": "Thuộc tầng Khí (20%) & Thần (30%) · thay đổi rõ rệt chỉ sau 1 đêm nghỉ ngơi."
+    },
+    {
+      "pillar_id": "hoa_khi_chan_thanh",
+      "title_vi": "Hòa Khí Chân Thành — Đồng bộ cơ mắt & cơ miệng",
+      "classic_axis_vi": "Băng Giám · Tình Thái & Tuân Tử Luận Tâm",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Mắt cười cùng khóe môi phản ánh trạng thái cởi mở ở khoảnh khắc chụp; không dùng một nụ cười xã giao để kết luận nhân cách dài hạn.",
+      "weight_note_vi": "Hướng về tầng Tâm & Ngôn hành (40%) · tối cao trong tứ trụ."
+    }
+  ],
+  "cam_nang_bang_giam_quan_nhan": {
+    "title_vi": "Cẩm Nang Băng Giám Quán Nhãn — Đọc Nhãn Thần Chống Đoạn Kiến",
+    "hierarchy_rule_vi": "Thứ bậc bất biến: Hình (10%) < Khí (20%) < Thần (30%) < Tâm & Ngôn hành (40%).",
+    "anti_stigmatization_pledge_vi": "Tuyệt đối không dùng các nét mắt như Lộ Quang, Tam Bạch hay dao động nhất thời để gắn nhãn miệt thị nhân phẩm. Mọi kết quả cá nhân chỉ phản ánh trạng thái Định Thần hiện tại kèm gợi ý điều dưỡng.",
+    "contrast_pairs": [
+      {
+        "pair_id": "chinh_dinh_vs_thiem_thuoc",
+        "pillar_id": "dinh_quang",
+        "title_vi": "Chính Định (Định nhi bất di) ↔ Thiểm Thước (Đảo nhanh bất an)",
+        "positive_signal_vi": "Trục nhìn êm ổn định, đầu đứng mắt định ngay, đồng pha hai mắt nhịp nhàng (Đo ở chế độ camera 4–5 giây).",
+        "caution_signal_vi": "Hướng nhìn đảo liên tục, tách pha với nhịp quay đầu hoặc nháy mắt dồn dập khi đối thoại.",
+        "confounders_vi": [
+          "Thiếu ngủ dưới 6 giờ",
+          "Mỏi điều tiết màn hình",
+          "Đèn rọi lóa tròng kính",
+          "Ngại ống kính lần đầu"
+        ],
+        "classical_anchor_zh": "面神眼神，俱如日月之明，辉辉皎皎，自然可爱，明明洁洁，久看不昏",
+        "source_book_vi": "Thần Tướng Toàn Biên"
+      },
+      {
+        "pair_id": "tang_than_vs_lo_quang",
+        "pillar_id": "tang_than",
+        "title_vi": "Tàng Thần nội liễm ↔ Lộ Quang (Tam/Tứ Bạch)",
+        "positive_signal_vi": "Mí trên ôm tự nhiên phần rìa trên mống mắt ở tư thế đầu cân bằng, thần khí thu vào sâu và ấm.",
+        "caution_signal_vi": "Tròng đen lộ vòng trắng phía dưới hoặc trên trên trục chuẩn, mí kéo căng thiếu thư giãn.",
+        "confounders_vi": [
+          "Đầu còn ngước hoặc cúi nhẹ > 8°",
+          "Nheo hoặc căng mắt do cận/loạn thị",
+          "Căng thẳng cấp tính"
+        ],
+        "classical_anchor_zh": "孔雀眼、鸳鸯眼、狮眼、喜鹊眼，神藏不露，黑如漆，白如玉，波长射耳，自然清秀有威，此监察官成也",
+        "source_book_vi": "Ma Y Thần Tướng"
+      },
+      {
+        "pair_id": "thanh_minh_vs_tan_quang",
+        "pillar_id": "thanh_minh_thuy_quang",
+        "title_vi": "Thanh Minh · Thủy Quang ↔ Tán Quang hôn muội",
+        "positive_signal_vi": "Ranh giới tròng đen – lòng trắng phân minh, giác mạc giữ điểm phản quang gọn dịu như trăng thu soi gương.",
+        "caution_signal_vi": "Lòng trắng vẩn tia đỏ mỏi mệt, viền tròng nhòa hoặc điểm sáng giác mạc bị tán loãng.",
+        "confounders_vi": [
+          "Khô mắt, thiếu nước",
+          "Ánh sáng đèn vàng/tối không đều",
+          "Thức khuya kéo dài",
+          "Dị ứng hoặc viêm kết mạc nhẹ"
+        ],
+        "classical_anchor_zh": "相家論神，有清濁之辨",
+        "source_book_vi": "Băng Giám · Thần Cốt"
+      },
+      {
+        "pair_id": "hoa_khi_vs_tach_pha_tinh_thai",
+        "pillar_id": "hoa_khi_chan_thanh",
+        "title_vi": "Hòa Khí chân thành ↔ Nụ cười tách pha mắt–miệng",
+        "positive_signal_vi": "Cơ vòng mắt nâng ấm đồng bộ cùng khóe miệng cười, phong thái nhất quán tự nhiên giữa Hằng thái và Thời thái.",
+        "caution_signal_vi": "Miệng nhếch cười xã giao trong lúc ánh mắt lạnh giữ khoảng cách hoặc quay đi chỗ khác giữa lúc nói.",
+        "confounders_vi": [
+          "Thói quen ngại chụp ảnh",
+          "Áp lực công việc đang suy nghĩ dở",
+          "Đau mỏi cơ hàm hoặc vai gáy"
+        ],
+        "classical_anchor_zh": "弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器",
+        "source_book_vi": "Băng Giám · Tình Thái"
+      }
+    ]
+  },
+  "rule_cards": [
+    {
+      "card_id": "card-nt-nhanthan-01",
+      "pillar_id": "dinh_quang",
+      "source_book_vi": "Thần Tướng Toàn Biên",
+      "requires_dynamic_mode": true,
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:nhanthan-01",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "面神眼神，俱如日月之明，辉辉皎皎，自然可爱，明明洁洁，久看不昏",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.capture_mode",
+            "value": "multi_frame_dynamic"
+          },
+          {
+            "op": "LTE",
+            "field": "eye_shen.gaze_sigma",
+            "value": 0.018
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.conjugate_coherence",
+            "value": 0.85
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Trục nhìn hai mắt trong 4–5 giây giữ độ tĩnh ổn định và đồng pha nhịp nhàng khi giữ đầu thẳng. Cổ thư gọi đây là sắc thần sáng êm và bền, phản ánh sự tập trung điềm tĩnh ngay lúc tự soi.",
+      "reversed_statement_vi": "Khi mắt đang mỏi do nhìn màn hình lâu, cận thị phải điều tiết hoặc thiếu ngủ dưới sáu tiếng, trục nhìn dễ dao động nhẹ; hãy nghỉ ngơi rồi soi lại thay vì kết luận vội.",
+      "why_root_vi": "Thần Tướng Toàn Biên lấy ánh mắt sáng rõ, nhìn lâu không nhòa làm chuẩn của Định Quang — luôn tính trên độ tĩnh tâm trí hiện tại.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: chớp mắt chậm 10 nhịp, nhìn ra điểm xa 6 mét trong 20 giây rồi nhắm mắt thư giãn thái dương."
+    },
+    {
+      "card_id": "card-nt-nhanthan-02",
+      "pillar_id": "dinh_quang",
+      "source_book_vi": "Băng Giám · Thần Cốt",
+      "requires_dynamic_mode": true,
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot:nhanthan-02",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "靜若半睡，動若鹿駭，別才而深思",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.capture_mode",
+            "value": "multi_frame_dynamic"
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.head_gaze_decoupling",
+            "value": 0.72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Lúc đầu xoay nhẹ rồi dừng lại, ánh mắt nhanh chóng thu về một điểm tĩnh, không kéo vệt đảo gắt. Băng Giám mô tả trạng thái trầm lắng này là dấu hiệu suy nghĩ sâu và tự chủ nhịp chú ý.",
+      "reversed_statement_vi": "Nếu cơ thể đang căng thẳng hoặc bị ánh đèn chói làm giật mí, độ tách pha mắt và đầu dễ xáo trộn tạm thời; hãy ổn định ánh sáng dịu trước khi đọc lại.",
+      "why_root_vi": "Băng Giám Chương 1 phân biệt nét tĩnh lắng khi tập trung tư duy với phản xạ giật mình nhất thời.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: đặt nhẹ hai lòng bàn tay ấm lên hốc mắt 30 giây, thở bụng chậm 4 giây hít vào và 6 giây thở ra."
+    },
+    {
+      "card_id": "card-nt-nhanthan-03",
+      "pillar_id": "dinh_quang",
+      "source_book_vi": "Tâm Tướng Thiên",
+      "requires_dynamic_mode": true,
+      "monograph_slug": "nhan-tuong-tt-tri-tuc-va-tu-tam",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:tri-tuc-chuyen-hoa:nhanthan-03",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "无事失措仓皇，光如闪电",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.capture_mode",
+            "value": "multi_frame_dynamic"
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.saccade_flicker_rate",
+            "value": 0.35
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.off_center_prompt",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Trong đoạn camera 4–5 giây, hướng nhìn có nhịp đảo nhanh hoặc nháy mắt dồn dập. Điều này gợi trạng thái tâm trí đang phân tán, hồi hộp trước ống kính hoặc chú ý nhiều luồng cùng lúc — hoàn toàn không phải nhãn phẩm hạnh cố định.",
+      "reversed_statement_vi": "Độ dao động trục nhìn thường vọt lên khi phòng ngược sáng, bạn đeo kính bị lóa, thiếu ngủ hoặc vừa đổi góc mặt theo hướng dẫn trên màn hình; chỉ cần thở chậm một nhịp và nhìn cố định một điểm.",
+      "why_root_vi": "Tâm Tướng Thiên ghi nhận ánh nhìn vội vã khi chưa định tâm làm lời nhắc điều chỉnh sự bình tĩnh hiện tại, không dùng để định danh ai suốt đời.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: hít chậm 3 nhịp, cố định ánh mắt vào một điểm tĩnh ngang tầm mắt trong 15 giây để hạ nhịp dao động."
+    },
+    {
+      "card_id": "card-nt-nhanthan-04",
+      "pillar_id": "dinh_quang",
+      "source_book_vi": "Ma Y Thần Tướng · Thập Quan",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:nhanthan-04",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "眼视上其心必高，眼视下心有感思",
+      "when_ast": {
+        "op": "EQ",
+        "field": "eye_shen.capture_mode",
+        "value": "single_image_static"
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "eye_shen.iris_detected_ratio",
+            "value": 0.8
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ở chế độ một ảnh tĩnh, hệ thống giữ nguyên trần đo tại ba trụ Tàng Thần, Thanh Minh và Hòa Khí (tối đa 65%), đồng thời khóa hẳn trụ Định Quang động vì một khoảnh khắc đứng yên không thể đo dao động ánh nhìn theo thời gian.",
+      "reversed_statement_vi": "Nếu ảnh gửi lên có bóng lóa tròng kính hoặc phần tròng mắt bị khuất dưới 80%, ngay cả góc nhìn tĩnh cũng dễ bị hiểu nhầm hướng ngước hay cúi; hãy mở camera quét 4–5 giây trong phòng sáng đều để đo trọn vẹn 4 trụ.",
+      "why_root_vi": "Ma Y Thần Tướng luôn gắn hướng nhìn với trạng thái tư duy động, vì vậy giữ ranh giới trung thực khi dữ liệu chỉ có một khung ảnh tĩnh.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nếu đang xem trên ảnh cũ, xoay nhẹ cổ vai ba vòng rồi bật camera 4 giây ở tầm ngang mắt để đo đủ động thần."
+    },
+    {
+      "card_id": "card-nt-nhanthan-05",
+      "pillar_id": "tang_than",
+      "source_book_vi": "Ma Y Thần Tướng · Giám Sát Quan",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:nhanthan-05",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "孔雀眼、鸳鸯眼、狮眼、喜鹊眼，神藏不露，黑如漆，白如玉，波长射耳，自然清秀有威，此监察官成也",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.lid_iris_embrace",
+            "value": 0.22
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.sclera_show_band",
+            "value": "none"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Sau khi đã cân bằng góc cúi và ngước đầu, mí mắt trên ôm tự nhiên vào viền trên tròng đen và không hở khoảng trắng dưới hay trên tròng. Cổ thư gọi đây là Tàng Thần nội liễm — thần khí được giữ ấm bên trong, kín đáo và điềm đạm.",
+      "reversed_statement_vi": "Nếu vừa ngủ thiếu giấc hoặc phải nheo mắt vì cận thị, độ ôm mí sẽ nặng xuống hoặc đổi lệch thoáng qua; đừng coi hình dáng mí lúc mệt là dấu hiệu cố định.",
+      "why_root_vi": "Ma Y Thần Tướng coi Giám Sát Quan đạt chuẩn ở sự hài hòa giữa thần thu vào trong và nền lòng trắng – tròng đen rõ ràng.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả lỏng cơ trán và cơ nâng mí, xoa ấm nhẹ hai cung mày theo chiều ngang 10 lần."
+    },
+    {
+      "card_id": "card-nt-nhanthan-06",
+      "pillar_id": "tang_than",
+      "source_book_vi": "Ma Y Thần Tướng · Ngũ Pháp Quan Mục",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:nhanthan-06",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "马、火轮四白等眼，赤白纱侵，睛圆黑白混杂，兼神光太露，昏昧不清",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "ANY",
+            "args": [
+              {
+                "op": "EQ",
+                "field": "eye_shen.sclera_show_band",
+                "value": "lower_sanpaku"
+              },
+              {
+                "op": "EQ",
+                "field": "eye_shen.sclera_show_band",
+                "value": "upper_sanpaku"
+              },
+              {
+                "op": "EQ",
+                "field": "eye_shen.sclera_show_band",
+                "value": "four_sided"
+              }
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          },
+          {
+            "op": "GT",
+            "field": "eye_shen.pitch_residual_deg",
+            "value": 8
+          }
+        ]
+      },
+      "primary_statement_vi": "Ở trục đo đã chỉnh cân, khoảng trắng dưới hoặc trên tròng đen lộ rõ hơn mức trung bình (trạng thái Lộ Quang tạm thời). Cách hiểu đúng đắn không phải gán điềm rủi hay tính cách xấu, mà là kiểm tra xem bạn có đang căng mắt quá sức, giật mình hoặc ngước cằm.",
+      "reversed_statement_vi": "Chỉ cần đầu còn cúi hoặc ngước lệch quá tám độ, mắt bình thường cũng dễ lộ khoảng trắng phía dưới tròng đen; kèm thêm thiếu ngủ hay cận thị nặng sẽ tăng rõ nét căng thẳng quanh cơ vòng mắt.",
+      "why_root_vi": "Ma Y Thần Tướng mô tả Lộ Quang gắn với sắc tròng đục mỏi và trạng thái chưa thu liễm thần khí, là tín hiệu nghỉ ngơi và điều hòa nhịp thở.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: hạ cằm về đúng ngang tầm mắt, chớp nhẹ đều rồi nhắm mắt hít sâu để mí trên buông mềm trở lại."
+    },
+    {
+      "card_id": "card-nt-nhanthan-07",
+      "pillar_id": "tang_than",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Thần Lộ",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:nhanthan-07",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "然露者无心、不可不详审也",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "eye_shen.lid_iris_embrace",
+            "value": 0.12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Mí mắt mở tròn lộ hết vòng mống mắt khiến ánh nhìn trông trực diện và mạnh. Ma Y Thần Tướng dặn rất rõ: mắt lộ đôi khi chỉ là tính thẳng ruột ngựa, ít giữ kẽ chứ không có ác ý, người quan sát cần xét kỹ tâm hành trước khi đánh giá.",
+      "reversed_statement_vi": "Khi stress cao hoặc đang cố mở to mắt trước camera để tránh chớp, mí trên kéo căng lên khiến chỉ số Tàng Thần giảm giả tạm thời; hãy thả lỏng đôi mắt tự nhiên như lúc đọc sách.",
+      "why_root_vi": "Giữ chuẩn chống đoạn kiến trực tiếp từ Ma Y Thần Tướng: không dùng độ mở mí lớn để suy diễn xấu cho người khác.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả mềm cơ nâng mày, khép hờ hai mí trong 15 giây rồi mở mắt ở trạng thái êm ái nhất."
+    },
+    {
+      "card_id": "card-nt-nhanthan-08",
+      "pillar_id": "tang_than",
+      "source_book_vi": "Băng Giám · Thần Cốt",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot:nhanthan-08",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "語云：脫穀為糠，其髓斯存，神之謂也",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.eye_balance_asym",
+            "value": 0.85
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai bên mí mắt có độ cân mở tương xứng theo trục đầu chuẩn — phần vỏ ngoài ngay ngắn làm nền tốt cho sự tập trung bên trong. Tuy vậy, Băng Giám nhắc vỏ hạt thóc chỉ là hình dáng ngoài, cái tinh túy nằm ở độ vững vàng của nội tâm.",
+      "reversed_statement_vi": "Nếu lệch ngủ, mỏi một bên mắt hay quay nghiêng đầu, độ mở hai mí sẽ chênh nhau nhất thời; luôn ưu tiên thần thái tự nhiên và hành xử thực tế hơn mọi tỷ lệ hình học.",
+      "why_root_vi": "Băng Giám mở đầu thiên Thần Cốt bằng phép ẩn dụ tách vỏ tìm lõi để nhắc không sa vào hình dáng một mí hay hai mí.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nhìn thẳng tự nhiên, xoa nhẹ vòng quanh hốc mắt từ đầu mày ra đuôi mắt để cân bằng cơ mí hai bên."
+    },
+    {
+      "card_id": "card-nt-nhanthan-09",
+      "pillar_id": "thanh_minh_thuy_quang",
+      "source_book_vi": "Băng Giám · Thần Cốt",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot:nhanthan-09",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "相家論神，有清濁之辨",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.sclera_iris_contrast",
+            "value": 0.65
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Biên độ tương phản giữa tròng đen và lòng trắng đạt độ phân minh rõ nét (Thanh). Trạng thái này thường đi cùng giấc ngủ đủ, mắt đủ độ ẩm tự nhiên và đầu óc tỉnh táo vào buổi tự soi.",
+      "reversed_statement_vi": "Mỏi mắt do ánh sáng xanh, phòng điều hòa hanh khô hoặc thiếu ngủ dưới sáu tiếng làm độ tương phản giảm nhanh chóng theo sinh lý mắt, không phải dấu ấn số phận cố định.",
+      "why_root_vi": "Băng Giám đặt Thanh và Trọc làm phép phân biệt đầu tiên khi quan sát thần khí, hoàn toàn có thể cải thiện qua điều dưỡng sinh hoạt.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: uống một ngụm nước ấm và nhắm mắt thư giãn 30 giây nếu thấy mắt hơi khô rát."
+    },
+    {
+      "card_id": "card-nt-nhanthan-10",
+      "pillar_id": "thanh_minh_thuy_quang",
+      "source_book_vi": "Ma Y Thần Tướng",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:nhanthan-10",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "如秋月悬镜，光辉皎洁",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.corneal_catchlight",
+            "value": 0.68
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Điểm sáng phản quang trên giác mạc gọn, đồng tâm giữa hai mắt (Thủy Quang tươi tỉnh). Cổ thư ví ánh mắt sáng dịu không gắt như vầng trăng thu soi mặt gương, thể hiện sức sống tốt và sự cởi mở trong giao tiếp.",
+      "reversed_statement_vi": "Nếu trước mặt có đèn trần rọi gắt hoặc mặt kính phản sáng, điểm sáng giác mạc dễ nhòe bệt thành vệt; hãy xoay mặt đón sáng cửa sổ tán đều trước khi soi lại.",
+      "why_root_vi": "Thần Tướng Toàn Biên dùng hình ảnh ánh trăng thu êm dịu để phân biệt ánh mắt sáng có thần với ánh sáng gắt chói do ngoại cảnh.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: đặt màn hình ngang tầm mắt trong phòng sáng dịu, chớp mắt 5 nhịp để màng nước mắt dàn đều giác mạc."
+    },
+    {
+      "card_id": "card-nt-nhanthan-11",
+      "pillar_id": "thanh_minh_thuy_quang",
+      "source_book_vi": "Thần Tướng Toàn Biên",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:nhanthan-11",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "书云，要知心里事，但看眼神清",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "eye_shen.sclera_iris_contrast",
+            "value": 0.45
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ phân minh giữa tròng đen và lòng trắng hiện hơi trầm mờ nhẹ. Điều đầu tiên cần nghĩ tới luôn là mệt mỏi thể chất, thiếu ngủ, khô giác mạc hoặc phòng thiếu sáng — coi đây như đèn báo nhắc chăm sóc đôi mắt.",
+      "reversed_statement_vi": "Với người cận thị tháo kính để nhìn gần ống kính hoặc thiếu sáng ban ngày, đường ranh tròng đen – lòng trắng giảm nét rõ rệt; nếu mỏi đỏ mắt kéo dài nhiều ngày, hãy khám chuyên khoa mắt thay vì tự đoán qua tướng.",
+      "why_root_vi": "Cổ thư nhắc giữ đôi mắt thanh minh bắt đầu từ việc giữ tâm nhẹ nhõm và thể lực sung mãn, tuyệt đối không hù dọa bệnh tật hay vận hạn.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: tắt ánh sáng màn hình xanh 20 phút trước khi ngủ và ngủ sớm thêm 30 phút tối nay."
+    },
+    {
+      "card_id": "card-nt-nhanthan-12",
+      "pillar_id": "thanh_minh_thuy_quang",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:nhanthan-12",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "气色虽现，亦要看神色正、而神脱色亦空耳",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "eye_shen.corneal_catchlight",
+            "value": 0.45
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ánh phản quang giác mạc hơi tán nhẹ dù sắc da xung quanh vẫn bình thường. Ma Y giải thích sắc da bề ngoài chỉ là lớp Khí (20%), phải đi cùng ánh mắt tỉnh táo (Thần 30%) và tâm thế an hòa (40%) mới tạo nên tổng thể tươi tắn.",
+      "reversed_statement_vi": "Phòng tối, quay lưng ra cửa sổ hoặc tâm trạng đang lo âu đều làm mắt bớt độ long lanh; chỉ cần hít thở đều và hướng mặt về vùng sáng tự nhiên, Thủy Quang sẽ sáng lại ngay.",
+      "why_root_vi": "Ma Y Ngũ Pháp nối chặt Khí sắc da với Thần quang nơi mắt theo đúng thứ bậc Hình < Khí < Thần < Tâm.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: bước ra đón ánh sáng tự nhiên dịu 1 phút, thả lỏng hàm và mỉm cười nhẹ."
+    },
+    {
+      "card_id": "card-nt-nhanthan-13",
+      "pillar_id": "hoa_khi_chan_thanh",
+      "source_book_vi": "Băng Giám · Tình Thái",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c4-tinh-thai",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai:nhanthan-13",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.duchenne_sync_score",
+            "value": 0.72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Nét cười nơi khóe miệng đồng bộ hài hòa với cơ vòng quanh mắt, tạo cảm giác hòa khí chân thành và dễ gần. Băng Giám khẳng định dù mỗi người mang tính cách nhu hòa, phóng khoáng, ung dung hay chu toàn khác nhau, hễ giữ được sự chân thật đều rất đáng quý.",
+      "reversed_statement_vi": "Khi bạn đang mệt hoặc gượng cười nhanh cho kịp khung ảnh, độ đồng bộ giữa mắt và miệng tự nhiên sẽ giảm đi; đừng ép nét cười gượng khi không thoải mái.",
+      "why_root_vi": "Băng Giám Chương 4 tôn trọng bản tính tự nhiên chân thành thay vì ép tất cả vào một khuôn biểu cảm giống hệt nhau.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nghĩ tới một kỷ niệm ấm áp trong 15 giây rồi thả lỏng tự nhiên cho mắt và miệng cùng thư giãn."
+    },
+    {
+      "card_id": "card-nt-nhanthan-14",
+      "pillar_id": "hoa_khi_chan_thanh",
+      "source_book_vi": "Băng Giám · Tình Thái",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c4-tinh-thai",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai:nhanthan-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "方與對談，神忽他往；眾方稱言，此獨冷笑；深險難近，不足與論情",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "eye_shen.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "eye_shen.duchenne_sync_score",
+            "value": 0.42
+          },
+          {
+            "op": "GTE",
+            "field": "eye_shen.mouth_smile_level",
+            "value": 0.35
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Khóe miệng đang nhếch cười xã giao trong khi vùng cơ quanh mắt giữ tĩnh lạnh — cổ thư gọi đây là trạng thái tách pha giữa Tình và Thái (cười giữ kẽ hoặc tâm trí đang bận tâm việc khác). Nhận diện để tự hỏi bản thân xem lúc này mình có đang gồng giao tiếp quá mức không, tuyệt đối không phán xét người khác.",
+      "reversed_statement_vi": "Trước ống kính lạ, nhiều người rụt rè thường cười mím lịch sự mà quên thả lỏng vùng mắt khiến chỉ số đồng bộ thấp xuống tự nhiên; khi bước vào cuộc trò chuyện thật, mắt thường ấm lại ngay.",
+      "why_root_vi": "Băng Giám dùng phép đối chiếu mắt – miệng để dạy tự soi sự chân thành trong ứng xử và phòng vệ tâm lý nhất thời, hoàn toàn không dán nhãn miệt thị.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả lỏng hoàn toàn nụ cười gượng, hít sâu thở ra đều rồi giữ nét mặt trung tính dễ chịu."
+    },
+    {
+      "card_id": "card-nt-nhanthan-15",
+      "pillar_id": "hoa_khi_chan_thanh",
+      "source_book_vi": "Ma Y Thần Tướng",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:nhanthan-15",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "未观相貌先看心田，有相无心相从心灭，有心无相相从心生",
+      "when_ast": {
+        "op": "EQ",
+        "field": "eye_shen.available",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Tổng kết thứ bậc tối cao của Nhãn Thần: Hình tĩnh chỉ chiếm 10%, Khí sắc 20%, Thần mắt 30%, còn gốc rễ quyết định tới 40% chính là Tâm niệm và việc làm tử tế hàng ngày. Tâm an thiện tự nhiên nuôi thần mắt sáng ấm qua năm tháng.",
+      "reversed_statement_vi": "Nếu lúc tự soi bạn đang thiếu ngủ, áp lực hoặc nheo mắt vì chói sáng, hãy tạm bỏ qua các con số phụ vì mọi biểu hiện nhất thời đều đổi thay theo tâm thế và sức khỏe.",
+      "why_root_vi": "Định lý cốt lõi của Thần Tướng Toàn Biên: Tướng theo Tâm sinh và đổi theo Tâm rèn luyện, khóa chặt mọi lối suy diễn định mệnh.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: chọn một việc nhỏ tử tế hoặc một lời hỏi thăm ấm áp gửi người thân trong hôm nay."
+    },
+    {
+      "card_id": "card-nt-nhanthan-16",
+      "pillar_id": "hoa_khi_chan_thanh",
+      "source_book_vi": "Tuân Tử · Phi Tướng Thiên",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-xunzi-co-thanh-hinh-di",
+      "cts_urn": "urn:yi:wikisource:tuan-tu-phi-tuong-thien:rev382201:thanh-hien-hinh-di:nhanthan-16",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "故相形不如論心，論心不如擇術",
+      "when_ast": {
+        "op": "EQ",
+        "field": "eye_shen.available",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.myopia_squint",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "eye_shen.glasses_glare",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Luật Tri Kỷ Chống Đoạn Kiến: không bao giờ nhìn đôi mắt tĩnh hay một khoảnh khắc lơ đễnh để dán nhãn người hay dở. Quan sát Nhãn Thần đúng đạo cổ nhân là soi lại sự bình tĩnh của chính mình và rèn cách ứng xử khéo léo, giữ chữ tín lâu dài.",
+      "reversed_statement_vi": "Ánh sáng xấu, mệt mỏi hay tật khúc xạ mắt dễ đánh lừa cảm quan thị giác ngay tức khắc; vì thế luôn lấy hành vi nhất quán qua nhiều việc thật làm thước đo cao nhất.",
+      "why_root_vi": "Tuân Tử trong thiên Phi Tướng đặt phương pháp hành động và tấm lòng cao hơn vạn lần hình dáng bề ngoài.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: ghi xuống 1 ưu điểm thật của bản thân hoặc việc bạn làm tốt tuần này để giữ tâm thế vững vàng."
+    }
+  ]
+}
