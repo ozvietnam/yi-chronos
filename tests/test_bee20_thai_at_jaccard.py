@@ -237,8 +237,14 @@ def test_nien_gia_2024_2025_and_adjacent_years_jaccard4() -> None:
     bad_vi_re = re.compile(r"(?:bằng\s+.*\bbằng\b|tại phía|phía hướng|độ rộng rộng|vướng ôm|duy trì cắt|coi chừng giữ mãi)", re.IGNORECASE)
     allowed_dups = {"song song"}
     for y in range(1864, 2224):
-        l1 = tinh_thai_at_nien_gia(y)["reading_3_layers"]["layer_1_doi_thuong"]
+        chart = tinh_thai_at_nien_gia(y)
+        l1 = chart["reading_3_layers"]["layer_1_doi_thuong"]
         _assert_clean_layer1(l1, f"nien_gia:{y}")
+        if chart["thai_at"]["nam_trong_cung"] == 2:
+            assert "cách giữ nhịp tốt" not in l1["goi_y_2027"].lower(), f"{y}: còn câu cũ ở step 2 -> {l1['goi_y_2027']!r}"
+            assert "một thói quen tốt cho " in l1["goi_y_2027"].lower(), f"{y}: thiếu câu step 2 mới -> {l1['goi_y_2027']!r}"
+            giu_nhip_hits = re.findall(r"giữ nhịp", " ".join(l1.values()), re.IGNORECASE)
+            assert len(giu_nhip_hits) <= 1, f"{y}: lặp 'giữ nhịp' {len(giu_nhip_hits)} lần ở step 2"
         for key, val in l1.items():
             assert not tich_nien_re.search(val), f"{y}.{key}: rò tich_nien -> {val!r}"
             assert not raw_cycle_re.search(val), f"{y}.{key}: rò chỉ số kỹ thuật -> {val!r}"
