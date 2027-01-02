@@ -1,0 +1,30 @@
+{
+  "book_id": "ky-mon-tong-thu-phu-thuy-chi-q27-28-pd",
+  "title_vi": "Tống Thư · Phù Thụy Chí Thượng Trung (Quyển 27–28)",
+  "title_orig": "Tong Thu · Phu Thuy Chi Thuong Trung (Quyen 27–28)",
+  "author": "Tham Uoc",
+  "author_vi": "Thẩm Ước biên soạn",
+  "year": 493,
+  "era_vi": "Nam Triều Tề (488–493)",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "school": "ky_mon",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Tống Thư Quyển 27–28)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B727",
+  "bytes_utf8": 41557,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng 10 trang thuần Việt có kiểm toán định lượng từ Tống Thư Quyển 27–28 (Phù Thụy Chí Thượng và Phù Thụy Chí Trung) do Thẩm Ước biên soạn thời Nam Triều Tề: trọn 2 phần nguồn gồm 971 dòng sạch, 28.692 ký tự thô và bỏ thẻ, 28.624 ký tự không khoảng trắng, 23.796 chữ Hán (23.791 chữ thông dụng trên 1.949 mặt chữ thông dụng riêng biệt, 3 chữ cổ mở rộng khối A tại dòng 49, 53, 366 và 2 chữ cổ mở rộng khối B trở lên tại dòng 65, 83). Nội dung hệ thống hóa điềm thụ mệnh từ Thượng Cổ, Tam Đại, Lưỡng Hán, Tam Quốc, Lưỡng Tấn đến hết triều Lưu Tống cùng 390 điều ghi chép tường thụy phân loại từ Kỳ Lân, Phượng Hoàng, Tứ Long, Linh Quy đến Bạch Lộc, Bạch Hổ, Bạch Chương, Cam Lộ và 11 mục Khuyết sử liệu."
+}

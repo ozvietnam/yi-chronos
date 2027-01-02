@@ -1,0 +1,30 @@
+{
+  "book_id": "mai-hoa-minh-su-phuong-ky-q299-pd",
+  "title_vi": "Minh Sử · Phương Kỹ Liệt Truyện (Quyển 299)",
+  "title_orig": "Minh Su · Phuong Ky Liet Truyen (Quyen 299)",
+  "author": "Truong Dinh Ngoc",
+  "author_vi": "Trương Đình Ngọc tổng tài biên soạn",
+  "year": 1739,
+  "era_vi": "Thanh Càn Long (1739)",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Minh Sử Quyển 299)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7299",
+  "bytes_utf8": 42644,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ Minh Sử Quyển 299 (Phương Kỹ Liệt Truyện) thuộc phạm vi công cộng: 151 dòng sạch chia hai phần (75 dòng đầu và 76 dòng sau), 11.528 ký tự thô và bỏ thẻ, 11.518 ký tự không khoảng trắng, 9.239 chữ Hán thông dụng (0 chữ mở rộng khối A hay khối B trở lên) với 1.625 chữ Hán riêng. Bao quát sáu danh y đầu Minh từ Hoạt Thọ đến Vương Lý, ba kỳ nhân Chu Điên – Trương Trung – Trương Tam Phong, cha con tướng gia Viên Củng – Viên Trung Triệt, ngự y Đới Tư Cung – Thịnh Dần, thiên văn suy bộ Hoàng Phủ Trọng Hòa, quẻ Càn biến hào Sơ theo Kinh Phòng Lục Hào của Toàn Dần (ứng năm Đinh Sửu), danh y châm cứu bản thảo Ngô Kiệt – Hứa Thân – Lăng Vân – Lý Thời Trân, Thần Đạo Đại Biên của Chu Thuật Học cùng phụ lục Chân nhân họ Trương, Lưu Uyên Nhiên và Trí Quang."
+}

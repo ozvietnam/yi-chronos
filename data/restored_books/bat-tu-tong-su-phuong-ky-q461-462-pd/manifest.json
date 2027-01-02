@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-tong-su-phuong-ky-q461-462-pd",
+  "title_vi": "Tống Sử · Phương Kỹ Liệt Truyện Toàn Tập (Quyển 461–462)",
+  "title_orig": "Tong Su · Phuong Ky Liet Truyen (Quyen 461–462)",
+  "author": "Thoat Thoat",
+  "author_vi": "Thoát Thoát tổng tài biên soạn",
+  "year": 1345,
+  "era_vi": "Nguyên Chí Chính (1343–1345)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Tống Sử Quyển 461–462)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7461",
+  "bytes_utf8": 42264,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang thuần Việt phạm vi công cộng từ hai quyển Tống Sử Phương Kỹ Liệt Truyện (Quyển 461–462): 267 dòng, 17.026 ký tự thô và bỏ thẻ, 17.016 ký tự không khoảng trắng, 13.879 chữ Hán gốc (13.878 chữ thông dụng trên 1.812 chữ riêng biệt cùng 1 chữ cổ mở rộng khối A tại Quyển 462 dòng 185 trong tên sách Lô Tín Phương mang mã thập lục phân 0x4abf, 0 chữ cổ mở rộng khối B trở lên). Bao quát tuyến thiên văn lịch toán từ Triệu Tu Kỷ, Vương Xử Nột, Miêu Huấn, Sở Chi Lan, Hàn Hiển Phù, Sử Tự, Chu Khắc Minh; tuyến y dược từ Lưu Hàn, Vương Hoài Ẩn, Bàng An Thời, Tiền Ất, Vương Khắc Minh; tuyến đạo sĩ tăng nhân dưỡng sinh, cơ khí và thuật phong giác từ Tô Trừng Ẩn, Đinh Thiếu Vi, Sở Diễn, Tăng Chí Ngôn, Tăng Hoài Bính đến Quách Thiên Tín, Ngụy Hán Tân, Lâm Linh Tố, Thoa Y Đạo Nhân và Tôn Thủ Vinh."
+}
