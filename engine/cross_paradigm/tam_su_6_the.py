@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import time
 import unicodedata
@@ -29,6 +30,7 @@ from zoneinfo import ZoneInfo
 from core import doi_gio
 from core.chronos import gio_lap_la
 from core.tiet_khi import LAP_XUAN, nam_lap_xuan, tiet_khi_hien_tai, tiet_khi_trong_nam
+from core.true_solar_time import province_mien, resolve_longitude
 from engine.bat_tu.cast import cast_bat_tu
 from engine.bat_tu.luu_nien import (
     _compute_luu_nguyet,
@@ -859,8 +861,37 @@ def _parse_as_of(as_of_iso: str | None, tz_name: str) -> datetime:
     return dt.replace(tzinfo=tz) if dt.tzinfo is None else dt.astimezone(tz)
 
 
+def _resolve_birth_location(
+    birth_province: str | None = None,
+    birth_longitude: float | None = None,
+) -> tuple[str | None, float | None, str | None]:
+    """Chuẩn hóa nơi sinh & kinh độ theo fail-closed, khớp `bao_menh_pdf` (không phản chiếu giá trị gốc)."""
+    prov_clean: str | None = None
+    if birth_province is not None:
+        if not isinstance(birth_province, str):
+            raise ValueError("Tỉnh/thành sinh chưa hợp lệ.")
+        prov_clean = birth_province.strip() or None
+        if prov_clean is not None and len(prov_clean) > 80:
+            raise ValueError("Tỉnh/thành sinh vượt quá độ dài cho phép.")
+
+    explicit_lon: float | None = None
+    if birth_longitude is not None:
+        if isinstance(birth_longitude, bool) or not isinstance(birth_longitude, (int, float)):
+            raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].")
+        num = float(birth_longitude)
+        if not math.isfinite(num) or not (-180.0 <= num <= 180.0):
+            raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].")
+        explicit_lon = num
+
+    resolved_lon = resolve_longitude(birth_longitude=explicit_lon, birth_province=prov_clean)
+    resolved_mien = province_mien(prov_clean)
+    return prov_clean, resolved_lon, resolved_mien
+
+
 def _parse_birth_datetime(
-    raw: str | None, timezone: str = DEFAULT_TIMEZONE
+    raw: str | None,
+    timezone: str = DEFAULT_TIMEZONE,
+    birth_mien: str | None = None,
 ) -> tuple[str | None, date | None]:
     """Chuẩn hóa ngày giờ sinh qua `doi_gio.gio_chuan` (ADR-0040) và giữ nguyên offset `+07:00` để không lùi đúp."""
     if not raw or not str(raw).strip():
@@ -873,7 +904,7 @@ def _parse_birth_datetime(
         except ValueError:
             return None, None
     norm = doi_gio.norm_iso_z(s.replace(" ", "T"))
-    norm = doi_gio.gio_chuan(norm, timezone)
+    norm = doi_gio.gio_chuan(norm, timezone, birth_mien)
     try:
         dt = datetime.fromisoformat(norm)
     except ValueError:
@@ -1192,6 +1223,9 @@ def _extract_luu_nguyet(
     has_gender: bool,
     ref_year: int,
     tz_name: str,
+    *,
+    birth_longitude: float | None = None,
+    birth_mien: str | None = None,
 ) -> dict[str, Any]:
     ref_cc = _year_can_chi(ref_year)
     if not birth_dt_str:
@@ -1202,7 +1236,13 @@ def _extract_luu_nguyet(
             "slow_months": [dict(m) for m in gen["slow_months"]],
         }
 
-    bt = cast_bat_tu(birth_datetime_local=birth_dt_str, timezone=tz_name, gender=gender_norm)
+    bt = cast_bat_tu(
+        birth_datetime_local=birth_dt_str,
+        timezone=tz_name,
+        gender=gender_norm,
+        birth_longitude=birth_longitude,
+        birth_mien=birth_mien,
+    )
     ln = analyze_luu_nien(bt, target_year=ref_year, timezone=tz_name, include_luu_nguyet=True)
     luu_nien = ln.get("luu_nien") or {}
     dung_el = str((bt.get("dung_than") or {}).get("dung_than_element") or "").lower()
@@ -1702,6 +1742,8 @@ def resolve_tam_su_card(
     as_of_iso: str | None = None,
     reference_year: int | None = None,
     timezone: str = DEFAULT_TIMEZONE,
+    birth_province: str | None = None,
+    birth_longitude: float | None = None,
 ) -> dict[str, Any]:
     """Giải đáp tất định 0-LLM cho một trong 6 Thẻ Tâm Sự Đời Thực.
 
@@ -1713,6 +1755,11 @@ def resolve_tam_su_card(
         valid = ", ".join(_CARD_MAP.keys())
         raise ValueError(f"card_id không hợp lệ: {cid!r}. Chỉ chấp nhận: {valid}")
 
+    _, resolved_lon, birth_mien = _resolve_birth_location(
+        birth_province=birth_province,
+        birth_longitude=birth_longitude,
+    )
+
     raw_tz = str(timezone or DEFAULT_TIMEZONE).strip() or DEFAULT_TIMEZONE
     tz_name = doi_gio.mui_hien_tai(raw_tz)
     as_of_dt = _parse_as_of(as_of_iso, tz_name)
@@ -1720,7 +1767,9 @@ def resolve_tam_su_card(
     ref_cc = _year_can_chi(ref_year)
     lap_xuan_dt = _lap_xuan_local(ref_year, tz_name)
 
-    birth_dt_str, birth_date = _parse_birth_datetime(birth_datetime_local, raw_tz)
+    birth_dt_str, birth_date = _parse_birth_datetime(
+        birth_datetime_local, raw_tz, birth_mien=birth_mien
+    )
     # Trạch Nhật so tuổi theo trụ năm tiết khí Lập Xuân (khớp Bát Tự, tránh lệch năm dương lịch đầu năm).
     birth_year = (
         nam_lap_xuan(gio_lap_la(birth_dt_str, tz_name))
@@ -1732,7 +1781,15 @@ def resolve_tam_su_card(
     tn = _extract_trach_nhat(as_of_dt.date().isoformat(), birth_year, tz_name)
     km = _extract_ky_mon(cid, as_of_dt)
     mh = _extract_mai_hoa(as_of_dt, tz_name)
-    ln = _extract_luu_nguyet(birth_dt_str, gender_norm, has_gender, ref_year, tz_name)
+    ln = _extract_luu_nguyet(
+        birth_dt_str,
+        gender_norm,
+        has_gender,
+        ref_year,
+        tz_name,
+        birth_longitude=resolved_lon,
+        birth_mien=birth_mien,
+    )
     ts = _extract_than_so(birth_date, full_birth_name, current_name, ref_year, as_of_dt, lap_xuan_dt)
 
     tom_tat_10s, hanh_dong_tuan_nay = _compose_narrative(cid, ref_year, ref_cc, tn, km, mh, ln, ts)

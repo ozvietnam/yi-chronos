@@ -321,6 +321,8 @@ class TamSuSauTheRequest(BaseModel):
     as_of_iso: Optional[str] = Field(default=None, max_length=40)
     reference_year: Optional[int] = Field(default=None, ge=1900, le=2100, strict=True)
     timezone: str = Field(default="Asia/Ho_Chi_Minh", max_length=64)
+    birth_province: Optional[str] = Field(default=None, max_length=80)
+    birth_longitude: Optional[float] = Field(default=None, strict=True)
 
 
 def _validate_optional_date_or_datetime(raw: Optional[str], field_label: str, code_422: int) -> Optional[str]:
@@ -370,10 +372,12 @@ def post_tam_su_6_the(
     caller: dict = Depends(optional_caller),
 ) -> dict:
     """Giải đáp thuần tất định, không dùng mô hình ngôn ngữ, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
+    import math
     import unicodedata
     from datetime import datetime as _dt
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     from core import doi_gio
+    from core.true_solar_time import province_mien
     from engine.cross_paradigm.tam_su_6_the import list_tam_su_cards, resolve_tam_su_card
 
     rate_limit_caller(caller, bucket="tam-su-6-the", limit=60, window_sec=60)
@@ -390,6 +394,17 @@ def post_tam_su_6_the(
     except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
         raise HTTPException(code_422, "Múi giờ chưa hợp lệ.") from exc
 
+    if req.birth_longitude is not None:
+        if (
+            isinstance(req.birth_longitude, bool)
+            or not math.isfinite(req.birth_longitude)
+            or not (-180.0 <= req.birth_longitude <= 180.0)
+        ):
+            raise HTTPException(code_422, "Kinh độ ngoài biên [-180, 180].")
+
+    birth_province_clean = str(req.birth_province or "").strip() or None
+    birth_mien = province_mien(birth_province_clean)
+
     gender_norm: Optional[str] = None
     if req.gender is not None and str(req.gender).strip():
         g_raw = unicodedata.normalize("NFC", str(req.gender)).strip().lower()
@@ -404,7 +419,7 @@ def post_tam_su_6_the(
         req.birth_datetime_local, "ngày giờ sinh", code_422
     )
     if birth_dt_clean:
-        birth_dt_clean = doi_gio.gio_chuan(birth_dt_clean, tz_name)
+        birth_dt_clean = doi_gio.gio_chuan(birth_dt_clean, tz_name, birth_mien)
         if len(birth_dt_clean) > 10:
             parsed_birth = _dt.fromisoformat(birth_dt_clean)
             if parsed_birth.tzinfo is not None and not (
@@ -431,6 +446,8 @@ def post_tam_su_6_the(
             as_of_iso=as_of_clean,
             reference_year=req.reference_year,
             timezone=tz_name,
+            birth_province=birth_province_clean,
+            birth_longitude=req.birth_longitude,
         )
     except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
         raise HTTPException(code_422, "Thông tin đầu vào chưa hợp lệ để mở thẻ tâm sự.") from exc
