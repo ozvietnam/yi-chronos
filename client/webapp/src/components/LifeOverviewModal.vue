@@ -548,12 +548,12 @@ function printReport() {
   background: var(--read-cite-bg);
   border: 2px solid var(--read-rule);
 }
-.p-pos { font-size: 8pt; color: var(--read-text-dim); }
-.p-domain { font-size: 7pt; color: var(--read-text-faint); margin-bottom: 0.2rem; line-height: 1.3; }
+.p-pos { font-size: 9pt; color: var(--read-text-dim); }
+.p-domain { font-size: 9pt; color: var(--read-text-faint); margin-bottom: 0.2rem; line-height: 1.3; }
 .p-stem { font-size: 15pt; font-weight: 700; color: var(--read-han); }
 .p-branch { font-size: 13pt; color: var(--read-han); margin-top: -0.2rem; }
-.p-el { font-size: 8pt; color: var(--read-text-dim); }
-.p-hidden { font-size: 7pt; color: var(--read-text-faint); margin-top: 0.3rem; }
+.p-el { font-size: 9pt; color: var(--read-text-dim); }
+.p-hidden { font-size: 9pt; color: var(--read-text-faint); margin-top: 0.3rem; }
 
 .hanh-bars { padding: 0.4rem 0; }
 .hanh-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; }
@@ -622,7 +622,7 @@ function printReport() {
   line-height: 1.65;
 }
 .lo-source { font-size: 0.82rem; color: var(--read-text-dim); font-style: italic; margin-top: 0.25rem; }
-.lo-footer { text-align: center; font-size: 8pt; color: var(--read-text-faint); padding: 1rem; }
+.lo-footer { text-align: center; font-size: 9pt; color: var(--read-text-faint); padding: 1rem; }
 
 .note { color: var(--read-text-faint); font-style: italic; }
 
