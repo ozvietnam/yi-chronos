@@ -635,18 +635,28 @@ def normalize_work_row(
     return out
 
 
-_EMPTY_ACTUAL_PREFIXES = ("không ghi", "không rõ", "chưa ghi", "chưa rõ")
+_EMPTY_ACTUAL_VALUES = frozenset({
+    "",
+    "không ghi",
+    "không ghi rõ",
+    "không ghi kết quả thực tế",
+    "không ghi rõ kết quả thực tế",
+    "không rõ",
+    "không rõ kết quả cụ thể",
+    "chưa ghi",
+    "chưa rõ",
+})
 
 
 def _norm_case_inputs(inputs: object) -> str:
     if isinstance(inputs, (dict, list)):
-        return json.dumps(inputs, ensure_ascii=False, sort_keys=True)
+        return json.dumps(inputs, ensure_ascii=False, sort_keys=True, default=str)
     if isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
         try:
-            return json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True)
+            return json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True, default=str)
         except (json.JSONDecodeError, TypeError):
             return inputs.strip()
-    return str(inputs or "").strip()
+    return "" if inputs is None else str(inputs).strip()
 
 
 def _norm_case_event(event: object) -> str:
@@ -655,18 +665,17 @@ def _norm_case_event(event: object) -> str:
 
 
 def _is_meaningful_case_actual(val: object) -> bool:
-    s = unicodedata.normalize("NFC", str(val or "")).strip().lower().rstrip(".,;:!? ")
-    if not s:
-        return False
-    return not s.startswith(_EMPTY_ACTUAL_PREFIXES)
+    s = " ".join(unicodedata.normalize("NFC", str(val or "")).lower().split()).rstrip(".,;:!?… ")
+    return s not in _EMPTY_ACTUAL_VALUES
 
 
 def _case_richness_key(row: dict) -> tuple[bool, int, int]:
     pred = str(row.get("output_predicted") or "").strip()
     act = str(row.get("output_actual") or "").strip()
+    meaningful = _is_meaningful_case_actual(act)
     cid = row.get("case_id")
     cid_rank = -cid if isinstance(cid, int) and not isinstance(cid, bool) else -(10**18)
-    return (_is_meaningful_case_actual(act), len(pred) + len(act), cid_rank)
+    return (meaningful, len(pred) + (len(act) if meaningful else 0), cid_rank)
 
 
 def dedupe_case_studies(rows: list[dict]) -> list[dict]:

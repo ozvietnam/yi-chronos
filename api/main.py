@@ -6707,14 +6707,16 @@ def yi_wiki_list_cases(request: Request, response: Response) -> dict:
         rows = conn.execute(
             "SELECT * FROM case_studies ORDER BY case_id"
         ).fetchall()
-    out = []
-    for d in dedupe_case_studies([dict(r) for r in rows]):
-        d["inputs_recorded"] = _dec(d.get("inputs_recorded"), {})
+    prepared = []
+    for r in rows:
+        d = dict(r)
         if not is_owner and isinstance(d.get("source_book"), str) and "thieu-khang-tiet-tq" in d["source_book"]:
             d["source_book"] = ""
+        prepared.append(d)
+    out = []
+    for d in dedupe_case_studies(prepared):
+        d["inputs_recorded"] = _dec(d.get("inputs_recorded"), {})
         out.append(d)
-    if not is_owner:
-        out = dedupe_case_studies(out)
     return {"status": "ok", "case_studies": out}
 
 

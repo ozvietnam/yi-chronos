@@ -346,16 +346,23 @@ def test_dedupe_case_studies_near_duplicates_8_pairs_and_guards() -> None:
     ]
 
     deduped = dedupe_case_studies(pairs)
-    assert [r["case_id"] for r in deduped] == [53, 80, 468, 496, 174, 217, 278, 347]
-    # Lũy đẳng khi gọi lại lần 2 (giống luồng api/main.py cho khách)
+    assert [r["case_id"] for r in deduped] == [113, 80, 468, 496, 174, 217, 278, 347]
+    # Lũy đẳng khi gọi lại lần 2
     assert dedupe_case_studies(deduped) == deduped
 
     # Ưu tiên bản có output_actual mang nghĩa thực tế dù output_predicted ngắn hơn
     act_pref = dedupe_case_studies([
-        _row(601, "Sự kiện mẫu ưu tiên thực tế", "Dự đoán dài hơn nhiều nhưng không ghi kết quả thật", "Không ghi rõ kết quả."),
+        _row(601, "Sự kiện mẫu ưu tiên thực tế", "Dự đoán dài hơn nhiều nhưng không ghi kết quả thật", "Không ghi rõ kết quả thực tế."),
         _row(602, "sự kiện mẫu ưu tiên thực tế ", "Ngắn", "Đúng thực tế."),
     ])
     assert [r["case_id"] for r in act_pref] == [602]
+
+    # Câu actual bắt đầu bằng "Không rõ" nhưng có kết quả thật vẫn được tính là meaningful
+    partial_unknown = dedupe_case_studies([
+        _row(611, "Sự kiện kết quả một phần", "Dự đoán ngang nhau", ""),
+        _row(612, "Sự kiện kết quả một phần", "Dự đoán ngang nhau", "Không rõ ngày giờ nhưng thực tế thành công"),
+    ])
+    assert [r["case_id"] for r in partial_unknown] == [612]
 
     # Không gộp 2 bản khác source_book hoặc cùng source_book nhưng không rỗng
     same_or_diff_book = dedupe_case_studies([
@@ -373,11 +380,43 @@ def test_dedupe_case_studies_near_duplicates_8_pairs_and_guards() -> None:
     ])
     assert [r["case_id"] for r in empty_events] == [801, 802]
 
-    # Không gộp 2 bản khác accuracy_score hoặc khác inputs_recorded
+    # Không gộp 2 bản khác accuracy_score hoặc khác inputs_recorded (kể cả 0/False/None)
     diff_score_or_inputs = dedupe_case_studies([
         _row(901, "Sự kiện giống nhau", "Dự đoán A", acc=0.0),
         _row(902, "Sự kiện giống nhau", "Dự đoán B", acc=1.0),
         _row(903, "Sự kiện khác đầu vào", "Dự đoán A", inputs={"a": 1}),
         _row(904, "Sự kiện khác đầu vào", "Dự đoán B", inputs={"a": 2}),
+        _row(905, "Sự kiện khác đầu vào falsy", "Dự đoán A", inputs=0),
+        _row(906, "Sự kiện khác đầu vào falsy", "Dự đoán B", inputs=""),
+        _row(907, "Sự kiện khác đầu vào falsy", "Dự đoán C", inputs=False),
     ])
-    assert [r["case_id"] for r in diff_score_or_inputs] == [901, 902, 903, 904]
+    assert [r["case_id"] for r in diff_score_or_inputs] == [901, 902, 903, 904, 905, 906, 907]
+
+
+def test_case_studies_guest_preserves_distinct_raw_inputs_after_source_mask(tmp_path: Path) -> None:
+    store = WikiStore(tmp_path / "wiki_raw_inputs.sqlite3")
+    now = int(time.time())
+    with store._conn() as conn:
+        conn.executemany(
+            """INSERT INTO case_studies
+               (case_id, method_id, historical_event, inputs_recorded,
+                output_predicted, output_actual, accuracy_score, source_book, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            [
+                (1, 5, "Nghe tiếng chim kêu", "Chim khách kêu hướng Đông", "Tin vui", "", 0.0,
+                 "thieu-khang-tiet-tq:p138", now),
+                (2, 5, "Nghe tiếng chim kêu", "Quạ kêu hướng Tây", "Đề phòng thị phi", "", 0.0,
+                 "thieu-khang-tiet-tq:p139", now),
+            ],
+        )
+        conn.commit()
+    with (
+        patch("engine.yi_wiki.get_store", return_value=store),
+        patch("api.auth.get_current_user", return_value=None),
+    ):
+        resp = client.get("/api/yi-wiki/case-studies")
+    assert resp.status_code == 200
+    assert "thieu-khang-tiet-tq" not in resp.text
+    cases = resp.json()["case_studies"]
+    assert [c["case_id"] for c in cases] == [1, 2]
+    assert [c["source_book"] for c in cases] == ["", ""]
