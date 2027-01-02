@@ -65,12 +65,33 @@ def describe_number(value: int) -> dict:
 
 
 def interpret_core(core: dict) -> dict:
+    """Trả ý nghĩa cốt lõi: đầy đủ cho Đường Đời & Sứ Mệnh; gọn cho 4 số phụ tránh lặp văn mẫu."""
     out: dict[str, dict] = {}
     for key in ("life_path", "expression", "soul_urge", "personality", "birthday", "maturity"):
         node = core[key]
+        if key in ("life_path", "expression"):
+            desc = describe_number(node["value"])
+        else:
+            m = _meaning(node["value"])
+            if not m:
+                desc = {
+                    "value": node["value"],
+                    "archetype_vi": f"Số {node['value']}",
+                    "plain_vi": "",
+                    "is_master": False,
+                }
+            else:
+                desc = {
+                    "value": node["value"],
+                    "archetype_vi": m.get("archetype_vi", ""),
+                    "keywords": m.get("keywords", [])[:3],
+                    "plain_vi": m.get("plain_vi", ""),
+                    "master_note_vi": m.get("master_note_vi", ""),
+                    "is_master": bool(m.get("is_master", False)),
+                }
         out[key] = {
             "name_vi": node["name_vi"],
-            **describe_number(node["value"]),
+            **desc,
         }
     return out
 
@@ -134,17 +155,69 @@ def collect_karmic(core: dict) -> list[dict]:
                 "plain_vi": plain,
                 "practice_vi": info.get("practice_vi", ""),
                 "avoid_vi": info.get("avoid_vi", ""),
-                "this_life": info.get("this_life", ""),
-                "dong_dang": info.get("dong_dang", ""),
+                "this_life": "" if plain else info.get("this_life", ""),
+                "dong_dang": "",
             }
         )
     return debts
 
 
+def _num_root(value: int) -> int:
+    """Rút số chủ về gốc đơn (11→2, 22→4, 33→6) để đối chiếu số học thuần."""
+    n = abs(int(value))
+    while n > 9:
+        n = sum(int(ch) for ch in str(n))
+    return n
+
+
+def _pair_delta_vi(a: int, b: int) -> str:
+    """Quan hệ số học thực tế giữa hai con số trong cùng lá số."""
+    if a == b:
+        return f"trùng {a}"
+    ra, rb = _num_root(a), _num_root(b)
+    if ra == rb:
+        return f"cùng gốc {ra}"
+    return f"lệch {abs(ra - rb)} bậc"
+
+
 def compose_plain_summary(core: dict, cycles: dict | None = None) -> dict:
-    """Tóm tắt tiếng người thường — đọc được trong ~30 giây. Luôn có cho mọi lá số."""
+    """Tóm tắt tiếng người thường — gọn, bám thẳng các số thật của chính lá số."""
     debts = collect_karmic(core)
     debt_by_key = {d["source_key"]: d for d in debts}
+    lp_val = (core.get("life_path") or {}).get("value")
+    ex_val = (core.get("expression") or {}).get("value")
+    su_val = (core.get("soul_urge") or {}).get("value")
+    pe_val = (core.get("personality") or {}).get("value")
+    bd_val = (core.get("birthday") or {}).get("value")
+    ma_val = (core.get("maturity") or {}).get("value")
+    py = (cycles or {}).get("personal_year") or {}
+    py_val = py.get("value")
+    py_year = py.get("target_year")
+
+    role_hints: dict[str, str] = {
+        "life_path": f"Trục {lp_val} → {ma_val}" if ma_val is not None else f"Trục {lp_val}",
+        "expression": (
+            f"Tên {ex_val} · {_pair_delta_vi(ex_val, lp_val)} trục {lp_val}"
+            if ex_val is not None and lp_val is not None
+            else "Tên khai sinh"
+        ),
+        "soul_urge": (
+            f"Nội tâm {su_val} · {_pair_delta_vi(su_val, pe_val)} ngoài {pe_val}"
+            if su_val is not None and pe_val is not None
+            else "Nội tâm tên"
+        ),
+        "personality": (
+            f"Ngoài {pe_val} · {_pair_delta_vi(pe_val, lp_val)} trục {lp_val}"
+            if pe_val is not None and lp_val is not None
+            else "Ấn tượng đầu"
+        ),
+        "birthday": (
+            f"Ngày {bd_val} · {_pair_delta_vi(bd_val, lp_val)} trục {lp_val}"
+            if bd_val is not None and lp_val is not None
+            else "Ngày sinh"
+        ),
+    }
+
     core_cards: list[dict] = []
     bullets: list[str] = []
     for key in ("life_path", "expression", "soul_urge", "personality", "birthday"):
@@ -152,87 +225,113 @@ def compose_plain_summary(core: dict, cycles: dict | None = None) -> dict:
         value = node.get("value")
         if value is None:
             continue
-        role_name, role_hint = CORE_PLAIN_ROLE[key]
+        role_name, _ = CORE_PLAIN_ROLE[key]
         desc = describe_number(value)
         arch = desc.get("archetype_vi") or f"Số {value}"
+        kws = [str(w) for w in (desc.get("keywords") or [])[:2]]
         plain = (desc.get("plain_vi") or "").strip()
         practice = (desc.get("practice_vi") or "").strip()
         master_note = (desc.get("master_note_vi") or "").strip()
+        is_lp = key == "life_path"
+        card_plain = plain if is_lp else (f"{value}: {', '.join(kws)}." if kws else "")
         core_cards.append(
             {
                 "role": key,
                 "role_label": role_name,
-                "role_hint": role_hint,
+                "role_hint": role_hints[key],
                 "value": value,
                 "archetype_vi": arch,
-                "plain_vi": plain,
-                "practice_vi": practice,
-                "master_note_vi": master_note,
+                "plain_vi": card_plain,
+                "practice_vi": practice if is_lp else "",
+                "master_note_vi": master_note if (is_lp or master_note) else "",
                 "is_master": bool(desc.get("is_master")),
-                "shadow_vi": desc.get("shadow") or "",
+                "shadow_vi": (desc.get("shadow") or "") if is_lp else "",
             }
         )
-        if key == "life_path" and plain:
-            bullets.append(f"{role_name} = {value} ({arch}): {plain}")
-        elif key == "life_path":
+        if is_lp and plain:
+            comp = node.get("components") or {}
+            comp_str = ""
+            if comp.get("month") is not None and comp.get("day") is not None and comp.get("year") is not None:
+                comp_str = f" [{comp['month']}+{comp['day']}+{comp['year']}]"
+            bullets.append(f"{role_name} = {value}{comp_str} ({arch}): {plain}")
+        elif is_lp:
             strengths = (desc.get("strengths") or "").rstrip(".")
             shadow = (desc.get("shadow") or "").rstrip(".")
             bullets.append(
-                f"{role_name} = {value} ({arch}): {role_hint}. "
-                f"Khi thuận: {strengths}. Dễ lệch khi: {shadow}."
+                f"{role_name} = {value} ({arch}): {role_hints[key]}. "
+                f"Thuận: {strengths}. Lệch: {shadow}."
             )
+        elif key == "expression" and lp_val is not None:
+            parts = node.get("parts") or []
+            p_raw = f" · {len(parts)} phần tên" if parts else ""
+            raw_v = f" (tổng {node['raw']})" if node.get("raw") is not None else ""
+            bullets.append(f"Sứ Mệnh {value}{raw_v} ({arch}){p_raw} — {_pair_delta_vi(value, lp_val)} trục {lp_val}.")
+        elif key == "soul_urge" and pe_val is not None:
+            raw_v = f" (tổng {node['raw']})" if node.get("raw") is not None else ""
+            bullets.append(f"Linh Hồn {value}{raw_v} ({arch}) / Nhân Cách {pe_val}.")
+        elif key == "birthday" and lp_val is not None:
+            b_raw = f" (ngày {node['raw']})" if node.get("raw") is not None else ""
+            bullets.append(f"Ngày Sinh {value}{b_raw} ({arch}) — {_pair_delta_vi(value, lp_val)} trục {lp_val}.")
         else:
-            bullets.append(f"{role_name} = {value} ({arch}).")
+            raw_v = f" (tổng {node['raw']})" if node.get("raw") is not None else ""
+            bullets.append(f"{role_name} {value}{raw_v} ({arch}).")
         if master_note:
-            bullets.append(f"→ Lưu ý số chủ {value}: {master_note}")
+            bullets.append(f"→ Số chủ {value}: {master_note}")
         if key in debt_by_key:
             d = debt_by_key[key]
             bullets.append(f"→ Bài học kèm {d['number']} trên {role_name}: {d['where_vi']}")
 
-    py = (cycles or {}).get("personal_year") or {}
-    if py.get("value") is not None:
-        py_desc = describe_number(py["value"])
-        bullets.append(
-            f"Năm cá nhân {py.get('target_year')} = {py['value']} ({py_desc.get('archetype_vi', '')})."
-        )
+    if py_val is not None:
+        py_desc = describe_number(py_val)
+        py_arch = py_desc.get("archetype_vi", "")
+        lp_pair = f", {_pair_delta_vi(py_val, lp_val)} trục {lp_val}" if lp_val is not None else ""
+        bullets.append(f"Năm {py_year}: {py_val} ({py_arch}){lp_pair}.")
+    if ma_val is not None and lp_val is not None:
+        ma_arch = describe_number(ma_val).get("archetype_vi", "")
+        bullets.append(f"Trưởng Thành {ma_val} ({ma_arch}) từ {lp_val}+{ex_val if ex_val is not None else '?'}.")
 
     practice = None
     if debts:
         pick = next((d for d in debts if d.get("source_key") == "life_path"), debts[0])
         practice = pick.get("practice_vi") or None
 
-    if not practice:
-        lp_val = core.get("life_path", {}).get("value")
-        if lp_val is not None:
-            practice = (describe_number(lp_val).get("practice_vi") or "").strip() or None
+    if not practice and lp_val is not None:
+        practice = (describe_number(lp_val).get("practice_vi") or "").strip() or None
 
     if not practice:
-        practice = (
-            "Tuần này chọn 1 việc nhỏ đúng khí Đường Đời "
-            f"(số {core.get('life_path', {}).get('value', '?')}) và làm cho xong — "
-            "chỉ một việc."
-        )
+        practice = f"Chọn 1 việc nhỏ đúng số {lp_val if lp_val is not None else '?'} và hoàn tất."
 
+    intro = f"Đường đời {lp_val}" if lp_val is not None else "Bản đồ số"
+    if py_val is not None:
+        intro += f" · năm {py_year} số {py_val}"
+    intro += " — cấu trúc, không tiên tri."
+
+    howto_parts = [f"Đường Đời {lp_val}" if lp_val is not None else "Đường Đời"]
+    if ex_val is not None:
+        howto_parts.append(f"Sứ Mệnh {ex_val}")
+    if bd_val is not None:
+        howto_parts.append(f"Ngày {bd_val}")
+    if py_val is not None:
+        howto_parts.append(f"Năm {py_year}: {py_val}")
+    how_to_use = "Trục " + howto_parts[0] + ("; đối chiếu " + ", ".join(howto_parts[1:]) if len(howto_parts) > 1 else "") + "."
+
+    debt_nums = ", ".join(str(d["number"]) for d in debts)
     return {
         "title_vi": "Tóm tắt dễ hiểu",
-        "intro_vi": "Đọc số như bản đồ cấu trúc, không phải tiên tri.",
+        "intro_vi": intro,
         "bullets": bullets,
         "core_cards": core_cards,
         "one_practice_vi": practice,
-        "how_to_use_vi": "Lấy Đường Đời làm trục chính; các số còn lại bổ sung góc nhìn.",
+        "how_to_use_vi": how_to_use,
         "karmic_intro_vi": (
-            "«Bài học kèm» không phải án kiếp trước — chỉ là thói quen cần luyện thêm."
+            f"Bài học kèm {debt_nums}: không phải án, chỉ là thói quen rèn thêm."
             if debts
             else None
         ),
     }
 
 
-PARADIGM_NOTE = (
-    "Thần Số ở đây đọc cấu trúc qua số — không bói tốt/xấu. "
-    "Câu hỏi đúng: 'cấu trúc này mời bạn quan sát và luyện điều gì?', "
-    "không phải 'tương lai sẽ ra sao'."
-)
+PARADIGM_NOTE = "Đọc cấu trúc qua số — không bói cát/hung hay tiên tri."
 
 
 def describe_compact(value: int) -> dict:
@@ -272,7 +371,7 @@ def compose_reading(
     if extended:
         att = extended.get("attitude")
         if att:
-            reading["attitude"] = describe_number(att["value"])
+            reading["attitude"] = describe_compact(att["value"])
         lessons = extended.get("karmic_lessons") or {}
         if lessons.get("values"):
             reading["karmic_lessons"] = [
@@ -289,14 +388,15 @@ def compose_reading(
             for k, v in bridges.items()
         }
     if cycles:
-        reading["cycles_hint"] = (
-            "Chu kỳ (Đỉnh Vận / Thử Thách / Năm–Tháng–Ngày Cá Nhân) "
-            "là khí giai đoạn để quan sát — không đoán được-mất."
-        )
         py = cycles.get("personal_year")
+        pm = cycles.get("personal_month") or {}
         if py:
+            pm_part = f", tháng {pm['value']}" if pm.get("value") is not None else ""
+            reading["cycles_hint"] = f"Năm {py['target_year']} số {py['value']}{pm_part} — quan sát nhịp, không đoán được-mất."
             reading["personal_year"] = {
                 "target_year": py["target_year"],
-                **describe_number(py["value"]),
+                **describe_compact(py["value"]),
             }
+        else:
+            reading["cycles_hint"] = "Chu kỳ cá nhân chỉ gợi nhịp giai đoạn, không đoán được-mất."
     return reading
