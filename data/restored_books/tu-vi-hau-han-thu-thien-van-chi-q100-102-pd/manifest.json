@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-hau-han-thu-thien-van-chi-q100-102-pd",
+  "title_vi": "Hậu Hán Thư · Thiên Văn Chí Thượng Trung Hạ (Quyển 100–102)",
+  "title_orig": "Hau Han Thu Thien Van Chi Quyen 100-102 (Tu Ma Buu soan, Luu Chieu chu)",
+  "author": "Tư Mã Bưu soạn · Lương Lưu Chiêu chú bổ (Đông Hán – Nam Bắc Triều)",
+  "author_vi": "Tư Mã Bưu biên soạn Tục Hán Chí Thiên Văn Thượng Trung Hạ, Lưu Chiêu chú dẫn",
+  "year": "Tấn – Lương (Tục Hán Thư Q.100–102)",
+  "era_vi": "Đông Hán đến Nam Bắc Triều (Chính sử Hậu Hán Thư · Chí đệ thập)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Hậu Hán Thư · Bản điểm hiệu Wikisource · Thiên Văn Thượng (Q.100), Trung (Q.101), Hạ (Q.102)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7100",
+  "bytes_utf8": 42099,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng trọn bộ 10 trang Việt hóa có kiểm toán từ Hậu Hán Thư Thiên Văn Chí (Quyển 100 đến 102): 446 dòng, 17.929 ký tự thô và bỏ thẻ, 17.600 ký tự không khoảng trắng, 14.428 chữ Hán gốc (14.427 thông dụng thuộc 1.421 mặt chữ cùng 1 chữ cổ mở rộng khối A tại Quyển 100 dòng 26 mã thập lục phân 0x4723, tổng 1.422 mặt chữ duy nhất, 0 ký tự vùng riêng). Bao quát Hoàng Đế, Trương Hành Linh Hiến qua Khảo Khám Ký, cơ chế Nhật Nguyệt thực, 28 Tú phân dã, Ngũ Tinh hợp tụ, tinh biến 215 năm từ Vương Mãng, Quang Vũ đến Minh, Chương, Hòa, Thương, An, Thuận, Chất, Hoàn, Linh, Hiến Đế và 2 ca thiên thạch rơi."
+}

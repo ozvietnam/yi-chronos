@@ -1,0 +1,30 @@
+{
+  "book_id": "mai-hoa-binh-vong-giang-nam-chiem-hau-pd",
+  "title_vi": "Binh Vọng Giang Nam Toàn Biên — 30 Thiên Từ Chiêm Hầu Chu Dịch, Thiên Tượng & Lục Nhâm",
+  "title_orig": "Binh Vong Giang Nam Toan Bien 30 Thien (De danh Duong Dich Tinh, Vo An Tong Tap)",
+  "author": "Cổ bản Quân Chiêm đời Đường (đề danh Dịch Tĩnh / Võ An Công)",
+  "author_vi": "Truyền bản Binh Vọng Giang Nam ba mươi thiên (kèm khảo dị bản Tân & Xuyên)",
+  "year": "Đường – Ngũ Đại (truyền bản 30 thiên từ Vọng Giang Nam)",
+  "era_vi": "Đường mạt – Tống sơ (Quân Chiêm Ca Quyết Lục & Kinh Chiêm)",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "school": "mai_hoa",
+  "source_edition": "Binh Vọng Giang Nam · Trọn 30 thiên xếp chuẩn thứ tự Thiên 1 đến Thiên 30 (Wikisource)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%B5%E8%A6%81%E6%9C%9B%E6%B1%9F%E5%8D%97",
+  "bytes_utf8": 42607,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Binh Yếu Vọng Giang Nam (30 thiên, 720 bài từ điệu Vọng Giang Nam kèm khảo dị bốn bản Thủ – Kinh – Tân – Xuyên): 1.589 dòng, 34.972 ký tự thô / 34.972 bỏ thẻ / 34.911 không trắng, 27.636 chữ Hán thông dụng (1.873 mặt chữ riêng, 0 chữ mở rộng hay vùng dùng riêng). Bảo lưu trọn vẹn từ Thiên 1 Ủy Nhậm – Phong Giác – Vân Khí Vụ Hà Hồng Vũ Lôi, Thiên 10–15 Chiêm Thiên Nhật Nguyệt Tinh Bắc Đẩu Địa Tượng, Thiên 16–25 Thảo Mộc Điểu Thú Quái Nhương Yếm Mộng, đến Thiên 26–30 Chu Dịch Chiêm Hầu, Thái Ất Thức, Chiêm Lục Nhâm, Y Phương và Mã Phương."
+}

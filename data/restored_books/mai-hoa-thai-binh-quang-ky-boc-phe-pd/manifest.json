@@ -1,0 +1,30 @@
+{
+  "book_id": "mai-hoa-thai-binh-quang-ky-boc-phe-pd",
+  "title_vi": "Thái Bình Quảng Ký · Phương Sĩ, Toán Thuật & Bốc Phệ (Quyển 76 & 215–217)",
+  "title_orig": "Thai Binh Quang Ky Quyen 76, 215, 216, 217 (Ly Phuong tong toan)",
+  "author": "Lý Phưởng phụng sắc tổng toản (Bắc Tống Thái Bình Hưng Quốc 3 · 978)",
+  "author_vi": "Lý Phưởng chủ biên cùng Hỗ Mông, Lý Mục, Từ Huyễn soạn lục từ cổ thư",
+  "year": "Bắc Tống (978)",
+  "era_vi": "Hán – Ngụy – Tấn – Đường – Ngũ Đại (tổng tập trong Thái Bình Quảng Ký · Bắc Tống)",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "school": "mai_hoa",
+  "source_edition": "Thái Bình Quảng Ký · Quyển 76 (Phương Sĩ 1), Q.215 (Toán Thuật) và Q.216–217 (Bốc Phệ 1–2)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E5%BB%A3%E8%A8%98/%E5%8D%B7%E7%AC%AC216",
+  "bytes_utf8": 42115,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng thuần Việt 10 trang (công sản cổ điển) tổng hợp trọn 4 quyển 76 và 215–217 của bộ Thái Bình Quảng Ký (Lý Phưởng tổng toản năm Thái Bình Hưng Quốc 3 · 978): gồm 50 thiên truyện, 115 dòng tư liệu gốc, 14.067 ký tự thô, 14.059 ký tự không trắng, 11.002 chữ Hán đều thuộc lớp thông dụng (1.780 mặt chữ riêng, không có chữ mở rộng) và dẫn nguồn từ 37 cổ thư từ Hán tới Ngũ Đại."
+}

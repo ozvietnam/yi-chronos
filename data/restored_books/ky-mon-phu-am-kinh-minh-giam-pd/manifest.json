@@ -1,0 +1,30 @@
+{
+  "book_id": "ky-mon-phu-am-kinh-minh-giam-pd",
+  "title_vi": "Thái Thượng Lục Nhâm Minh Giám Phù Âm Kinh (Chính Thống Đạo Tạng · 4 Quyển)",
+  "title_orig": "Thai Thuong Luc Nham Minh Giam Phu Am Kinh (Chinh Thong Dao Tang)",
+  "author": "Khuyết danh (Chính Thống Đạo Tạng · Tôn Tẫn – Quỷ Cốc Tử thác danh)",
+  "author_vi": "Bản kinh Lục Nhâm Minh Giám Phù Âm thuộc Chính Thống Đạo Tạng",
+  "year": "Đường – Tống – Minh (Chính Thống Đạo Tạng 1445)",
+  "era_vi": "Bản Chính Thống Đạo Tạng (trước năm 1445)",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "school": "dai_luc_nham",
+  "source_edition": "Chính Thống Đạo Tạng · Thái Thượng Lục Nhâm Minh Giám Phù Âm Kinh (4 Quyển, 932 dòng)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B8%8A%E5%85%AD%E5%A3%AC%E6%98%8E%E9%91%91%E7%AC%A6%E9%99%B0%E7%B6%93",
+  "bytes_utf8": 41935,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ nguyên bản Thái Thượng Lục Nhâm Minh Giám Phù Âm Kinh trong Chính Thống Đạo Tạng (4 quyển, 932 dòng sạch, 14.169 ký tự thô, 14.166 ký tự không khoảng trắng, 11.232 chữ Hán thông dụng với 1.094 mặt chữ riêng biệt và 0 chữ mở rộng nhóm A hoặc B): truyền thuyết Tôn Tẫn nhận thư Bạch Viên từ núi Quỷ Cốc, Hỗn Nguyên – Tam Nguyên – Ngũ Hành hóa thức, Lục Đinh và Lục Giáp thần tướng thức, áo Bối Tử tàng hình, khăn Mạt Ngạch, khí giới và Thần Thương dự triệu, Cửu Tinh – Thập Can – Thập Nhị Chi, Thập Nhị Thiên Tướng và Thập Nhị Nguyệt Tướng Đại Lục Nhâm, Bát Môn, Thái Nhất Vũ Bộ, phép chế gió mưa sông lửa, biểu văn Ngọc Hoàng, Tam Nguyên chiến pháp, Ngũ Tử Tư Tị Hình, Ngọc Nữ Phản Bế Cục 12 lập thành, Vương Chương thần danh, Chân Nhân Vũ Bộ, Lục Giáp Âm Phù, Ngọc Nữ Chỉ Nam và Lý Bộc Xạ Cô Hư Pháp. Toàn bộ 109 chỗ khuyết phù văn, 24 chỗ khuyết đồ hình cùng lời ghi bản cổ gián đoạn ở dòng cuối 932 được bảo lưu trung thực."
+}
