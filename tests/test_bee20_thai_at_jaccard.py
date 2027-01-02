@@ -187,3 +187,45 @@ def test_all_216_charts_clean_deterministic_and_coords_preserved() -> None:
     y2027 = tinh_thai_at_nien_gia(2027)
     assert y2027["cuc_72"] == 56
     assert y2027["toan_so"]["dinh_toan"] == 22
+
+
+def test_nien_gia_2024_2025_and_adjacent_years_jaccard4() -> None:
+    def _l1_grams(chart: dict, exclude_moc: bool = False) -> set[tuple[str, ...]]:
+        l1 = chart["reading_3_layers"]["layer_1_doi_thuong"]
+        text = " ".join(v for k, v in l1.items() if not (exclude_moc and k == "moc_thoi_gian_vi"))
+        return _ngrams4(text)
+
+    y2024 = tinh_thai_at_nien_gia(2024)
+    y2025 = tinh_thai_at_nien_gia(2025)
+    assert y2024["cuc_72"] == 53
+    assert y2024["can_chi_nam"] == "Giáp Thìn"
+    assert y2025["cuc_72"] == 54
+    assert y2025["can_chi_nam"] == "Ất Tỵ"
+    assert json.dumps(y2024, ensure_ascii=False, sort_keys=True) == json.dumps(
+        tinh_thai_at_nien_gia(2024), ensure_ascii=False, sort_keys=True
+    )
+
+    j_24_25 = _jaccard(_l1_grams(y2024), _l1_grams(y2025))
+    j_24_25_nm = _jaccard(_l1_grams(y2024, exclude_moc=True), _l1_grams(y2025, exclude_moc=True))
+    assert j_24_25 < 0.25, f"Niên Gia 2024-2025 Jaccard4={j_24_25:.4f} >= 0.25"
+    assert j_24_25_nm < 0.25, f"Niên Gia 2024-2025 Jaccard4 (bỏ moc)={j_24_25_nm:.4f} >= 0.25"
+
+    window = {y: tinh_thai_at_nien_gia(y) for y in range(2020, 2031)}
+    for y, chart in window.items():
+        _assert_clean_layer1(chart["reading_3_layers"]["layer_1_doi_thuong"], f"nien_gia:{y}")
+    for y in range(2020, 2030):
+        j_pair = _jaccard(_l1_grams(window[y]), _l1_grams(window[y + 1]))
+        j_pair_nm = _jaccard(_l1_grams(window[y], exclude_moc=True), _l1_grams(window[y + 1], exclude_moc=True))
+        assert j_pair < 0.28, f"Niên Gia {y}-{y + 1} Jaccard4={j_pair:.4f} >= 0.28"
+        assert j_pair_nm < 0.28, f"Niên Gia {y}-{y + 1} Jaccard4 (bỏ moc)={j_pair_nm:.4f} >= 0.28"
+
+    cycle_72 = [tinh_thai_at_nien_gia(y) for y in range(2024, 2097)]
+    for idx in range(72):
+        y1 = 2024 + idx
+        j_c = _jaccard(_l1_grams(cycle_72[idx]), _l1_grams(cycle_72[idx + 1]))
+        j_c_nm = _jaccard(
+            _l1_grams(cycle_72[idx], exclude_moc=True),
+            _l1_grams(cycle_72[idx + 1], exclude_moc=True),
+        )
+        assert j_c < 0.28, f"Niên Gia {y1}-{y1 + 1} Jaccard4={j_c:.4f} >= 0.28"
+        assert j_c_nm < 0.28, f"Niên Gia {y1}-{y1 + 1} Jaccard4 (bỏ moc)={j_c_nm:.4f} >= 0.28"

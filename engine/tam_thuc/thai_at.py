@@ -407,11 +407,6 @@ _STEP_PLAIN_THOI = {
     2: "giữa chặng",
     3: "cuối chặng",
 }
-_STEP_PLAIN_NIEN = {
-    1: "năm mở",
-    2: "năm giữa",
-    3: "năm khép",
-}
 
 _PAIR_PACE_PLAIN: dict[tuple[str, str], str] = {
     ("ngan", "ngan"): "Trong ngoài đều gọn, hợp giải quyết nhanh từng đầu việc lẻ",
@@ -494,6 +489,81 @@ _NGUYEN_5_PLAIN = (
     "Chặng tư hợp gạn lọc",
     "Chặng cuối hướng nền mới",
 )
+
+# Sắc thái đời thường tất định theo vòng 10 Can / 12 Chi & bước 1/2/3 cho Niên Gia (0 chữ Hán, 0 đoán vận)
+_NIEN_STEM_TONE = (
+    "khởi nét thẳng gọn",
+    "uốn nhẹ từng khâu",
+    "tỏa rõ mạch chính",
+    "gom nhiệt vừa tay",
+    "đắp nền vững dày",
+    "chăm đều góc nhỏ",
+    "gọt sắc điểm thừa",
+    "tinh chỉnh chi tiết",
+    "mở luồng thông thoáng",
+    "lắng lại rà gốc",
+)
+_NIEN_BRANCH_PACE = (
+    "nhịp giữ sâu",
+    "nhịp bền bỉ",
+    "nhịp vươn sớm",
+    "nhịp nảy ý",
+    "nhịp gom mạch",
+    "nhịp soi kỹ",
+    "nhịp rực sáng",
+    "nhịp chăm chút",
+    "nhịp xoay nhanh",
+    "nhịp cắt gọn",
+    "nhịp giữ chốt",
+    "nhịp khép tròn",
+)
+_BUCKET_SHORT = {
+    "ngan": "gọn nhanh",
+    "vua": "vừa tầm",
+    "dai": "dài hơi",
+}
+_NIEN_PALACE_STEP_TIPS: dict[int, tuple[str, str, str]] = {
+    1: (
+        "Đầu chặng, lập ba gạch đầu dòng ưu tiên rõ ràng.",
+        "Giữa chặng, gom tin nhắn thành khung giờ cố định.",
+        "Cuối chặng, khép gọn hồ sơ tồn rồi mới mở mới.",
+    ),
+    2: (
+        "Khởi đầu sáng rõ: nêu mục tiêu trước khi bàn chi tiết.",
+        "Lúc thông tin lan rộng: họp ngắn rồi lưu văn bản.",
+        "Chặng thu gọn: đối chiếu lại cam kết trên một trang.",
+    ),
+    3: (
+        "Năm dựng nền: ưu tiên lịch sinh hoạt đều từng tuần.",
+        "Năm giữ trụ: vá chắc khâu đang dở thay vì đổi hướng.",
+        "Năm khép đế: rà biên bản giao nhận trước bậc kế.",
+    ),
+    4: (
+        "Thử bản nháp nhỏ vài ngày để xem phản hồi thực tế.",
+        "Gọi trao đổi sớm với cộng sự cùng giữ nhịp khởi động.",
+        "Chọn lại nhánh đáng giữ sau đợt thử, cắt phần lan man.",
+    ),
+    6: (
+        "Hỏi kỹ kỳ vọng hai phía ngay từ cuộc hẹn mở đầu.",
+        "Chỉnh câu chữ nhẹ nhàng cho bản gửi đi dễ hiểu.",
+        "Chốt gọn điều khoản rồi khép nhẹ câu chuyện đã xong.",
+    ),
+    7: (
+        "Tách riêng khoản cố định với khoản dự phòng từ đầu năm.",
+        "Chia việc đúng phần và giữ quãng nghỉ ngắn đều đặn.",
+        "Xếp gọn sinh hoạt tối để hồi sức cho chặng mới.",
+    ),
+    8: (
+        "Chừa khoảng yên đọc sâu tài liệu gốc trước khi bàn.",
+        "Giữ phương án dự phòng gọn nhẹ và ngủ đủ giờ.",
+        "Tối giản lịch tuần để chuẩn bị bước ra nhịp mới.",
+    ),
+    9: (
+        "Chọn đúng một đầu mối trao đổi giúp kênh khỏi loãng.",
+        "Rà thư mục dùng chung để nhóm khỏi xếp trùng lịch.",
+        "Nén bản hướng dẫn còn vài dòng cốt lõi dễ tra lại.",
+    ),
+}
 
 _DINH_TOAN_BAND_TEXT = (
     (10, "gọn"),
@@ -799,54 +869,191 @@ def build_thai_at_3layer_reading(chart: dict[str, Any]) -> dict[str, Any]:
     else:
         year_ce = int(chart["year_ce"])
         moc_thoi_gian_vi = f"Năm {year_ce}" if year_ce >= 0 else f"Năm {abs(year_ce)} trước Công nguyên"
-        step_label = _STEP_PLAIN_NIEN.get(buoc, "năm giữa")
-        nhan_dien_core = _TILT_OPEN_DUONG[band].format(gap=abs(diff))
+        cuc_72 = int(chart["cuc_72"])
+        pos_24 = int(chart.get("cycle_24_pos", ((cuc_72 - 1) % 24) + 1))
+        tich_nien = int(chart.get("tich_nien", THAI_AT_EPOCH_OFFSET + year_ce))
+        ky_nguyen_360 = int(chart.get("ky_nguyen_360_pos", ((tich_nien - 1) % 360) + 1))
+        stem_idx = (year_ce - 4) % 10
+        branch_idx = (year_ce - 4) % 12
+        can_chi_nam = str(chart.get("can_chi_nam") or f"{STEMS[stem_idx]} {BRANCHES[branch_idx]}")
+        stem_tone = _NIEN_STEM_TONE[stem_idx]
+        branch_pace = _NIEN_BRANCH_PACE[branch_idx]
+        tip_step = _NIEN_PALACE_STEP_TIPS[cung_so][step_num - 1]
         nguyen_name = str(chart.get("nguyen_5", ""))
         nguyen_idx = NGUYEN_5_NAMES.index(nguyen_name) if nguyen_name in NGUYEN_5_NAMES else 0
         nguyen_note = _NGUYEN_5_PLAIN[nguyen_idx]
-        pos_24 = int(chart.get("cycle_24_pos", 1))
-        goi_y_2027 = (
-            f"{plain['goi_y_2027']} {nguyen_note} — {vx_style['cach']}, nấc {pos_24}/24 ({dinh_toan}/40)."
+        abs_diff = abs(diff)
+        chu_short = _BUCKET_SHORT[chu_bucket]
+        khach_short = _BUCKET_SHORT[khach_bucket]
+        kt_bridge_low = kt_meta["bridge"][0].lower() + kt_meta["bridge"][1:] if kt_meta["bridge"] else ""
+        ta_huong = plain["huong_ten"]
+
+        if diff > 0:
+            ket_lean = f"nội lực +{abs_diff}"
+            if step_num == 1:
+                nhan_dien = (
+                    f"Mở nấc {pos_24}/24 (bậc {cuc_72}/72): phía mình nhỉnh +{abs_diff} "
+                    f"({chu_toan} so {khach_toan}), nền {ta_huong} — {stem_tone}, {step_vibe}."
+                )
+            elif step_num == 2:
+                nhan_dien = (
+                    f"Giữ nhịp giữa {buoc}/3 ở {ta_huong}, nội lực dẫn +{abs_diff} "
+                    f"({chu_toan} đối {khach_toan}): {vx_meta['mood']}, {step_vibe}, hợp {branch_pace}."
+                )
+            else:
+                nhan_dien = (
+                    f"Khép đoạn {buoc}/3 tại {ta_huong} khi {branch_pace} trội +{abs_diff} "
+                    f"({chu_toan} trên {khach_toan}): {step_vibe}, dồn nét về {vx_meta['huong']}."
+                )
+        elif diff < 0:
+            ket_lean = f"ngoài lấn {abs_diff}"
+            if step_num == 1:
+                nhan_dien = (
+                    f"Mở nấc {pos_24}/24 (bậc {cuc_72}/72): bối cảnh kéo ngoài {abs_diff} "
+                    f"({chu_toan} so {khach_toan}), nền {ta_huong} — {stem_tone}, {step_vibe}."
+                )
+            elif step_num == 2:
+                nhan_dien = (
+                    f"Giữ nhịp giữa {buoc}/3 ở {ta_huong}, lực ngoài nhỉnh {abs_diff} "
+                    f"({chu_toan} đối {khach_toan}): {vx_meta['mood']}, {step_vibe}, theo {branch_pace}."
+                )
+            else:
+                nhan_dien = (
+                    f"Khép đoạn {buoc}/3 tại {ta_huong} lúc phía ngoài lấn {abs_diff} "
+                    f"({chu_toan} dưới {khach_toan}): {step_vibe}, ưu tiên hướng {vx_meta['huong']}."
+                )
+        else:
+            ket_lean = "cân sức"
+            if step_num == 1:
+                nhan_dien = (
+                    f"Mở nấc {pos_24}/24 (bậc {cuc_72}/72): hai bên cân 0 "
+                    f"({chu_toan} đều {khach_toan}), nền {ta_huong} — {stem_tone}, {step_vibe}."
+                )
+            elif step_num == 2:
+                nhan_dien = (
+                    f"Giữ nhịp giữa {buoc}/3 ở {ta_huong}, sức ngang 0 "
+                    f"({chu_toan} bằng {khach_toan}): {vx_meta['mood']}, {step_vibe}, khớp {branch_pace}."
+                )
+            else:
+                nhan_dien = (
+                    f"Khép đoạn {buoc}/3 tại {ta_huong} với thế ngang 0 "
+                    f"({chu_toan} chạm {khach_toan}): {step_vibe}, gom mối về {vx_meta['huong']}."
+                )
+
+        overlap = _overlap_note(
+            cung_so,
+            vx_pack["cung"],
+            kt_pack["cung"],
+            tk_pack["cung"],
+            ta_huong,
+            vx_meta["huong"],
+            kt_meta["huong"],
+            tk_meta["huong"],
+            str(vx_pack["than"]),
+            str(tk_pack["than"]),
+        )
+        if step_num == 1:
+            nhip_hanh_dong = (
+                f"Vào nhịp {can_chi_nam} ({chu_toan}–{khach_toan}): trong {chu_short}, ngoài {khach_short}. "
+                f"Cách nối: {kt_bridge_low} ({kt_rel_text})."
+            )
+            viec_nen_lam = (
+                f"Khởi tay với {viec_hop_step}, mở lối {vx_meta['focus']}. "
+                f"Điểm tựa: {vx_rel_text}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Bước đầu dễ vướng {tk_meta['friction']}; {tk_rel_text}. "
+                f"Bớt {nen_giam_step} khi {branch_pace}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} {nguyen_note} — {vx_style['cach']}, "
+                f"bậc {cuc_72}/72, mốc {tich_nien}."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}, bậc {cuc_72}/72): {ket_lean}, "
+                f"độ rộng {dinh_label} {dinh_toan}/40 — bám {ta_huong}, mở {vx_meta['huong']}, hạ nhịp {tk_meta['huong']}."
+            )
+        elif step_num == 2:
+            nhip_hanh_dong = (
+                f"Guồng giữa {year_ce} ({chu_toan}/{khach_toan}, lệch {abs_diff}): "
+                f"việc riêng {chu_short} còn đối ngoại {khach_short}. {_cap_first(kt_bridge_low)}; {kt_rel_text}."
+            )
+            viec_nen_lam = (
+                f"Duy trì {vx_meta['focus']}, đồng thời {viec_hop_step} với lối {stem_tone}. "
+                f"Lưu ý: {vx_rel_text}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Giữa guồng {vx_meta['mood']}, kiểm lại điểm kẹt {tk_meta['friction']} — {tk_rel_text}. "
+                f"Đừng {nen_giam_step}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} {stem_tone.capitalize()} ({branch_pace}), "
+                f"bậc {cuc_72}/72, mốc {tich_nien} ({dinh_toan}/40)."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}, nấc {pos_24}/24): {ket_lean}, "
+                f"biên {dinh_label} {dinh_toan}/40 — tựa {ta_huong}, nghiêng {vx_meta['huong']}, dịu {tk_meta['huong']}."
+            )
+        else:
+            nhip_hanh_dong = (
+                f"Cuối đoạn ba năm ({chu_toan} và {khach_toan}, chênh {abs_diff}): "
+                f"giữ phần mình {chu_short}, chốt phía kia {khach_short}. {_cap_first(kt_bridge_low)} — {kt_rel_text}."
+            )
+            viec_nen_lam = (
+                f"Gói lại phần dở bằng {viec_hop_step}, thu gọn mạch {vx_meta['mood']} "
+                f"ở {vx_meta['huong']} bằng {vx_style['cach']}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Lúc sắp khép ({can_chi_nam}), tránh {nen_giam_step} và bớt {tk_meta['friction']}; "
+                f"coi chừng {tk_rel_text}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} Bậc {cuc_72}/72, vòng {ky_nguyen_360}/360 (mốc {tich_nien}, {dinh_toan}/40)."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}, chặng {ky_nguyen_360}/360): {ket_lean}, "
+                f"mức {dinh_label} {dinh_toan}/40 — giữ {ta_huong}, gom {vx_meta['huong']}, lánh {tk_meta['huong']}."
+            )
+
+    if mode == "thoi_gia":
+        overlap = _overlap_note(
+            cung_so,
+            vx_pack["cung"],
+            kt_pack["cung"],
+            tk_pack["cung"],
+            plain["huong_ten"],
+            vx_meta["huong"],
+            kt_meta["huong"],
+            tk_meta["huong"],
+            str(vx_pack["than"]),
+            str(tk_pack["than"]),
+        )
+        nhan_dien = (
+            f"{nhan_dien_core} {ta_huong_cap} ({step_label} {buoc}/3, {tilt_prefix}): {vx_meta['mood']}, {step_vibe}; "
+            f"ưu tiên {vx_meta['huong']}."
+        )
+        nhip_hanh_dong = (
+            f"Nghiêng {vx_meta['mood']} ({chu_toan}–{khach_toan}): {_PAIR_PACE_PLAIN[(chu_bucket, khach_bucket)].lower()}. "
+            f"{_cap_first(kt_meta['bridge'])}, {kt_rel_text}."
+        )
+        viec_nen_lam = (
+            f"{_cap_first(vx_meta['focus'])} ({vx_rel_text}), kèm {viec_hop_step}. {overlap}"
+        )
+        dieu_nen_giam = (
+            f"Trong thế {vx_meta['mood']}, bớt {tk_meta['friction']}; {tk_rel_text}. "
+            f"Tránh {nen_giam_step}."
         )
 
-    overlap = _overlap_note(
-        cung_so,
-        vx_pack["cung"],
-        kt_pack["cung"],
-        tk_pack["cung"],
-        plain["huong_ten"],
-        vx_meta["huong"],
-        kt_meta["huong"],
-        tk_meta["huong"],
-        str(vx_pack["than"]),
-        str(tk_pack["than"]),
-    )
-    nhan_dien = (
-        f"{nhan_dien_core} {ta_huong_cap} ({step_label} {buoc}/3, {tilt_prefix}): {vx_meta['mood']}, {step_vibe}; "
-        f"ưu tiên {vx_meta['huong']}."
-    )
-    nhip_hanh_dong = (
-        f"Nghiêng {vx_meta['mood']} ({chu_toan}–{khach_toan}): {_PAIR_PACE_PLAIN[(chu_bucket, khach_bucket)].lower()}. "
-        f"{_cap_first(kt_meta['bridge'])}, {kt_rel_text}."
-    )
-    viec_nen_lam = (
-        f"{_cap_first(vx_meta['focus'])} ({vx_rel_text}), kèm {viec_hop_step}. {overlap}"
-    )
-    dieu_nen_giam = (
-        f"Trong thế {vx_meta['mood']}, bớt {tk_meta['friction']}; {tk_rel_text}. "
-        f"Tránh {nen_giam_step}."
-    )
-
-    if diff > 0:
-        ket_lean = f"nội lực +{diff}"
-    elif diff < 0:
-        ket_lean = f"ngoài lấn {abs(diff)}"
-    else:
-        ket_lean = "cân sức"
-    tong_ket = (
-        f"{moc_thoi_gian_vi} — {ket_lean} ({dinh_label} {dinh_toan}/40): "
-        f"tựa {plain['huong_ten']}, mở {vx_meta['huong']}, dịu {tk_meta['huong']}."
-    )
+        if diff > 0:
+            ket_lean = f"nội lực +{diff}"
+        elif diff < 0:
+            ket_lean = f"ngoài lấn {abs(diff)}"
+        else:
+            ket_lean = "cân sức"
+        tong_ket = (
+            f"{moc_thoi_gian_vi} — {ket_lean} ({dinh_label} {dinh_toan}/40): "
+            f"tựa {plain['huong_ten']}, mở {vx_meta['huong']}, dịu {tk_meta['huong']}."
+        )
     don_label_short = "Dương Độn" if don_mode == "duong" else "Âm Độn"
     hanh_khi_tom_tat = (
         f"Thái Ất cư cung {cung_so} — {ta['ten']} (hành {hanh_ta}, hướng {ta['huong']}, bước {buoc}/3, {don_label_short}). "
