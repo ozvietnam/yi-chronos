@@ -149,11 +149,10 @@ const errorMsg = ref("");
 const result = ref(null);
 const showSavedBadge = ref(false);
 const savingGraceActive = ref(false);
-const dismissedAfterSave = ref(false);
 const cardRefs = new Map();
 
 const hideCardGrid = computed(
-  () => Boolean(savedCardId.value) && !savingGraceActive.value && !dismissedAfterSave.value,
+  () => Boolean(savedCardId.value) && !savingGraceActive.value,
 );
 
 let listController = null;
@@ -243,7 +242,6 @@ async function syncCards() {
 async function persistCardSelection(cleanId, seq) {
   if (!VALID_CONCERN_IDS.has(cleanId)) return;
   const existing = soulmateProfile.layers.value?.dilemma || {};
-  dismissedAfterSave.value = false;
   savingGraceActive.value = true;
   internalSavingId = cleanId;
   try {
@@ -333,7 +331,9 @@ function dismissResult() {
   showSavedBadge.value = false;
   savingGraceActive.value = false;
   if (savedCardId.value) {
-    dismissedAfterSave.value = true;
+    loading.value = false;
+    errorMsg.value = "";
+    return;
   }
   activeCardId.value = "";
   loading.value = false;
@@ -433,7 +433,6 @@ watch(savedCardId, (nextId, prevId) => {
   clearSavedBadgeTimer();
   showSavedBadge.value = false;
   savingGraceActive.value = false;
-  dismissedAfterSave.value = false;
   if (nextId) {
     openCard(nextId, { persist: false });
   } else {
@@ -461,7 +460,7 @@ watch(
   (nextVals, prevVals) => {
     const changed = nextVals.some((val, idx) => val !== prevVals?.[idx]);
     if (!changed) return;
-    const targetCardId = activeCardId.value || (dismissedAfterSave.value ? "" : savedCardId.value);
+    const targetCardId = activeCardId.value || savedCardId.value;
     if (targetCardId) {
       openCard(targetCardId, { persist: false });
     } else {

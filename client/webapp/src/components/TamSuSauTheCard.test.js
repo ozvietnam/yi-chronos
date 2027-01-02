@@ -209,12 +209,14 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     document.body.querySelector(".bsm-close")?.click();
     await flush();
 
-    // Bấm "Để lúc khác" → đóng gọn panel và trả focus về thẻ vừa chọn
+    // Bấm "Để lúc khác" trong cửa sổ 1.5s vừa lưu → ẩn ngay lưới 6 nút trong cùng phiên, giữ thẳng lời giải đáp
     host.querySelector('[data-test="ts6-dismiss"]').click();
     await flush();
-    expect(host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
-    expect(firstBtn.getAttribute("aria-pressed")).toBe("false");
-    expect(document.activeElement).toBe(firstBtn);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(host.querySelectorAll("[data-card-id]")).toHaveLength(0);
+    expect(host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
   });
 
   it("xử lý êm lỗi mạng, 503 và 422 bằng lời Việt ấm áp, không lộ lỗi kỹ thuật", async () => {
@@ -357,7 +359,7 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     await flush();
     expect(first.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
 
-    // Escape bình thường trong panel → đóng panel và trả focus về thẻ vừa chọn
+    // Escape bình thường trong panel vừa lưu → ẩn ngay lưới 6 nút trong cùng phiên, giữ lời giải đáp
     const normalEsc = new KeyboardEvent("keydown", {
       key: "Escape",
       bubbles: true,
@@ -366,10 +368,32 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     dismissA.dispatchEvent(normalEsc);
     await flush();
     expect(normalEsc.defaultPrevented).toBe(true);
-    expect(first.host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
-    expect(document.activeElement).toBe(btnA);
+    expect(first.host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(first.host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+    expect(first.host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("cổ thư phạm vi công cộng");
     // Panel thứ hai vẫn mở độc lập
     expect(second.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
+
+    // Với trạng thái chưa lưu (lỗi 503): Escape đóng panel và trả focus về thẻ vừa chọn
+    resetSoulmateStateForTest();
+    const unsaved = mountCard();
+    await flush();
+    const unsavedBtn = unsaved.host.querySelector('[data-card-id="doi_viec"]');
+    unsavedBtn.click();
+    await flush();
+    const unsavedDismiss = unsaved.host.querySelector('[data-test="ts6-dismiss"]');
+    expect(unsavedDismiss).not.toBeNull();
+    unsavedDismiss.focus();
+    const escUnsaved = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    unsavedDismiss.dispatchEvent(escUnsaved);
+    await flush();
+    expect(escUnsaved.defaultPrevented).toBe(true);
+    expect(unsaved.host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(document.activeElement).toBe(unsavedBtn);
   });
 
   it("chọn 1 thẻ → lưu vào useSoulmateProfile, hiện badge 1.5s rồi ẩn vĩnh viễn lưới 6 nút (decisions/0064)", async () => {

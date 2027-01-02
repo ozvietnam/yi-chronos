@@ -9,6 +9,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 import MAU from "./__fixtures__/batTuMau.json";
+import { STORAGE_PREFIX, resetSoulmateStateForTest } from "../composables/useSoulmateProfile.js";
 
 const PANEL_SOURCE = fs.readFileSync(path.resolve(__dirname, "BatTuPanel.vue"), "utf8");
 
@@ -2280,11 +2281,17 @@ describe("BatTuPanel: năm mục đời sống", () => {
         timezone: "Asia/Ho_Chi_Minh",
       });
       expect(tsCard.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("từng bước chắc tay");
-      expect(localStorage.length).toBe(0);
+      expect(localStorage.length).toBe(1);
+      expect(localStorage.key(0)).toBe(`${STORAGE_PREFIX}guest`);
+      const storedRaw = localStorage.getItem(`${STORAGE_PREFIX}guest`) || "";
+      expect(JSON.parse(storedRaw)).toEqual({ dilemma: { concern: "mo_rong_lam_an" } });
+      expect(storedRaw).not.toMatch(/Lá mẫu|1990-03-15|1990|08:20|nữ|female|gender|name/i);
       expect(sessionStorage.length).toBe(0);
       expect(canhBao, canhBao.join("\n")).toEqual([]);
     } finally {
       globalThis.fetch = prevFetch;
+      resetSoulmateStateForTest();
+      localStorage.clear();
     }
   });
 
