@@ -440,6 +440,21 @@ def _can_chi_trong_van(van: dict, tot: tuple[str, str]) -> str:
     return cau
 
 
+def _is_cycle_age_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _find_current_cycle(cycles: list, current_age: int) -> dict | None:
+    for c in cycles:
+        if not isinstance(c, dict):
+            continue
+        start = c.get("start_age")
+        end = c.get("end_age")
+        if _is_cycle_age_int(start) and _is_cycle_age_int(end) and start <= current_age <= end:
+            return c
+    return None
+
+
 def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
     cycles = state.get("dai_van", {}).get("cycles", [])
     dt = state.get("dung_than", {})
@@ -448,7 +463,7 @@ def luan_dai_van_current(state: dict, current_age: int | None = None) -> dict:
         return {"current_cycle": None,
                 "narrative": ("Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ "
                               f"ở phần Đại vận phía trên. Sách: «{S.LOI_DAI_VAN}» ({_trang(S.TRANG_DAI_VAN)}), {S.GIAI_DAI_VAN}.")}
-    current = next((c for c in cycles if c.get("start_age", 0) <= current_age <= c.get("end_age", 999)), None)
+    current = _find_current_cycle(cycles, current_age)
     if not current:
         return {"current_cycle": None,
                 "narrative": f"Tuổi {current_age} chưa vào đại vận đầu tiên hoặc đã qua hết các đại vận lập được."}

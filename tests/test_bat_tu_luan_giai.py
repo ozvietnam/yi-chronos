@@ -151,6 +151,48 @@ def test_rut_dac_trung_skips_malformed_cycles_without_keyerror(founder_state):
     assert f"Khởi vận tuổi {start_age}" in luan_bad["closing"]
 
 
+def test_luan_dai_van_current_skips_malformed_cycles(founder_state):
+    from engine.bat_tu.luan_theo_sach import luan_dai_van_current
+
+    valid_cycle = {"stem": "Ất", "branch": "Sửu", "start_age": 30, "end_age": 39}
+    mixed_state = {
+        **founder_state,
+        "dai_van": {
+            **founder_state["dai_van"],
+            "cycles": [
+                {"stem": "Giáp", "branch": "Tý"},
+                {"stem": "Bính", "branch": "Dần", "start_age": True, "end_age": 99},
+                {"stem": "Đinh", "branch": "Mão", "start_age": 30, "end_age": "39"},
+                "không-phải-dict",
+                valid_cycle,
+            ],
+        },
+    }
+    dv = luan_dai_van_current(mixed_state, current_age=35)
+    assert dv["current_cycle"] == valid_cycle
+    assert "Ất Sửu" in dv["narrative"] and "30–39 tuổi" in dv["narrative"]
+    assert "None–None" not in dv["narrative"]
+
+    luan = compose_luan_giai(mixed_state, current_age=35)
+    assert luan["dai_van_current"]["current_cycle"] == valid_cycle
+
+    only_bad_state = {
+        **founder_state,
+        "dai_van": {
+            **founder_state["dai_van"],
+            "cycles": [
+                {"stem": "Giáp", "branch": "Tý"},
+                {"stem": "Bính", "branch": "Dần", "start_age": True, "end_age": 99},
+                "không-phải-dict",
+            ],
+        },
+    }
+    dv_bad = luan_dai_van_current(only_bad_state, current_age=35)
+    assert dv_bad["current_cycle"] is None
+    assert "None–None" not in dv_bad["narrative"]
+    assert "chưa vào đại vận đầu tiên hoặc đã qua hết" in dv_bad["narrative"]
+
+
 # ─── Sổ lời sách: vài chỗ chép tay để so ─────────────────────────────────────
 
 def test_so_ngu_hanh_chep_tu_trang_25_26():
