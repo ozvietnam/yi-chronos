@@ -89,6 +89,8 @@ const faceAutoResult = ref(null);
 const showPalmCreaseFilter = ref(false);
 const palmCreaseResult = ref(null);
 const fpSharpness = ref(null);
+const liveFpSharpness = ref(null);
+let fpPreviewTimer = null;
 
 const lines = reactive({ ...DEFAULT_TAM_DINH_LINES });
 const nguNhac = reactive({
@@ -488,8 +490,47 @@ async function onPickLocalFile(kind, event) {
   }
 }
 
+function stopLiveFpMeter() {
+  if (fpPreviewTimer) {
+    clearInterval(fpPreviewTimer);
+    fpPreviewTimer = null;
+  }
+  liveFpSharpness.value = null;
+}
+
+function sampleLiveFpSharpness() {
+  if (isUnmounted || !cameraOpen.value || cameraTarget.value !== "fp") return;
+  const video = videoRef.value;
+  if (!video || !video.videoWidth || !video.videoHeight) return;
+  const w = 160;
+  const h = Math.max(60, Math.min(160, Math.round((video.videoHeight / video.videoWidth) * w)));
+  const scratch = document.createElement("canvas");
+  scratch.width = w;
+  scratch.height = h;
+  const sctx = scratch.getContext("2d");
+  if (!sctx) return;
+  let sample = null;
+  try {
+    sctx.drawImage(video, 0, 0, w, h);
+    sample = sctx.getImageData(0, 0, w, h);
+    const res = measureFingerprintSharpness(sample, { zeroizeInput: true });
+    liveFpSharpness.value = {
+      score: res.score,
+      level: res.level,
+      isReadyForLoupe: res.isReadyForLoupe,
+      exposureIssue: res.exposureIssue,
+      guidanceVi: res.guidanceVi,
+    };
+  } catch {
+    // Bỏ qua khung hình chưa sẵn sàng
+  } finally {
+    zeroizeCanvasAndBuffer(scratch, sctx, sample);
+  }
+}
+
 function stopLocalCamera() {
   cameraSession += 1;
+  stopLiveFpMeter();
   if (cameraStream && typeof cameraStream.getTracks === "function") {
     for (const tr of cameraStream.getTracks()) tr.stop();
   }
@@ -552,6 +593,11 @@ async function openLocalCamera(kind) {
     if (videoRef.value) {
       videoRef.value.srcObject = stream;
       await videoRef.value.play?.();
+    }
+    if (kind === "fp" && !isUnmounted && mySession === cameraSession) {
+      stopLiveFpMeter();
+      sampleLiveFpSharpness();
+      fpPreviewTimer = setInterval(sampleLiveFpSharpness, 700);
     }
   } catch {
     if (typeof stream?.getTracks === "function") {
@@ -921,6 +967,28 @@ onBeforeUnmount(() => {
 
     <div v-if="cameraOpen" class="lsm-camera-box">
       <video ref="videoRef" playsinline muted autoplay class="lsm-video"></video>
+      <div v-if="cameraTarget === 'fp' && liveFpSharpness" class="lsm-sharpness-box lsm-live-sharp">
+        <div class="lsm-sharp-head">
+          <span class="lsm-mini-note">
+            Độ nét xem trước: <strong>{{ liveFpSharpness.score }}/100</strong> ({{ FP_SHARPNESS_LABELS[liveFpSharpness.level] || liveFpSharpness.level }})
+          </span>
+          <span v-if="liveFpSharpness.isReadyForLoupe" class="lsm-ok lsm-sharp-ok">Đủ nét — bấm Chụp!</span>
+        </div>
+        <div
+          class="lsm-vm-track"
+          role="progressbar"
+          aria-label="Độ nét xem trước vân tay"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          :aria-valuenow="liveFpSharpness.score"
+        >
+          <div
+            :class="['lsm-vm-fill', liveFpSharpness.isReadyForLoupe ? 'is-am' : 'is-warn']"
+            :style="{ width: `${liveFpSharpness.score}%` }"
+          />
+        </div>
+        <small class="lsm-mini-note">{{ liveFpSharpness.guidanceVi }}</small>
+      </div>
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-primary" @click="captureLocalFrame">Chụp vào khung tại máy</button>
         <button
@@ -1531,6 +1599,7 @@ onBeforeUnmount(() => {
 .lsm-vm-fill.is-am { background: var(--read-jade-soft, #9ecbb3); }
 .lsm-vm-fill.is-warn { background: var(--read-vermilion-text, #f27e68); }
 .lsm-sharpness-box { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.lsm-live-sharp { max-width: 320px; margin-bottom: 8px; }
 .lsm-sharp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
 .lsm-sharp-ok { margin: 0; font-size: 0.78rem; font-weight: 600; }
 .lsm-ast-details {

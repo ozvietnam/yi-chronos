@@ -536,4 +536,79 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
     }
   });
+
+  it("đo độ nét xem trước trực tiếp mỗi 700ms khi mở camera vân tay và xóa sạch bộ đệm & timer khi tắt", async () => {
+    const stopTrack = vi.fn();
+    const fakeTrack = { stop: stopTrack, getCapabilities: () => ({}), applyConstraints: vi.fn() };
+    const origMedia = navigator.mediaDevices;
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    const sampledPixels = new Uint8ClampedArray(160 * 120 * 4);
+    for (let y = 0; y < 120; y += 1) {
+      const v = Math.round(130 + 60 * Math.sin(y * 0.9));
+      for (let x = 0; x < 160; x += 1) {
+        const i = (y * 160 + x) * 4;
+        sampledPixels[i] = v;
+        sampledPixels[i + 1] = v;
+        sampledPixels[i + 2] = v;
+        sampledPixels[i + 3] = 255;
+      }
+    }
+    const fakeSample = { data: sampledPixels, width: 160, height: 120 };
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      clearRect: vi.fn(),
+      getImageData: () => fakeSample,
+    }));
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakeTrack],
+          getVideoTracks: () => [fakeTrack],
+        }),
+      },
+    });
+    vi.useFakeTimers();
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(LocalSelfMirrorStudio);
+      app.mount(host);
+      await nextTick();
+
+      const fpCamBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera cận cảnh"),
+      );
+      fpCamBtn.click();
+      await vi.advanceTimersByTimeAsync(10);
+      await nextTick();
+
+      const video = host.querySelector("video.lsm-video");
+      expect(video).not.toBeNull();
+      Object.defineProperty(video, "videoWidth", { configurable: true, value: 320 });
+      Object.defineProperty(video, "videoHeight", { configurable: true, value: 240 });
+
+      await vi.advanceTimersByTimeAsync(720);
+      await nextTick();
+
+      const liveBox = host.querySelector(".lsm-live-sharp");
+      expect(liveBox).not.toBeNull();
+      expect(liveBox.textContent).toContain("Độ nét xem trước:");
+      // Bộ đệm tạm phải được ghi đè 0 ngay sau khi đo
+      expect(sampledPixels.every((b) => b === 0)).toBe(true);
+
+      const stopBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Tắt camera"),
+      );
+      stopBtn.click();
+      await nextTick();
+      expect(host.querySelector(".lsm-live-sharp")).toBeNull();
+      expect(stopTrack).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      HTMLCanvasElement.prototype.getContext = origGetCtx;
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
+    }
+  });
 });
