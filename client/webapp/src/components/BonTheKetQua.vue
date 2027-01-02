@@ -19,7 +19,7 @@ const props = defineProps({
   muoiHai: { type: Array, default: () => [] },
   initialCareer: { type: Object, default: null },
 });
-const emit = defineEmits(["xem-cung", "xem-tranh"]);
+const emit = defineEmits(["xem-cung", "xem-tranh", "update-career"]);
 
 const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
 
@@ -104,13 +104,35 @@ const IND_LAYER_TO_BTK = Object.freeze({
   y_duoc_giao_duc: "y_duoc_giao_duc_tu_van",
   nghe_thuat_tt: "nghe_thuat_truyen_thong",
 });
+const BTK_TO_ROLE_LAYER = Object.freeze({
+  nhan_vien_vp: "nhan_vien",
+  sinh_vien_chuyen_nghe: "sinh_vien",
+  tu_do_noi_tro: "tu_do",
+});
+const BTK_TO_IND_LAYER = Object.freeze({
+  cong_nghe_san_xuat: "cong_nghe_sx",
+  y_duoc_giao_duc_tu_van: "y_duoc_giao_duc",
+  nghe_thuat_truyen_thong: "nghe_thuat_tt",
+});
 
 function chuanMaNghe(raw, aliasMap, list) {
   if (typeof raw !== "string" || !Array.isArray(list)) return "";
   const s = raw.normalize("NFC").trim().toLowerCase();
   if (!s) return "";
-  const mapped = aliasMap[s] || s;
+  const mapped = Object.hasOwn(aliasMap, s) ? aliasMap[s] : s;
   return list.some((x) => x?.id === mapped) ? mapped : "";
+}
+
+function maNgheVeLayer(val, revMap) {
+  if (!val) return "";
+  return Object.hasOwn(revMap, val) ? revMap[val] : val;
+}
+
+function emitCareer() {
+  emit("update-career", {
+    role: maNgheVeLayer(roleChon.value, BTK_TO_ROLE_LAYER),
+    industry: maNgheVeLayer(nganhChon.value, BTK_TO_IND_LAYER),
+  });
 }
 
 function hydrateCareer() {
@@ -128,11 +150,13 @@ function hydrateCareer() {
 function chonRole(id) {
   daChonNgheTay.value = true;
   roleChon.value = roleChon.value === id ? "" : id;
+  emitCareer();
 }
 
 function chonNganh(id) {
   daChonNgheTay.value = true;
   nganhChon.value = nganhChon.value === id ? "" : id;
+  emitCareer();
 }
 
 function boQuaCauNoiNghe() {

@@ -272,5 +272,69 @@ describe("BonTheKetQua", () => {
     const sfc = fs.readFileSync(path.join(process.cwd(), "src/components/TrangChu.vue"), "utf8");
     expect(sfc).toContain(':initial-career="triKyCareer"');
     expect(sfc).toContain("soulmateProfile.layers.value.career || null");
+    expect(sfc).toContain('@update-career="onBonTheUpdateCareer"');
+    expect(sfc).toContain('soulmateProfile.saveLayer(');
+  });
+
+  it("chọn chip 6×6 trên Thẻ 2 phát update-career ngược về đúng mã layer (đủ 6 alias) & bỏ qua không xóa", async () => {
+    const emitted = [];
+    const tomTat = {
+      ...baseTomTat(),
+      cau_noi_nghe_6x6: {
+        roles: [
+          { id: "nhan_vien_vp", label: "Nhân viên VP" },
+          { id: "sinh_vien_chuyen_nghe", label: "Sinh viên" },
+          { id: "tu_do_noi_tro", label: "Tự do" },
+          { id: "chu_dn", label: "Chủ DN" },
+        ],
+        industries: [
+          { id: "cong_nghe_san_xuat", label: "Công nghệ" },
+          { id: "y_duoc_giao_duc_tu_van", label: "Y dược" },
+          { id: "nghe_thuat_truyen_thong", label: "Nghệ thuật" },
+          { id: "thuong_mai_xnk", label: "Thương mại" },
+        ],
+        theo_cap: {},
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, {
+      tomTat,
+      ten: "Minh Lan",
+      sinh: "14/03/1990 · 08:00",
+      onUpdateCareer: (p) => emitted.push(p),
+    });
+    app.mount(host);
+    await nextTick();
+    // Khởi tạo / hydrate không tự phát update-career
+    expect(emitted).toHaveLength(0);
+
+    const roleBtns = host.querySelectorAll('[aria-label="Chọn vị thế công việc"] .btk-cb-chip');
+    const indBtns = host.querySelectorAll('[aria-label="Chọn nhóm ngành"] .btk-cb-chip');
+    // Click nhan_vien_vp + cong_nghe_san_xuat -> nhan_vien + cong_nghe_sx
+    roleBtns[0].click();
+    await nextTick();
+    expect(emitted.at(-1)).toEqual({ role: "nhan_vien", industry: "" });
+    indBtns[0].click();
+    await nextTick();
+    expect(emitted.at(-1)).toEqual({ role: "nhan_vien", industry: "cong_nghe_sx" });
+
+    // sinh_vien_chuyen_nghe + y_duoc_giao_duc_tu_van -> sinh_vien + y_duoc_giao_duc
+    roleBtns[1].click();
+    indBtns[1].click();
+    await nextTick();
+    expect(emitted.at(-1)).toEqual({ role: "sinh_vien", industry: "y_duoc_giao_duc" });
+
+    // tu_do_noi_tro + nghe_thuat_truyen_thong -> tu_do + nghe_thuat_tt
+    roleBtns[2].click();
+    indBtns[2].click();
+    await nextTick();
+    expect(emitted.at(-1)).toEqual({ role: "tu_do", industry: "nghe_thuat_tt" });
+
+    // Click "Để lúc khác" không phát update-career xóa dữ liệu đã lưu
+    const countBefore = emitted.length;
+    host.querySelector(".btk-cb-skip").click();
+    await nextTick();
+    expect(emitted).toHaveLength(countBefore);
   });
 });
