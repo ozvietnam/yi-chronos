@@ -8218,6 +8218,3786 @@
           "expect_reversed": true
         }
       ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-quyen-hanh-01",
+      "monograph_slug": "dong-y-to-van-q20-ngu-van-quyen-hanh",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2510-2520",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "失常，則天地四塞矣。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_bao_thien_dia_tu_tac",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_con_kha_nang_thang_bu_tro_lai",
+        "value": true
+      },
+      "primary_statement_vi": "Khi cơ chế điều hòa nền bị đánh mất hoàn toàn khiến hai vế không còn thắng bù cho nhau được, cổ thư gọi là thiên địa tứ tắc, tức trạng thái bế tắc toàn cục khó tự cân bằng bằng điều chỉnh nhẹ. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi vẫn ghi nhận nhịp phản hồi bù trừ giữa thời tiết và sinh hoạt trở lại bình thường, không xem là bế tắc toàn cục mà từng bước khôi phục nhịp điều độ. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Phản ánh giới hạn đứt gãy của vòng tương sinh tương khắc năm pha khi mất hẳn lực điều tiết nền; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-01-nen",
+          "label_vi": "Mất nhịp điều hòa nền dẫn tới bế tắc toàn cục",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_thien_dia_tu_tac": true,
+            "ngoai_le_con_kha_nang_thang_bu_tro_lai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-01-dao",
+          "label_vi": "Khôi phục được nhịp thắng bù tự điều hòa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_thien_dia_tu_tac": true,
+            "ngoai_le_con_kha_nang_thang_bu_tro_lai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-quyen-hanh-02",
+      "monograph_slug": "dong-y-to-van-q20-ngu-van-quyen-hanh",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2464-2494",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "夫五運之政，猶權衡也，高者抑之，下者舉之，化者應之，變者復之",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_can_bang_dong_quyen_hanh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_bien_dong_vuot_nguong_tu_hoi_quy",
+        "value": true
+      },
+      "primary_statement_vi": "Năm vận khí vận hành như cán cân động: phần vượng quá thì ức chế bớt xuống, phần thiếu hụt thì nâng đỡ lên, phần chuyển hóa thì hưởng ứng và phần biến động bất thường thì có lực kéo hồi phục về trung bình. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi độ lệch đã vượt quá ngưỡng tự hồi quy của thể trạng hoặc môi trường, không trông chờ cân bằng tự phát mà cần giảm tải ngay và tham khảo đánh giá chuyên môn khi cần thiết. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Quy luật cân bằng phản hồi âm trên vòng năm pha kéo trạng thái thái quá hay bất cập quay về điểm bình hòa; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-02-nen",
+          "label_vi": "Điều tiết thái quá và bất cập theo cơ chế cán cân",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_dong_quyen_hanh": true,
+            "ngoai_le_bien_dong_vuot_nguong_tu_hoi_quy": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-02-dao",
+          "label_vi": "Độ lệch vượt quá ngưỡng tự hồi quy thông thường",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_dong_quyen_hanh": true,
+            "ngoai_le_bien_dong_vuot_nguong_tu_hoi_quy": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-quyen-hanh-03",
+      "monograph_slug": "dong-y-to-van-q20-ngu-van-quyen-hanh",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:4517-4548",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "故生而勿殺，長而勿罰，化而勿制，收而勿害，藏而勿抑，是謂平氣。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_binh_khi_nam_giai_doan",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_mot_pha_lan_at_can_tiet_che",
+        "value": true
+      },
+      "primary_statement_vi": "Trạng thái bình khí đạt được khi năm pha sinh, trưởng, hóa, thu, tàng diễn ra đúng thứ tự mà không khâu nào chèn ép hay triệt tiêu nhau; bình hòa là vận động nhịp nhàng chứ không phải đứng yên trì trệ. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu một pha đang lấn át quá đà làm đứt nhịp chung thì không thả nổi theo quán tính mà cần tiết chế phần dư để khôi phục sự tiếp nối hài hòa giữa các pha. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Diễn tả trạng thái chuẩn mực của chu trình năm pha khi các khâu chuyển tiếp đồng bộ và không tự triệt tiêu; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-03-nen",
+          "label_vi": "Năm pha sinh trưởng hóa thu tàng nối tiếp hài hòa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_binh_khi_nam_giai_doan": true,
+            "ngoai_le_mot_pha_lan_at_can_tiet_che": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-quyen-hanh-03-dao",
+          "label_vi": "Một pha lấn át mạnh cần tiết chế lại cho cân bằng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_binh_khi_nam_giai_doan": true,
+            "ngoai_le_mot_pha_lan_at_can_tiet_che": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-ung-thuong-01",
+      "monograph_slug": "dong-y-to-van-q20-ung-thuong-bat-ung-tot",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2954-2985",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "卒然而動者，氣之交變也，其不應焉。故曰︰應常不應卒，此之謂也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tach_nhieu_bien_dong_nhat_thoi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_bien_dong_keo_dai_thanh_xu_the",
+        "value": true
+      },
+      "primary_statement_vi": "Những xáo trộn bộc phát nhất thời chỉ là giao thoa khí ngẫu nhiên trong thời gian ngắn, không phản ánh quy luật chu kỳ dài hạn; nguyên tắc ứng thường bất ứng tốt nhắc không suy diễn vội từ vài ngày bất thường. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu biến động tưởng như đột ngột lại lặp đi lặp lại qua nhiều tuần và tạo thành xu thế ổn định, không thể coi là nhiễu thoáng qua mà cần đánh giá lại nhịp nền thực tế. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Tách tín hiệu chu kỳ thiên văn dài hạn khỏi nhiễu nhất thời để giữ phép quan sát tỉnh táo trước dao động ngắn; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-01-nen",
+          "label_vi": "Dao động nhất thời không đại diện cho chu kỳ lớn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tach_nhieu_bien_dong_nhat_thoi": true,
+            "ngoai_le_bien_dong_keo_dai_thanh_xu_the": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-01-dao",
+          "label_vi": "Biến động kéo dài nhiều tuần đã thành xu thế mới",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tach_nhieu_bien_dong_nhat_thoi": true,
+            "ngoai_le_bien_dong_keo_dai_thanh_xu_the": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-ung-thuong-02",
+      "monograph_slug": "dong-y-to-van-q20-ung-thuong-bat-ung-tot",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:2938-2979",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "承天而行之，故無妄動，無不應也。卒然而動者，氣之交變也，其不應焉。故曰︰應常不應卒",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_theo_doi_chu_ky_thuong_le",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_vi_khi_hau_thuc_dia_dao_nguoc",
+        "value": true
+      },
+      "primary_statement_vi": "Nương theo vận động dài hạn có quy luật giúp quan sát nhịp sinh hoạt ít rối loạn và khớp với biến thiên mùa thường lệ, đồng thời phân định rành mạch phần quy luật nền với phần đột biến ngắn hạn. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi điều kiện vi khí hậu tại nơi sinh sống đang đảo chiều rõ rệt so với thông lệ mùa, cần ưu tiên thích ứng theo thời tiết thực địa đang diễn ra thay vì áp cứng quy luật lịch. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Chu kỳ thời tiết thường lệ phản ánh nhịp quay thiên văn ổn định làm khung đối chiếu cho nếp sống theo mùa; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-02-nen",
+          "label_vi": "Nương theo chu kỳ nền ổn định dài hạn của mùa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_theo_doi_chu_ky_thuong_le": true,
+            "ngoai_le_vi_khi_hau_thuc_dia_dao_nguoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-02-dao",
+          "label_vi": "Vi khí hậu địa phương đảo pha khác hẳn thông lệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_theo_doi_chu_ky_thuong_le": true,
+            "ngoai_le_vi_khi_hau_thuc_dia_dao_nguoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-ung-thuong-03",
+      "monograph_slug": "dong-y-to-van-q20-ung-thuong-bat-ung-tot",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8865-8887",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "故大要曰︰無代化，無違時，必養必和，待其來復",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_ton_trong_thoi_gian_hoi_phuc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_suy_giam_cap_tinh_hoac_keo_dai",
+        "value": true
+      },
+      "primary_statement_vi": "Không đốt cháy giai đoạn chuyển hóa, không làm trái nhịp thời gian phục hồi tự nhiên; sau quãng thời gian căng thẳng hoặc biến động dài, cần bồi dưỡng và giữ nhịp ôn hòa để sức nền dần tự trở lại. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu xuất hiện biểu hiện suy kiệt cấp tính hoặc kéo dài bất thường, tuyệt đối không chờ đợi thụ động theo thời gian mà cần chủ động kiểm tra và xử lý y tế kịp thời. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Mọi chu trình hồi phục tự nhiên đều cần độ trễ và cửa sổ thời gian đủ dài, không thể cưỡng ép vượt nhịp chu kỳ; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-03-nen",
+          "label_vi": "Chờ đủ nhịp thời gian và bồi dưỡng để tự hồi phục",
+          "facts": {
+            "school_active": true,
+            "ap_dung_ton_trong_thoi_gian_hoi_phuc": true,
+            "ngoai_le_suy_giam_cap_tinh_hoac_keo_dai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-ung-thuong-03-dao",
+          "label_vi": "Có dấu hiệu suy giảm kéo dài hoặc cấp tính cần khám sớm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_ton_trong_thoi_gian_hoi_phuc": true,
+            "ngoai_le_suy_giam_cap_tinh_hoac_keo_dai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-nguong-dung-01",
+      "monograph_slug": "dong-y-to-van-q20-dai-doc-tri-benh-nguong-dung",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8715-8732",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "不盡，行復如法，必先歲氣，無伐天和",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nhac_lai_than_trong_giu_hoa_khi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_suc_nen_suy_yeu_khong_chiu_duoc",
+        "value": true
+      },
+      "primary_statement_vi": "Nếu sau mức điều chỉnh ban đầu mà tình trạng mất cân bằng vẫn chưa giải tỏa hết, cổ thư dặn lặp lại từng bước thận trọng, luôn xét khí hậu của năm mùa làm gốc và tuyệt đối không làm tổn hại hòa khí tự nhiên. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi sức nền đã yếu rõ rệt không còn chịu được tác động lặp lại, cần ngừng các biện pháp mạnh, chuyển sang nghỉ ngơi phục hồi và thăm khám chuyên khoa phù hợp. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Giữ cân bằng kiềm chế trên vòng tương khắc nhằm tránh dùng lực điều chỉnh quá tay làm hao tổn nền tảng vốn có; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-01-nen",
+          "label_vi": "Lặp lại thận trọng theo đúng ngưỡng và xét khí hậu nền",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhac_lai_than_trong_giu_hoa_khi": true,
+            "ngoai_le_suc_nen_suy_yeu_khong_chiu_duoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-01-dao",
+          "label_vi": "Sức nền suy yếu không chịu nổi nhịp điều chỉnh lặp lại",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhac_lai_than_trong_giu_hoa_khi": true,
+            "ngoai_le_suc_nen_suy_yeu_khong_chiu_duoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-nguong-dung-02",
+      "monograph_slug": "dong-y-to-van-q20-dai-doc-tri-benh-nguong-dung",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8655-8695",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "大毒治病，十去其六，常毒治病，十去其七，小毒治病，十去其八，無毒治病，十去其九。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nguong_dung_theo_muc_do_tac_nhan",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_co_ep_triet_de_vuot_qua_nguong",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyên tắc định lượng ngưỡng dừng theo cường độ: tác nhân càng mạnh càng phải dừng sớm — mức rất mạnh dừng ở sáu phần, mức vừa bảy phần, mức nhẹ tám phần, mức ôn hòa chín phần, phần dư để ăn uống điều độ hoàn tất. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu cố ép đẩy cường độ vượt qua ngưỡng dừng để giải quyết dứt điểm tức thì, phản ứng phụ dễ bào mòn sức nền thay vì giúp hồi phục bền vững. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Thể hiện phép chế hóa có điểm dừng: dùng lực khắc chế vừa đủ để hạ phần thái quá rồi nhường chỗ cho cơ chế tự nuôi dưỡng; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-02-nen",
+          "label_vi": "Dừng đúng tỷ lệ theo độ mạnh nhẹ rồi bồi tiếp bằng ăn ngủ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nguong_dung_theo_muc_do_tac_nhan": true,
+            "ngoai_le_co_ep_triet_de_vuot_qua_nguong": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-02-dao",
+          "label_vi": "Cố đẩy cường độ vượt ngưỡng gây nguy cơ hao tổn nền",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nguong_dung_theo_muc_do_tac_nhan": true,
+            "ngoai_le_co_ep_triet_de_vuot_qua_nguong": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-nguong-dung-03",
+      "monograph_slug": "dong-y-to-van-q20-dai-doc-tri-benh-nguong-dung",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8655-8715:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "歧伯曰︰歲木太過，風氣流行，脾土受邪。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_quan_sat_nam_moc_vuong_lan_tho",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_mua_gio_on_hoa_tieu_hoa_binh_on",
+        "value": true
+      },
+      "primary_statement_vi": "Theo mô hình năm hành, khi năm có khí Mộc vượng thái quá và gió lớn thịnh hành, phần Thổ dễ chịu áp lực tương khắc; trong mùa nhiều gió cần lưu ý giữ ấm bụng và ăn uống thanh nhẹ dễ tiêu. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu thực tế mùa gió diễn ra ôn hòa và nếp ăn uống, tiêu hóa hoàn toàn ổn định, không tự gán nhãn bất ổn chỉ dựa trên tên gọi chu kỳ năm. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Áp dụng quy luật tương khắc quá mức của hành Mộc sang hành Thổ trên vòng năm pha để quan sát nhịp mùa gió; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-03-nen",
+          "label_vi": "Mùa gió vượng lưu ý giữ ấm bụng và ăn uống dễ tiêu",
+          "facts": {
+            "school_active": true,
+            "ap_dung_quan_sat_nam_moc_vuong_lan_tho": true,
+            "ngoai_le_mua_gio_on_hoa_tieu_hoa_binh_on": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-nguong-dung-03-dao",
+          "label_vi": "Thời tiết gió ôn hòa và tiêu hóa ổn định không bị ảnh hưởng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_quan_sat_nam_moc_vuong_lan_tho": true,
+            "ngoai_le_mua_gio_on_hoa_tieu_hoa_binh_on": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-dong-khi-01",
+      "monograph_slug": "dong-y-to-van-q20-dong-khi-va-gia-gia-phan-chi",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:6812-6817",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "假者反之。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_dao_huong_khi_gap_gia_tuong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_bieu_hien_be_mat_trung_ban_chat",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đối diện hiện tượng giả tượng — tức vẻ ngoài nóng hay lạnh biểu hiện trái ngược với thực chất bên trong — phép điều chỉnh phải đi ngược chiều với lớp vỏ bề mặt để không dội thêm lực sai hướng. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi dấu hiệu bề mặt đồng nhất với bản chất thật bên trong thì không áp dụng phép đảo ngược, mà giữ cách điều hòa thuận theo tính chất thực tế đang quan sát được. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Phân tách cực tính bề mặt và cực tính bản chất trong cặp đối lập âm dương để tránh phản ứng theo ảo giác bề ngoài; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-dong-khi-01-nen",
+          "label_vi": "Nhận diện giả tượng bề mặt để điều chỉnh đúng bản chất",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dao_huong_khi_gap_gia_tuong": true,
+            "ngoai_le_bieu_hien_be_mat_trung_ban_chat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-dong-khi-01-dao",
+          "label_vi": "Biểu hiện bề mặt đồng nhất với bản chất thật bên trong",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dao_huong_khi_gap_gia_tuong": true,
+            "ngoai_le_bieu_hien_be_mat_trung_ban_chat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-dong-khi-02",
+      "monograph_slug": "dong-y-to-van-q20-dong-khi-va-gia-gia-phan-chi",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:8010-8041",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "根於中者，命曰神機，神去則機息根於外者，命曰氣立，氣止則化絕。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_song_hanh_noi_luc_va_moi_truong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_chi_nhin_mot_ve_bo_qua_ve_con_lai",
+        "value": true
+      },
+      "primary_statement_vi": "Cổ thư đặt song song hai gốc duy trì sinh lực: động cơ tự điều chỉnh bên trong và sự trao đổi nâng đỡ từ môi trường bên ngoài; cần giữ cân đối cả giấc ngủ, tinh thần nội tại lẫn không khí, ánh sáng xung quanh. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu chỉ đổ hết cho điều kiện thời tiết bên ngoài hoặc chỉ ép sức bên trong mà bỏ quên vế kia, cách tự quan sát và điều chỉnh thói quen sẽ thiếu toàn diện. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Tính đối ứng hai chiều trong âm dương giữa hệ thống tự cân bằng nội tại và trường môi trường bên ngoài; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-dong-khi-02-nen",
+          "label_vi": "Quan sát đồng thời cả nội lực bên trong lẫn môi trường ngoài",
+          "facts": {
+            "school_active": true,
+            "ap_dung_song_hanh_noi_luc_va_moi_truong": true,
+            "ngoai_le_chi_nhin_mot_ve_bo_qua_ve_con_lai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-dong-khi-02-dao",
+          "label_vi": "Thiên lệch chỉ xét một vế mà bỏ qua vế đối ứng còn lại",
+          "facts": {
+            "school_active": true,
+            "ap_dung_song_hanh_noi_luc_va_moi_truong": true,
+            "ngoai_le_chi_nhin_mot_ve_bo_qua_ve_con_lai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q20-dong-khi-03",
+      "monograph_slug": "dong-y-to-van-q20-dong-khi-va-gia-gia-phan-chi",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q20:6772-6811:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%8D%B7",
+      "source_quote_zh": "歲土太過，雨濕流行，腎水受邪。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phong_am_thap_khi_mua_mua_keo_dai",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_khong_gian_song_kho_rao_thoang_khi",
+        "value": true
+      },
+      "primary_statement_vi": "Khi độ ẩm và mưa dầm kéo dài theo hình ảnh Thổ khí thái quá lấn át hành Thủy, môi trường dễ tạo cảm giác nặng nề và lạnh ẩm; cần chú ý giữ không gian khô ráo, vận động nhẹ và giữ ấm vùng lưng chân. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu nơi ở được thông gió, hút ẩm tốt và sinh hoạt giữ ấm khô ráo đầy đủ, tác động của thời tiết mưa ẩm kéo dài sẽ được giảm nhẹ đáng kể. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Mô phỏng quan hệ tương khắc của hành Thổ ẩm vượng sang hành Thủy khi môi trường có độ ẩm cao kéo dài; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q20-dong-khi-03-nen",
+          "label_vi": "Mùa mưa ẩm kéo dài giữ nhà cửa khô thoáng và giữ ấm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phong_am_thap_khi_mua_mua_keo_dai": true,
+            "ngoai_le_khong_gian_song_kho_rao_thoang_khi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q20-dong-khi-03-dao",
+          "label_vi": "Không gian sinh hoạt khô ráo thoáng khí kiểm soát tốt độ ẩm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phong_am_thap_khi_mua_mua_keo_dai": true,
+            "ngoai_le_khong_gian_song_kho_rao_thoang_khi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q21-tu-uy-01",
+      "monograph_slug": "dong-y-to-van-q21-tu-uy-va-khi-trai-mua",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6086-6113",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E5%8D%B7",
+      "source_quote_zh": "天氣反時，則可依時，及勝其主則可犯，以平為期，而不可過",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_linh_hoat_khi_thoi_tiet_trai_mua",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_dieu_chinh_qua_tay_gay_lech_moi",
+        "value": true
+      },
+      "primary_statement_vi": "Khi thời tiết thực tế đảo ngược trái hẳn lịch mùa hoặc luồng khí khách lấn át khí chủ, được phép linh hoạt vượt ra ngoài bốn điều kiêng để ứng biến theo thực tế, nhưng luôn lấy trạng thái bình hòa làm đích dừng. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu lấy cớ thời tiết bất thường để điều chỉnh quá mức vượt quá ngưỡng bình hòa mới, biện pháp bù trừ sẽ tự biến thành cực đoan mới gây mất cân bằng. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Cho phép ngoại lệ điều tiết khi chu kỳ thực tế lệch pha với lịch tiết khí, với biên chặn trên là trở về điểm bình hòa; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q21-tu-uy-01-nen",
+          "label_vi": "Linh hoạt thích ứng thời tiết trái mùa và dừng ở mức bình hòa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_linh_hoat_khi_thoi_tiet_trai_mua": true,
+            "ngoai_le_dieu_chinh_qua_tay_gay_lech_moi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q21-tu-uy-01-dao",
+          "label_vi": "Điều chỉnh quá mức vượt khỏi điểm cân bằng gây lệch mới",
+          "facts": {
+            "school_active": true,
+            "ap_dung_linh_hoat_khi_thoi_tiet_trai_mua": true,
+            "ngoai_le_dieu_chinh_qua_tay_gay_lech_moi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q21-tu-uy-02",
+      "monograph_slug": "dong-y-to-van-q21-tu-uy-va-khi-trai-mua",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:8320-8331",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E5%8D%B7",
+      "source_quote_zh": "鬱極迺發，待時而作也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nhan_dien_tich_tu_truoc_diem_chuyen_mua",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_da_giai_toa_cang_thang_tu_som",
+        "value": true
+      },
+      "primary_statement_vi": "Sự dồn nén kéo dài khi tích tụ đến ngưỡng giới hạn sẽ chờ đúng thời điểm giao mùa để bùng phát mạnh, do đó cần chú ý các dấu hiệu tích lũy căng thẳng sớm thay vì đợi tới lúc bùng ra. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi các nút căng thẳng và bí bức đã được giải tỏa từng bước từ giai đoạn đầu bằng nghỉ ngơi và thông thoáng hợp lý, điểm chuyển mùa sẽ trôi qua êm dịu mà không bùng phát dồn cục. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Kết hợp quy luật trễ pha theo chu kỳ chuyển mùa với ngưỡng tích tụ quá tải trước khi giải phóng đột ngột; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q21-tu-uy-02-nen",
+          "label_vi": "Quan sát dấu hiệu tích tụ sớm trước điểm nút giao mùa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_dien_tich_tu_truoc_diem_chuyen_mua": true,
+            "ngoai_le_da_giai_toa_cang_thang_tu_som": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q21-tu-uy-02-dao",
+          "label_vi": "Đã giải tỏa tích tụ đều đặn từ sớm trước kỳ chuyển mùa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_dien_tich_tu_truoc_diem_chuyen_mua": true,
+            "ngoai_le_da_giai_toa_cang_thang_tu_som": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q21-tu-uy-03",
+      "monograph_slug": "dong-y-to-van-q21-tu-uy-va-khi-trai-mua",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q21:6001-6040:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E5%8D%B7",
+      "source_quote_zh": "夫五運之化，或從天氣，或逆天氣，或從天氣而逆地氣，或從地氣而逆天氣，或相得，或不相得，余未能明其事。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_xet_thuan_nghich_thien_khi_va_dia_khi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_chi_xet_mot_tang_bo_qua_tang_con_lai",
+        "value": true
+      },
+      "primary_statement_vi": "Biến hóa khí hậu theo năm là sự giao thoa giữa khí trời bao trùm và khí đất tại chỗ: có lúc cùng thuận, có lúc trái chiều nhau, khi tương đắc thì dịu nhẹ còn khi bất tương đắc thì biên độ dao động thời tiết lớn hơn. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu chỉ đọc lịch khí trời chung mà bỏ qua đặc điểm khí hậu tại địa phương hoặc ngược lại, sẽ bỏ sót điểm xung đột giữa hai tầng khi lập nếp sinh hoạt theo mùa. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Chiếu giao thoa hai tầng chu kỳ lớn nhỏ giữa nhịp năm và nhịp mùa tại thực địa để giải thích tính thuận nghịch; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q21-tu-uy-03-nen",
+          "label_vi": "Đối chiếu cả nhịp khí trời theo năm lẫn khí hậu tại chỗ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_xet_thuan_nghich_thien_khi_va_dia_khi": true,
+            "ngoai_le_chi_xet_mot_tang_bo_qua_tang_con_lai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q21-tu-uy-03-dao",
+          "label_vi": "Chỉ nhìn đơn lẻ một tầng khí hậu khiến bỏ sót độ lệch",
+          "facts": {
+            "school_active": true,
+            "ap_dung_xet_thuan_nghich_thien_khi_va_dia_khi": true,
+            "ngoai_le_chi_xet_mot_tang_bo_qua_tang_con_lai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-thoi-vi-01",
+      "monograph_slug": "dong-y-to-van-q22-thoi-huu-thuong-vi-khi-vo-tat",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:4820-4831",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "時有常位，而氣無必也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_khung_mua_on_dinh_nhung_khong_tat_dinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_ep_cung_ket_qua_theo_lich_co_dinh",
+        "value": true
+      },
+      "primary_statement_vi": "Khung thời gian của các mùa có vị trí ổn định trên lịch tiết khí, nhưng mức độ khí hậu thực tế đến sớm hay muộn, mạnh hay nhẹ không mang tính tất định máy móc; luôn giữ khoảng mở để đối chiếu với thực tế đang diễn ra. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu biến khung lịch thành kết luận cứng nhắc bất chấp thời tiết và cảm nhận thực tế, phép tham chiếu theo mùa sẽ mất giá trị quan sát khách quan. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Phân biệt vị trí hình học cố định của chu kỳ lịch với biến thiên ngẫu nhiên của khí hậu thực tại; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-01-nen",
+          "label_vi": "Giữ khung mùa làm mốc nhưng kiểm chứng theo thời tiết thật",
+          "facts": {
+            "school_active": true,
+            "ap_dung_khung_mua_on_dinh_nhung_khong_tat_dinh": true,
+            "ngoai_le_ep_cung_ket_qua_theo_lich_co_dinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-01-dao",
+          "label_vi": "Áp đặt cứng nhắc theo lịch mà bỏ qua biến thiên thực tế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_khung_mua_on_dinh_nhung_khong_tat_dinh": true,
+            "ngoai_le_ep_cung_ket_qua_theo_lich_co_dinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-thoi-vi-02",
+      "monograph_slug": "dong-y-to-van-q22-thoi-huu-thuong-vi-khi-vo-tat",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:7925-7940",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "審察病機，無失氣宜，此之謂也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tham_sat_co_che_gan_voi_khi_nghi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tach_roi_dau_hieu_khoi_boi_canh_mua",
+        "value": true
+      },
+      "primary_statement_vi": "Khi truy tìm nguyên nhân cốt lõi của sự mất cân bằng, bắt buộc đặt song hành với điều kiện thời tiết và nhịp sinh hoạt đương thời để không đánh mất sự phù hợp theo hoàn cảnh hiện tại. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu chỉ tách rời một biểu hiện đơn lẻ rồi suy đoán máy móc mà bỏ qua bối cảnh mùa khí và thói quen gần đây, nhận định tham khảo sẽ thiếu chính xác. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Kết nối phép phân tích cơ chế nền với điều kiện biên chu kỳ thời gian tại thời điểm quan sát; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-02-nen",
+          "label_vi": "Xem xét cơ chế gốc gắn chặt với bối cảnh thời tiết hiện tại",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tham_sat_co_che_gan_voi_khi_nghi": true,
+            "ngoai_le_tach_roi_dau_hieu_khoi_boi_canh_mua": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-02-dao",
+          "label_vi": "Tách rời một biểu hiện đơn lẻ khỏi bối cảnh mùa khí",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tham_sat_co_che_gan_voi_khi_nghi": true,
+            "ngoai_le_tach_roi_dau_hieu_khoi_boi_canh_mua": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-thoi-vi-03",
+      "monograph_slug": "dong-y-to-van-q22-thoi-huu-thuong-vi-khi-vo-tat",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:7038-7058",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "知標與本，用之不殆，明知逆順，正行無問。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_dinh_ro_ngon_tieu_va_goc_ban",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nham_bieu_hien_ngon_la_nguyen_nhan_goc",
+        "value": true
+      },
+      "primary_statement_vi": "Phân định rõ biểu hiện bề mặt là ngọn và nguyên nhân sâu xa là gốc, đồng thời nắm vững chiều thuận hay nghịch, giúp cách điều chỉnh thói quen giữ được định hướng rõ ràng khi nhiều dấu hiệu đan xen. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu nhầm lẫn biểu hiện nhất thời bên ngoài thành nguyên nhân gốc rễ lâu dài, việc điều chỉnh sẽ chỉ xử lý phần ngọn mà để gốc mất cân bằng tiếp diễn. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Sử dụng trục phân cực gốc và ngọn để sắp xếp thứ tự ưu tiên khi đối chiếu nguyên nhân với hiện tượng biểu lộ; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-03-nen",
+          "label_vi": "Tách bạch biểu hiện bề mặt với nguyên nhân gốc và chiều thuận nghịch",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_dinh_ro_ngon_tieu_va_goc_ban": true,
+            "ngoai_le_nham_bieu_hien_ngon_la_nguyen_nhan_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-thoi-vi-03-dao",
+          "label_vi": "Nhầm biểu hiện nhất thời là gốc khiến xử lý lệch trọng tâm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_dinh_ro_ngon_tieu_va_goc_ban": true,
+            "ngoai_le_nham_bieu_hien_ngon_la_nguyen_nhan_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-ngu-vi-01",
+      "monograph_slug": "dong-y-to-van-q22-ngu-vi-nhap-vi-khi-tang-nhi-cuu",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9101-9111",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "氣增而久，夭之由也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_bao_tich_luy_mot_vi_keo_dai",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_luan_chuyen_da_dang_ngu_vi_vua_phai",
+        "value": true
+      },
+      "primary_statement_vi": "Một vị hay một kích thích dù ban đầu có vẻ hỗ trợ, nhưng nếu tích tăng một chiều quá lâu không luân chuyển hài hòa thì chính sự thiên lệch kéo dài đó trở thành nguyên nhân làm suy hao sức bền lâu dài. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: khi biết tiết chế liều lượng và xoay vòng đa dạng năm vị trong bữa ăn hằng ngày theo mùa, sự tích lệch một chiều được hóa giải và giữ được nền cân bằng. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Khi một pha trong năm hành được bồi tăng liên tục vượt cân đối sẽ kích hoạt tương thừa phản khắc làm mất bền vững hệ thống; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-01-nen",
+          "label_vi": "Duy trì một vị hay thói quen thiên lệch quá lâu gây hao tổn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_tich_luy_mot_vi_keo_dai": true,
+            "ngoai_le_luan_chuyen_da_dang_ngu_vi_vua_phai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-01-dao",
+          "label_vi": "Xoay vòng đa dạng năm vị vừa phải giữ thế cân bằng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_tich_luy_mot_vi_keo_dai": true,
+            "ngoai_le_luan_chuyen_da_dang_ngu_vi_vua_phai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-ngu-vi-02",
+      "monograph_slug": "dong-y-to-van-q22-ngu-vi-nhap-vi-khi-tang-nhi-cuu",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:8548-8568",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "逆者正治，從者反治，從少從多，觀其事也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_chia_chinh_tri_va_phan_tri",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_ap_dung_thuan_vo_khi_chua_xac_minh_that_gia",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyên tắc ứng xử hai tầng: trường hợp rõ thực chất thì điều chỉnh đối nghịch để kéo về cân bằng; trường hợp có phản ứng bề mặt đối kháng giả tạo mới nương theo phần ít phần nhiều mà hóa giải từ gốc. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu chưa phân định rõ thật giả mà tùy tiện chọn cách thuận theo bề mặt, có thể vô tình khuếch đại thêm độ lệch sẵn có thay vì hóa giải. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Đặt quy tắc đối lập âm dương theo mức độ thật giả để điều chỉnh hướng tác động phù hợp từng bối cảnh; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-02-nen",
+          "label_vi": "Rõ bản chất thì điều chỉnh đối nghịch, có giả tượng mới thuận thế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_chia_chinh_tri_va_phan_tri": true,
+            "ngoai_le_ap_dung_thuan_vo_khi_chua_xac_minh_that_gia": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-02-dao",
+          "label_vi": "Chưa rõ thật giả mà làm thuận theo bề mặt gây lệch thêm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_chia_chinh_tri_va_phan_tri": true,
+            "ngoai_le_ap_dung_thuan_vo_khi_chua_xac_minh_that_gia": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-dy-q22-ngu-vi-03",
+      "monograph_slug": "dong-y-to-van-q22-ngu-vi-nhap-vi-khi-tang-nhi-cuu",
+      "school": "dong_y_van_khi",
+      "cts_urn": "urn:yi:wikisource:hoang-de-noi-kinh-to-van:q22:9132-9159",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%8D%B7",
+      "source_quote_zh": "主病之謂君，佐君之謂臣，應臣之謂使，非上下三品之謂也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phoi_hop_vai_tro_quan_than_ta_su",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_hieu_nham_la_thu_bac_cao_thap_hoac_don_chat",
+        "value": true
+      },
+      "primary_statement_vi": "Khung phối hợp quân, thần, tá, sứ phân định rành mạch chức năng của yếu tố trọng tâm, phần hỗ trợ và phần dẫn truyền, tuyệt đối không phải bảng xếp hạng phẩm cấp cao thấp hay tốt xấu. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều: nếu hiểu nhầm thành thứ bậc hơn thua hoặc dồn chồng quá nhiều yếu tố cùng vai trò mà thiếu phối hợp, cấu trúc điều hòa sẽ rối rắm và mất tính tương trợ. Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "why_root_vi": "Phân công chức năng đồng bộ trong tổ hợp nhiều yếu tố để giữ tính hiệp đồng cân bằng thay vì chồng chéo; Đây là kinh nghiệm quan sát mùa khí mang tính tham khảo theo cổ thư, không thay thế chẩn đoán hay điều trị y khoa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-03-nen",
+          "label_vi": "Phối hợp rõ vai trò trọng tâm, hỗ trợ và dẫn truyền",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phoi_hop_vai_tro_quan_than_ta_su": true,
+            "ngoai_le_hieu_nham_la_thu_bac_cao_thap_hoac_don_chat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-w06-dy-q22-ngu-vi-03-dao",
+          "label_vi": "Hiểu nhầm thứ bậc hoặc chồng chéo nhiều yếu tố thiếu điều phối",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phoi_hop_vai_tro_quan_than_ta_su": true,
+            "ngoai_le_hieu_nham_la_thu_bac_cao_thap_hoac_don_chat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-gtd-01",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-gioi-thuy-dong-bang",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:2930-2952",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "平支之地，雖若無蔽，但得橫水攔截，何嫌寬曠。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_dong_bang_co_nuoc_chan_ngang",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nuoc_dong_tu_gay_ung_ngap",
+        "value": true
+      },
+      "primary_statement_vi": "Tại vùng đồng bằng rộng mở không có núi cao che chắn, nếu có dòng nước chảy ngang tạo ranh giới tự nhiên thì vi khí hậu vẫn tụ ổn định, không ngại khoảng thoáng rộng. Nguyên lý hình thế và thông thoáng này cần đối chiếu khảo sát địa chất, thủy văn và hiện trường thực tế, tránh đòi núi bao quanh máy móc hay rập khuôn thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều tại đồng bằng: khi mặt nước chắn ngang bị tù đọng, tắc dòng chảy hoặc mực nước dâng sát nền gây úng ngập và ẩm mốc thì không còn giữ khí lành. Cần kiểm tra độ dốc thoát nước và địa chất nền móng thực tế tại hiện trường trước khi bố trí công trình.",
+      "why_root_vi": "Quy luật đồng dạng đa quy mô từ Táng Thư Nội Thiên cho thấy ranh giới mặt nước đóng vai trò hãm dòng và điều tiết vi khí hậu tương đương tường chắn tự nhiên ở vùng bằng phẳng, nhưng luôn phải kiểm chứng bằng đo đạc thủy văn và địa chất hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-gtd-01-nen",
+          "label_vi": "Đồng bằng thoáng rộng có dòng nước chảy ngang điều hòa, thoát nước tốt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dong_bang_co_nuoc_chan_ngang": true,
+            "ngoai_le_nuoc_dong_tu_gay_ung_ngap": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-gtd-01-dao",
+          "label_vi": "Đồng bằng có mặt nước nhưng tù đọng sát móng gây ẩm ướt và ngập úng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dong_bang_co_nuoc_chan_ngang": true,
+            "ngoai_le_nuoc_dong_tu_gay_ung_ngap": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-gtd-02",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-gioi-thuy-dong-bang",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:2831-2846",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "風水之法，得水為上，藏風次之。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_uu_tien_thuy_gioi_truoc_chan_gio",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_gio_lu_xoc_thang_khong_che",
+        "value": true
+      },
+      "primary_statement_vi": "Trong phép quan sát địa thế cổ điển, xem xét nguồn nước và ranh giới thoát thủy được đặt ở bậc ưu tiên trước việc bố trí che chắn gió. Tư duy hình thế và thông thoáng này đòi hỏi đối chiếu khảo sát thủy văn, địa chất nền đất và hướng gió thực địa, tránh áp dụng thước số cứng nhắc hay tách rời điều kiện môi trường thật.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi ưu tiên mặt nước: nếu vị trí có nguồn nước nhưng rơi vào hành lang gió lùa mạnh, gió xoáy thốc thẳng không có tầng cây hay địa hình giảm tốc thì luồng gió gắt vẫn làm xáo trộn vi khí hậu. Cần đánh giá song song chế độ gió và kết cấu che chắn tại hiện trường thực tế.",
+      "why_root_vi": "Táng Thư Nội Thiên xếp yếu tố nước ở vị trí hàng đầu vì mạng lưới nước quyết định cả sinh thái lẫn điểm dừng của độ dốc địa hình, song mọi kết luận vẫn phải qua kiểm định thủy văn, địa chất và đo gió thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-gtd-02-nen",
+          "label_vi": "Khu đất có mạch thoát nước thông suốt và cây xanh giảm tốc gió vừa phải",
+          "facts": {
+            "school_active": true,
+            "ap_dung_uu_tien_thuy_gioi_truoc_chan_gio": true,
+            "ngoai_le_gio_lu_xoc_thang_khong_che": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-gtd-02-dao",
+          "label_vi": "Có mặt nước nhưng nằm giữa hành lang gió lùa mạnh thốc thẳng vào mặt bằng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_uu_tien_thuy_gioi_truoc_chan_gio": true,
+            "ngoai_le_gio_lu_xoc_thang_khong_che": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-gtd-03",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-gioi-thuy-dong-bang",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:2516-2530:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "五氣行乎地中，發而生乎萬物。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_sinh_khi_trong_nen_dat_tu_nhien",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nen_dat_o_nhiem_hoac_tho_can",
+        "value": true
+      },
+      "primary_statement_vi": "Dòng khí ấm ẩm và dưỡng chất lưu thông trong lòng đất là nền tảng nuôi dưỡng thảm thực vật và cân bằng vi khí hậu bề mặt. Khi đọc hình thế và độ thông thoáng khu đất, cần đối chiếu khảo sát địa chất tầng đất mặt, mực nước ngầm và hiện trạng thực địa thay vì phán đoán theo thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều về sinh khí lòng đất: nếu tầng đất thực tế bị bạc màu trơ cằn, nhiễm phèn mặn, san lấp bằng phế thải gây bí khí hoặc mất tầng thảm thực vật thì không thể coi là đất tụ dưỡng. Cần lấy mẫu kiểm nghiệm địa chất và môi trường đất tại hiện trường làm căn cứ quyết định.",
+      "why_root_vi": "Quan niệm năm pha vận hành trong lòng đất của Táng Thư Nội Thiên phản ánh chu trình trao đổi nhiệt ẩm giữa đất, nước và sinh quyển, chỉ có giá trị tham khảo khi kiểm chứng qua khảo sát địa chất và quan trắc thực địa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-gtd-03-nen",
+          "label_vi": "Nền đất tự nhiên tơi xốp thoáng ẩm, thảm cây phát triển đều",
+          "facts": {
+            "school_active": true,
+            "ap_dung_sinh_khi_trong_nen_dat_tu_nhien": true,
+            "ngoai_le_nen_dat_o_nhiem_hoac_tho_can": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-gtd-03-dao",
+          "label_vi": "Đất san lấp tạp chất nén chặt bí khí hoặc nhiễm bẩn, cây khó sống",
+          "facts": {
+            "school_active": true,
+            "ap_dung_sinh_khi_trong_nen_dat_tu_nhien": true,
+            "ngoai_le_nen_dat_o_nhiem_hoac_tho_can": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ttd-01",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-thien-tham-dac-thua",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:3634-3651",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "世俗多用九星白法以定尺寸者，謬也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_bac_bo_thuoc_so_cung_cuu_tinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_co_tieu_chuan_ky_thuat_ket_cau",
+        "value": true
+      },
+      "primary_statement_vi": "Cổ chú Táng Thư bác bỏ thẳng thói quen thế tục dùng một bảng số cố định như cửu tinh bạch pháp để áp cứng kích thước cho mọi công trình. Mọi quyết định về hình thế, thông thoáng và cao độ phải đối chiếu khảo sát địa chất và điều kiện hiện trường thực tế, tránh lệ thuộc vào thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi bác bỏ thước số mê tín: không vì phê phán thước đo giáo điều mà bỏ qua các thông số kỹ thuật bắt buộc về khoảng lùi, tải trọng móng và chiều cao thông thủy trong quy chuẩn xây dựng. Việc định kích thước cần bám sát hồ sơ địa chất và thiết kế kết cấu tại hiện trường.",
+      "why_root_vi": "Tính đối lập hai chiều nông sâu trong Táng Thư Nội Thiên nhấn mạnh nguyên lý tùy biến theo nền đất thay vì con số chết, buộc người đọc hiện đại luôn đối chiếu dữ liệu địa kỹ thuật và hiện trường thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ttd-01-nen",
+          "label_vi": "Tùy biến kích thước móng và độ thoáng theo địa tầng thực địa, bỏ thước số mê tín",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_thuoc_so_cung_cuu_tinh": true,
+            "ngoai_le_co_tieu_chuan_ky_thuat_ket_cau": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ttd-01-dao",
+          "label_vi": "Loại bỏ thước số giáo điều nhưng buông lỏng cả tiêu chuẩn kết cấu và khoảng lùi an toàn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_thuoc_so_cung_cuu_tinh": true,
+            "ngoai_le_co_tieu_chuan_ky_thuat_ket_cau": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ttd-02",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-thien-tham-dac-thua",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:3485-3498",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "經曰：淺深得乘，風水自成。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_dieu_chinh_nong_sau_theo_nen_dat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tang_dat_yeu_hoac_ngam_cao",
+        "value": true
+      },
+      "primary_statement_vi": "Độ nông sâu của nền móng và cao độ sàn cần tương ứng hài hòa với đặc tính khô ráo hay ẩm thấp của từng thế đất để môi trường sống tự cân bằng. Nguyên lý hình thế và thông thoáng này cần đối chiếu kết quả khoan khảo sát địa chất và hiện trường thực tế, không rập khuôn một mức thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều về cao độ nông sâu: khi gặp tầng đất yếu, đất bùn sâu hoặc mực nước ngầm dâng cao sát mặt thì dù địa hình phẳng vẫn không thể xử lý nông hay đào hầm sâu tùy tiện. Bắt buộc tuân thủ giải pháp gia cố móng và chống thấm từ khảo sát địa chất thực tế.",
+      "why_root_vi": "Cặp cực đối lập nông và sâu trong Táng Thư Nội Thiên đặt ra phép điều chỉnh thích nghi giữa độ cao khô thoáng và độ ẩm nền, đòi hỏi kiểm chứng bằng khảo sát địa chất và thủy văn hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ttd-02-nen",
+          "label_vi": "Điều chỉnh cốt nền và độ sâu xử lý móng phù hợp độ ẩm từng lô đất thực tế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dieu_chinh_nong_sau_theo_nen_dat": true,
+            "ngoai_le_tang_dat_yeu_hoac_ngam_cao": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ttd-02-dao",
+          "label_vi": "Gặp túi bùn yếu hoặc mạch nước ngầm cao nhưng vẫn giữ độ sâu đào nông thông thường",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dieu_chinh_nong_sau_theo_nen_dat": true,
+            "ngoai_le_tang_dat_yeu_hoac_ngam_cao": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ttd-03",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-thien-tham-dac-thua",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:3340-3357:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "丘壟之骨，岡阜之支，氣之所隨。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_biet_go_da_va_suon_dat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_dut_gay_truot_lo_dia_chat",
+        "value": true
+      },
+      "primary_statement_vi": "Sống núi đá của vùng đồi cao và dải đất nổi của vùng gò thấp là khung dẫn hướng dòng chảy bề mặt và luồng gió qua địa hình. Cần đọc hình thế liên hoàn kết hợp khảo sát địa chất thực tế về cấu trúc đá gốc và lớp phủ đất, tránh dùng thước số cứng nhắc để định vị.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều trên sống gò và sườn dốc: nếu trục sống đồi thực tế mang vết nứt địa tầng, phong hóa rời rạc hoặc nguy cơ trượt lở mái dốc khi mưa lớn thì không được bám vào thế lưng đồi. Phải ưu tiên đánh giá ổn định mái dốc và an toàn địa chất hiện trường.",
+      "why_root_vi": "Táng Thư Nội Thiên phân biệt rõ cấu trúc xương đá vùng cao và sống đất vùng thấp như hai tỷ lệ của cùng một quy luật dẫn dòng, nhấn mạnh việc đọc địa mạo gắn với khảo sát địa chất hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ttd-03-nen",
+          "label_vi": "Sống đồi chuyển dốc ổn định, tầng đá gốc liền khối và thoát nước mặt tốt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_go_da_va_suon_dat": true,
+            "ngoai_le_dut_gay_truot_lo_dia_chat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ttd-03-dao",
+          "label_vi": "Sườn đồi có đứt gãy phong hóa mạnh và dấu hiệu trượt sạt nền đất thực tế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_go_da_va_suon_dat": true,
+            "ngoai_le_dut_gay_truot_lo_dia_chat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-tlh-01",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-the-lai-hinh-chi",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:4658-4677",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "山川形勢豈真有尺度之拘，特言其髣彿耳。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_hinh_the_uoc_le_khong_cau_ne",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_khoang_cach_xay_dung_toi_thieu",
+        "value": true
+      },
+      "primary_statement_vi": "Hình thế núi sông vốn không có sự gò bó cứng nhắc về thước tấc, cổ nhân nêu con số chỉ để ước lệ tương quan xa và gần. Khi đánh giá mặt bằng và độ thông thoáng, cần đối chiếu bản đồ địa hình, khảo sát địa chất và hiện trường thực tế thay vì lệ thuộc thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của phép ước lệ: không vì coi các con số ước lượng của cổ nhân mang tính tương đối mà bỏ qua các cự ly an toàn thực tế về hành lang thoát lũ, khoảng cách phòng cháy và bán kính sạt lở đất đá. Những ranh giới định lượng từ khảo sát địa chất và quy chuẩn hiện trường vẫn phải giữ nghiêm.",
+      "why_root_vi": "Lời chú Táng Thư Nội Thiên tự giải trừ cách hiểu máy móc các con số đo đạc không gian, đưa việc đọc địa hình về đúng bản chất tương quan đa quy mô gắn với đo kiểm hiện trường thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-tlh-01-nen",
+          "label_vi": "Đọc tỷ lệ cảnh quan xa gần linh hoạt theo địa hình thật, không gò bó thước số cổ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_hinh_the_uoc_le_khong_cau_ne": true,
+            "ngoai_le_khoang_cach_xay_dung_toi_thieu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-tlh-01-dao",
+          "label_vi": "Lấy lý do ước lệ để bỏ qua khoảng cách an toàn địa kỹ thuật và hành lang lũ thật",
+          "facts": {
+            "school_active": true,
+            "ap_dung_hinh_the_uoc_le_khong_cau_ne": true,
+            "ngoai_le_khoang_cach_xay_dung_toi_thieu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-tlh-02",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-the-lai-hinh-chi",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:4608-4618",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "千尺為勢，百尺為形。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_doc_tam_xa_the_va_tam_gan_hinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_xung_dot_vi_mo_va_vi_mo",
+        "value": true
+      },
+      "primary_statement_vi": "Nhìn tầm xa để nhận ra cục thế tổng thể của lưu vực và hành lang gió, nhìn tầm gần để chốt bố cục thông thoáng và mặt bằng công trình. Phương pháp hai tầng này cần đối chiếu dữ liệu khảo sát địa chất và hiện trường thực tế ở cả cấp khu vực lẫn từng lô đất, tránh thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều giữa hai tầm nhìn: nếu tổng thể khu vực có dáng đẹp nhưng ngay tại lô đất cận cảnh lại vướng nền đất lấp yếu, hố sụt, tiếng ồn giao thông hay luồng gió quẩn giữa nhà cao tầng thì không thể lấy thế xa để che khuyết điểm gần. Cần ưu tiên kết quả khảo sát hiện trường tại chỗ.",
+      "why_root_vi": "Công thức nghìn thước làm thế, trăm thước làm hình thể hiện tư duy đồng dạng từ quy hoạch vĩ mô đến thiết kế vi mô, đòi hỏi kiểm tra nhất quán từ địa mạo vùng đến khảo sát địa chất từng điểm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-tlh-02-nen",
+          "label_vi": "Thế vùng thông thoáng đồng bộ với mặt bằng lô đất vững chắc và thoát nước tốt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_tam_xa_the_va_tam_gan_hinh": true,
+            "ngoai_le_xung_dot_vi_mo_va_vi_mo": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-tlh-02-dao",
+          "label_vi": "Cảnh quan vùng rộng đẹp nhưng ngay tại lô đất nền yếu và bị gió quẩn áp sát",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_tam_xa_the_va_tam_gan_hinh": true,
+            "ngoai_le_xung_dot_vi_mo_va_vi_mo": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-tlh-03",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-the-lai-hinh-chi",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:4685-4705:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "氣之盛雖流行，而其餘者猶有止；雖零散，而其深者猶有聚。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tim_diem_dung_tich_tu_trong_dong_lon",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_diem_dung_bi_xoi_lo_hoac_ngap_ung",
+        "value": true
+      },
+      "primary_statement_vi": "Dù địa hình tổng thể đang chuyển động kéo dài hay phân tán ở bề mặt, tại các nhánh phụ có độ chùng và nơi tầng đất sâu vẫn có thể hình thành điểm dừng tụ khí ổn định. Việc nhận diện các điểm đệm vi khí hậu này cần đối chiếu khảo sát địa chất tầng sâu và hiện trường thực tế thay cho thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều tại điểm dừng cục bộ: nếu phần nhánh chùng lại nằm ngay cửa xả lũ, vùng trũng tích nước hoặc khu vực xói lở bờ sông thì sự dừng tụ chỉ là bẫy ngập úng và mất ổn định nền. Bắt buộc kiểm chứng bằng bản đồ ngập lụt và khảo sát địa chất hiện trường.",
+      "why_root_vi": "Táng Thư Nội Thiên nhắc người quan sát không bỏ sót những tiểu vùng êm dịu nằm xen trong địa hình lớn, nhưng mọi đánh giá điểm tụ phải đi kèm kiểm tra địa chất và thủy văn thực địa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-tlh-03-nen",
+          "label_vi": "Nhánh địa hình tạo thềm êm chắn gió tốt, nền đất sâu chắc và không đọng nước",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tim_diem_dung_tich_tu_trong_dong_lon": true,
+            "ngoai_le_diem_dung_bi_xoi_lo_hoac_ngap_ung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-tlh-03-dao",
+          "label_vi": "Điểm trũng chùng nằm ngay dòng chảy xiết gây xói lở hoặc tụ ngập khi mưa lớn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tim_diem_dung_tich_tu_trong_dong_lon": true,
+            "ngoai_le_diem_dung_bi_xoi_lo_hoac_ngap_ung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ddt-01",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-dong-doan-thach-qua-doc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:8137-8167",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "其餘縱使有石，但使體質脆嫩，文理濕潤，顏色鮮明，則無不吉矣。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_biet_da_min_am_tuoi_va_da_du",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_da_phong_hoa_vo_vun_de_sat_lo",
+        "value": true
+      },
+      "primary_statement_vi": "Ngoại lệ của nguyên tắc tránh đá: dù khu đất có đá, nếu đá có kết cấu mịn chắc vừa phải, vân đá giữ ẩm tự nhiên và sắc tươi hài hòa thì vẫn xét là lành thay vì loại bỏ máy móc. Cần đối chiếu kết quả khoan khảo sát địa chất và hiện trường thực tế để phân biệt đá nền ổn định với vỉa đá nứt vỡ, tránh thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều đối với nền có đá: nếu đá mềm bở do phong hóa nặng, rỗng hang ngầm, nứt gãy thấm nước gây trượt mái dốc hoặc đá sắc cạnh chắn dòng thông thoáng thì không còn lành. Phải căn cứ vào sức chịu tải và độ ổn định địa chất tại hiện trường thực tế.",
+      "why_root_vi": "Cổ chú Táng Thư Nội Thiên đặt ra cơ chế sàng lọc phân tầng năm trạng thái vật chất để tránh loại nhầm địa hình tốt chỉ vì có đá, đồng thời đòi hỏi kiểm chứng địa chất và hiện trường thực địa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ddt-01-nen",
+          "label_vi": "Nền có tầng đá kết cấu mịn ẩm đều, không nứt vỡ và thoát nước thông thoáng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_da_min_am_tuoi_va_da_du": true,
+            "ngoai_le_da_phong_hoa_vo_vun_de_sat_lo": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ddt-01-dao",
+          "label_vi": "Đá phong hóa mục nát, nhiều khe nứt trượt và thấm rỉ gây mất ổn định nền",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_da_min_am_tuoi_va_da_du": true,
+            "ngoai_le_da_phong_hoa_vo_vun_de_sat_lo": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ddt-02",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-dong-doan-thach-qua-doc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:5458-5476",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "經曰：形止氣蓄，化生萬物，為上地也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_hinh_the_hoi_tu_giu_am_thong_thoang",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_kin_bit_tu_khi_gay_am_moc",
+        "value": true
+      },
+      "primary_statement_vi": "Thế đất chuyển từ dốc sang bằng phẳng và có bao bọc cân đối giúp luồng gió dịu lại, độ ẩm điều hòa và thảm sinh thái phát triển, được xếp vào bậc đất tốt. Đánh giá hình thế và thông thoáng này phải đối chiếu khảo sát địa chất nền đất và hiện trường thực tế, không lệ thuộc thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của thế tụ khí: nếu vùng đất bằng phẳng lại nằm trong lòng chảo kín bít không có lối thoát gió và thoát nước, dẫn tới tích tụ khí thải, ẩm mốc và ngập cục bộ thì không còn tốt. Cần đo đối lưu không khí và kiểm tra tiêu thoát nước thực địa.",
+      "why_root_vi": "Táng Thư Nội Thiên coi sự cân bằng giữa thế dừng và mức thông thoáng nuôi dưỡng sự sống là tiêu chuẩn đất lành, hoàn toàn tương thích với yêu cầu khảo sát địa chất và vi khí hậu hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ddt-02-nen",
+          "label_vi": "Thềm đất bằng thoáng dịu gió, đất giàu mùn ổn định và thoát nước tốt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_hinh_the_hoi_tu_giu_am_thong_thoang": true,
+            "ngoai_le_kin_bit_tu_khi_gay_am_moc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ddt-02-dao",
+          "label_vi": "Lòng chảo kín bít thiếu đối lưu gió sạch và thường xuyên đọng nước ẩm mốc",
+          "facts": {
+            "school_active": true,
+            "ap_dung_hinh_the_hoi_tu_giu_am_thong_thoang": true,
+            "ngoai_le_kin_bit_tu_khi_gay_am_moc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ddt-03",
+      "monograph_slug": "phong-thuy-tang-thu-noi-thien-dong-doan-thach-qua-doc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:noi-thien:8530-8547:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87",
+      "source_quote_zh": "夫土者氣之體，有土斯有氣，氣者水之母，有氣斯有水。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_chuoi_tuong_sinh_dat_khi_nuoc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_dat_cat_roi_mat_giu_am_hoac_ngap_bun",
+        "value": true
+      },
+      "primary_statement_vi": "Đất là phần thể chất nâng đỡ sự trao đổi khí, còn chu trình ẩm nhiệt trong đất lại gắn chặt với nguồn nước mặt và nước ngầm. Khi xem xét hình thế khu đất trơ trụi hay bị cắt xẻ, cần đối chiếu khảo sát địa chất, thủy văn và hiện trường thực tế thay vì áp thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của chuỗi đất, khí và nước: nếu đất cát rời rạc mất khả năng giữ ẩm hoặc nền bùn bão hòa nước làm mất kết cấu chịu lực thì chu trình cân bằng bị gãy. Cần kiểm tra cơ lý đất và mực nước ngầm thực tế trước khi thiết kế công trình.",
+      "why_root_vi": "Mệnh đề đất làm thể cho khí và khí sinh nước trong Táng Thư Nội Thiên khái quát liên hệ vật lý giữa kết cấu đất, thông thoáng và thủy văn, luôn cần đối chiếu số liệu địa chất hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ddt-03-nen",
+          "label_vi": "Tầng đất thịt ổn định, độ ẩm tự nhiên cân bằng và mạch nước ngầm điều hòa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_chuoi_tuong_sinh_dat_khi_nuoc": true,
+            "ngoai_le_dat_cat_roi_mat_giu_am_hoac_ngap_bun": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ddt-03-dao",
+          "label_vi": "Nền cát rời khô kiệt hoặc bùn nhão bão hòa nước mất khả năng chịu tải",
+          "facts": {
+            "school_active": true,
+            "ap_dung_chuoi_tuong_sinh_dat_khi_nuoc": true,
+            "ngoai_le_dat_cat_roi_mat_giu_am_hoac_ngap_bun": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-mlc-01",
+      "monograph_slug": "phong-thuy-tang-thu-ngoai-thien-muc-luc-cong-luc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:1467-1484",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%A4%96%E7%AF%87",
+      "source_quote_zh": "千變萬化，本無定方，全在人心目靈巧",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tuy_bien_theo_hien_truong_khong_khuon_mau",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_san_lap_tho_bao_pha_vo_thuy_van",
+        "value": true
+      },
+      "primary_statement_vi": "Địa hình thực tế biến đổi vô vàn trạng thái, vốn không có một khuôn mẫu cố định nào, cốt lõi nằm ở nhãn quan quan sát và giải pháp kỹ thuật linh hoạt của người thiết kế. Cách tiếp cận hình thế và thông thoáng này buộc phải đối chiếu khảo sát địa chất và hiện trường thực tế, bác bỏ mọi thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của sự linh hoạt: không được lấy cớ tùy biến để san gạt thô bạo, lấp dòng thoát lũ tự nhiên hoặc khoét chân dốc gây sạt lở trái với địa chất bản địa. Mọi điều chỉnh mặt bằng phải tôn trọng giới hạn an toàn địa kỹ thuật và thủy văn tại hiện trường.",
+      "why_root_vi": "Táng Thư Ngoại Thiên khẳng định không tồn tại công thức cố định cho mọi thế đất, đặt sự quan sát tinh tường gắn với khảo sát địa chất và hiện trường thực tế lên trên sách vở giáo điều.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-mlc-01-nen",
+          "label_vi": "Bố cục kiến trúc nương theo đường đồng mức tự nhiên, thông gió tốt và không chặn thoát lũ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tuy_bien_theo_hien_truong_khong_khuon_mau": true,
+            "ngoai_le_san_lap_tho_bao_pha_vo_thuy_van": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-mlc-01-dao",
+          "label_vi": "San lấp cưỡng bức lấn dòng suối và cắt chân ta luy gây mất an toàn địa chất",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tuy_bien_theo_hien_truong_khong_khuon_mau": true,
+            "ngoai_le_san_lap_tho_bao_pha_vo_thuy_van": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-mlc-02",
+      "monograph_slug": "phong-thuy-tang-thu-ngoai-thien-muc-luc-cong-luc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:2341-2363",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%A4%96%E7%AF%87",
+      "source_quote_zh": "夫土欲細而堅，潤而不澤，裁肪切玉，備用五色。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_kiem_dinh_co_ly_nen_dat_min_chat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_chi_nhin_mau_dat_bo_qua_khoan_tham",
+        "value": true
+      },
+      "primary_statement_vi": "Đất nền đạt chất lượng tốt phải mịn hạt, kết cấu chặt chẽ, đủ độ ẩm tự nhiên nhưng không nhão sũng nước. Tiêu chí cổ điển này tương đồng với tư duy đánh giá hình thế gắn kết cấu đất, cần đối chiếu bằng thí nghiệm cơ lý và khảo sát địa chất hiện trường thay vì ước đoán cảm tính hay thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi xét chất đất: nếu chỉ nhìn bề mặt thấy màu đất đẹp mà bỏ qua khoan thăm dò tầng sâu, dễ gặp lớp đất yếu, hang rỗng hoặc túi bùn ẩn bên dưới mặt cắt. Luôn phải lấy kết quả khảo sát địa chất thực địa làm chuẩn kiểm chứng.",
+      "why_root_vi": "Đoạn bàn về đất mịn chắc mà không ướt nhão trong Táng Thư Ngoại Thiên mô tả trực tiếp yêu cầu ổn định cơ học đất, cần kiểm nghiệm bằng khảo sát địa chất và hiện trường thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-mlc-02-nen",
+          "label_vi": "Mẫu đất nền mịn chặt, độ ẩm tự nhiên ổn định và kết quả khoan địa chất đồng nhất",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_dinh_co_ly_nen_dat_min_chat": true,
+            "ngoai_le_chi_nhin_mau_dat_bo_qua_khoan_tham": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-mlc-02-dao",
+          "label_vi": "Lớp đất mặt màu sắc hài hòa nhưng bên dưới có tầng bùn nhão chưa qua khảo sát địa chất",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_dinh_co_ly_nen_dat_min_chat": true,
+            "ngoai_le_chi_nhin_mau_dat_bo_qua_khoan_tham": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-mlc-03",
+      "monograph_slug": "phong-thuy-tang-thu-ngoai-thien-muc-luc-cong-luc",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:tang-thu:ngoai-thien:2972-2995",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%A4%96%E7%AF%87",
+      "source_quote_zh": "夫葬以左為青龍，右為白虎，前為朱雀，後為玄武。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_quy_uoc_toa_do_bon_phia_cuc_bo",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_than_bi_hoa_hoac_che_kin_thong_gio",
+        "value": true
+      },
+      "primary_statement_vi": "Bốn tên gọi bên trái, bên phải, phía trước và phía sau chỉ là hệ quy ước tọa độ không gian lấy vị trí trung tâm làm gốc để mô tả thế tựa lưng, mở mặt thoáng và che chắn hai bên. Khi bố trí hình thế và thông thoáng, cần đối chiếu địa hình thật, nắng gió và khảo sát địa chất hiện trường, tránh thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi dùng quy ước bốn phía: không thần bí hóa bốn danh xưng thành linh vật bắt buộc hay đắp tường bao quá cao khiến không gian ngột ngạt, bí gió và khuất tầm nhìn giao thông. Mọi khối che chắn phải phù hợp tiêu chuẩn thông thoáng và hiện trường thực tế.",
+      "why_root_vi": "Hệ tọa độ bốn phía trong Táng Thư Ngoại Thiên giúp định vị tương quan che chắn và khoảng mở quanh công trình, chỉ phát huy tác dụng khi gắn với đo đạc vi khí hậu và địa chất hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-mlc-03-nen",
+          "label_vi": "Phía sau có điểm tựa vững, phía trước thông thoáng đón sáng và hai bên che gió cân đối",
+          "facts": {
+            "school_active": true,
+            "ap_dung_quy_uoc_toa_do_bon_phia_cuc_bo": true,
+            "ngoai_le_than_bi_hoa_hoac_che_kin_thong_gio": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-mlc-03-dao",
+          "label_vi": "Xây tường bao hai bên và phía trước cao kín mít gây bí khí, ẩm thấp và mất an toàn tầm nhìn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_quy_uoc_toa_do_bon_phia_cuc_bo": true,
+            "ngoai_le_than_bi_hoa_hoac_che_kin_thong_gio": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ady-01",
+      "monograph_slug": "phong-thuy-thanh-nang-kinh-am-dung-duong-trieu",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:362-372",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E7%B6%93",
+      "source_quote_zh": "陰陽相乘，禍咎踵門。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_bao_hai_chieu_xung_cuong_ep",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_co_giai_phap_dieu_tiet_vi_khi_hau",
+        "value": true
+      },
+      "primary_statement_vi": "Khi hai yếu tố đối lập như nắng gắt và bóng râm, khối đặc và khoảng hở, hay dốc cao và luồng nước xung đột cưỡng ép lẫn nhau thì môi trường sống dễ phát sinh bức bối và hư hại hạ tầng. Cần đối chiếu mô hình thông thoáng, khảo sát địa chất và hiện trường thực tế để điều chỉnh, tránh áp thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi mặt bằng có hướng xung đối sẵn: nếu triển khai giải pháp kiến trúc phù hợp như mái hiên che nắng, lam chắn gió, đệm cây xanh và rãnh thoát nước đúng chuẩn thì xung đột nhiệt ẩm được hóa giải đáng kể. Luôn kiểm chứng bằng thông số đo thực địa.",
+      "why_root_vi": "Cặp đối cực âm và dương trong Thanh Nang Kinh cảnh báo trạng thái mất cân bằng năng lượng và vi khí hậu khi hai chiều lấn át nhau, đòi hỏi kiểm soát bằng khảo sát địa chất và thiết kế hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ady-01-nen",
+          "label_vi": "Mặt bằng mất cân đối nhiệt ẩm trực tiếp mà chưa có giải pháp đệm che chắn phù hợp",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_hai_chieu_xung_cuong_ep": true,
+            "ngoai_le_co_giai_phap_dieu_tiet_vi_khi_hau": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ady-01-dao",
+          "label_vi": "Đã bổ sung lam che nắng, rãnh thoát nước và khoảng đệm thông gió đạt chuẩn thực địa",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_hai_chieu_xung_cuong_ep": true,
+            "ngoai_le_co_giai_phap_dieu_tiet_vi_khi_hau": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ady-02",
+      "monograph_slug": "phong-thuy-thanh-nang-kinh-am-dung-duong-trieu",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:515-535",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E7%B6%93",
+      "source_quote_zh": "外氣行形，內氣止生，乘風則散，界水則止。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_lien_ket_ngoai_canh_va_noi_that",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tach_roi_khong_gian_trong_va_ngoai",
+        "value": true
+      },
+      "primary_statement_vi": "Dòng khí ngoài trời vận động theo hình thế cảnh quan bao quanh, còn khí bên trong công trình cần tụ hợp êm dịu để giữ sự thư thái, gặp gió mạnh thì tản và gặp mặt nước thì hãm. Khi đánh giá hình thế và thông thoáng, phải xét đồng bộ từ ngoài vào trong kết hợp khảo sát địa chất và hiện trường thực tế, tránh thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều khi bố trí nội ngoại không gian: nếu chỉ sắp xếp đồ đạc bên trong nhà theo mẹo vặt mà tách rời cửa sổ, giếng trời, hướng gió bên ngoài và hệ thoát nước xung quanh thì vi khí hậu bên trong vẫn ngột ngạt. Mọi cải tạo phải bám sát hiện trường tổng thể.",
+      "why_root_vi": "Hạ quyển Thanh Nang Kinh nối liền quy mô ngoại cảnh với vi khí hậu nội thất qua cùng một cơ chế tụ tán, nhấn mạnh tính đồng bộ với điều kiện địa hình và khảo sát thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ady-02-nen",
+          "label_vi": "Thiết kế nội thất mở liên thông hợp lý với hướng gió mát, ánh sáng và thoát nước ngoài nhà",
+          "facts": {
+            "school_active": true,
+            "ap_dung_lien_ket_ngoai_canh_va_noi_that": true,
+            "ngoai_le_tach_roi_khong_gian_trong_va_ngoai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ady-02-dao",
+          "label_vi": "Chỉ xoay xở bài trí trong phòng kín mà bịt cửa thông gió và lơ là thoát nước ngoại vi",
+          "facts": {
+            "school_active": true,
+            "ap_dung_lien_ket_ngoai_canh_va_noi_that": true,
+            "ngoai_le_tach_roi_khong_gian_trong_va_ngoai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-ady-03",
+      "monograph_slug": "phong-thuy-thanh-nang-kinh-am-dung-duong-trieu",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:thanh-nang-kinh:rev2531400:240-260",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E9%9D%92%E5%9B%8A%E7%B6%93",
+      "source_quote_zh": "氣行於地，形麗於天，因形察氣，以立人紀。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nhan_hinh_sat_khi_thuc_chung",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_suy_dien_cam_tinh_bo_qua_thuc_dia",
+        "value": true
+      },
+      "primary_statement_vi": "Dòng vận động vô hình của nhiệt, gió và độ ẩm luôn biểu hiện qua hình thái địa hình và bóng nắng hữu hình, nên phải dựa vào hình thể quan sát được để suy xét luồng khí. Phương pháp thực chứng này đòi hỏi kết hợp khảo sát địa chất, đo đạc thông thoáng tại hiện trường thực tế và tránh tin thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của phép dựa hình xét khí: nếu rời bỏ thực địa để suy diễn cảm tính trên giấy hoặc gắn nhãn họa phúc vô căn cứ lên địa hình chưa từng khảo sát thì hoàn toàn sai tinh thần cổ điển. Mọi nhận định phải đặt trên dữ liệu đo kiểm hiện trường.",
+      "why_root_vi": "Trung quyển Thanh Nang Kinh xác lập kỷ luật lấy tín hiệu vật lý quan sát được làm gốc cho mọi suy luận về vi khí hậu, đồng nhất với yêu cầu khảo sát địa chất và hiện trường thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-ady-03-nen",
+          "label_vi": "Quan sát độ dốc, hướng nắng gió và dữ liệu địa chất thật trước khi nhận định khu đất",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_hinh_sat_khi_thuc_chung": true,
+            "ngoai_le_suy_dien_cam_tinh_bo_qua_thuc_dia": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-ady-03-dao",
+          "label_vi": "Phán đoán cảm tính từ xa theo lời đồn mà không đo đạc địa hình hay khảo sát địa chất thật",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_hinh_sat_khi_thuc_chung": true,
+            "ngoai_le_suy_dien_cam_tinh_bo_qua_thuc_dia": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-bdm-01",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-dia-mac-van-tung",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1108-1124",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_quote_zh": "念得龍經無眼力，萬卷真藏也是空。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_de_cao_thuc_dia_hon_ly_thuyet_suong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tu_duy_chu_quan_thieu_do_dac",
+        "value": true
+      },
+      "primary_statement_vi": "Dù thuộc lòng cả vạn quyển sách cổ mà không có năng lực quan sát thực địa thì mọi lý thuyết cũng trở nên trống rỗng. Bài học cốt lõi của Hám Long Kinh yêu cầu đánh giá hình thế và độ thông thoáng phải đi đôi với khảo sát địa chất và hiện trường thực tế, hoàn toàn tránh giáo điều hay thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của kinh nghiệm quan sát: không lấy cảm quan cá nhân chưa được kiểm chứng để thay thế bản đồ cao độ, thiết bị đo gió nắng và hồ sơ khoan địa chất. Đôi mắt thực địa sắc bén cần đi cùng số liệu đo kiểm khách quan tại hiện trường.",
+      "why_root_vi": "Câu kết trong Hám Long Kinh tự phủ nhận lối đọc sách mù quáng, buộc mọi mô hình hình thế phải qua bước đối chiếu khảo sát địa chất và hiện trường thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-bdm-01-nen",
+          "label_vi": "Kết hợp nguyên lý đọc thế đất với khảo sát thực địa và đo đạc địa chất cụ thể",
+          "facts": {
+            "school_active": true,
+            "ap_dung_de_cao_thuc_dia_hon_ly_thuyet_suong": true,
+            "ngoai_le_tu_duy_chu_quan_thieu_do_dac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-bdm-01-dao",
+          "label_vi": "Chỉ nhìn thoáng qua bằng cảm tính cá nhân hoặc chỉ trích sách mà thiếu số liệu hiện trường",
+          "facts": {
+            "school_active": true,
+            "ap_dung_de_cao_thuc_dia_hon_ly_thuyet_suong": true,
+            "ngoai_le_tu_duy_chu_quan_thieu_do_dac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-bdm-02",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-dia-mac-van-tung",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:1888-1904",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_quote_zh": "剝換方知骨氣真，剝換不真皆不是。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_chuyen_bac_dia_hinh_tu_doc_sang_em",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_vach_doc_dut_gay_hoac_tai_tao_gia",
+        "value": true
+      },
+      "primary_statement_vi": "Địa thế chân thực phải trải qua quá trình chuyển tiếp tầng bậc từ gồ ghề cao dốc sang thoai thoải mềm mại, giúp giảm tốc dòng chảy và ổn định nền đất định cư. Cần đối chiếu cấu trúc chuyển bậc hình thế này với khảo sát địa chất mái dốc và hiện trường thực tế, không dùng thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều của phép chuyển bậc: nếu sườn dốc bị cắt xẻ đột ngột thành vách đứng, xuất hiện vết nứt trượt đất hoặc bị san ủi giật cấp nhân tạo thiếu gia cố thì độ ổn định không còn bảo đảm. Bắt buộc kiểm định địa chất công trình tại hiện trường.",
+      "why_root_vi": "Khái niệm chuyển tầng địa hình trong Hám Long Kinh mô tả sự chuyển hóa quy mô từ sườn núi thô sang thềm chân núi ổn định, luôn gắn chặt với kiểm chứng địa chất và hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-bdm-02-nen",
+          "label_vi": "Chân đồi chuyển tiếp thoải dần sang thềm bằng, đất kết chặt và thoát nước êm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_chuyen_bac_dia_hinh_tu_doc_sang_em": true,
+            "ngoai_le_vach_doc_dut_gay_hoac_tai_tao_gia": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-bdm-02-dao",
+          "label_vi": "Mái dốc bị xén đứng đột ngột không gia cố hoặc nền đất đắp rỗng dễ sạt trượt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_chuyen_bac_dia_hinh_tu_doc_sang_em": true,
+            "ngoai_le_vach_doc_dut_gay_hoac_tai_tao_gia": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-pt-bdm-03",
+      "monograph_slug": "phong-thuy-ham-long-kinh-binh-dia-mac-van-tung",
+      "school": "phong_thuy",
+      "cts_urn": "urn:yi:wikisource:ham-long-kinh:rev2646322:932-948",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+      "source_quote_zh": "高水一寸即是山，低水一寸水回環。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_doc_vi_cao_do_dong_bang_chong_ung",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_cot_nen_thap_hon_muc_trieu_hoac_mua_lu",
+        "value": true
+      },
+      "primary_statement_vi": "Ở vùng đồng bằng, chỉ một gờ đất cao hơn mặt nước một khoảng nhỏ đã tạo nên ranh giới phân thủy, và chỗ trũng nhẹ đã dẫn hướng nước uốn lượn tụ về. Nguyên tắc đọc vi địa hình và thông thoáng này cần đối chiếu trắc đạc cao độ, khảo sát địa chất và thủy văn hiện trường, tránh thước số cứng nhắc.",
+      "reversed_statement_vi": "Ngoại lệ đảo chiều ở cao độ đồng bằng: không được phóng đại một gờ đất thấp làm lá chắn gió như núi lớn, cũng không chủ quan khi cốt nền thực tế thấp hơn mực đỉnh triều hay mực lũ thiết kế. Phải lấy số liệu trắc đạc thủy văn và khảo sát địa chất hiện trường làm chuẩn.",
+      "why_root_vi": "Nguyên tắc cao hơn nước một tấc đã thành núi trong Hám Long Kinh là biểu hiện điển hình của tư duy đồng dạng ở tỷ lệ vi mô vùng bình dương, đòi hỏi đo cao độ và khảo sát thủy văn địa chất hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "pt-w06-bdm-03-nen",
+          "label_vi": "Cốt nền cao ráo hơn đỉnh ngập thiết kế, độ dốc vi mô thoát nước mặt thông suốt",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_vi_cao_do_dong_bang_chong_ung": true,
+            "ngoai_le_cot_nen_thap_hon_muc_trieu_hoac_mua_lu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "pt-w06-bdm-03-dao",
+          "label_vi": "Cốt nền thấp hơn mực nước dâng khi mưa lớn hoặc bị chặn dòng tiêu thoát vùng trũng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_vi_cao_do_dong_bang_chong_ung": true,
+            "ngoai_le_cot_nen_thap_hon_muc_trieu_hoac_mua_lu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tam-quan-01",
+      "monograph_slug": "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:233-262",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8E%9F%E5%BA%8F",
+      "source_quote_zh": "隱現無常。欲別旺相，定休咎，於氣色則見矣，非老於是者不能。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_doc_khi_sac_bien_dong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nguoi_moi_thieu_trai_nghiem_vo_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Khí sắc biểu lộ trạng thái tâm sinh lý ẩn hiện liên tục theo nhịp sinh hoạt; cần đối chiếu dài ngày theo thứ bậc Hình < Khí < Thần < Tâm thay vì kết luận nóng vội từ một khoảnh khắc, và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi người quan sát thiếu trải nghiệm sâu hoặc chỉ nhìn lướt trạng thái nhất thời mà vội phán định thịnh suy cố định, kết luận dễ sai lệch hoàn toàn; cần dừng lại ở nhận thức tham khảo và không quy kết định mệnh theo ngoại hình.",
+      "why_root_vi": "Trong Nhân Luân Đại Thống Phú phần nguyên tự, khí sắc biến thiên theo hai cực ẩn hiện vô thường như nhịp năng lượng động, đòi hỏi nhiều lớp kiểm chứng hành vi thực tế hơn là phán xét cảm tính.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tam-quan-01-nen",
+          "label_vi": "Theo dõi khí sắc nhiều ngày kết hợp tâm thế thực tế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_khi_sac_bien_dong": true,
+            "ngoai_le_nguoi_moi_thieu_trai_nghiem_vo_doan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tam-quan-01-dao",
+          "label_vi": "Người ít kinh nghiệm vội kết luận thịnh suy từ sắc mặt nhất thời",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doc_khi_sac_bien_dong": true,
+            "ngoai_le_nguoi_moi_thieu_trai_nghiem_vo_doan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tam-quan-02",
+      "monograph_slug": "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:192-223:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8E%9F%E5%BA%8F",
+      "source_quote_zh": "夫閱人之道，氣色難辨，骨法易明。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_tach_duong_net_tinh_va_khi_sac",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_dong_hoa_duong_net_tinh_thanh_dinh_menh",
+        "value": true
+      },
+      "primary_statement_vi": "Đường nét hình thể tuy dễ nhận biết nhưng chỉ phản ánh khung nền tĩnh; khí sắc biến đổi tinh vi mới gắn với trạng thái sống hiện tại, nên luôn giữ thứ bậc Hình < Khí < Thần < Tâm khi quan sát giao tiếp và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu quá lệ thuộc vào nét khung xương dễ thấy rồi suy diễn cố định sang tài vận hay phẩm hạnh cả đời là đảo ngược giá trị nhận thức; cần gạt bỏ hoàn toàn định kiến ngoại hình bẩm sinh.",
+      "why_root_vi": "Lời tựa đối chiếu hai cực tĩnh và động: cái tĩnh dễ nhận nhưng bất biến còn cái động tinh tế lại gắn liền nội lực sống, giúp tránh sai lầm lấy vỏ ngoài thay bản chất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tam-quan-02-nen",
+          "label_vi": "Phân biệt khung nền tĩnh với trạng thái khí sắc biến đổi",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_tach_duong_net_tinh_va_khi_sac": true,
+            "ngoai_le_dong_hoa_duong_net_tinh_thanh_dinh_menh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tam-quan-02-dao",
+          "label_vi": "Cố chấp lấy nét xương tĩnh để gán ghép số phận cả đời",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_tach_duong_net_tinh_va_khi_sac": true,
+            "ngoai_le_dong_hoa_duong_net_tinh_thanh_dinh_menh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tam-quan-03",
+      "monograph_slug": "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:nguyen-tu:192-223:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8E%9F%E5%BA%8F",
+      "source_quote_zh": "至於氣色，通於五臟之分，心爲身之君，志爲氣之帥。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tam_chi_dan_dat_nang_luong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_bo_qua_nhip_nghi_ngoi_suc_khoe_co_the",
+        "value": true
+      },
+      "primary_statement_vi": "Thần sắc bên ngoài liên thông với điều hòa bên trong cơ thể nhưng vẫn chịu sự thống lĩnh của tâm thế và chí hướng, đúng tinh thần Hình < Khí < Thần < Tâm; không thu thập hay lưu giữ thông tin sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi gán mọi biến đổi sắc diện cho tâm lý thuần túy mà bỏ qua thiếu ngủ, mệt mỏi thể chất hay bệnh lý cần thăm khám y tế thì nhận định bị lệch; cần tách bạch chăm sóc sức khỏe khỏi suy đoán tướng số.",
+      "why_root_vi": "Chuỗi tâm chỉ huy thân và chí dẫn dắt khí cho thấy nội lực mục tiêu tạo nên sức bền, đồng thời vẫn đặt trên nền cân bằng thể chất thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tam-quan-03-nen",
+          "label_vi": "Đặt tâm thế và chí hướng làm trục điều tiết năng lượng hằng ngày",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tam_chi_dan_dat_nang_luong": true,
+            "ngoai_le_bo_qua_nhip_nghi_ngoi_suc_khoe_co_the": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tam-quan-03-dao",
+          "label_vi": "Sắc diện sạm mệt do thiếu ngủ nhưng lại suy diễn thuần túy về tâm tướng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tam_chi_dan_dat_nang_luong": true,
+            "ngoai_le_bo_qua_nhip_nghi_ngoi_suc_khoe_co_the": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tu-duc-01",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-thuong-tu-duc-dich-le",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:248-256",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A",
+      "source_quote_zh": "若賦性粗惡禍必及",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nhan_dien_thoi_quen_tho_bao",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_quy_tinh_cach_tho_bao_tu_ngoai_hinh",
+        "value": true
+      },
+      "primary_statement_vi": "Thói quen hành xử thô bạo, nóng giận và thiếu kiềm chế tự nhiên tích lũy xung đột và rủi ro trong giao tiếp; quy luật chỉ xét hành vi và thái độ theo trục Hình < Khí < Thần < Tâm, tuyệt đối không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu suy diễn ngược rằng người có đường nét góc cạnh hay ngoại hình trầm lặng ắt mang bản tính thô bạo thì hoàn toàn sai trái; mọi đánh giá chỉ dựa trên hành động và lời nói thực tế.",
+      "why_root_vi": "Hành vi khắc nghiệt tạo xung lực đối đầu làm sứt mẻ quan hệ xã hội, trong khi sự tự chủ giúp hóa giải căng thẳng trước khi biến cố phát sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tu-duc-01-nen",
+          "label_vi": "Nhận diện rủi ro từ hành vi thiếu kiềm chế thực tế trong ứng xử",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_dien_thoi_quen_tho_bao": true,
+            "ngoai_le_quy_tinh_cach_tho_bao_tu_ngoai_hinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tu-duc-01-dao",
+          "label_vi": "Suy diễn tính cách thô bạo chỉ từ đường nét khuôn mặt tĩnh",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_dien_thoi_quen_tho_bao": true,
+            "ngoai_le_quy_tinh_cach_tho_bao_tu_ngoai_hinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tu-duc-02",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-thuong-tu-duc-dich-le",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:110-128",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A",
+      "source_quote_zh": "悔吝生於動作之始，成敗在於決斷之中。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_kiem_soat_quyet_dinh_khoi_dau",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_do_loi_hoan_toan_cho_so_phan_tinh",
+        "value": true
+      },
+      "primary_statement_vi": "Hối tiếc thường nảy sinh ngay từ bước hành động khởi đầu cẩu thả, còn thành bại phụ thuộc vào độ tỉnh táo khi ra quyết định; coi trọng tự rèn luyện theo Hình < Khí < Thần < Tâm và không lưu thông tin sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi phó mặc quyết định hiện tại cho lời phán định mệnh hay đổ lỗi cho dung mạo bẩm sinh mà không sửa cách làm việc, nguyên tắc tự chủ bị vô hiệu; cần quay lại kiểm tra từng bước hành động.",
+      "why_root_vi": "Điểm mở đầu của chuỗi hành động mang tính quyết định quỹ đạo kết quả, nhấn mạnh trách nhiệm lựa chọn chủ động thay vì thụ động chờ vận may.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tu-duc-02-nen",
+          "label_vi": "Rà soát kỹ bước khởi đầu và tiêu chí ra quyết định thực tế",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_soat_quyet_dinh_khoi_dau": true,
+            "ngoai_le_do_loi_hoan_toan_cho_so_phan_tinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tu-duc-02-dao",
+          "label_vi": "Đổ lỗi thất bại cho tướng mạo bẩm sinh thay vì kiểm điểm hành động",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_soat_quyet_dinh_khoi_dau": true,
+            "ngoai_le_do_loi_hoan_toan_cho_so_phan_tinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tu-duc-03",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-thuong-tu-duc-dich-le",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-thuong:257-266:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A",
+      "source_quote_zh": "氣清體羸，雖才高而不久；神強骨壯，保遐算以無窮。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_can_bang_suc_ben_the_chat_va_than_thai",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_kiet_suc_the_chat_hoac_phan_xet_tuoi_tho",
+        "value": true
+      },
+      "primary_statement_vi": "Năng lực sáng suốt cần đi kèm nền tảng thể lực dẻo dai và tinh thần vững vàng để duy trì đường dài; bài học tự chăm sóc sức khỏe đặt trong khung Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu suy diễn thành lời phán tuổi thọ cứng nhắc cho người gầy yếu hay làm việc trí óc cường độ cao mà không nhắc nghỉ ngơi phục hồi thì sai nguyên tắc; tuyệt đối không dự báo sinh tử từ vóc dáng.",
+      "why_root_vi": "Hai cực tinh thần sáng và thể lực bền phải nâng đỡ nhau; thiếu nền sinh lực thì trí tuệ dễ hao mòn khi đối mặt áp lực kéo dài.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tu-duc-03-nen",
+          "label_vi": "Kết hợp rèn sức bền thể chất cùng giữ tinh thần điềm tĩnh dài hạn",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_suc_ben_the_chat_va_than_thai": true,
+            "ngoai_le_kiet_suc_the_chat_hoac_phan_xet_tuoi_tho": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tu-duc-03-dao",
+          "label_vi": "Lạm dụng câu cổ để phán đoán tuổi thọ cứng nhắc từ thể trạng gầy mảnh",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_suc_ben_the_chat_va_than_thai": true,
+            "ngoai_le_kiet_suc_the_chat_hoac_phan_xet_tuoi_tho": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-hinh-than-01",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1779-1793",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "長大孱弱者，形有餘而神不足。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_bac_bo_thien_kien_voc_dang_cao_lon",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_chi_nhin_ngoai_hinh_to_cao_de_tin_cay",
+        "value": true
+      },
+      "primary_statement_vi": "Vóc dáng cao lớn bề ngoài không bảo đảm cho bản lĩnh hay sức chịu đựng; khi thiếu tinh thần vững vàng và nội lực thực chất, biểu hiện dễ hụt hơi trước thử thách, giữ nghiêm trục Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu quá ấn tượng trước tầm vóc đồ sộ rồi mặc định năng lực vượt trội mà bỏ qua kiểm chứng hành vi thực tế và khả năng giữ bình tĩnh, đánh giá sẽ sai lệch nghiêm trọng.",
+      "why_root_vi": "Nguyên lý lật ngược thiên kiến hình thức cho thấy biên độ kích thước bên ngoài tách biệt hoàn toàn với mật độ tập trung tinh thần bên trong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-hinh-than-01-nen",
+          "label_vi": "Đánh giá năng lực bằng sự vững vàng nội tâm thay vì chiều cao vóc dáng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_thien_kien_voc_dang_cao_lon": true,
+            "ngoai_le_chi_nhin_ngoai_hinh_to_cao_de_tin_cay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-hinh-than-01-dao",
+          "label_vi": "Tin cậy mặc định chỉ vì vẻ ngoài cao lớn bất chấp biểu hiện thiếu định lực",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_thien_kien_voc_dang_cao_lon": true,
+            "ngoai_le_chi_nhin_ngoai_hinh_to_cao_de_tin_cay": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-hinh-than-02",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1765-1793",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "短小精悍者，形不足而神有餘；長大孱弱者，形有餘而神不足。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_doi_chieu_doi_xung_hinh_va_than",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_phan_biet_tuyen_chon_theo_chieu_cao",
+        "value": true
+      },
+      "primary_statement_vi": "So sánh đối xứng giữa người nhỏ nhắn nhưng tinh anh sắc bén với người cao lớn mà thiếu tinh thần khẳng định trực tiếp thứ bậc Hình < Khí < Thần < Tâm; mọi nhận xét hợp tác đặt trọng tâm vào sự bền bỉ thực chất, không lưu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Bất kỳ hành vi thiên vị hay loại bỏ con người dựa vào chiều cao, cân nặng hay vóc dáng bẩm sinh đều vi phạm tinh thần cốt lõi của cổ văn; cần dùng tiêu chí công việc rõ ràng.",
+      "why_root_vi": "Phép đối xứng hai cực chứng minh chất lượng tinh thần chế ngự được giới hạn hình thể và vô hiệu hóa mọi định kiến kích thước.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-hinh-than-02-nen",
+          "label_vi": "Ưu tiên sự tinh anh, quyết đoán và bền bỉ hơn ấn tượng vóc dáng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doi_chieu_doi_xung_hinh_va_than": true,
+            "ngoai_le_phan_biet_tuyen_chon_theo_chieu_cao": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-hinh-than-02-dao",
+          "label_vi": "Dùng chiều cao thể hình làm rào cản phân biệt trong đánh giá",
+          "facts": {
+            "school_active": true,
+            "ap_dung_doi_chieu_doi_xung_hinh_va_than": true,
+            "ngoai_le_phan_biet_tuyen_chon_theo_chieu_cao": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-hinh-than-03",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1845-1875",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "質以氣而宏充，氣以神而化育。質寬則氣宏而大，神安則氣靜而覆。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nuoi_duong_chat_khi_than_tuan_hoan",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tach_roi_tam_an_va_nhip_sinh_hoat",
+        "value": true
+      },
+      "primary_statement_vi": "Nền thể chất được bồi đắp nhờ khí lực điều độ, còn khí lực được nuôi dưỡng nhờ tâm thần an ổn; tiến trình rèn luyện đi từ an tâm giữ nhịp sống đúng chuẩn Hình < Khí < Thần < Tâm, không thu thập dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi tách rời việc giữ tâm yên khỏi giấc ngủ, dinh dưỡng và vận động hợp lý, hoặc hiểu lầm chữ chất rộng thành đo kích thước cơ thể để đoán tính tình, diễn giải sẽ đi lệch mục tiêu tu dưỡng.",
+      "why_root_vi": "Mối liên kết ba tầng từ nền thể chất đến khí lực và tâm thần tạo vòng tự ổn định cảm xúc trước biến động được mất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-hinh-than-03-nen",
+          "label_vi": "Giữ tâm an và nhịp sinh hoạt điều độ để nuôi dưỡng sinh lực",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nuoi_duong_chat_khi_than_tuan_hoan": true,
+            "ngoai_le_tach_roi_tam_an_va_nhip_sinh_hoat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-hinh-than-03-dao",
+          "label_vi": "Hiểu lệch sang đo kích thước hình thể hoặc bỏ quên nền nếp nghỉ ngơi",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nuoi_duong_chat_khi_than_tuan_hoan": true,
+            "ngoai_le_tach_roi_tam_an_va_nhip_sinh_hoat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-than-an-01",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1938-1947",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "狹隘急暴之謂役卒。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_bao_hep_hoi_nong_nay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_giu_nhan_dang_cap_phong_kien_hoac_xem_ngoai_hinh",
+        "value": true
+      },
+      "primary_statement_vi": "Tâm trạng hẹp hòi, hấp tấp và bộc phát nóng nảy làm suy giảm năng lực tự chủ khi xử lý việc lớn; chỉ giữ bài học điều tiết cảm xúc theo thứ bậc Hình < Khí < Thần < Tâm, loại bỏ nhãn đẳng cấp cũ và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu giữ nguyên cách phân hạng sang hèn thời phong kiến hay lấy vẻ ngoài cau có nhất thời để gán nhãn con người là sai hoàn toàn; chỉ dùng làm gương tự soi lúc nóng vội.",
+      "why_root_vi": "Sự bốc đồng kích phát xung lực mất kiểm soát làm vỡ nhịp bình tĩnh của khí và thần, đối nghịch với khả năng làm chủ tình huống.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-than-an-01-nen",
+          "label_vi": "Tự nhận diện trạng thái hẹp hòi nóng vội để hạ nhiệt trước khi quyết định",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_hep_hoi_nong_nay": true,
+            "ngoai_le_giu_nhan_dang_cap_phong_kien_hoac_xem_ngoai_hinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-than-an-01-dao",
+          "label_vi": "Dùng nhãn đẳng cấp cũ hoặc nét mặt nhất thời để phân hạng con người",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_hep_hoi_nong_nay": true,
+            "ngoai_le_giu_nhan_dang_cap_phong_kien_hoac_xem_ngoai_hinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-than-an-02",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1929-1947",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "柔和剛正之謂君子，狹隘急暴之謂役卒。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_can_bang_on_hoa_va_nguyen_tac",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nham_on_hoa_thanh_ba_phai_ne_tranh",
+        "value": true
+      },
+      "primary_statement_vi": "Phẩm chất vững vàng thể hiện ở thái độ giao tiếp ôn hòa nhưng giữ chặt nguyên tắc chính trực, đối lập với sự hẹp hòi nóng nảy; đánh giá hoàn toàn trên hành xử theo trục Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi hiểu sai ôn hòa thành dễ dãi thỏa hiệp nguyên tắc, hoặc ngược lại lấy sự gay gắt làm bản lĩnh mà phán xét diện mạo người khác, cân bằng ứng xử bị phá vỡ.",
+      "why_root_vi": "Cặp đối ngẫu mềm mỏng bên ngoài và cương chính bên trong tạo trạng thái cân bằng động giữa hòa khí hợp tác và kỷ luật chuẩn mực.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-than-an-02-nen",
+          "label_vi": "Giao tiếp mềm dẻo tôn trọng người khác nhưng giữ vững ranh giới nguyên tắc",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_on_hoa_va_nguyen_tac": true,
+            "ngoai_le_nham_on_hoa_thanh_ba_phai_ne_tranh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-than-an-02-dao",
+          "label_vi": "Thỏa hiệp mất nguyên tắc hoặc gắt gỏng quy chụp ngoại hình",
+          "facts": {
+            "school_active": true,
+            "ap_dung_can_bang_on_hoa_va_nguyen_tac": true,
+            "ngoai_le_nham_on_hoa_thanh_ba_phai_ne_tranh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-than-an-03",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1527-1549",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "心宰視聽，內主魄魂，帥六腑之氣，統五臟之神。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tam_dieu_phoi_chu_y_va_phan_tu",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_thay_the_cham_soc_y_khoa_khi_suy_nhuoc",
+        "value": true
+      },
+      "primary_statement_vi": "Tâm làm chủ sự quan sát, lắng nghe và điều phối năng lượng bên trong; mọi nhận diện sắc thái đều quy về trục làm chủ chú ý và phản tư theo Hình < Khí < Thần < Tâm, tuyệt đối không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu giải thích sai thành tâm ý thay thế được nhu cầu điều trị y khoa khi cơ thể có dấu hiệu bệnh lý thực thể thì vượt quá ranh giới nhận thức; chỉ xem đây là mô hình rèn luyện sự tập trung tinh thần.",
+      "why_root_vi": "Khẳng định vai trò trung tâm điều hành của tâm trí đối với giác quan và nội khí, đặt tầng tâm lên đỉnh tháp nhận thức nhân tướng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-than-an-03-nen",
+          "label_vi": "Làm chủ sự chú ý và quan sát phản tư trước khi đánh giá sự việc",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tam_dieu_phoi_chu_y_va_phan_tu": true,
+            "ngoai_le_thay_the_cham_soc_y_khoa_khi_suy_nhuoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-than-an-03-dao",
+          "label_vi": "Coi thường triệu chứng thể chất thực thể vì tin tâm trí thay thế y học",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tam_dieu_phoi_chu_y_va_phan_tu": true,
+            "ngoai_le_thay_the_cham_soc_y_khoa_khi_suy_nhuoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-cong-quy-01",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-cong-quy-nhan-qua-quy-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:834-849",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "责人重而责己轻，弗与同谋共事；",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_giac_thoi_do_loi_trong_hop_tac",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_gop_y_thang_than_co_chung_cu_va_sua_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Người luôn khắt khe đổ lỗi cho cộng sự nhưng nhẹ tay bào chữa cho sai sót của bản thân khó giữ lòng tin để mưu sự dài lâu; chuẩn đánh giá dựa trên lịch sử trách nhiệm theo Hình < Khí < Thần < Tâm, không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu đánh đồng người góp ý thẳng thắn dựa trên bằng chứng và cùng gánh vác khắc phục sự cố với người đùn đẩy trách nhiệm thì phán xét bị ngược; cần phân biệt rạch ròi giữa phê bình xây dựng và đổ lỗi.",
+      "why_root_vi": "Sự bất đối xứng giữa tiêu chuẩn áp cho người khác và tiêu chuẩn áp cho bản thân phá vỡ niềm tin tập thể nhanh hơn mọi trở ngại ngoại cảnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-cong-quy-01-nen",
+          "label_vi": "Phát hiện dấu hiệu đùn đẩy lỗi cho người khác và né tự kiểm điểm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_giac_thoi_do_loi_trong_hop_tac": true,
+            "ngoai_le_gop_y_thang_than_co_chung_cu_va_sua_cung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-cong-quy-01-dao",
+          "label_vi": "Đối tác góp ý thẳng thắn kèm nhận phần sửa lỗi chung của tập thể",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_giac_thoi_do_loi_trong_hop_tac": true,
+            "ngoai_le_gop_y_thang_than_co_chung_cu_va_sua_cung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-cong-quy-02",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-cong-quy-nhan-qua-quy-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:664-686",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "大才与见才自别，一则诞而多败，一则实而有成。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_biet_thuc_tai_va_pho_truong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_trinh_bay_ro_rang_kem_ket_qua_kiem_chung",
+        "value": true
+      },
+      "primary_statement_vi": "Năng lực thực chất làm việc chắc chắn đi tới kết quả khác hẳn thói phô trương khoe khoang dễ vấp ngã; lấy thành quả và độ tin cậy làm gốc đúng chuẩn Hình < Khí < Thần < Tâm, không suy từ ngoại hình và không lưu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Không quy chụp người trình bày tự tin, mạch lạc khi đã có sản phẩm và số liệu kiểm chứng rõ ràng là phô trương; cần tách biệt giữa khoe mẽ rỗng và truyền đạt minh bạch.",
+      "why_root_vi": "Cặp nhị phân giữa hư danh và thực chất giúp lọc nhiễu ấn tượng ban đầu, giữ chuẩn kiểm chứng bằng kết quả công việc thật.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-cong-quy-02-nen",
+          "label_vi": "Phân biệt người làm việc thực chất với người nói phóng đại thiếu bằng chứng",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_thuc_tai_va_pho_truong": true,
+            "ngoai_le_trinh_bay_ro_rang_kem_ket_qua_kiem_chung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-cong-quy-02-dao",
+          "label_vi": "Người trình bày tự tin có đủ sản phẩm và kết quả thực tế đi kèm",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_thuc_tai_va_pho_truong": true,
+            "ngoai_le_trinh_bay_ro_rang_kem_ket_qua_kiem_chung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-cong-quy-03",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-cong-quy-nhan-qua-quy-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:851-866:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "语言多反复，应知心腹无依。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_kiem_tra_tinh_nhat_quan_loi_noi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_cap_nhat_ke_hoach_minh_bach_khi_du_lieu_doi",
+        "value": true
+      },
+      "primary_statement_vi": "Lời hứa và phát ngôn thường xuyên tráo trở tiền hậu bất nhất cho thấy nội tâm thiếu điểm tựa đáng tin để giao việc trọng yếu; quan sát tập trung vào độ nhất quán ngôn hành theo Hình < Khí < Thần < Tâm, không lưu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Trường hợp điều chỉnh phương án công khai, giải thích rõ lý do thay đổi khi bối cảnh thực tế biến động không phải là lật lọng; tránh đánh đồng linh hoạt có nguyên tắc với thiếu chữ tín.",
+      "why_root_vi": "Tính ổn định giữa lời nói và hành động qua thời gian là chỉ báo trực tiếp của tâm tướng tin cậy trong hợp tác.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-cong-quy-03-nen",
+          "label_vi": "Lời nói thay đổi tùy tiện không nhất quán qua nhiều lần cam kết",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_tra_tinh_nhat_quan_loi_noi": true,
+            "ngoai_le_cap_nhat_ke_hoach_minh_bach_khi_du_lieu_doi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-cong-quy-03-dao",
+          "label_vi": "Thông báo điều chỉnh kế hoạch minh bạch khi điều kiện thực tế thay đổi",
+          "facts": {
+            "school_active": true,
+            "ap_dung_kiem_tra_tinh_nhat_quan_loi_noi": true,
+            "ngoai_le_cap_nhat_ke_hoach_minh_bach_khi_du_lieu_doi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-phi-menh-01",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-phi-dinh-menh-van-mieu",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1086-1098",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "瘟亡不由运数，骂地咒天。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_bac_bo_me_tin_van_so_trong_dich_benh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_do_loi_dich_benh_y_khoa_cho_nhan_qua_sieu_nhien",
+        "value": true
+      },
+      "primary_statement_vi": "Phủ nhận việc quy biến cố dịch bệnh cho vận số an bài; giữ tinh thần phản bác mê tín định mệnh nhưng giữ chặt ranh giới khoa học, xem dịch bệnh thuộc nguyên nhân y tế khách quan trong khung Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Tuyệt đối không lấy vế sau trong cổ văn để quy chụp bệnh dịch y khoa là hậu quả siêu nhiên của lời ăn tiếng nói; mọi phòng ngừa và chữa trị phải tuân theo hướng dẫn y tế hiện đại.",
+      "why_root_vi": "Khía cạnh giá trị nhất của câu văn là chặt đứt niềm tin mù quáng vào vận số cố định, đồng thời đòi hỏi lọc bỏ cách giải thích tiền khoa học về dịch tễ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-phi-menh-01-nen",
+          "label_vi": "Phản bác mê tín vận số và chủ động bảo vệ sức khỏe theo y học",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_me_tin_van_so_trong_dich_benh": true,
+            "ngoai_le_do_loi_dich_benh_y_khoa_cho_nhan_qua_sieu_nhien": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-phi-menh-01-dao",
+          "label_vi": "Diễn giải sai lệch rằng lời nói gây ra dịch bệnh y khoa theo nhân quả thần bí",
+          "facts": {
+            "school_active": true,
+            "ap_dung_bac_bo_me_tin_van_so_trong_dich_benh": true,
+            "ngoai_le_do_loi_dich_benh_y_khoa_cho_nhan_qua_sieu_nhien": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-phi-menh-02",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-phi-dinh-menh-van-mieu",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:14-28",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "心者貌之根，审心而善恶自见；",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_dat_tam_lam_goc_dien_mao",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_suy_dien_dao_duc_nguoc_tu_guong_mat_tinh",
+        "value": true
+      },
+      "primary_statement_vi": "Tâm là gốc rễ của diện mạo và phong thái; việc nhận định thiện ác hay tin cậy phải khởi từ động cơ và chuẩn mực ứng xử theo thứ bậc Hình < Khí < Thần < Tâm, tuyệt đối không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu đảo ngược quy luật thành nhìn vết sẹo, đường nét hay gương mặt bẩm sinh rồi kết án nhân cách con người thì vi phạm nghiêm trọng nguyên tắc gốc; phải chấm dứt mọi phán xét ngoại hình.",
+      "why_root_vi": "Câu khai mở Tâm Tướng Thiên đặt nhân từ nội tâm dẫn ra quả ở thần thái, triệt tiêu thói quen nhìn mặt bắt hình dong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-phi-menh-02-nen",
+          "label_vi": "Đánh giá con người qua động cơ và hành xử bền vững theo thời gian",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dat_tam_lam_goc_dien_mao": true,
+            "ngoai_le_suy_dien_dao_duc_nguoc_tu_guong_mat_tinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-phi-menh-02-dao",
+          "label_vi": "Suy diễn phẩm chất đạo đức từ vết sẹo hay đường nét gương mặt bẩm sinh",
+          "facts": {
+            "school_active": true,
+            "ap_dung_dat_tam_lam_goc_dien_mao": true,
+            "ngoai_le_suy_dien_dao_duc_nguoc_tu_guong_mat_tinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-phi-menh-03",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-phi-dinh-menh-van-mieu",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1072-1084:ctx",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "才偏性执，不遭大祸必奇穷。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_canh_bao_tai_nang_di_kem_co_chap",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_biet_lang_nghe_phan_bien_va_dieu_chinh_kip_thoi",
+        "value": true
+      },
+      "primary_statement_vi": "Năng lực chuyên môn cao nhưng tính khí lệch lạc, cố chấp cực đoan mới là nguyên nhân đẩy sự nghiệp vào ngõ cụt chứ không phải đường nét tướng số định mệnh; giữ đúng trục Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi người có cá tính mạnh chủ động lắng nghe phản biện, sửa điểm thiên lệch và mở lòng hợp tác thì nguy cơ bế tắc được hóa giải hoàn toàn, chứng minh không có số phận cố định nào trói buộc.",
+      "why_root_vi": "Đưa nguyên nhân rủi ro từ định mệnh bên ngoài về tính cố chấp có thể tự điều chỉnh, giữ nguyên quyền chủ động thay đổi của con người.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-phi-menh-03-nen",
+          "label_vi": "Cố chấp bảo thủ khiến tài năng tự đẩy mình vào bế tắc quan hệ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_tai_nang_di_kem_co_chap": true,
+            "ngoai_le_biet_lang_nghe_phan_bien_va_dieu_chinh_kip_thoi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-phi-menh-03-dao",
+          "label_vi": "Chủ động tiếp thu góp ý đa chiều để điều chỉnh tính thiên lệch",
+          "facts": {
+            "school_active": true,
+            "ap_dung_canh_bao_tai_nang_di_kem_co_chap": true,
+            "ngoai_le_biet_lang_nghe_phan_bien_va_dieu_chinh_kip_thoi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tri-thien-01",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-tri-thien-nhi-thu-chuyen-hoa",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1794-1806",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "知其恶而弗为，祸转为福！",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_nhan_ra_thoi_xau_va_kien_quyet_dung",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_tin_so_menh_bat_bien_khong_the_chuyen_hoa",
+        "value": true
+      },
+      "primary_statement_vi": "Nhận ra thói quen sai lầm mà kiên quyết dừng lại thì rủi ro hoàn toàn có thể chuyển hóa thành cơ hội tích cực; đây là tuyên ngôn tự do cải biến vượt lên hình tướng theo Hình < Khí < Thần < Tâm, không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu giải thích sai rằng vận số hay tướng mạo đã đóng khung cố định không thể tự sửa mình là đi ngược trực tiếp với lời kết của cổ thư; quyền chuyển hóa luôn nằm ở quyết định dừng điều xấu.",
+      "why_root_vi": "Cơ chế đảo chiều nhị phân từ hại sang lành thông qua hành động tự sửa bác bỏ dứt khoát mọi thuyết định mệnh bất khả kháng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tri-thien-01-nen",
+          "label_vi": "Phát hiện thói quen gây hại và kiên quyết dừng lại để xoay chuyển kết quả",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_ra_thoi_xau_va_kien_quyet_dung": true,
+            "ngoai_le_tin_so_menh_bat_bien_khong_the_chuyen_hoa": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tri-thien-01-dao",
+          "label_vi": "Tin rằng số mệnh hay diện mạo cố định khiến việc sửa đổi trở nên vô ích",
+          "facts": {
+            "school_active": true,
+            "ap_dung_nhan_ra_thoi_xau_va_kien_quyet_dung": true,
+            "ngoai_le_tin_so_menh_bat_bien_khong_the_chuyen_hoa": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tri-thien-02",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-tri-thien-nhi-thu-chuyen-hoa",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:640-662",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "知足与自满不同，一则矜而受灾，一则谦而获福；",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_phan_biet_biet_du_va_tu_man",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_nham_biet_du_thanh_luoi_bieng_ngung_hoc",
+        "value": true
+      },
+      "primary_statement_vi": "Biết đủ là giữ lòng biết ơn và khiêm tốn tỉnh táo, khác hẳn thái độ tự mãn kiêu căng dễ chủ quan gặp họa; rèn tâm thế cầu thị theo thứ bậc Hình < Khí < Thần < Tâm và không lưu giữ dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi hiểu lệch biết đủ thành tâm lý an phận lười biếng, ngừng học hỏi và cải thiện năng lực trước biến động thì lại rơi vào trì trệ; biết đủ đúng nghĩa luôn đi kèm giữ kỷ luật rèn luyện.",
+      "why_root_vi": "Tách hai khái niệm bề ngoài cùng có vẻ điềm tĩnh nhưng khác cực hoàn toàn: khiêm tốn giữ thế bền vững còn kiêu căng mở đường cho sai sót.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tri-thien-02-nen",
+          "label_vi": "Giữ thái độ khiêm tốn biết ơn đồng thời duy trì kỷ luật hoàn thiện bản thân",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_biet_du_va_tu_man": true,
+            "ngoai_le_nham_biet_du_thanh_luoi_bieng_ngung_hoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tri-thien-02-dao",
+          "label_vi": "Viện cớ biết đủ để ngừng học hỏi và tự mãn trên thành tích cũ",
+          "facts": {
+            "school_active": true,
+            "ap_dung_phan_biet_biet_du_va_tu_man": true,
+            "ngoai_le_nham_biet_du_thanh_luoi_bieng_ngung_hoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-w06-nt-tri-thien-03",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-tri-thien-nhi-thu-chuyen-hoa",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:958-972",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "必求自反，蓄积厚而事业能伸。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "ap_dung_tu_soi_xet_ban_than_de_tich_luy",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "ngoai_le_ne_tranh_phan_bien_bao_ve_su_that",
+        "value": true
+      },
+      "primary_statement_vi": "Luôn biết quay lại tự soi xét phần trách nhiệm của chính mình thay vì ham tranh hơn thua vụn vặt giúp tích lũy nội lực dày dặn cho sự nghiệp bền lâu; giữ chuẩn mực Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Nếu đánh đồng tinh thần tự phản tỉnh với sự im lặng thụ động né tránh tranh luận bảo vệ sự thật hay quyền lợi chính đáng thì hiểu sai bản chất; tự sửa mình là để vững vàng hơn chứ không tự ti nhún nhường mù quáng.",
+      "why_root_vi": "Chuyển năng lượng từ đối đầu hơn thua sang vòng lặp phản hồi tự cải thiện giúp tích tụ nội lực theo cấp số cộng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w06-nt-tri-thien-03-nen",
+          "label_vi": "Ưu tiên tìm điểm bản thân sửa được trước khi tranh cãi hơn thua",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tu_soi_xet_ban_than_de_tich_luy": true,
+            "ngoai_le_ne_tranh_phan_bien_bao_ve_su_that": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w06-nt-tri-thien-03-dao",
+          "label_vi": "Hiểu lệch thành im lặng chịu thiệt và từ bỏ phản biện bảo vệ lẽ phải",
+          "facts": {
+            "school_active": true,
+            "ap_dung_tu_soi_xet_ban_than_de_tich_luy": true,
+            "ngoai_le_ne_tranh_phan_bien_bao_ve_su_that": true
+          },
+          "expect_reversed": true
+        }
+      ]
     }
   ]
 }
