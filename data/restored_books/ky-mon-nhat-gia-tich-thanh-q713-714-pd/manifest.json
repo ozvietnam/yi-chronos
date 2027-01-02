@@ -1,0 +1,29 @@
+{
+  "book_id": "ky-mon-nhat-gia-tich-thanh-q713-714-pd",
+  "title_vi": "Nhật Gia Kỳ Môn Toàn Biên — Dương Độn & Âm Độn Lục Thập Giáp Tý (Cổ Kim Đồ Thư Tập Thành · Q.713–714)",
+  "title_orig": "Nhật Gia Kỳ Môn — Dương Độn & Âm Độn (Cổ Kim Đồ Thư Tập Thành · Q.713–714)",
+  "author": "Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh) · Thuật Số Bộ Hối Khảo 27–28",
+  "author_vi": "Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Triều Thanh)",
+  "era_vi": "Minh (mốc Thiên Khải 1624) – Thanh (Ung Chính 1726) · Cổ Kim Đồ Thư Tập Thành · Q.713–714",
+  "school": "ky_mon",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Thuật Số Bộ Hối Khảo 27–28 · Quyển 713–714",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC713%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 713–714 Nhật Gia Kỳ Môn (đối xứng trực tiếp với Thời Gia Kỳ Môn Q.709–712): 731 dòng sạch, 11.913 ký tự thô / 10.821 bỏ thẻ / 9.740 không trắng, 8.146 chữ Hán (8.141 thông dụng · 5 mở rộng A là chữ cổ Tốn), 3 mục Khảo Chứng (Q.713 dòng 130; Q.714 dòng 74 và 200), đủ 120 đồ hình Bàn Đồ Lục Thập Giáp Tý (60 Dương Độn + 60 Âm Độn), Bài Sơn Chưởng, 9 Sao Thái Ất – Thiên Ất, 8 Môn Hoàng Hắc và bảng Thái Xung Thiên Mã 12 Trung Khí.",
+  "bytes_utf8": 17804
+}

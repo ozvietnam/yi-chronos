@@ -1,0 +1,29 @@
+{
+  "book_id": "mai-hoa-van-hien-thong-khao-chiem-phe-q219-220-pd",
+  "title_vi": "Văn Hiến Thông Khảo — Kinh Tịch Khảo Quyển 219 & 220: Chiêm Phệ · Ngũ Hành · Thiên Văn (Mã Đoan Lâm)",
+  "title_orig": "Văn Hiến Thông Khảo (Văn Uyên Các Tứ Khố Toàn Thư · Quyển 219–220 · Kinh Tịch Khảo 46–47)",
+  "author": "Mã Đoan Lâm soạn (Tống – Nguyên) · Dẫn Triều Công Vũ & Trần Chấn Tôn",
+  "author_vi": "Mã Đoan Lâm (Tống – Nguyên) — Dẫn khảo chứng Triều Công Vũ & Trần Chấn Tôn",
+  "era_vi": "Tống – Nguyên (Văn Uyên Các Khâm Định Tứ Khố Toàn Thư · Quyển 219–220)",
+  "school": "mai_hoa",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư · Văn Hiến Thông Khảo · Quyển 219–220 (Kinh Tịch Khảo 46–47: Âm Dương · Thiên Văn · Lịch Toán · Ngũ Hành · Chiêm Phệ · Hình Pháp)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B7220",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ hai quyển Kinh Tịch Khảo chuyên về Thuật Số trong Văn Hiến Thông Khảo của Mã Đoan Lâm (Văn Uyên Các Tứ Khố Toàn Thư, Quyển 219 và Quyển 220): 647 dòng sạch, 9.857 ký tự thô / 9.857 bỏ thẻ / 9.174 không trắng, 9.160 chữ Hán (9.147 thông dụng · 9 mở rộng A · 4 mở rộng B–G), 0 ký tự vùng dùng riêng và 0 ô vuông. Hệ thống hóa tổng lược Thất Lược – Tùy – Đường – Tống Sử cùng bình luận phê phán hàng chục danh tác cổ từ Tiêu Thị Dịch Lâm, Linh Kỳ Kinh, Hỏa Châu Lâm, Sách Quái Biện Nghi của Quách Ung, Triều Thị Quận Trai Độc Thư Chí, Trần Thị Trực Trai Thư Lục Giải Đề và Chu Tử Ngữ Lục về phép quải nhất – quy lặc.",
+  "bytes_utf8": 25497
+}
