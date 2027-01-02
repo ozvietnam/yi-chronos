@@ -29,6 +29,7 @@ import {
 import { apiActivePersonKey, apiPersons } from "../stores/userDataStore.js";
 import { resetSoulmateStateForTest } from "../composables/useSoulmateProfile.js";
 import { CADENCE_DEFER_KEY } from "../composables/useSoulmateCadence.js";
+import { consumeOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 
 const CUNG_SAMPLE = [
   { cung: "menh", ten: "Mệnh", noi_ve: "tính cách", chi: "hoi", sao: ["Liêm Trinh"], muon_sao: false, nhac: "", dong_dang: [], cau: [], khac: [], hien: 3, tu_soi: "?" },
@@ -133,7 +134,7 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
         return new Response(JSON.stringify({
           slug: "tu-vi-dau-so-toan-thu",
           title: "Tử Vi Đẩu Số Toàn Thư",
-          content: "Nguyên văn cổ thư tham chiếu.",
+          content_md: "Nguyên văn cổ thư tham chiếu.",
         }), { status: 200, headers: { "Content-Type": "application/json" } });
       }
       if (target.includes("/api/than-so/cast")) {
@@ -172,9 +173,22 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
 
     expect(ev.defaultPrevented).toBe(true);
     expect(ev.detail.handledByModal).toBe(true);
-    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
+    const dlg = document.body.querySelector('[role="dialog"]');
+    expect(dlg).not.toBeNull();
+    expect(dlg.textContent).toContain("Nguyên văn cổ thư tham chiếu.");
     // Vẫn đang ở Trang đầu (không nhảy sang Thư viện)
     expect(host.textContent).toContain("Xem lá số của bạn");
+
+    // Yêu cầu chỉ có { libSubTab: "sach" } không kèm slug không bị modal chặn -> chuyển sang Thư viện
+    const navEv = new CustomEvent("yi:open-book-source", {
+      cancelable: true,
+      detail: { libSubTab: "sach" },
+    });
+    window.dispatchEvent(navEv);
+    await flush();
+    expect(navEv.defaultPrevented).toBe(false);
+    expect(navEv.detail.handledByModal).toBeUndefined();
+    expect(host.textContent).toContain("Thư viện sách");
   });
 
   it("logout() dọn sạch cả 3 tiền tố localStorage và reset pendingOpenSoulmate", async () => {
@@ -309,15 +323,117 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     expect(calls.some((c) => c.url === "/api/than-so/cast" && c.method === "POST")).toBe(true);
     expect(bridgesWrap.textContent).toContain("Tên của bạn đã được lưu");
 
-    // Gửi beat_2_career_place -> PATCH /api/auth/my/persons/self/layer
+    // Gửi beat_2_career_place -> PATCH /api/auth/my/persons/self/layer và KHÔNG ghi đè birth_province
     const roleBtn = bridgesWrap.querySelector('[data-test="isb-role-chu_dn"]');
-    if (roleBtn) {
-      roleBtn.click();
+    expect(roleBtn).not.toBeNull();
+    roleBtn.click();
+    await flush();
+    const provSel = bridgesWrap.querySelector('[data-test="isb-province-select"]');
+    expect(provSel).not.toBeNull();
+    provSel.value = "Hồ Chí Minh";
+    provSel.dispatchEvent(new Event("change"));
+    await flush();
+    bridgesWrap.querySelector('[data-test="isb-submit-career"]').click();
+    await flush(10);
+
+    const patchLoc = calls.find(
+      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "location",
+    );
+    expect(patchLoc).toBeTruthy();
+    expect(patchLoc.body.data.living_city).toBe("Hồ Chí Minh");
+    // KhayMotCham (birth_province) không bị ghi đè bởi nơi đang sống
+    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("");
+    expect(window.localStorage.getItem("yi.mot-cham.v1:u_101_self")).toBeNull();
+  });
+
+  it("P1 + P2: living_city không đè birth_province, openMirror bật cờ local, layer8 giữ chip sau remount, beat_3 trung thực & chặn rỗng", async () => {
+    currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      {
+        person_key: "self",
+        name: "Nguyễn Minh An",
+        relationship: "self",
+        gender: "nam",
+        birth_datetime_local: "1990-05-10T08:00:00",
+        birth_province: "Hà Nội",
+        timezone: "Asia/Ho_Chi_Minh",
+      },
+    ];
+    apiActivePersonKey.value = "self";
+    // Pre-seed layer8 + full_name + career + location để mở trực tiếp beat_3_dilemma_check & kiểm initial-sleep-band
+    window.localStorage.setItem("yi_soulmate_layers_v1:user:101:self", JSON.stringify({
+      full_name: { full_birth_name: "Nguyễn Minh An" },
+      career: { role: "chu_dn" },
+      location: { living_city: "Đà Nẵng", birth_place: "Hà Nội" },
+      body_mirror: {
+        schema: "nt-layer8-v1",
+        sleep_band: "lt6",
+        energy_level: "low",
+        mirror_present: false,
+        battery_status: "hao_pin_lech_nhip",
+        battery_pct: 21,
+        updated_at: "2027-01-02T00:00:00.000Z",
+      },
+    }));
+
+    app = createApp(TrangChu);
+    app.mount(host);
+    await flush(12);
+
+    // P1: birth_province trên KhayMotCham vẫn giữ "Hà Nội"
+    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("Hà Nội");
+
+    // P2 #1: Bấm mở Phòng Tự Soi ở TietKhiGreetingCard -> consumeOpenLocalMirrorTab() === true
+    consumeOpenLocalMirrorTab(); // reset
+    host.querySelector('[data-test="tiet-khi-greeting-card"] .tkg-cta').click();
+    await flush();
+    expect(consumeOpenLocalMirrorTab()).toBe(true);
+
+    // P2 #2: Mở Tầng 8 đã lưu qua nút "Xem lại / Bổ sung" trong TriKyContextCard -> chip sleep_band="lt6" & energy_level="low" vẫn sáng
+    const triKy = host.querySelector('[data-test="tri-ky-context-card"]');
+    for (let i = 0; i < 8 && !triKy.querySelector('[data-test="tk-review-btn"]'); i += 1) {
+      triKy.querySelector('[data-test="tk-postpone-btn"]')?.click();
       await flush();
-      bridgesWrap.querySelector('[data-test="isb-submit-career"]').click();
-      await flush(10);
-      expect(calls.some((c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH")).toBe(true);
     }
+    const reviewBtn = triKy.querySelector('[data-test="tk-review-btn"]');
+    expect(reviewBtn).not.toBeNull();
+    reviewBtn.click();
+    await flush();
+    triKy.querySelector('[data-test="tk-summary-item-body_mirror"]').click();
+    await flush();
+    const t8 = triKy.querySelector('[data-test="tang8-battery-card"]');
+    expect(t8).not.toBeNull();
+    const pressedLabels = [...t8.querySelectorAll('.t8-chip[aria-pressed="true"]')].map((b) => b.textContent.trim());
+    expect(pressedLabels).toEqual(["Dưới 6 giờ", "Đang mệt"]);
+
+    // P2 #4: Gửi beat_3_dilemma_check rỗng -> không đánh dấu xong, báo nhắc chọn
+    const bridgesWrap = host.querySelector('[data-test="tc-bridges-wrap"]');
+    const b3Submit = bridgesWrap.querySelector('[data-test="isb-submit-dilemma"]');
+    expect(b3Submit).not.toBeNull();
+    b3Submit.click();
+    await flush();
+    expect(bridgesWrap.querySelector('[data-test="isb-beat_3_dilemma_check"]')).not.toBeNull();
+    expect(bridgesWrap.textContent).toContain("chọn một cảm nhận hoặc mối bận tâm");
+
+    // P2 #5: Chọn "giu_an_toan_tien" + "dung" -> KHÔNG ép sang "ky_hop_dong", gửi domain="tai_chinh"
+    bridgesWrap.querySelector('[data-test="isb-concern-giu_an_toan_tien"]').click();
+    bridgesWrap.querySelector('[data-test="isb-nod-dung"]').click();
+    await flush();
+    b3Submit.click();
+    await flush(10);
+
+    const dilemmaPatch = calls.find(
+      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
+    );
+    expect(dilemmaPatch).toBeTruthy();
+    expect(dilemmaPatch.body.data.concern).toBe("giu_an_toan_tien");
+    expect(dilemmaPatch.body.data.active_dilemma).toBeUndefined();
+
+    const fbCall = calls.find((c) => c.url.includes("/api/cross-paradigm/trang-hoi-tu/ung-nghiem"));
+    expect(fbCall).toBeTruthy();
+    expect(fbCall.body.domain).toBe("tai_chinh");
+    expect(fbCall.body.outcome).toBe("dung");
   });
 
   it("TrangHoiTuPanel gắn đúng 1 InlineStoryBridge cuối Tầng 1 và 0 chữ xu/Hermes/LLM", async () => {
@@ -352,5 +468,18 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     expect(bridgesAfter).toHaveLength(1);
     expect(bridgesAfter[0].getAttribute("data-test")).toBe("isb-beat_3_dilemma_check");
     expect(bridgesAfter[0].textContent).not.toMatch(/(?:^|[^\p{L}])xu(?:$|[^\p{L}])|Hermes|LLM/iu);
+
+    // P3 #1: Hoàn tất 1 nhịp (beat_3_dilemma_check) thì ngừng hiện thêm nhịp trong cùng phiên (<= 1)
+    bridgesAfter[0].querySelector('[data-test="isb-concern-huong_di_con_cai"]').click();
+    bridgesAfter[0].querySelector('[data-test="isb-nod-dung"]').click();
+    await flush();
+    bridgesAfter[0].querySelector('[data-test="isb-submit-dilemma"]').click();
+    await flush(10);
+    expect(host.querySelectorAll('section[data-tier="1"] aside.isb-fold')).toHaveLength(0);
+    const htDilemmaPatch = calls.filter(
+      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
+    ).at(-1);
+    expect(htDilemmaPatch?.body?.data?.concern).toBe("huong_di_con_cai");
+    expect(htDilemmaPatch?.body?.data?.active_dilemma).toBeUndefined();
   });
 });

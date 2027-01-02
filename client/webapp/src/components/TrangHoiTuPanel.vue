@@ -27,7 +27,11 @@ import InlineStoryBridge from "./InlineStoryBridge.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { useSoulmateProfile, fetchNumerologySnapshot } from "../composables/useSoulmateProfile.js";
-import { useSoulmateCadence } from "../composables/useSoulmateCadence.js";
+import {
+  CONCERN_TO_DOMAIN,
+  CONCERN_TO_EXACT_DILEMMA,
+  useSoulmateCadence,
+} from "../composables/useSoulmateCadence.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
 import {
   LOCAL_MIRROR_EVENT,
@@ -154,19 +158,12 @@ const hoiTuCadence = useSoulmateCadence({
 });
 const hoiTuDoneBeats = ref([]);
 const hoiTuBridgeNote = ref("");
-const CONCERN_TO_DILEMMA = Object.freeze({
-  mo_rong_lam_an: "hun_von",
-  doi_viec: "doi_viec",
-  giu_an_toan_tien: "ky_hop_dong",
-  go_khuc_mac_tinh_cam: "tinh_cam",
-  huong_di_con_cai: "tinh_cam",
-  hoi_phuc_nang_luong: "can_pin",
-});
 const hoiTuHasName = computed(() => Boolean(
   hoiTuSoulmate.layers.value.full_name?.full_birth_name
   || String(activePerson.value?.name || "").trim(),
 ));
 const hoiTuBridgeBeatId = computed(() => {
+  if (hoiTuDoneBeats.value.length >= 1) return "";
   const candidate = hoiTuHasName.value ? "beat_3_dilemma_check" : "beat_1_name";
   if (
     hoiTuCadence.deferredIds.value.includes(candidate)
@@ -202,12 +199,19 @@ async function onHoiTuBridgeSubmit({ beatId, payload }) {
   if (beatId === "beat_1_name") {
     const birthName = String(payload?.full_birth_name || "").trim();
     const currentName = String(payload?.current_name || "").trim();
-    if (!birthName) return;
-    await hoiTuSoulmate.saveLayer(
+    if (!birthName) {
+      hoiTuBridgeNote.value = "Bạn điền họ tên khai sinh trước khi lưu nhé.";
+      return;
+    }
+    const saveRes = await hoiTuSoulmate.saveLayer(
       "full_name",
       { full_birth_name: birthName, current_name: currentName },
       saveOpts,
     );
+    if (!saveRes?.ok) {
+      hoiTuBridgeNote.value = "Chưa lưu được tên gọi lúc này, bạn thử lại sau nhé.";
+      return;
+    }
     const numRes = await fetchNumerologySnapshot({
       fullBirthName: birthName,
       currentName,
@@ -215,22 +219,39 @@ async function onHoiTuBridgeSubmit({ beatId, payload }) {
     });
     hoiTuBridgeNote.value = numRes.ok && numRes.snapshot?.personal_year_2027
       ? `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`
-      : (numRes.message || "");
+      : (numRes.message || "Đã lưu họ tên cho hồ sơ này.");
     hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_1_name"])];
     return;
   }
   if (beatId === "beat_3_dilemma_check") {
-    const mapped = CONCERN_TO_DILEMMA[payload?.concern] || "";
-    if (mapped) {
-      await hoiTuSoulmate.saveLayer("dilemma", { active_dilemma: mapped }, saveOpts);
+    const concernId = String(payload?.concern || "").trim();
+    const hasNod = payload?.nod === "dung" || payload?.nod === "khac";
+    if (!concernId && !hasNod) {
+      hoiTuBridgeNote.value = "Bạn chọn một cảm nhận hoặc mối bận tâm trước khi ghi nhận nhé.";
+      return;
     }
-    if (payload?.nod === "dung" || payload?.nod === "khac") {
+    let allOk = true;
+    if (concernId) {
+      const dilemmaPatch = { concern: concernId };
+      const exactDilemma = CONCERN_TO_EXACT_DILEMMA[concernId];
+      if (exactDilemma) dilemmaPatch.active_dilemma = exactDilemma;
+      const dilemmaRes = await hoiTuSoulmate.saveLayer("dilemma", dilemmaPatch, saveOpts);
+      if (!dilemmaRes?.ok) allOk = false;
+    }
+    if (hasNod) {
       const outcome = payload.nod === "dung" ? "dung" : "chua_khop";
-      await hoiTuSoulmate.saveLayer("calibration", { outcome }, saveOpts);
+      const calRes = await hoiTuSoulmate.saveLayer("calibration", { outcome }, saveOpts);
+      if (!calRes?.ok) allOk = false;
       if (isAuthenticated.value) {
-        const domain = selectedFacet.value === "all" ? "tong_quan" : selectedFacet.value;
-        await sendFeedback(domain, outcome);
+        const domain = CONCERN_TO_DOMAIN[concernId]
+          || (selectedFacet.value === "all" ? "tong_quan" : selectedFacet.value);
+        const fbOk = await sendFeedback(domain, outcome);
+        if (!fbOk) allOk = false;
       }
+    }
+    if (!allOk) {
+      hoiTuBridgeNote.value = "Chưa ghi nhận được đầy đủ lúc này, bạn thử lại sau nhé.";
+      return;
     }
     hoiTuBridgeNote.value = "Đã ghi nhận cảm nhận cho lần đọc kế tiếp.";
     hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_3_dilemma_check"])];
@@ -789,10 +810,10 @@ async function loadConvergence() {
 }
 
 async function sendFeedback(domainId, outcome) {
-  if (feedbackSaving.value[domainId]) return;
+  if (feedbackSaving.value[domainId]) return false;
   if (!isAuthenticated.value) {
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
-    return;
+    return false;
   }
   const snap = lastSnapshot.value || {
     person_key: personKey.value,
@@ -826,31 +847,35 @@ async function sendFeedback(domainId, outcome) {
         note: "",
       }),
     });
-    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return false;
     if (r.ok) {
       const d = await r.json().catch(() => ({}));
       if (d?.saved) savedList.value = [d.saved, ...savedList.value].slice(0, 12);
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saved" };
+      return true;
     } else if (r.status === 401 || r.status === 403) {
       const nextMap = { ...feedbackMap.value };
       if (prevOutcome) nextMap[domainId] = prevOutcome;
       else delete nextMap[domainId];
       feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
+      return false;
     } else {
       const nextMap = { ...feedbackMap.value };
       if (prevOutcome) nextMap[domainId] = prevOutcome;
       else delete nextMap[domainId];
       feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+      return false;
     }
   } catch {
-    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return false;
     const nextMap = { ...feedbackMap.value };
     if (prevOutcome) nextMap[domainId] = prevOutcome;
     else delete nextMap[domainId];
     feedbackMap.value = nextMap;
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+    return false;
   } finally {
     if (epoch === feedbackEpoch && feedbackSeq[domainId] === runId) {
       feedbackSaving.value = { ...feedbackSaving.value, [domainId]: false };

@@ -116,6 +116,24 @@ export const LIFE_CONCERN_CARDS = Object.freeze([
   }),
 ]);
 
+// Ánh xạ TRUNG THỰC 1-1 từ thẻ tâm sự sang khóa `ACTIVE_DILEMMAS` (chỉ giữ mục đồng nghĩa thật,
+// tuyệt đối không ép `giu_an_toan_tien` -> `ky_hop_dong` hay `huong_di_con_cai` -> `tinh_cam`).
+export const CONCERN_TO_EXACT_DILEMMA = Object.freeze({
+  doi_viec: "doi_viec",
+  go_khuc_mac_tinh_cam: "tinh_cam",
+  hoi_phuc_nang_luong: "can_pin",
+});
+
+// Ánh xạ thẻ tâm sự sang `domain` chuẩn của `POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem`.
+export const CONCERN_TO_DOMAIN = Object.freeze({
+  mo_rong_lam_an: "su_nghiep",
+  doi_viec: "su_nghiep",
+  giu_an_toan_tien: "tai_chinh",
+  go_khuc_mac_tinh_cam: "tinh_cam_gia_dao",
+  huong_di_con_cai: "tinh_cam_gia_dao",
+  hoi_phuc_nang_luong: "suc_khoe",
+});
+
 // Giữ khớp 1-1 với danh sách tỉnh/thành dùng trong hệ thống để đồng bộ nơi sinh/nơi ở.
 export const CADENCE_PROVINCES = Object.freeze(
   [

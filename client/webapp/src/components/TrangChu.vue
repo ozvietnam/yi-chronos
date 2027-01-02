@@ -22,7 +22,13 @@ import {
 } from "../composables/useLifeStageGenderLens.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 import { fetchNumerologySnapshot, useSoulmateProfile } from "../composables/useSoulmateProfile.js";
-import { pickActiveBridges, useSoulmateCadence } from "../composables/useSoulmateCadence.js";
+import {
+  CONCERN_TO_DOMAIN,
+  CONCERN_TO_EXACT_DILEMMA,
+  pickActiveBridges,
+  useSoulmateCadence,
+} from "../composables/useSoulmateCadence.js";
+import { requestOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 import { ghiBuoc } from "../lib/buoc.js";
 import { gioSinhCho } from "../lib/gioSinhChon.js";
 import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
@@ -67,15 +73,6 @@ const van2027Tab = ref("tong-van");
 const tabTongVan = ref(null);
 const tabLuuNguyet = ref(null);
 let luot = 0;
-
-const CONCERN_TO_DILEMMA = Object.freeze({
-  mo_rong_lam_an: "hun_von",
-  doi_viec: "doi_viec",
-  giu_an_toan_tien: "ky_hop_dong",
-  go_khuc_mac_tinh_cam: "tinh_cam",
-  huong_di_con_cai: "tinh_cam",
-  hoi_phuc_nang_luong: "can_pin",
-});
 
 function chonTab2027(tab, moveFocus = false) {
   van2027Tab.value = tab;
@@ -198,6 +195,7 @@ function bridgeInitialData(beatId) {
 }
 
 function openMirrorTab() {
+  requestOpenLocalMirrorTab();
   sangMuc("nhan-tuong");
 }
 
@@ -222,69 +220,104 @@ async function onBridgeSubmit({ beatId, payload }) {
   if (beatId === "beat_1_name") {
     const birthName = String(payload?.full_birth_name || "").trim();
     const currentName = String(payload?.current_name || "").trim();
-    if (birthName) {
-      await soulmateProfile.saveLayer(
-        "full_name",
-        { full_birth_name: birthName, current_name: currentName },
-        saveOpts,
-      );
-      const birthDate = soulmateProfile.effectiveBirthDate.value
-        || activePerson.value?.birth_datetime_local?.slice(0, 10)
-        || "";
-      const numRes = await fetchNumerologySnapshot({
-        fullBirthName: birthName,
-        currentName,
-        birthDate,
-      });
-      if (numRes.ok && numRes.snapshot?.personal_year_2027) {
-        bridgeStatusNote.value = `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`;
-      } else {
-        bridgeStatusNote.value = numRes.message || "";
-      }
-      markSessionBeatDone("beat_1_name");
+    if (!birthName) {
+      bridgeStatusNote.value = "Bạn điền họ tên khai sinh trước khi lưu nhé.";
+      return;
     }
+    const saveRes = await soulmateProfile.saveLayer(
+      "full_name",
+      { full_birth_name: birthName, current_name: currentName },
+      saveOpts,
+    );
+    if (!saveRes?.ok) {
+      bridgeStatusNote.value = "Chưa lưu được tên gọi lúc này, bạn thử lại sau một nhịp nhé.";
+      return;
+    }
+    const birthDate = soulmateProfile.effectiveBirthDate.value
+      || activePerson.value?.birth_datetime_local?.slice(0, 10)
+      || "";
+    const numRes = await fetchNumerologySnapshot({
+      fullBirthName: birthName,
+      currentName,
+      birthDate,
+    });
+    if (numRes.ok && numRes.snapshot?.personal_year_2027) {
+      bridgeStatusNote.value = `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`;
+    } else {
+      bridgeStatusNote.value = numRes.message || "Đã lưu họ tên cho hồ sơ này.";
+    }
+    markSessionBeatDone("beat_1_name");
     return;
   }
   if (beatId === "beat_2_career_place") {
-    if (payload?.role || payload?.industry) {
-      await soulmateProfile.saveLayer(
+    const hasCareer = Boolean(payload?.role || payload?.industry);
+    const hasLivingCity = Boolean(payload?.province);
+    if (!hasCareer && !hasLivingCity) {
+      bridgeStatusNote.value = "Bạn chọn ít nhất một vai trò, mảng nghề hoặc nơi đang sống nhé.";
+      return;
+    }
+    let allOk = true;
+    if (hasCareer) {
+      const careerRes = await soulmateProfile.saveLayer(
         "career",
         { role: payload.role || "", industry: payload.industry || "" },
         saveOpts,
       );
+      if (!careerRes?.ok) allOk = false;
     }
-    if (payload?.province) {
+    if (hasLivingCity) {
+      // Chỉ cập nhật location.living_city (nơi đang sống), KHÔNG gọi onKhayProvince để tránh ghi đè birth_province (nơi sinh)!
       const prevLoc = soulmateProfile.layers.value.location || {};
-      await soulmateProfile.saveLayer(
+      const locRes = await soulmateProfile.saveLayer(
         "location",
         { ...prevLoc, living_city: payload.province },
         saveOpts,
       );
-      onKhayProvince(payload.province);
+      if (!locRes?.ok) allOk = false;
     }
-    bridgeStatusNote.value = "Đã lưu bối cảnh công việc và nơi ở cho hồ sơ này.";
+    if (!allOk) {
+      bridgeStatusNote.value = "Chưa lưu được đầy đủ công việc và nơi đang sống lúc này, bạn thử lại sau nhé.";
+      return;
+    }
+    bridgeStatusNote.value = hasCareer && hasLivingCity
+      ? "Đã lưu bối cảnh công việc và nơi đang sống cho hồ sơ này."
+      : hasLivingCity
+        ? "Đã lưu nơi đang sống cho hồ sơ này (giữ nguyên nơi sinh tính giờ Mặt Trời)."
+        : "Đã lưu bối cảnh công việc cho hồ sơ này.";
     markSessionBeatDone("beat_2_career_place");
     return;
   }
   if (beatId === "beat_3_dilemma_check") {
-    const mappedDilemma = CONCERN_TO_DILEMMA[payload?.concern] || "";
-    if (mappedDilemma) {
-      await soulmateProfile.saveLayer("dilemma", { active_dilemma: mappedDilemma }, saveOpts);
+    const concernId = String(payload?.concern || "").trim();
+    const hasNod = payload?.nod === "dung" || payload?.nod === "khac";
+    if (!concernId && !hasNod) {
+      bridgeStatusNote.value = "Bạn chọn một cảm nhận hoặc mối bận tâm trước khi ghi nhận nhé.";
+      return;
     }
-    if (payload?.nod === "dung" || payload?.nod === "khac") {
+    let allOk = true;
+    if (concernId) {
+      const dilemmaPatch = { concern: concernId };
+      const exactDilemma = CONCERN_TO_EXACT_DILEMMA[concernId];
+      if (exactDilemma) dilemmaPatch.active_dilemma = exactDilemma;
+      const dilemmaRes = await soulmateProfile.saveLayer("dilemma", dilemmaPatch, saveOpts);
+      if (!dilemmaRes?.ok) allOk = false;
+    }
+    if (hasNod) {
       const outcome = payload.nod === "dung" ? "dung" : "chua_khop";
-      await soulmateProfile.saveLayer("calibration", { outcome }, saveOpts);
+      const calRes = await soulmateProfile.saveLayer("calibration", { outcome }, saveOpts);
+      if (!calRes?.ok) allOk = false;
       if (isAuthenticated.value) {
+        const domain = CONCERN_TO_DOMAIN[concernId] || khayDomain.value;
         try {
           const headers = { "Content-Type": "application/json" };
           if (sessionToken.value) headers["X-Session-Token"] = sessionToken.value;
-          await fetch("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", {
+          const fbRes = await fetch("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", {
             method: "POST",
             headers,
             credentials: "include",
             body: JSON.stringify({
               outcome,
-              domain: khayDomain.value,
+              domain,
               person_key: realPersonKey.value,
               zi_convention: "auto",
               query_topic: "",
@@ -293,10 +326,15 @@ async function onBridgeSubmit({ beatId, payload }) {
               note: "",
             }),
           });
+          if (!fbRes?.ok) allOk = false;
         } catch {
-          /* lỗi mạng không chặn mạch đọc */
+          allOk = false;
         }
       }
+    }
+    if (!allOk) {
+      bridgeStatusNote.value = "Chưa ghi nhận được đầy đủ lúc này, bạn thử lại sau nhé.";
+      return;
     }
     bridgeStatusNote.value = "Đã ghi nhận phản hồi để mạch đọc sát thực tế hơn.";
     markSessionBeatDone("beat_3_dilemma_check");
@@ -363,10 +401,11 @@ function onKhayProvince(val) {
 }
 
 async function onOpenSoulmateProfile() {
+  consumeOpenSoulmateProfile();
   await nextTick();
   const el = khayWrap.value || document.getElementById("khay-mot-cham") || triKyWrap.value;
   if (!el) {
-    pendingSoulmateScroll.value = true;
+    pendingSoulmateScroll.value = !hienO.value;
     return;
   }
   pendingSoulmateScroll.value = false;
@@ -533,7 +572,15 @@ watch(
   }
 );
 watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, () => activePerson.value?.timezone, phaiTuHoa], tai, { immediate: true });
-watch(hienO, async (hien) => { if (hien) moO(); else { await nextTick(); oKetQua.value?.scrollIntoView?.({ block: "start" }); } });
+watch(hienO, async (hien) => {
+  if (hien) {
+    pendingSoulmateScroll.value = false;
+    moO();
+  } else {
+    await nextTick();
+    oKetQua.value?.scrollIntoView?.({ block: "start" });
+  }
+});
 
 // Chọn xong một giờ ở "Tìm lại giờ sinh" (ở trang này hay mục khác): mở ô nhập, điền sẵn, để người dùng tự bấm xem.
 watch(gioSinhCho, async (c) => {
@@ -762,11 +809,14 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             :person-id="realPersonKey"
             :is-logged-in="isAuthenticated"
             :session-token="sessionToken || ''"
+            :yearly-open="Boolean(ketQua && van2027Tab === 'tong-van')"
             @open-mirror="openMirrorTab"
           >
-            <template #layer8="{ saveLayer, yearlyOpen }">
+            <template #layer8="{ saveLayer, layerData, yearlyOpen }">
               <Tang8BatteryAlertCard
                 :yearly-open="yearlyOpen"
+                :initial-sleep-band="layerData?.sleep_band || ''"
+                :initial-energy-level="layerData?.energy_level || ''"
                 @update-layer8="saveLayer"
                 @open-mirror="openMirrorTab"
               />
