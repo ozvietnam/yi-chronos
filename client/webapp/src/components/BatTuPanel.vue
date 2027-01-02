@@ -340,6 +340,21 @@ function onKhayConcernChange(nextConcern) {
   saveFocusToSoulmate(clean);
 }
 
+function onKhayProvinceChange(nextProvince) {
+  const clean = typeof nextProvince === "string" ? nextProvince.trim() : "";
+  selectedBirthProvince.value = clean;
+  if (!clean || clean === String(savedLocationLayer.value.birth_place || "").trim()) return;
+  soulmateProfile
+    .saveLayer(
+      "location",
+      { ...savedLocationLayer.value, birth_place: clean },
+      soulmateSaveOptions(),
+    )
+    .catch(() => {
+      /* lỗi lưu nền không làm gián đoạn việc đọc lá số */
+    });
+}
+
 function onKhayFeedbackSaved(event) {
   const outcome = event?.outcome;
   if (outcome !== "dung" && outcome !== "chua_khop") return;
@@ -1782,6 +1797,9 @@ const doiGio1943Note = computed(() => {
         <KhayMotCham
           v-if="showKhayMotCham"
           :active-person="lensActivePerson"
+          :user-id="soulmateUserId"
+          :person-id="numericPersonId"
+          :is-logged-in="isAuthenticated"
           :concern="effectiveConcern"
           :birth-province="activeTrayProvince"
           domain="tong_quan"
@@ -1789,7 +1807,7 @@ const doiGio1943Note = computed(() => {
           :hide-answered="false"
           :on-save-person="onKhaySavePerson"
           @update:concern="onKhayConcernChange"
-          @update:birth-province="selectedBirthProvince = $event"
+          @update:birth-province="onKhayProvinceChange"
           @feedback-saved="onKhayFeedbackSaved"
         />
 

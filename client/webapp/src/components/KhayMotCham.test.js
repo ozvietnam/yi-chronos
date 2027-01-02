@@ -562,6 +562,54 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
   });
 
+  it("nhánh hideAnswered=false khi đã đăng nhập với personId số KHÔNG ghi khóa yi.mot-cham.v1: vào localStorage", async () => {
+    const emittedConcerns = [];
+    const emittedProvinces = [];
+    const onSavePerson = vi.fn();
+
+    mountKhay(
+      {
+        hideAnswered: false,
+        userId: 101,
+        personId: 42,
+        isLoggedIn: true,
+        personKey: "p_42",
+        activePerson: {
+          id: 42,
+          person_key: "p_42",
+          birth_datetime_local: "1994-06-20T09:00",
+          gender: "nam",
+        },
+      },
+      {
+        "onUpdate:concern": (v) => emittedConcerns.push(v),
+        "onUpdate:birthProvince": (v) => emittedProvinces.push(v),
+        onSavePerson,
+      },
+    );
+    await nextTick();
+
+    host.querySelector('[data-test="kmc-concern-suc_khoe"]').click();
+    await flushPromises();
+    await nextTick();
+
+    const select = host.querySelector('[data-test="kmc-province-select"]');
+    select.value = "Đà Nẵng";
+    select.dispatchEvent(new Event("change"));
+    await flushPromises();
+    await nextTick();
+
+    expect(emittedConcerns).toEqual(["suc_khoe"]);
+    expect(emittedProvinces).toEqual(["Đà Nẵng"]);
+    expect(onSavePerson).toHaveBeenCalledWith({ concern: "suc_khoe" });
+    expect(onSavePerson).toHaveBeenCalledWith({ birth_province: "Đà Nẵng" });
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).not.toBeNull();
+
+    const motChamKeys = Object.keys(localStorage).filter((k) => k.startsWith("yi.mot-cham.v1:"));
+    expect(motChamKeys).toEqual([]);
+  });
+
   it("xử lý êm HTTP 401, 503 và mất mạng — không lộ JSON thô, không crash", async () => {
     const fetchMock = vi
       .fn()

@@ -315,7 +315,7 @@ async function selectConcern(chipId) {
   if (!props.hideAnswered) {
     const next = selectedConcern.value === chipId ? "" : chipId;
     selectedConcern.value = next;
-    persistLocal();
+    if (!hasServerPersonScope.value) persistLocal();
     emit("update:concern", next);
     notifySavePerson({ concern: next });
     return;
@@ -350,7 +350,7 @@ async function onProvinceChange(event) {
   const next = String(event?.target?.value || "").trim();
   if (!props.hideAnswered) {
     selectedProvince.value = next;
-    persistLocal();
+    if (!hasServerPersonScope.value) persistLocal();
     emit("update:birthProvince", next);
     notifySavePerson({ birth_province: next });
     return;
