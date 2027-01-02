@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -1327,7 +1328,7 @@ _INTERNAL_ID_0069_RE = re.compile(
     r"(?:\bSP_[A-Z0-9_]+\b|urn:yi:[^\s<>\"',;)\]]*|\b0069-v\d+\b)",
     re.IGNORECASE,
 )
-_SAFE_BOOK_ID_RE = re.compile(r"^[a-z0-9-]+$")
+_SAFE_BOOK_ID_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
 _MAX_BOOK_ID_LEN = 160
 _DEFAULT_STEP_LABELS_0069 = {
     1: "Gốc khí",
@@ -1420,20 +1421,30 @@ def _build_luan_sau_0069_html(raw: Any) -> str:
             if (
                 isinstance(raw_ref, int)
                 and not isinstance(raw_ref, bool)
-                and 1900 <= raw_ref <= 2100
+                and 1 <= raw_ref <= 9999
             ):
-                ref_year = raw_ref
+                ref_year: int | None = raw_ref
             else:
-                ref_year = 2027
+                ref_year = None
             pills: list[str] = []
             if can_chi_nam:
-                pills.append(f'<span class="tag">Lưu niên: {can_chi_nam} · {ref_year}</span>')
+                ln_label = (
+                    f"Lưu niên: {can_chi_nam} · {ref_year}"
+                    if ref_year is not None
+                    else f"Lưu niên: {can_chi_nam}"
+                )
+                pills.append(f'<span class="tag">{ln_label}</span>')
             if dv_escaped:
-                if dv_raw.lower().startswith(("chưa", "đã qua")):
+                if unicodedata.normalize("NFC", dv_raw).lower().startswith(("chưa", "đã qua")):
                     pills.append(f'<span class="tag">{dv_escaped}</span>')
                 else:
                     pills.append(f'<span class="tag">Đại vận: {dv_escaped}</span>')
-            year_parts = [f'<div class="d069-year-title">Điểm rơi Lưu niên × Đại vận · {ref_year}</div>']
+            year_title = (
+                f"Điểm rơi Lưu niên × Đại vận · {ref_year}"
+                if ref_year is not None
+                else "Điểm rơi Lưu niên × Đại vận"
+            )
+            year_parts = [f'<div class="d069-year-title">{year_title}</div>']
             if pills:
                 year_parts.append(f'<div class="d069-pills">{" ".join(pills)}</div>')
             if tuong_tac:

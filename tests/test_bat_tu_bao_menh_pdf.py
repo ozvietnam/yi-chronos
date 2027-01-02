@@ -226,6 +226,8 @@ def test_luan_sau_0069_escapes_xss_masks_internal_tokens_and_filters_book_id():
                 {"book_id": "BAD_ID/hack", "title_vi": "Nguồn bị loại 1", "ly_do_lien_ket": "Sai mẫu"},
                 {"book_id": "bad id space", "title_vi": "Nguồn bị loại 2", "ly_do_lien_ket": "Có dấu cách"},
                 {"book_id": "bad-newline\n", "title_vi": "Nguồn bị loại 3", "ly_do_lien_ket": "Có newline"},
+                {"book_id": "-", "title_vi": "Nguồn bị loại 4", "ly_do_lien_ket": "Chỉ dấu gạch ngang"},
+                {"book_id": "--", "title_vi": "Nguồn bị loại 5", "ly_do_lien_ket": "Hai dấu gạch ngang"},
             ],
         },
     }
@@ -248,6 +250,8 @@ def test_luan_sau_0069_escapes_xss_masks_internal_tokens_and_filters_book_id():
     assert "Nguồn bị loại 1" not in sec_html
     assert "Nguồn bị loại 2" not in sec_html
     assert "Nguồn bị loại 3" not in sec_html
+    assert "Nguồn bị loại 4" not in sec_html
+    assert "Nguồn bị loại 5" not in sec_html
     assert "Nguồn cổ thư phạm vi công cộng (1)" in sec_html
     assert "Đại vận: Tân Dậu (30–39 tuổi)" in sec_html
 
@@ -293,3 +297,55 @@ def test_luan_sau_0069_dai_van_label_no_duplicate_prefix():
     )
     assert "Đã qua chặng đại vận cuối" in sec_da_qua
     assert "Đại vận: Đã qua" not in sec_da_qua
+
+    import unicodedata
+
+    dv_nfd = unicodedata.normalize("NFD", "Chưa vào đại vận chính")
+    sec_nfd = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "can_chi_nam": "Mậu Thân",
+                    "dai_van_label": dv_nfd,
+                }
+            },
+        }
+    )
+    assert dv_nfd in sec_nfd
+    assert "Đại vận: " not in sec_nfd
+
+
+def test_luan_sau_0069_reference_year_missing_and_1850():
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    sec_missing = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "can_chi_nam": "Mậu Thân",
+                    "dai_van_label": "Tân Dậu (30–39 tuổi)",
+                }
+            },
+        }
+    )
+    assert "Lưu niên: Mậu Thân</span>" in sec_missing
+    assert "Điểm rơi Lưu niên × Đại vận</div>" in sec_missing
+    assert "2027" not in sec_missing
+
+    sec_1850 = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "reference_year": 1850,
+                    "can_chi_nam": "Canh Tuất",
+                }
+            },
+        }
+    )
+    assert "1850" in sec_1850
+    assert "Lưu niên: Canh Tuất · 1850" in sec_1850
+    assert "Điểm rơi Lưu niên × Đại vận · 1850" in sec_1850
+    assert "2027" not in sec_1850
