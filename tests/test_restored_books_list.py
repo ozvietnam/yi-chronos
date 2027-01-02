@@ -97,6 +97,10 @@ def test_api_lists_the_books_tracked_in_the_repo():
         assert b["subject_id"], f"Sách {b['book_id']} thiếu subject_id"
         assert b["maturity_rung"].startswith("NAC_"), f"Sách {b['book_id']} thiếu maturity_rung"
         assert b["source_quality_rank"] in (1, 2, 3), b
+    by_id = {b["book_id"]: b for b in books}
+    assert by_id["nhan-tuong-bacon-novum-organum-1901-pd"]["title"] == (
+        "Francis Bacon · Tân Công Cụ (Novum Organum, 1901)"
+    )
 
 
 def test_resolve_category_handles_unknown_slug_without_khac():

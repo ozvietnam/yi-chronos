@@ -347,7 +347,7 @@ BOOK_TITLES = {
     "nhan-tuong-tuan-tu-giai-te-pd": "Tuân Tử · Giải Tế — Gỡ Điểm Mù Nhận Thức (Wikisource)",
     "nhan-tuong-descartes-1903-pd": "René Descartes · Phương Pháp Sáng Rõ (1903 · Chicago & London)",
     "nhan-tuong-tuan-tu-chinh-danh-pd": "Tuân Tử · Chính Danh — Gọi Đúng Tên Thật (Wikisource)",
-    "nhan-tuong-bacon-novum-organum-1901-pd": "Francis Bacon · Novum Organum (1901 · New York)",
+    "nhan-tuong-bacon-novum-organum-1901-pd": "Francis Bacon · Tân Công Cụ (Novum Organum, 1901)",
     "nhan-tuong-tuan-tu-thien-luan-pd": "Tuân Tử · Thiên Luận — Tự Chủ Trước Vận Hạn (Wikisource)",
     "nhan-tuong-plato-1900-pd": "Plato · Tự Vấn & Sống Tử Tế (1900 · London & New York)",
     "nhan-tuong-trang-tu-dai-tong-su-pd": "Trang Tử · Đại Tông Sư — Hơi Thở & Đổi Thay (Wikisource)",
