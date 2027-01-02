@@ -369,7 +369,8 @@ export async function createFaceMesh3dAdapter(options = {}) {
       throw lastCreateErr;
     }
 
-    if (!landmarker || typeof landmarker.detectForVideo !== "function") {
+    const expectedMethod = opts.runningMode === "IMAGE" ? "detect" : "detectForVideo";
+    if (!landmarker || typeof landmarker[expectedMethod] !== "function") {
       landmarker?.close?.();
       return buildFallback("model_unavailable");
     }

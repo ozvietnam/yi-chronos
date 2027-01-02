@@ -183,6 +183,9 @@ function syncThreeMaterial() {
     if ("clearcoatRoughness" in glPrimaryMat) glPrimaryMat.clearcoatRoughness = pbr.clearcoatRoughness;
     if ("ior" in glPrimaryMat) glPrimaryMat.ior = pbr.ior;
     if ("reflectivity" in glPrimaryMat) glPrimaryMat.reflectivity = pbr.reflectivity;
+    if ("sheen" in glPrimaryMat) glPrimaryMat.sheen = pbr.sheen;
+    if ("sheenRoughness" in glPrimaryMat) glPrimaryMat.sheenRoughness = pbr.sheenRoughness;
+    if ("envMapIntensity" in glPrimaryMat) glPrimaryMat.envMapIntensity = pbr.envMapIntensity;
     glPrimaryMat.sheenColor?.set(pbr.accentHex);
     glPrimaryMat.needsUpdate = true;
   }
