@@ -21,6 +21,11 @@ export const MATRIX_LENGTH = 16;
 const RAD_TO_DEG = 180 / Math.PI;
 const GIMBAL_EPS = 1e-6;
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+const FORBIDDEN_PATH_CHARS_RE = /[\x00-\x1f\x7f\\?#]/;
+const MAX_DECODE_PASSES = 8;
+// Gốc giả nội bộ chỉ dùng để phân tích new URL (không gọi mạng),
+// ghép chuỗi để giữ nguyên quy ước không ghi tiền tố URL thật trong mã nguồn.
+const LOCAL_SENTINEL_ORIGIN = ["https", "local.invalid"].join("://");
 
 function clamp(value, lo, hi) {
   return Math.max(lo, Math.min(hi, value));
@@ -31,18 +36,55 @@ function normalizeZero(value) {
 }
 
 /**
- * Kiểm tra đường dẫn tài sản nội bộ cùng nguồn.
- * Từ chối mọi lược đồ ngoài, đường dẫn tương đối theo giao thức (//) hoặc leo thư mục (..).
+ * Kiểm tra đường dẫn tài sản nội bộ cùng nguồn dưới /models/mediapipe.
+ * Từ chối mọi lược đồ ngoài, đường dẫn tương đối theo giao thức (//), // nội bộ,
+ * ký tự điều khiển, backslash, query/fragment và leo thư mục (..) kể cả khi mã hóa nhiều lớp.
  */
 export function isLocalAssetPath(candidate) {
   if (typeof candidate !== "string") return false;
   const trimmed = candidate.trim();
   if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return false;
   if (SCHEME_RE.test(trimmed)) return false;
-  if (trimmed.includes("\\") || trimmed.includes("\0")) return false;
-  const segments = trimmed.split("/");
-  if (segments.some((seg) => seg === "..")) return false;
-  return true;
+  if (FORBIDDEN_PATH_CHARS_RE.test(trimmed)) return false;
+
+  // Giải mã lặp tới điểm bất động (trần MAX_DECODE_PASSES; chưa ổn định -> từ chối).
+  let decoded = trimmed;
+  let settled = false;
+  for (let i = 0; i < MAX_DECODE_PASSES; i += 1) {
+    let next;
+    try {
+      next = decodeURIComponent(decoded);
+    } catch {
+      return false;
+    }
+    if (
+      next.includes("..") ||
+      next.includes("//") ||
+      FORBIDDEN_PATH_CHARS_RE.test(next)
+    ) {
+      return false;
+    }
+    if (next === decoded) {
+      settled = true;
+      break;
+    }
+    decoded = next;
+  }
+  if (!settled) return false;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed, LOCAL_SENTINEL_ORIGIN);
+  } catch {
+    return false;
+  }
+  if (parsed.origin !== LOCAL_SENTINEL_ORIGIN || parsed.search || parsed.hash) {
+    return false;
+  }
+  return (
+    parsed.pathname === MODEL_BASE_PATH ||
+    parsed.pathname.startsWith(`${MODEL_BASE_PATH}/`)
+  );
 }
 
 function resolveLocalPath(candidate, fallback) {
@@ -52,7 +94,8 @@ function resolveLocalPath(candidate, fallback) {
   if (!isLocalAssetPath(candidate)) {
     return null;
   }
-  return candidate.trim().replace(/\/+$/, "") || fallback;
+  const normalized = candidate.trim().replace(/\/+$/, "");
+  return normalized || null;
 }
 
 function buildFallback(reason) {

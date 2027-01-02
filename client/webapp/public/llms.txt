@@ -10,7 +10,7 @@ YI-Chronos là nhà xuất bản Đông phương học số giúp độc giả t
 - **12 tháng Lưu Nguyệt:** theo dõi nhịp vận động từng tháng của năm Đinh Mùi 2027 để tự quan sát và điều chỉnh kế hoạch thực tế.
 
 ## Kho cổ tịch phạm vi công cộng
-- Kho dữ liệu đã số hóa gồm **734** thư mục sách cổ (trong đó **689** ấn phẩm thuộc phạm vi công cộng `PUBLIC-DOMAIN` mở cho khách đọc và tìm kiếm trực tiếp; các đầu sách còn bản quyền được khóa chặt ở tầng API).
+- Kho dữ liệu gồm hơn 730 ấn phẩm cổ tịch thuộc phạm vi công cộng (PUBLIC-DOMAIN) mở cho khách đọc và tìm kiếm trực tiếp; các đầu sách còn bản quyền được khóa chặt ở tầng API.
 - Cổ thư tiêu biểu thuộc phạm vi công cộng: *Trích Thiên Tủy*, *Tử Vi Đẩu Số Toàn Thư*, *Chu Dịch*, *Hoàng Đế Nội Kinh*, *Hiệp Kỷ Biện Phương Thư*, *Ngọc Hạp Ký*, *Nhân Vật Chí*.
 
 ## Nguyên tắc biên soạn
