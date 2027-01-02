@@ -273,6 +273,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 <style scoped>
 .mhc {
   --btk-scale: 1;
+  font-size: calc(1rem * var(--btk-scale, 1));
   margin: 28px 0;
   padding: 22px 0 0;
   border-top: 1.5px solid var(--read-border-strong);
