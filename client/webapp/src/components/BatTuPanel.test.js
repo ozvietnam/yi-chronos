@@ -2214,6 +2214,80 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(drawer2.querySelector(".dai-van-list")).not.toBeNull();
   });
 
+  it("gắn TamSuSauTheCard (6 thẻ tâm sự 0-LLM) ở mặt tiền trước 2 ngăn học thuật, truyền đúng ngày sinh/giới tính/múi giờ, 0 ô chat và 0 nhãn xu (decisions/0062)", async () => {
+    const caiToi = host.querySelector('[data-test="battu-cai-toi-2027"]');
+    const tv27 = caiToi?.querySelector('[data-test="tong-van-2027"]');
+    const kmc = caiToi?.querySelector("section.kmc-tray");
+    const tsCard = caiToi?.querySelector('[data-test="tam-su-6-the"]');
+    const drawer1 = host.querySelector('[data-test="battu-academic-drawer-1"]');
+    const drawer2 = host.querySelector('[data-test="battu-academic-drawer-2"]');
+
+    expect(tv27).not.toBeNull();
+    expect(kmc).not.toBeNull();
+    expect(tsCard).not.toBeNull();
+    expect(tv27.compareDocumentPosition(kmc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(kmc.compareDocumentPosition(tsCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(tsCard.compareDocumentPosition(drawer1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(tsCard.compareDocumentPosition(drawer2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(drawer1.hasAttribute("open")).toBe(false);
+    expect(drawer2.hasAttribute("open")).toBe(false);
+
+    const cards = [...tsCard.querySelectorAll("[data-card-id]")];
+    expect(cards).toHaveLength(6);
+    expect(tsCard.textContent).toContain("Mở rộng làm ăn");
+    expect(tsCard.textContent).toContain("Đổi việc");
+    expect(tsCard.textContent).toContain("Giữ an toàn tiền");
+    expect(tsCard.textContent).toContain("Gỡ khúc mắc tình cảm");
+    expect(tsCard.textContent).toContain("Hướng đi con cái");
+    expect(tsCard.textContent).toContain("Hồi phục năng lượng");
+    expect(tsCard.querySelector("input, textarea")).toBeNull();
+    expect(tsCard.textContent.toLowerCase()).not.toMatch(/\bxu\b|bảng giá|thanh toán/);
+
+    const prevFetch = globalThis.fetch;
+    const tamSuPayloads = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the")) {
+        tamSuPayloads.push(JSON.parse(opt.body || "{}"));
+        const body = {
+          card: { id: "mo_rong_lam_an", title: "Mở rộng làm ăn" },
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          tom_tat_10s: "Tuần này nên đi từng bước chắc tay trước khi mở rộng quy mô.",
+          hanh_dong_tuan_nay: ["Thử nghiệm nhỏ gọn trước khi ký kết dài hạn."],
+          sources: [{ book_id: "bat-tu-trich-thien-tuy-nguyen-ban-pd", title_vi: "Trích Thiên Tủy Nguyên Bản" }],
+          zero_llm: true,
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    try {
+      cards[0].click();
+      await cho();
+      expect(tamSuPayloads).toHaveLength(1);
+      expect(tamSuPayloads[0]).toMatchObject({
+        card_id: "mo_rong_lam_an",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        timezone: "Asia/Ho_Chi_Minh",
+      });
+      expect(tsCard.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("từng bước chắc tay");
+      expect(localStorage.length).toBe(0);
+      expect(sessionStorage.length).toBe(0);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("TruyXuat3LopDrawer trong BatTuPanel mở được nguồn sách PD thật, không lộ mã nội bộ (ADR-0059)", async () => {
     const prevFetch = globalThis.fetch;
     const calls = [];

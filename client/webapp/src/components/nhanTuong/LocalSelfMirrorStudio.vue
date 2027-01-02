@@ -1627,6 +1627,7 @@ onBeforeUnmount(() => {
 }
 .lsm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .lsm-tab {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1653,7 +1654,8 @@ onBeforeUnmount(() => {
 }
 .lsm-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
 .lsm-btn-primary, .lsm-btn-ghost, .lsm-file-btn {
-  padding: 7px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   border-radius: 8px;
   font-size: 0.85rem;
   cursor: pointer;
@@ -1764,7 +1766,8 @@ onBeforeUnmount(() => {
 }
 .lsm-peak-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .lsm-chip {
-  padding: 4px 9px;
+  min-height: 44px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(31, 27, 22, 0.2));
   background: var(--read-note-bg, #fffdf9);
@@ -1900,6 +1903,10 @@ onBeforeUnmount(() => {
 .lsm-habit-item.is-done span { color: var(--read-text-soft, #bfa98b); text-decoration: line-through; }
 .lsm-quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
 .lsm-print-only { display: none; }
+.lsm-shell :is(button, summary, input, select, a):focus-visible {
+  outline: 2px solid var(--read-accent, #e8be5a);
+  outline-offset: 2px;
+}
 @media (max-width: 680px) {
   .lsm-stage-grid { grid-template-columns: 1fr; }
   .lsm-stage-box { max-width: 300px; margin: 0 auto; }
