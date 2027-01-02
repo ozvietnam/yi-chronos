@@ -181,15 +181,42 @@ function xoaTimersUngNghiem() {
   timersUngNghiem.clear();
 }
 
+const DANGEROUS_KEYS_0064 = new Set(["__proto__", "constructor", "prototype"]);
+
 function hydrateCalibration() {
   const src = props.initialCalibration?.answered_cards;
   if (!src || typeof src !== "object") return;
   for (const [k, v] of Object.entries(src)) {
-    if (!/^[a-z0-9_]{1,40}$/.test(k) || (v !== "dung" && v !== "khac")) continue;
+    if (DANGEROUS_KEYS_0064.has(k) || !/^[a-z0-9_]{1,40}$/.test(k)) continue;
+    if (v !== "dung" && v !== "khac") continue;
     daLuuUngNghiem[k] = v;
     if (!vuaLuuUngNghiem[k]) {
       daAnUngNghiem[k] = true;
     }
+  }
+}
+
+function henAnUngNghiem(ma) {
+  const old = timersUngNghiem.get(ma);
+  if (old) clearTimeout(old);
+  timersUngNghiem.set(ma, setTimeout(() => {
+    vuaLuuUngNghiem[ma] = false;
+    daAnUngNghiem[ma] = true;
+    timersUngNghiem.delete(ma);
+  }, 1500));
+}
+
+function chonLyDoLech(ma, id) {
+  const next = lechLyDo[ma] === id ? "" : id;
+  lechLyDo[ma] = next;
+  if (next) {
+    vuaLuuUngNghiem[ma] = true;
+    henAnUngNghiem(ma);
+  } else {
+    const old = timersUngNghiem.get(ma);
+    if (old) clearTimeout(old);
+    timersUngNghiem.delete(ma);
+    vuaLuuUngNghiem[ma] = false;
   }
 }
 
@@ -227,8 +254,13 @@ const LY_DO_HOI_KHAC = Object.freeze([
 
 function chonUngNghiem(ma, muc) {
   if (ungNghiem[ma] === muc) {
+    const old = timersUngNghiem.get(ma);
+    if (old) clearTimeout(old);
+    timersUngNghiem.delete(ma);
     delete ungNghiem[ma];
     delete lechLyDo[ma];
+    delete daLuuUngNghiem[ma];
+    vuaLuuUngNghiem[ma] = false;
     return;
   }
   ungNghiem[ma] = muc;
@@ -239,13 +271,14 @@ function chonUngNghiem(ma, muc) {
     outcome: muc === "dung" ? "dung" : "chua_khop",
     answered_cards: { ...daLuuUngNghiem },
   });
-  const old = timersUngNghiem.get(ma);
-  if (old) clearTimeout(old);
-  timersUngNghiem.set(ma, setTimeout(() => {
-    vuaLuuUngNghiem[ma] = false;
-    daAnUngNghiem[ma] = true;
+  if (muc === "dung") {
+    henAnUngNghiem(ma);
+  } else {
+    // Với "Hơi khác", chờ khách chọn 1 lý do rồi mới hẹn 1.5s ẩn hàng nút hỏi.
+    const old = timersUngNghiem.get(ma);
+    if (old) clearTimeout(old);
     timersUngNghiem.delete(ma);
-  }, 1500));
+  }
 }
 
 function phanHoiLech(ma) {
@@ -594,7 +627,7 @@ function moNguonThe(the) {
                 class="btk-cb-chip"
                 :class="{ active: lechLyDo[the.ma] === ld.id }"
                 :aria-pressed="lechLyDo[the.ma] === ld.id"
-                @click="lechLyDo[the.ma] = lechLyDo[the.ma] === ld.id ? '' : ld.id"
+                @click="chonLyDoLech(the.ma, ld.id)"
               >{{ ld.label }}</button>
             </div>
             <p v-if="phanHoiLech(the.ma)" class="btk-un-msg" role="status" aria-live="polite">
@@ -988,15 +1021,15 @@ g.active .btk-svg-label {
   border-radius: 4px;
 }
 .btk-cb-change {
-  font-size: calc(0.75rem * var(--btk-scale, 1));
-  padding: 2px 6px;
-  min-height: 28px;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
+  padding: 6px 10px;
+  min-height: 44px;
 }
 .btk-un-saved {
-  margin: 6px 0 0;
+  margin: 0;
   font-size: calc(0.82rem * var(--btk-scale, 1));
   font-weight: 600;
-  color: #2f5e42;
+  color: var(--read-jade-soft);
 }
 .btk-cb-chips {
   display: flex;

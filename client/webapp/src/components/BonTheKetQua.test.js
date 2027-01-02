@@ -455,6 +455,34 @@ describe("BonTheKetQua", () => {
       await nextTick();
       expect(host.querySelector('[data-ung-nghiem="cot_cach"]')).toBeNull();
       expect(host.querySelector('[data-ung-nghiem="viec_tien"]')).not.toBeNull();
+      app.unmount();
+
+      // P2-4: bấm lại nút đang chọn trong 1.5s -> hủy timer & giữ nguyên hàng nút hỏi
+      host.innerHTML = "";
+      app = createApp(BonTheKetQua, { tomTat: baseTomTat(), ten: "Minh Lan", sinh: "14/03/1990 · 08:00" });
+      app.mount(host);
+      await nextTick();
+      const dungBtn = host.querySelector('[data-ung-nghiem="cot_cach"] .btk-un-btn');
+      dungBtn.click();
+      await nextTick();
+      dungBtn.click(); // bỏ chọn trước 1.5s
+      await nextTick();
+      vi.advanceTimersByTime(2000);
+      await nextTick();
+      expect(host.querySelector('[data-ung-nghiem="cot_cach"]')).not.toBeNull();
+      expect(host.querySelector("[data-ung-nghiem-saved]")).toBeNull();
+
+      // P1-2: bấm "Hơi khác" giữ nguyên 3 chip lý do quá 1.5s, chỉ hẹn ẩn sau khi chọn lý do
+      host.querySelectorAll('[data-ung-nghiem="cot_cach"] .btk-un-btn')[1].click();
+      await nextTick();
+      vi.advanceTimersByTime(3000);
+      await nextTick();
+      expect(host.querySelectorAll(".btk-un-khac .btk-cb-chip")).toHaveLength(3);
+      host.querySelectorAll(".btk-un-khac .btk-cb-chip")[0].click();
+      await nextTick();
+      vi.advanceTimersByTime(1500);
+      await nextTick();
+      expect(host.querySelector('[data-ung-nghiem="cot_cach"]')).toBeNull();
     } finally {
       vi.useRealTimers();
     }
