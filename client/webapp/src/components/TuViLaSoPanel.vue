@@ -343,8 +343,8 @@ function formatSolarDateTime(iso) {
     <template v-if="data">
       <section v-show="showDeepRead" class="three-layer-block">
         <h4 class="section-h" style="cursor:pointer" @click="show3Layer = !show3Layer">
-          📚 Luận giải 4 hệ phái — 3 Layer
-          <small style="opacity:.7">(Trung Châu · Trần Đoàn · Thiên Lương · Hàm Số — 9.671 atoms bám sách · 5 hệ phái)</small>
+          📚 Luận giải 4 hệ phái — 3 tầng đọc
+          <small style="opacity:.7; font-size: 0.75rem">(Trung Châu · Trần Đoàn · Thiên Lương · Hàm Số — 9.671 trích dẫn bám sách · 5 hệ phái)</small>
           <span style="float:right">{{ show3Layer ? '▾' : '▸' }}</span>
         </h4>
         <TuVi3LayerPanel

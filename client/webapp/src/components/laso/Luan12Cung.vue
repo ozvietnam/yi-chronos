@@ -425,6 +425,7 @@ function coTang2(r) {
 }
 .nu-title small {
   font-weight: 400;
+  font-size: calc(12px * var(--reading-scale, 1));
   color: var(--read-text-faint);
   margin-left: 6px;
 }
