@@ -216,6 +216,15 @@ def phong_thuy_tet_xuat_hanh(
     return {"status": "ok", **res}
 
 
+_THE_DUNG_PLAIN_VI: dict[str, str] = {
+    "TY_HOA": "Nền đồng điệu, dễ phối hợp bước đầu",
+    "DUNG_SINH_THE": "Nguồn hỗ trợ nuôi dưỡng thế hiện tại",
+    "DUNG_KHAC_THE": "Ngoại cảnh tạo sức ép, cần đi chậm và kiểm soát rủi ro",
+    "THE_KHAC_DUNG": "Chủ thể đủ lực xoay xở, cần chủ động kiên nhẫn",
+    "THE_SINH_DUNG": "Chủ thể dồn lực ra ngoài, cần dự phòng nguồn hồi phục",
+}
+
+
 @router.get("/tet-que-dau-xuan")
 def phong_thuy_tet_que_dau_xuan(
     target_date: str = Query("2027-02-06", description="Ngày dương lịch YYYY-MM-DD"),
@@ -233,7 +242,12 @@ def phong_thuy_tet_que_dau_xuan(
         res = gieo_que_dau_xuan(target_date, hour_branch, topic_vi=topic_vi, timezone=timezone)
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
-    return {"status": "ok", **res}
+    public_res = {
+        **res,
+        "the_dung_relation": _THE_DUNG_PLAIN_VI.get(res.get("the_dung_relation", ""), res.get("the_dung_relation")),
+        "bien_relation": _THE_DUNG_PLAIN_VI.get(res.get("bien_relation", ""), res.get("bien_relation")),
+    }
+    return {"status": "ok", **public_res}
 
 
 @router.get("/tet-phuong-vi-2027")

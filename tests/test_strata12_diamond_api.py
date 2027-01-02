@@ -117,7 +117,7 @@ def test_api_wiki_12_tang_3_endpoints_cong_khai():
     )
     assert r_52.status_code == 200
     d52 = r_52.json()
-    assert d52["tier"] == "TIER_1_12STRATA"
+    assert d52["tier"] == "Bậc 1 · Đã đi đủ 12 tầng"
     assert d52["tier1_cards"][0]["is_reversed"] is False
     assert d52["retired_atom_ids"] == ["legacy-battu-cuong-nhuoc-01"]
 

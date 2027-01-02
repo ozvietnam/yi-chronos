@@ -46,7 +46,7 @@ const MOCK_REPORT = {
   cross_ref_t0_tnow: {
     provided: true,
     bridges: ["Lá số ngày sinh (Bát Tự): Nhật chủ hành Mộc ↔ Cương–Nhu."],
-    adr0042_guard: "Lưu ý lá số đặc biệt: phe mình 85.0% (>= 80%).",
+    guard_note_vi: "Lưu ý lá số đặc biệt: phe mình 85.0% (>= 80%).",
   },
   strata12_cards_matched: [
     {
@@ -783,7 +783,7 @@ describe("NhanTuongPanel", () => {
       cross_ref_t0_tnow: {
         provided: false,
         bridges: [],
-        adr0042_guard: null,
+        guard_note_vi: null,
         doi_chieu_doi_thuong_15s: {
           tieu_de_15s: "Hôm nay bạn đang làm trong hay làm đục hạt giống lúc sinh?",
           trang_thai_lam_trong_hay_duc: "dang_lam_trong",

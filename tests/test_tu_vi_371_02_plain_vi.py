@@ -39,7 +39,7 @@ def test_case_matcher_and_studies_clean_371() -> None:
     res_tp = match_cases(tu_phu, top_n=5)
     assert res_tp["matches"]
     for m in res_tp["matches"]:
-        assert m["polarity"] in ("cát", "ambiguous_warning", "cát_chí_thánh", "cát_dũng_mãnh")
+        assert m["polarity"] in ("cát", "ambiguous_warning", "cát chí thánh", "cát_dũng_mãnh")
         assert m["polarity_label_vi"] and "_" not in m["polarity_label_vi"]
         assert "✓" not in " ".join(m["reasons"])
         assert "∈" not in " ".join(m["reasons"])

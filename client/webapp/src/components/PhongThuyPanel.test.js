@@ -316,7 +316,7 @@ it("tải phương vị đầu năm 2027 & gieo quẻ đầu xuân Mai Hoa, xóa
           dung_trigram: "Cấn",
           the_dung_summary_vi: "Dụng sinh Thể — thuận lực hỗ trợ từ bối cảnh ngoài.",
           bien_summary_vi: "Dụng sinh Thể — thuận lực hỗ trợ từ bối cảnh ngoài.",
-          adr0002_note_vi: "Không phải lời tiên tri chắc chắn.",
+          note_vi: "Không phải lời tiên tri chắc chắn.",
         }),
       };
     }

@@ -1038,7 +1038,7 @@ async function copyXongDatSummary() {
             <p class="pt-muted">Biến quái: {{ tetQueResult.bien_summary_vi }}</p>
           </article>
         </div>
-        <p class="pt-muted">{{ stripMdStars(tetQueResult.adr0002_note_vi) }}</p>
+        <p class="pt-muted">{{ stripMdStars(tetQueResult.note_vi) }}</p>
       </div>
     </div>
 

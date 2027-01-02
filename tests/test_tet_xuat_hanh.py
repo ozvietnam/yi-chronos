@@ -111,7 +111,7 @@ def test_gieo_que_dau_xuan_deterministic_and_both_the_dung_branches():
     assert q_hi["the_dung_relation"] in {
         "TY_HOA", "DUNG_SINH_THE", "DUNG_KHAC_THE", "THE_KHAC_DUNG", "THE_SINH_DUNG",
     }
-    assert "không phải lời tiên tri" in q1["adr0002_note_vi"]
+    assert "không phải lời tiên tri" in q1["note_vi"]
     with pytest.raises(ValueError):
         gieo_que_dau_xuan("2027-02-06", "Sai")
 

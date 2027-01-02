@@ -7,9 +7,18 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
 const POLARITY_LABEL_VI = {
   "cát": "✦ Thuận lợi (tham chiếu)",
   ambiguous_warning: "⚠ Hai chiều cần cân nhắc",
-  "cát_chí_thánh": "✦ Chí thánh (tham chiếu tích cực)",
+  "cát chí thánh": "✦ Chí thánh (tham chiếu tích cực)",
   "cát_dũng_mãnh": "✦ Dũng mãnh (tham chiếu)",
 };
+const POLARITY_CLASS = {
+  "cát": "cát",
+  ambiguous_warning: "ambiguous_warning",
+  "cát chí thánh": "cat-chi-thanh",
+  "cát_dũng_mãnh": "cát_dũng_mãnh",
+};
+function lopCucTinh(polarity) {
+  return POLARITY_CLASS[polarity] || "neutral";
+}
 const SOURCE_REF_LABEL_VI = {
   primary: "Nguồn chính",
   secondary: "Nguồn bổ trợ",
@@ -39,10 +48,10 @@ function nhanNguonDan(k) {
         Cùng cấu trúc có 2 ngả — TÂM + thời + lựa chọn của anh quyết định.
       </p>
       <div v-for="(m, mi) in caseStudies.matches" :key="m.pattern_id" class="case-pattern-card"
-           :class="'cpc-' + m.polarity">
+           :class="'cpc-' + lopCucTinh(m.polarity)">
         <header class="cpc-head">
           <div class="cpc-title">
-            <span class="cpc-badge" :class="'badge-' + m.polarity">
+            <span class="cpc-badge" :class="'badge-' + lopCucTinh(m.polarity)">
               {{ nhanCucTinh(m) }}
             </span>
             <strong>{{ m.pattern_name }}</strong>
@@ -143,7 +152,7 @@ function nhanNguonDan(k) {
   margin: 10px 0;
   border-left: 4px solid var(--read-rule);
 }
-.cpc-cát, .cpc-cát_chí_thánh, .cpc-cát_dũng_mãnh { border-left-color: var(--read-jade); }
+.cpc-cát, .cpc-cat-chi-thanh, .cpc-cát_dũng_mãnh { border-left-color: var(--read-jade); }
 .cpc-ambiguous_warning { border-left-color: var(--read-rule); }
 .cpc-hung { border-left-color: var(--read-vermilion); }
 
@@ -164,7 +173,7 @@ function nhanNguonDan(k) {
   font-size: 10.5px;
   letter-spacing: 0.03em;
 }
-.badge-cát, .badge-cát_chí_thánh, .badge-cát_dũng_mãnh {
+.badge-cát, .badge-cat-chi-thanh, .badge-cát_dũng_mãnh {
   background: var(--read-note-bg);
   border: 1px solid var(--read-jade);
   color: var(--read-green);

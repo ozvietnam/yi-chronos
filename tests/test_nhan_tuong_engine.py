@@ -273,10 +273,10 @@ def test_hop_nhat_4_kenh_va_doi_chieu_t0_adr0042():
     assert rep.hierarchy_order == "Hình < Khí < Thần < Tâm"
     assert rep.channels["demeanor"]["derived_flags"]["than_khi_on_dinh"] is True
     assert rep.cross_ref_t0_tnow["provided"] is True
-    assert "phe mình 84.5%" in rep.cross_ref_t0_tnow["adr0042_guard"]
-    assert "không tự ý đổi dụng thần" in rep.cross_ref_t0_tnow["adr0042_guard"]
-    assert "ADR-0042" not in rep.cross_ref_t0_tnow["adr0042_guard"]
-    assert "t_now" not in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "phe mình 84.5%" in rep.cross_ref_t0_tnow["guard_note_vi"]
+    assert "không tự ý đổi dụng thần" in rep.cross_ref_t0_tnow["guard_note_vi"]
+    assert "ADR-0042" not in rep.cross_ref_t0_tnow["guard_note_vi"]
+    assert "t_now" not in rep.cross_ref_t0_tnow["guard_note_vi"]
     assert "t_0" not in rep.cross_ref_t0_tnow["principle_vi"]
     assert "Iron Rule" not in rep.cross_ref_t0_tnow["principle_vi"]
     for el in rep.ethics_and_limits:

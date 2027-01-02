@@ -131,7 +131,7 @@
       "id": "khong_tu_thien_di",
       "name_vi": "Khổng Tử mệnh — Thiên Di Tý/Ngọ có cách Nhật Lệ Trung Thiên",
       "name_zh": "孔子之命",
-      "polarity": "cát_chí_thánh",
+      "polarity": "cát chí thánh",
       "chart_pattern": {
         "menh_branch_any": ["Tý", "Ngọ"],
         "menh_chinh_tinh_required": [],
