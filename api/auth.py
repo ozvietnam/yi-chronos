@@ -31,12 +31,15 @@ from __future__ import annotations
 
 import hashlib
 import ipaddress
+import json
 import logging
+import math
 import os
 import re
 import secrets
 import sqlite3
 import time
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -261,10 +264,15 @@ def _is_cookie_secure(request: Request) -> bool:
     return xfp_first == "https"
 
 
+_NO_STORE_HEADERS = {
+    "Cache-Control": "private, no-store",
+    "Pragma": "no-cache",
+}
+
+
 def _mark_no_store(response: Response) -> None:
     """Chặn trình duyệt và proxy trung gian lưu đệm dữ liệu phiên / thông tin cá nhân."""
-    response.headers["Cache-Control"] = "private, no-store"
-    response.headers["Pragma"] = "no-cache"
+    response.headers.update(_NO_STORE_HEADERS)
 
 
 # ─── DB init ──────────────────────────────────────────────────────────────────
@@ -337,6 +345,7 @@ def _init_schema(db: sqlite3.Connection) -> None:
             timezone              TEXT DEFAULT 'Asia/Ho_Chi_Minh',
             birth_place           TEXT,
             notes                 TEXT,
+            layers_json           TEXT DEFAULT '{}',
             created_at            INTEGER NOT NULL,
             updated_at            INTEGER,
             UNIQUE(user_id, person_key),
@@ -573,6 +582,14 @@ def _migrate_casting_algo_version_column(db: sqlite3.Connection) -> None:
         db.commit()
 
 
+def _migrate_user_persons_layers_column(db: sqlite3.Connection) -> None:
+    """Add user_persons.layers_json to pre-existing DBs (idempotent, preserves old rows)."""
+    cols = {r[1] for r in db.execute("PRAGMA table_info(user_persons)").fetchall()}
+    if cols and "layers_json" not in cols:
+        db.execute("ALTER TABLE user_persons ADD COLUMN layers_json TEXT DEFAULT '{}'")
+        db.commit()
+
+
 def _ensure_initialized() -> None:
     """Driver-aware: SQLite → tạo schema + migrate + seed founder trên file engine.
     Postgres → apply_schema (db/postgres/schema.sql, idempotent) + seed founder."""
@@ -591,6 +608,7 @@ def _ensure_initialized() -> None:
         _init_schema(db)
         _migrate_v2_suspend_columns(db)
         _migrate_casting_algo_version_column(db)
+        _migrate_user_persons_layers_column(db)
         _seed_founder(db)
     finally:
         db.close()
@@ -853,7 +871,7 @@ def _load_user_self_person(user_id: int) -> Optional[dict]:
     try:
         row = db.execute("""
             SELECT person_key, name, gender, birth_datetime_local, timezone,
-                   birth_year, birth_place, notes, relationship
+                   birth_year, birth_place, notes, relationship, layers_json
             FROM user_persons
             WHERE user_id = ? AND person_key = 'self'
             LIMIT 1
@@ -872,6 +890,7 @@ def _load_user_self_person(user_id: int) -> Optional[dict]:
         "birth_place": row[6],
         "notes": row[7],
         "relationship_to_founder": row[8] or "self",
+        "layers": _parse_layers_json(row[9]),
     }
 
 
@@ -1383,6 +1402,215 @@ PERSON_RELATIONSHIPS = {
     "colleague", "friend", "partner", "other",
 }
 
+# ─── 9-layer Soulmate Profile (decisions/0061) ──────────────────────────────
+SOULMATE_LAYERS = frozenset({
+    "identity_birth",
+    "full_name",
+    "location",
+    "career",
+    "dilemma",
+    "calibration",
+    "circle",
+    "body_mirror",
+    "journal",
+})
+_LAYER8_SCHEMA = "nt-layer8-v1"
+_LAYER8_ALLOWED_KEYS = frozenset({
+    "schema",
+    "sleep_band",
+    "energy_level",
+    "mirror_present",
+    "battery_status",
+    "battery_pct",
+    "updated_at",
+})
+_LAYER8_SLEEP_VALUES = frozenset({"", "lt6", "h6_7", "gte7"})
+_LAYER8_ENERGY_VALUES = frozenset({"", "low", "mid", "high"})
+_LAYER8_STATUS_VALUES = frozenset({
+    "chua_ghi",
+    "hao_pin_lech_nhip",
+    "can_hoi_suc",
+    "can_nhac",
+    "nap_day",
+})
+_DANGEROUS_LAYER_KEYS = frozenset({"__proto__", "constructor", "prototype"})
+_MAX_LAYER_JSON_BYTES = 4096
+_MAX_LAYER_STR_LEN = 240
+_MAX_LAYER_NEST_DEPTH = 2
+_LAYER_ISO_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[T ][0-9:.+-]{5,24}Z?)?$")
+_FORBIDDEN_MEDIA_RE = re.compile(
+    r"data:image|data:audio|base64|embedding|landmark|faceprint|voiceprint|minutiae",
+    re.IGNORECASE,
+)
+
+
+def _strip_dangerous_keys(obj):
+    if isinstance(obj, dict):
+        return {
+            k: _strip_dangerous_keys(v)
+            for k, v in obj.items()
+            if isinstance(k, str) and k not in _DANGEROUS_LAYER_KEYS
+        }
+    if isinstance(obj, list):
+        return [_strip_dangerous_keys(v) for v in obj]
+    return obj
+
+
+def _parse_layers_json(raw: Optional[str]) -> dict:
+    """Parse user_persons.layers_json safely; always returns a dict without dangerous keys."""
+    if raw is None or raw == "":
+        return {}
+    if isinstance(raw, dict):
+        parsed = raw
+    elif isinstance(raw, str):
+        try:
+            parsed = json.loads(raw)
+        except (TypeError, ValueError):
+            return {}
+    else:
+        return {}
+    if not isinstance(parsed, dict):
+        return {}
+    return _strip_dangerous_keys(parsed)
+
+
+def _layer_json_bytes(obj: object) -> int:
+    try:
+        return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="Dữ liệu tầng không hợp lệ")
+
+
+def _scan_layer_value(value: object, *, depth: int, block_media: bool):
+    """Validate structure/keys/depth and normalize NFC + truncate strings."""
+    if value is None or isinstance(value, (bool, int)):
+        return value
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise HTTPException(status_code=400, detail="Giá trị số không hợp lệ")
+        return value
+    if isinstance(value, str):
+        if block_media and _FORBIDDEN_MEDIA_RE.search(value):
+            raise HTTPException(status_code=400, detail="Tầng 8 không nhận ảnh, âm thanh hoặc dữ liệu sinh trắc")
+        return unicodedata.normalize("NFC", value)[:_MAX_LAYER_STR_LEN]
+    if isinstance(value, list):
+        if depth > _MAX_LAYER_NEST_DEPTH:
+            raise HTTPException(status_code=400, detail="Cấu trúc dữ liệu lồng quá 2 cấp")
+        return [_scan_layer_value(item, depth=depth + 1, block_media=block_media) for item in value]
+    if isinstance(value, dict):
+        if depth > _MAX_LAYER_NEST_DEPTH:
+            raise HTTPException(status_code=400, detail="Cấu trúc dữ liệu lồng quá 2 cấp")
+        cleaned: dict = {}
+        for k, v in value.items():
+            if not isinstance(k, str):
+                raise HTTPException(status_code=400, detail="Khóa dữ liệu phải là chuỗi")
+            k_norm = unicodedata.normalize("NFC", k).strip()
+            if not k_norm or k in _DANGEROUS_LAYER_KEYS or k_norm in _DANGEROUS_LAYER_KEYS:
+                raise HTTPException(status_code=400, detail="Khóa dữ liệu không hợp lệ")
+            if block_media and _FORBIDDEN_MEDIA_RE.search(k_norm):
+                raise HTTPException(status_code=400, detail="Tầng 8 không nhận trường ảnh, âm thanh hoặc sinh trắc")
+            cleaned[k_norm] = _scan_layer_value(v, depth=depth + 1, block_media=block_media)
+        return cleaned
+    raise HTTPException(status_code=400, detail="Kiểu dữ liệu tầng không hợp lệ")
+
+
+def _validate_layer8_body_mirror(data: dict) -> dict:
+    """Enforce nt-layer8-v1 strictly: only 7 non-identifying fields, 0 media/biometrics."""
+    for k, v in data.items():
+        if not isinstance(k, str):
+            raise HTTPException(status_code=400, detail="Khóa dữ liệu Tầng 8 phải là chuỗi")
+        k_norm = unicodedata.normalize("NFC", k).strip()
+        if k in _DANGEROUS_LAYER_KEYS or k_norm in _DANGEROUS_LAYER_KEYS:
+            raise HTTPException(status_code=400, detail="Khóa dữ liệu không hợp lệ")
+        if k_norm not in _LAYER8_ALLOWED_KEYS:
+            raise HTTPException(status_code=400, detail=f"Tầng 8 không cho phép trường {k_norm!r}")
+        if isinstance(v, str) and _FORBIDDEN_MEDIA_RE.search(v):
+            raise HTTPException(status_code=400, detail="Tầng 8 không nhận ảnh, âm thanh hoặc dữ liệu sinh trắc")
+
+    clean: dict = {}
+    schema = data.get("schema")
+    if schema is None:
+        clean["schema"] = _LAYER8_SCHEMA
+    elif isinstance(schema, str) and unicodedata.normalize("NFC", schema).strip() == _LAYER8_SCHEMA:
+        clean["schema"] = _LAYER8_SCHEMA
+    else:
+        raise HTTPException(status_code=400, detail="schema Tầng 8 phải là 'nt-layer8-v1'")
+
+    if "sleep_band" in data:
+        val = data["sleep_band"]
+        if not isinstance(val, str):
+            raise HTTPException(status_code=400, detail="sleep_band không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip()
+        if val_norm not in _LAYER8_SLEEP_VALUES:
+            raise HTTPException(status_code=400, detail="sleep_band không hợp lệ")
+        clean["sleep_band"] = val_norm
+
+    if "energy_level" in data:
+        val = data["energy_level"]
+        if not isinstance(val, str):
+            raise HTTPException(status_code=400, detail="energy_level không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip()
+        if val_norm not in _LAYER8_ENERGY_VALUES:
+            raise HTTPException(status_code=400, detail="energy_level không hợp lệ")
+        clean["energy_level"] = val_norm
+
+    if "mirror_present" in data:
+        val = data["mirror_present"]
+        if not isinstance(val, bool):
+            raise HTTPException(status_code=400, detail="mirror_present phải là boolean")
+        clean["mirror_present"] = val
+
+    if "battery_status" in data:
+        val = data["battery_status"]
+        if not isinstance(val, str):
+            raise HTTPException(status_code=400, detail="battery_status không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip()
+        if val_norm not in _LAYER8_STATUS_VALUES:
+            raise HTTPException(status_code=400, detail="battery_status không hợp lệ")
+        clean["battery_status"] = val_norm
+
+    if "battery_pct" in data:
+        val = data["battery_pct"]
+        if val is None:
+            clean["battery_pct"] = None
+        elif isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            raise HTTPException(status_code=400, detail="battery_pct không hợp lệ")
+        elif val < 0 or val > 100:
+            raise HTTPException(status_code=400, detail="battery_pct phải nằm trong khoảng 0..100")
+        else:
+            clean["battery_pct"] = round(val)
+
+    if "updated_at" in data:
+        val = data["updated_at"]
+        if val is None:
+            clean["updated_at"] = None
+        elif not isinstance(val, str):
+            raise HTTPException(status_code=400, detail="updated_at không hợp lệ")
+        else:
+            val_norm = unicodedata.normalize("NFC", val).strip()
+            if val_norm and (len(val_norm) > 40 or not _LAYER_ISO_TS_RE.fullmatch(val_norm)):
+                raise HTTPException(status_code=400, detail="updated_at không đúng định dạng thời gian")
+            clean["updated_at"] = val_norm
+
+    return clean
+
+
+def _validate_and_clean_layer_payload(layer: str, data: dict) -> tuple[str, dict]:
+    layer_norm = unicodedata.normalize("NFC", (layer or "")).strip()
+    if layer_norm not in SOULMATE_LAYERS:
+        raise HTTPException(status_code=400, detail="layer không hợp lệ (chỉ chấp nhận 9 tầng chuẩn)")
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=400, detail="data phải là object JSON")
+    if _layer_json_bytes(data) > _MAX_LAYER_JSON_BYTES:
+        raise HTTPException(status_code=413, detail="Dữ liệu tầng vượt quá giới hạn 4096 byte")
+    if layer_norm == "body_mirror":
+        clean = _validate_layer8_body_mirror(data)
+    else:
+        clean = _scan_layer_value(data, depth=1, block_media=False)
+    if _layer_json_bytes(clean) > _MAX_LAYER_JSON_BYTES:
+        raise HTTPException(status_code=413, detail="Dữ liệu tầng vượt quá giới hạn 4096 byte")
+    return layer_norm, clean
+
 
 class UserPersonCreate(BaseModel):
     person_key: str  # e.g. 'self', 'wife', 'child_an'
@@ -1405,6 +1633,11 @@ class UserPersonUpdate(BaseModel):
     timezone: Optional[str] = None
     birth_place: Optional[str] = None
     notes: Optional[str] = None
+
+
+class UserPersonLayerUpdate(BaseModel):
+    layer: str
+    data: dict
 
 
 class CastingSave(BaseModel):
@@ -1434,7 +1667,7 @@ def list_my_persons(request: Request, response: Response) -> dict:
         rows = db.execute("""
             SELECT id, person_key, name, relationship, gender,
                    birth_datetime_local, birth_year, timezone, birth_place,
-                   notes, created_at, updated_at
+                   notes, layers_json, created_at, updated_at
             FROM user_persons WHERE user_id = ?
             ORDER BY (relationship='self') DESC, created_at
         """, (user["user_id"],)).fetchall()
@@ -1443,7 +1676,12 @@ def list_my_persons(request: Request, response: Response) -> dict:
     cols = ["id", "person_key", "name", "relationship", "gender",
             "birth_datetime_local", "birth_year", "timezone", "birth_place",
             "notes", "created_at", "updated_at"]
-    return {"status": "ok", "persons": [dict(zip(cols, r)) for r in rows]}
+    persons = []
+    for r in rows:
+        item = dict(zip(cols, (*r[:10], r[11], r[12])))
+        item["layers"] = _parse_layers_json(r[10])
+        persons.append(item)
+    return {"status": "ok", "persons": persons}
 
 
 @router.post("/my/persons", dependencies=[Depends(_dep_require_user)])
@@ -1497,6 +1735,47 @@ def update_my_person(person_id: int, req: UserPersonUpdate, request: Request) ->
     finally:
         db.close()
     return {"status": "ok", "updated": cur.rowcount}
+
+
+@router.patch("/my/persons/{person_id}/layer", dependencies=[Depends(_dep_require_user)])
+def update_my_person_layer(
+    person_id: int, req: UserPersonLayerUpdate, request: Request, response: Response,
+) -> dict:
+    """Merge 1 tầng chuẩn (trong 9 tầng decisions/0061) vào user_persons.layers_json, cô lập chặt theo user_id."""
+    user = require_user(request)
+    _mark_no_store(response)
+    layer_name, clean_data = _validate_and_clean_layer_payload(req.layer, req.data)
+    now = int(time.time())
+    db = _connect()
+    try:
+        row = db.execute(
+            "SELECT layers_json FROM user_persons WHERE id=? AND user_id=?",
+            (person_id, user["user_id"]),
+        ).fetchone()
+        if not row:
+            raise HTTPException(
+                status_code=404, detail="person not found or not owned", headers=_NO_STORE_HEADERS,
+            )
+        merged_layers = _parse_layers_json(row[0])
+        merged_layers[layer_name] = clean_data
+        serialized = json.dumps(merged_layers, ensure_ascii=False, separators=(",", ":"))
+        cur = db.execute(
+            "UPDATE user_persons SET layers_json=?, updated_at=? WHERE id=? AND user_id=?",
+            (serialized, now, person_id, user["user_id"]),
+        )
+        if cur.rowcount == 0:
+            raise HTTPException(
+                status_code=404, detail="person not found or not owned", headers=_NO_STORE_HEADERS,
+            )
+        db.commit()
+    finally:
+        db.close()
+    return {
+        "status": "ok",
+        "id": person_id,
+        "layer": layer_name,
+        "layers": merged_layers,
+    }
 
 
 @router.delete("/my/persons/{person_id}", dependencies=[Depends(_dep_require_user)])
