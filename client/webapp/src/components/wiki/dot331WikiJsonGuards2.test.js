@@ -39,6 +39,37 @@ describe("Đợt 331 — chặn HTTP 200 HTML/mảng & khóa đua cho HaoSpacedR
     expect(host2.textContent).toContain("Dữ liệu thẻ ôn tập không hợp lệ.");
   });
 
+  it("HaoSpacedRepetition hiển thị nhãn tiếng Việt sạch và đưa lookup_key vào title", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+      cards: [{
+        card_id: 1,
+        front: "Quẻ 1 Kiền · Sơ Cửu",
+        back: "Tiềm long vật dụng.",
+        hexagram_structure: "䷀",
+        hao_num: 1,
+        lookup_key: "1.1",
+      }],
+    }), { status: 200 })));
+    const host = document.createElement("div");
+    app = createApp({ render: () => h(HaoSpacedRepetition) });
+    app.mount(host);
+    await flush();
+
+    const text = host.textContent;
+    expect(text).toContain("Đặt lại");
+    expect(text).toContain("Lặp lại ngắt quãng (SM-2)");
+    expect(text).toContain("Tiến độ được lưu trên trình duyệt này");
+    expect(text).toContain("thẻ mới");
+    expect(text).not.toContain("Spaced repetition");
+    expect(text).not.toContain("browser localStorage");
+    expect(text).not.toContain("Reset");
+    expect(text).not.toContain("(1.1)");
+
+    const meta = host.querySelector(".card-meta");
+    expect(meta?.getAttribute("title")).toBe("Mã tra cứu: 1.1");
+    expect(host.querySelector(".btn-reset")?.getAttribute("title")).toBe("Xoá toàn bộ tiến độ ôn tập");
+  });
+
   it("AuspiciousDayPanel báo lỗi sạch khi API trả HTTP 200 HTML hoặc mảng", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad</html>", { status: 200 })));
     const host = document.createElement("div");

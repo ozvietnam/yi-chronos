@@ -67,10 +67,14 @@ import {
   coalitionLabel,
   conflictModeLabel,
   counterpartyRiskLabel,
+  decisionQualityLabel,
   leverageLabel,
+  paceBucketLabel,
   pairDynamicsLabel,
   postureLabel,
   scopeGateLabel,
+  strategyModeLabel,
+  timingUnitHintLabel,
 } from "../utils/lucHaoLabels.js";
 
 async function loadInterpretationV2() {
@@ -155,9 +159,9 @@ async function copyMarkdown() {
   try {
     if (!navigator?.clipboard?.writeText) throw new Error("clipboard unavailable");
     await navigator.clipboard.writeText(markdownReport.value);
-    saveStatus.value = "Đã copy báo cáo Markdown.";
+    saveStatus.value = "Đã sao chép báo cáo Markdown.";
   } catch (error) {
-    saveError.value = "Không copy được Markdown.";
+    saveError.value = "Không sao chép được Markdown.";
   }
 }
 
@@ -188,7 +192,7 @@ function downloadMarkdown() {
 
     <template v-else>
       <div class="toolbar">
-        <button type="button" @click="copyMarkdown">Copy Markdown</button>
+        <button type="button" @click="copyMarkdown">Sao chép Markdown</button>
         <button type="button" @click="downloadMarkdown">Tải .md cho khách</button>
         <button type="button" @click="onSaveCase">Lưu hồ sơ huấn luyện</button>
       </div>
@@ -303,62 +307,62 @@ function downloadMarkdown() {
       </div>
 
       <div v-if="activeInsightTab === 'detail' && result.ruler_profile" class="analysis-block">
-        <h4>Ruler đang dùng</h4>
+        <h4>Thước đo đang dùng</h4>
         <div class="timing-candidate-list">
           <div class="timing-head">
-            {{ result.ruler_profile.id }} · confidence: {{ result.ruler_profile.confidence }}
+            {{ result.ruler_profile.id === "tam_thien_v1" ? "Tam Thiên v1" : result.ruler_profile.id }} · Độ tin cậy
             <span :class="['confidence-pill', rulerConfidenceMeta.className]">{{ rulerConfidenceMeta.label }}</span>
           </div>
           <div class="timing-row">
-            <strong>Context</strong>
+            <strong>Bối cảnh</strong>
             <small>{{ result.ruler_profile.layers?.context }}</small>
           </div>
           <div class="timing-row">
-            <strong>Process</strong>
+            <strong>Diễn tiến</strong>
             <small>{{ result.ruler_profile.layers?.process }}</small>
           </div>
           <div class="timing-row">
-            <strong>Timing</strong>
+            <strong>Thời điểm</strong>
             <small>{{ result.ruler_profile.layers?.timing }}</small>
           </div>
           <div class="timing-row">
-            <strong>Action</strong>
+            <strong>Hành động</strong>
             <small>{{ result.ruler_profile.layers?.action }}</small>
           </div>
           <div class="timing-row">
-            <strong>Decision quality</strong>
-            <small>{{ result.ruler_profile.decision_quality || "mixed" }}</small>
+            <strong>Chất lượng quyết định</strong>
+            <small>{{ decisionQualityLabel(result.ruler_profile.decision_quality || "mixed") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Strategy mode</strong>
-            <small>{{ result.ruler_profile.strategy_mode || "stabilize" }}</small>
+            <strong>Hướng chiến lược</strong>
+            <small>{{ strategyModeLabel(result.ruler_profile.strategy_mode || "stabilize") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Posture mode</strong>
+            <strong>Tư thế hành động</strong>
             <small>{{ postureLabel(result.ruler_profile.posture_mode || "stabilize") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Leverage mode</strong>
+            <strong>Mức đòn bẩy</strong>
             <small>{{ leverageLabel(result.ruler_profile.leverage_mode || "normal") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Coalition strength</strong>
+            <strong>Sức mạnh hợp lực</strong>
             <small>{{ coalitionLabel(result.ruler_profile.coalition_strength || "medium") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Conflict mode</strong>
+            <strong>Cách xử lý xung đột</strong>
             <small>{{ conflictModeLabel(result.ruler_profile.conflict_mode || "negotiate_first") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Counterparty risk</strong>
+            <strong>Rủi ro đối tác</strong>
             <small>{{ counterpartyRiskLabel(result.ruler_profile.counterparty_risk || "normal_watch") }}</small>
           </div>
           <div class="timing-row">
-            <strong>Scope gate</strong>
+            <strong>Phạm vi triển khai</strong>
             <small>{{ scopeGateLabel(result.ruler_profile.scope_gate || "small_ok_big_wait") }}</small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.triple_condition_check">
-            <strong>Triple condition check</strong>
+            <strong>Kiểm tra tam yếu tố</strong>
             <small>
               Thiên thời: {{ result.ruler_profile.triple_condition_check.timing_ready ? "đạt" : "chưa" }} ·
               Địa lợi: {{ result.ruler_profile.triple_condition_check.resource_ready ? "đạt" : "chưa" }} ·
@@ -366,21 +370,21 @@ function downloadMarkdown() {
               Điểm {{ result.ruler_profile.triple_condition_check.score }} ·
               {{
                 result.ruler_profile.triple_condition_check.allow_execute
-                  ? "Cho phép execute"
-                  : "Chưa nên execute"
+                  ? "Cho phép triển khai"
+                  : "Chưa nên triển khai"
               }}
             </small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.one_line_verdict">
-            <strong>One-line verdict</strong>
+            <strong>Tóm tắt một dòng</strong>
             <small>{{ result.ruler_profile.one_line_verdict }}</small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.tradeoff_hint">
-            <strong>Tradeoff hint</strong>
+            <strong>Gợi ý đánh đổi</strong>
             <small>{{ result.ruler_profile.tradeoff_hint }}</small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.evidence_gate">
-            <strong>Evidence gate</strong>
+            <strong>Ngưỡng bằng chứng</strong>
             <small>
               {{
                 result.ruler_profile.evidence_gate.status === "ready"
@@ -400,22 +404,22 @@ function downloadMarkdown() {
             </small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.pair_dynamics">
-            <strong>Pair dynamics</strong>
+            <strong>Động lực cặp quẻ</strong>
             <small>{{ pairDynamicsLabel(result.ruler_profile.pair_dynamics) }}</small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.timing_dual_view">
-            <strong>Timing dual view</strong>
+            <strong>Ứng kỳ hai chiều</strong>
             <small>
-              Forward: {{ result.ruler_profile.timing_dual_view.forward_offsets?.join(", ") || "-" }} ·
-              Reverse check: {{ result.ruler_profile.timing_dual_view.reverse_check_offsets?.join(", ") || "-" }}
+              Chiều thuận: {{ result.ruler_profile.timing_dual_view.forward_offsets?.join(", ") || "-" }} ·
+              Kiểm tra ngược: {{ result.ruler_profile.timing_dual_view.reverse_check_offsets?.join(", ") || "-" }}
             </small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.virtue_anchor">
-            <strong>Virtue anchor</strong>
+            <strong>Điểm neo đức hạnh</strong>
             <small>{{ result.ruler_profile.virtue_anchor }}</small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.reverse_probe">
-            <strong>Reverse probe</strong>
+            <strong>Dò kiểm đảo pha</strong>
             <small>
               Mốc chính D+{{ result.ruler_profile.reverse_probe.best_offset_days }} ·
               Kiểm lại: {{ result.ruler_profile.reverse_probe.check_offsets?.join(", ") }} ·
@@ -423,23 +427,23 @@ function downloadMarkdown() {
             </small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.staged_plan">
-            <strong>Staged plan</strong>
+            <strong>Kế hoạch theo chặng</strong>
             <small>
-              Prepare: {{ result.ruler_profile.staged_plan.prepare }}<br />
-              Trigger: {{ result.ruler_profile.staged_plan.trigger }}<br />
-              Push: {{ result.ruler_profile.staged_plan.push }}
+              Chuẩn bị: {{ result.ruler_profile.staged_plan.prepare }}<br />
+              Kích hoạt: {{ result.ruler_profile.staged_plan.trigger }}<br />
+              Mở rộng: {{ result.ruler_profile.staged_plan.push }}
             </small>
           </div>
           <div class="timing-row" v-if="result.ruler_profile.recovery_cycle">
-            <strong>Recovery cycle</strong>
+            <strong>Chu kỳ phục hồi</strong>
             <small>
               {{
                 result.ruler_profile.recovery_cycle.is_recovery_case
-                  ? "Case phục hồi"
-                  : "Case thường"
+                  ? "Tình huống phục hồi"
+                  : "Tình huống thường"
               }}
               <template v-if="result.ruler_profile.recovery_cycle.reentry_window?.length">
-                · Re-entry: {{ result.ruler_profile.recovery_cycle.reentry_window.join(", ") }}
+                · Thời điểm quay lại: {{ result.ruler_profile.recovery_cycle.reentry_window.join(", ") }}
               </template>
               · {{ result.ruler_profile.recovery_cycle.note }}
             </small>
@@ -456,11 +460,11 @@ function downloadMarkdown() {
         <div class="timing-summary">
           <article>
             <span>Nhịp độ sự việc</span>
-            <strong>{{ result.timing_prediction.pace_bucket }}</strong>
+            <strong>{{ paceBucketLabel(result.timing_prediction.pace_bucket) }}</strong>
           </article>
           <article>
             <span>Đơn vị thời gian gợi ý</span>
-            <strong>{{ result.timing_prediction.timing_unit_hint }}</strong>
+            <strong>{{ timingUnitHintLabel(result.timing_prediction.timing_unit_hint) }}</strong>
           </article>
           <article>
             <span>Dụng thần</span>
@@ -537,7 +541,7 @@ function downloadMarkdown() {
             </div>
             <div class="timing-row">
               <strong>Nên tránh</strong>
-              <small>Quyết định all-in khi chưa có thêm xác thực thực tế.</small>
+              <small>Quyết định dốc toàn lực khi chưa có thêm xác thực thực tế.</small>
             </div>
           </div>
         </div>
@@ -599,7 +603,7 @@ function downloadMarkdown() {
             <input v-model="feedbackForm.resolved_at_local" type="datetime-local" />
           </label>
           <label>
-            Tags (phẩy ngăn cách)
+            Thẻ gắn (ngăn cách bằng dấu phẩy)
             <input v-model="feedbackForm.tags" placeholder="hợp đồng, tài chính, chậm tiến độ" />
           </label>
           <label class="full">
@@ -652,7 +656,7 @@ function downloadMarkdown() {
                 <span class="xiu-pill quadrant">{{ result.jingfang_scaffold.primary_xiu.quadrant }} phương</span>
                 <span class="xiu-pill spirit">{{ result.jingfang_scaffold.primary_xiu.spirit }}</span>
                 <span class="xiu-pill element">{{ result.jingfang_scaffold.primary_xiu.element_7yao }}</span>
-                <span class="xiu-pill animal">Totem: {{ result.jingfang_scaffold.primary_xiu.animal }}</span>
+                <span class="xiu-pill animal">Biểu tượng: {{ result.jingfang_scaffold.primary_xiu.animal }}</span>
               </p>
             </div>
           </div>

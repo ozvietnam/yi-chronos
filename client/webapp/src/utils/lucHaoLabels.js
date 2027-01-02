@@ -51,3 +51,31 @@ export function pairDynamicsLabel(mode) {
   if (mode === "mountain_lake") return "Núi-Đầm: dừng đúng lúc để thông khí";
   return "Cặp lực khác: cần quan sát thêm";
 }
+
+export function decisionQualityLabel(mode) {
+  if (mode === "favorable") return "Thuận lợi";
+  if (mode === "mixed") return "Đan xen";
+  if (mode === "regret-risk") return "Rủi ro hối tiếc";
+  return mode || "Đan xen";
+}
+
+export function strategyModeLabel(mode) {
+  if (mode === "execute") return "Triển khai có kiểm soát";
+  if (mode === "reframe") return "Điều chỉnh hướng tiếp cận";
+  if (mode === "stabilize") return "Giữ ổn định";
+  return mode || "Giữ ổn định";
+}
+
+export function paceBucketLabel(pace) {
+  if (pace === "fast") return "Nhanh";
+  if (pace === "medium") return "Trung bình";
+  if (pace === "slow") return "Chậm";
+  return pace || "Trung bình";
+}
+
+export function timingUnitHintLabel(unit) {
+  if (unit === "day_or_hour") return "Ngày hoặc giờ";
+  if (unit === "day_or_week") return "Ngày hoặc tuần";
+  if (unit === "month_or_year") return "Tháng hoặc năm";
+  return unit || "Ngày hoặc tuần";
+}
