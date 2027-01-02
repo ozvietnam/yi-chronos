@@ -1256,7 +1256,10 @@ _DV_BRIDGE_FRAME_0069: tuple[str, str, str, str] = (
 
 
 def _can_chi_nam_0069(year: int) -> tuple[str, str, str, str, str]:
-    """Tính Can Chi năm theo chu kỳ 60 Hoa Giáp (0-LLM, không ghi cứng)."""
+    """Tính Can Chi năm theo chu kỳ 60 Hoa Giáp (0-LLM, không ghi cứng).
+
+    Tính theo mốc **sau Lập Xuân** (trước Lập Xuân đầu năm dương lịch vẫn thuộc năm âm lịch trước đó).
+    """
     stem = HEAVENLY_STEMS[(year - 4) % 10]
     branch = EARTHLY_BRANCHES[(year - 4) % 12]
     return f"{stem} {branch}", stem, branch, STEM_ELEMENT[stem], BRANCH_ELEMENT[branch]
@@ -1439,15 +1442,46 @@ def _build_luan_sau_0069(result: dict, ctx: dict, *, reference_year: int = 2027)
                 rel_b=_quan_he_hai_hanh(y_branch_el, dv_branch_el),
             )
     else:
+        current_age = ctx.get("current_age")
         start_age = ctx.get("starting_age")
-        dai_van_label = (
-            f"Chưa vào đại vận chính (khởi vận tuổi {start_age})"
-            if start_age is not None
-            else "Chưa xác định đại vận chính"
-        )
-        dv_bridge = (
-            f"Chưa tới đại vận chính thức, nên {ref_pair} tác động trực tiếp vào {ctx['day_pair']} và {ctx['month_branch']}."
-        )
+        cycles = ctx.get("cycles") or []
+        end_ages = [
+            c["end_age"]
+            for c in cycles
+            if isinstance(c, dict) and isinstance(c.get("end_age"), int) and not isinstance(c.get("end_age"), bool)
+        ]
+        max_end = max(end_ages) if end_ages else None
+        if current_age is None:
+            dai_van_label = (
+                f"Chưa xác định đại vận (chưa truyền tuổi, khởi vận tuổi {start_age})"
+                if start_age is not None
+                else "Chưa xác định đại vận (chưa truyền tuổi)"
+            )
+            dv_bridge = (
+                f"Chưa truyền tuổi nên chưa đối chiếu chặng đại vận hiện tại; "
+                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+            )
+        elif start_age is not None and current_age < start_age:
+            dai_van_label = f"Chưa vào đại vận chính (khởi vận tuổi {start_age})"
+            dv_bridge = (
+                f"Chưa tới đại vận chính thức, nên {ref_pair} tác động trực tiếp vào {ctx['day_pair']} và {ctx['month_branch']}."
+            )
+        elif max_end is not None and current_age > max_end:
+            dai_van_label = f"Đã qua {len(cycles)} đại vận lập sẵn (sau tuổi {max_end})"
+            dv_bridge = (
+                f"Tuổi {current_age} đã qua {len(cycles)} đại vận lập sẵn (sau tuổi {max_end}); "
+                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+            )
+        else:
+            dai_van_label = (
+                f"Chưa xác định đại vận (khởi vận tuổi {start_age})"
+                if start_age is not None
+                else "Chưa xác định đại vận"
+            )
+            dv_bridge = (
+                f"Chưa đối chiếu được chặng đại vận cho tuổi {current_age}; "
+                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+            )
 
     natal_touch = ""
     if _LUC_XUNG_0069.get(y_branch) == ctx["day_branch"]:
@@ -1535,15 +1569,19 @@ def compose_luan_giai(
         bat_tu_state: Output of `cast_bat_tu(...)` — contains pillars, day_master,
             ngu_hanh, cach_cuc, dung_than, truong_sinh, than_sat, dai_van, etc.
         current_age: Optional. If provided, will identify current Đại Vận cycle.
-        reference_year: Target year for `luan_sau_0069.diem_roi_2027` (default 2027).
+        reference_year: Target year for `luan_sau_0069.diem_roi_2027` (default 2027); range 1–9999.
 
     Returns:
         Dict with structured narrative sections, ready for JSON API response.
     """
     if "tu_tru" not in bat_tu_state:
         raise ValueError("bat_tu_state must contain 'tu_tru' key (from cast_bat_tu)")
-    if isinstance(reference_year, bool) or not isinstance(reference_year, int) or reference_year < 1:
-        raise ValueError("reference_year must be a positive integer")
+    if (
+        isinstance(reference_year, bool)
+        or not isinstance(reference_year, int)
+        or not (1 <= reference_year <= 9999)
+    ):
+        raise ValueError("reference_year must be an integer between 1 and 9999")
 
     result = {
         "method_id": METHOD_ID,
