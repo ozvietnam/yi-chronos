@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createApp, h, nextTick } from 'vue'
+import { createApp, h, nextTick, ref } from 'vue'
 import Luan12Cung from './Luan12Cung.vue'
 
+let mockCungReading = null
 vi.mock('./useTheoLaSo.js', () => ({
   khoaNguoi: () => null,
   hoiTheoNguoi: vi.fn(),
-  useTheoLaSo: () => ({ ketQua: null }),
+  useTheoLaSo: () => ({ ketQua: mockCungReading }),
 }))
 
 let app
@@ -15,7 +16,10 @@ function dung(interpretation) {
   app.mount(el)
   return el
 }
-afterEach(() => app?.unmount())
+afterEach(() => {
+  app?.unmount()
+  mockCungReading = null
+})
 
 describe('Luan12Cung (3 tầng đời thường — decisions/0052)', () => {
   it('Tầng 1 sạch thuật ngữ nghề/meta video/phú cổ; Tầng 2 và Tầng 3 mặc định đóng và bấm không gập hàng cha', async () => {
@@ -144,5 +148,85 @@ describe('Luan12Cung (3 tầng đời thường — decisions/0052)', () => {
     const t1Phu = rows[1].querySelector('.l12-t1').textContent
     expect(t1Phu).not.toContain('cái nghiệp')
     expect(t1Phu).toContain('Điều gì mình vẫn làm theo ý bề trên')
+  })
+
+  it('hiển thị Cộng sự thay cho Nô Bộc và giữ đúng chủ đề/câu hỏi tự soi cho cả Nô Bộc, Cộng sự và Cộng Sự', async () => {
+    const interp = {
+      chart_summary: {
+        verdict: 'Cân bằng',
+        total_polarity_score: 20,
+        favorable_palaces: 1,
+        mixed_palaces: 1,
+        challenging_palaces: 1,
+        empty_palaces: 0,
+      },
+      paradigm_note: '',
+      palace_readings: [
+        { palace_name: 'Nô Bộc', branch: 'Tỵ', polarity_tag: 'favorable', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+        { palace_name: 'Cộng sự', branch: 'Ngọ', polarity_tag: 'mixed', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+        { palace_name: 'Cộng Sự', branch: 'Mùi', polarity_tag: 'challenging', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+      ],
+    }
+
+    const el = dung(interp)
+    expect(el.textContent.toLowerCase()).not.toContain('nô bộc')
+    const rows = el.querySelectorAll('.interp-row')
+    for (let i = 0; i < rows.length; i += 1) {
+      expect(rows[i].querySelector('header strong').textContent).toBe(i === 2 ? 'Cộng Sự' : 'Cộng sự')
+      expect(rows[i].querySelector('.interp-reading').textContent).toContain('bạn bè, đồng nghiệp và người cùng làm')
+      expect(rows[i].querySelector('.interp-reading').textContent).not.toContain('đời sống hằng ngày của bạn')
+      rows[i].click()
+      await nextTick()
+      const t1 = rows[i].querySelector('.l12-t1')
+      expect(t1.textContent.toLowerCase()).not.toContain('nô bộc')
+      expect(t1.textContent).toContain('Ai ở bên khiến mình thấy nhẹ lòng và rõ ràng trong công việc?')
+    }
+  })
+
+  it('xử lý chuỗi NFD, khóa đặc biệt và mở được Tầng 3 qua cungDoc khi r.ngu_uan rỗng và khóa palaces khác nhãn', async () => {
+    mockCungReading = ref({
+      palaces: {
+        'Nô Bộc': { q1_passages: [{ source: 'Q1' }] },
+      },
+    })
+    const interp = {
+      chart_summary: {
+        verdict: 'Cân bằng',
+        total_polarity_score: 20,
+        favorable_palaces: 1,
+        mixed_palaces: 1,
+        challenging_palaces: 0,
+        empty_palaces: 1,
+      },
+      paradigm_note: '',
+      palace_readings: [
+        { palace_name: 'Cộng sự'.normalize('NFD'), branch: 'Tỵ', polarity_tag: 'favorable', chinh_tinh: [], main_reading: '', ngu_uan: null },
+        { palace_name: 'Nô Bộc'.normalize('NFD'), branch: 'Ngọ', polarity_tag: 'mixed', chinh_tinh: [], main_reading: '', ngu_uan: null },
+        { palace_name: 'toString', branch: 'Mùi', polarity_tag: 'empty', chinh_tinh: [], main_reading: '', ngu_uan: null },
+      ],
+    }
+
+    const el = dung(interp)
+    expect(el.textContent.normalize('NFC').toLowerCase()).not.toContain('nô bộc')
+    const rows = el.querySelectorAll('.interp-row')
+
+    // Dòng NFD "Cộng sự" khớp chéo sang palaces["Nô Bộc"] và mở được Tầng 3 dù ngu_uan=null
+    rows[0].click()
+    await nextTick()
+    expect(rows[0].querySelector('.interp-reading').textContent).toContain('bạn bè, đồng nghiệp và người cùng làm')
+    expect(rows[0].querySelector('.l12-t3 .cung-lib-link')).not.toBeNull()
+
+    // Dòng NFD "Nô Bộc" đổi sang "Cộng sự" và khớp chủ đề + Tầng 3
+    rows[1].click()
+    await nextTick()
+    expect(rows[1].querySelector('header strong').textContent).toBe('Cộng sự')
+    expect(rows[1].querySelector('.l12-t3 .cung-lib-link')).not.toBeNull()
+
+    // Khóa "toString" không đọc nhầm thuộc tính prototype
+    rows[2].click()
+    await nextTick()
+    expect(rows[2].querySelector('.interp-reading').textContent).toContain('đời sống hằng ngày của bạn')
+    expect(rows[2].querySelector('.l12-t1').textContent).toContain('Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?')
+    expect(rows[2].querySelector('.l12-t3')).toBeNull()
   })
 })

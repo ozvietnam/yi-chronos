@@ -1,6 +1,6 @@
 <script setup>
 /** Luận mười hai cung (3 tầng đời thường — decisions/0052): Tầng 1 thuần đời thường mở sẵn, Tầng 2 nền năng lượng & giải thích sâu mặc định đóng, Tầng 3 nguyên văn sách cổ & thư viện mặc định đóng. */
-import { ref } from "vue";
+import { isRef, ref } from "vue";
 import { hoiTheoNguoi, khoaNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 
 const props = defineProps({ laSo: { type: Object, required: true }, interpretation: { type: Object, default: null } });
@@ -29,7 +29,7 @@ const CHU_DE_DOI_THUONG = {
   "Phúc Đức": "nếp nghĩ, giấc ngủ và sự an yên trong lòng",
   "Điền Trạch": "nhà cửa, nơi nghỉ ngơi và tích lũy lâu dài",
   "Quan Lộc": "công việc, vai trò và đường nghề bền vững",
-  "Nô Bộc": "bạn bè, đồng nghiệp và người cùng làm",
+  "Cộng sự": "bạn bè, đồng nghiệp và người cùng làm",
   "Thiên Di": "việc đi xa, ra ngoài và gặp gỡ người mới",
   "Tật Ách": "thân thể, nhịp sinh hoạt và chăm sóc sức khỏe",
   "Tài Bạch": "cách kiếm tiền, chi tiêu và giữ tiền",
@@ -44,7 +44,7 @@ const CAU_HOI_TU_SOI = {
   "Phúc Đức": "Lúc rảnh rỗi không phải lo cho ai, lòng mình yên hay bồn chồn?",
   "Điền Trạch": "Nơi mình đang sống giúp mình hồi sức hay khiến mình thêm mỏi?",
   "Quan Lộc": "Phần việc nào cho mình hứng thú bền lâu, phần nào đang bào sức?",
-  "Nô Bộc": "Ai ở bên khiến mình thấy nhẹ lòng và rõ ràng trong công việc?",
+  "Cộng sự": "Ai ở bên khiến mình thấy nhẹ lòng và rõ ràng trong công việc?",
   "Thiên Di": "Khi rời khỏi chỗ quen, cách mình cư xử thay đổi ra sao?",
   "Tật Ách": "Lần gần nhất cơ thể báo mệt, mình đã chịu nghỉ đúng lúc chưa?",
   "Tài Bạch": "Khi có khoản tiền dư, điều đầu tiên mình nghĩ tới là gì?",
@@ -55,8 +55,31 @@ const CAU_HOI_TU_SOI = {
 
 const _TU_NGHE_CAM = /(miếu|vượng|hãm|tứ hóa|hóa khí|sát tinh|cát tinh|hung tinh|vô chính diệu|tam hợp|xung chiếu|bát chánh đạo|bắc đẩu|nam đẩu|thọ uẩn|tham sân si|đế tọa|bách quan|tử vi bôn ba|video để ngỏ|chẩn-nhân-dứt-đạo|kiêu thần|thực thần|dụng thần|phú quý khả kỳ|điếu thuốc|người yêu thì đá|thằng bạn|cung phúc đức|cái nghiệp)/i;
 
+function hienTenCung(ten) {
+  return String(ten ?? "").normalize("NFC").replace(/nô\s+bộc/gi, "Cộng sự");
+}
+
+function khoaCung(ten) {
+  const clean = hienTenCung(ten).trim();
+  return /^cộng\s+sự$/i.test(clean) ? "Cộng sự" : clean;
+}
+
+function cungDoc(ten) {
+  const raw = isRef(cungReading) ? cungReading.value : cungReading;
+  const ps = raw?.palaces;
+  if (!ps || typeof ps !== "object") return null;
+  if (typeof ten === "string" && Object.hasOwn(ps, ten)) return ps[ten];
+  if (khoaCung(ten) === "Cộng sự") {
+    for (const k of ["Cộng sự", "Cộng Sự", "Nô Bộc"]) {
+      if (Object.hasOwn(ps, k)) return ps[k];
+    }
+  }
+  return null;
+}
+
 function tomTatDoiThuong(r) {
-  const chuDe = CHU_DE_DOI_THUONG[r.palace_name] || "đời sống hằng ngày của bạn";
+  const key = khoaCung(r.palace_name);
+  const chuDe = Object.hasOwn(CHU_DE_DOI_THUONG, key) ? CHU_DE_DOI_THUONG[key] : "đời sống hằng ngày của bạn";
   if (r.polarity_tag === "favorable") {
     return `Mảng ${chuDe} đang khá thuận nhịp — dễ phát huy sở trường khi giữ đều thói quen tốt.`;
   }
@@ -82,7 +105,10 @@ function goiYHomNay(r) {
 function tuSoiSach(r) {
   const goc = r.ngu_uan?.cau_hoi_tu_soi || "";
   if (goc && !_TU_NGHE_CAM.test(goc)) return goc;
-  return CAU_HOI_TU_SOI[r.palace_name] || "Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?";
+  const key = khoaCung(r.palace_name);
+  return Object.hasOwn(CAU_HOI_TU_SOI, key)
+    ? CAU_HOI_TU_SOI[key]
+    : "Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?";
 }
 
 // Chỉ dùng bên trong Tầng 2 (mặc định đóng) — không hiển thị thô ở Tầng 1.
@@ -128,7 +154,7 @@ function coTang2(r) {
         class="interp-row" :class="`tag-${r.polarity_tag}`"
         @click="expandedPalace = expandedPalace === r.palace_name ? null : r.palace_name">
         <header>
-          <strong>{{ r.palace_name }}</strong>
+          <strong>{{ hienTenCung(r.palace_name) }}</strong>
           <small>@ {{ r.branch }}</small>
           <span class="interp-verdict">{{ r.polarity_tag === 'favorable' ? '✓ Thuận đà'
             : r.polarity_tag === 'challenging' ? '⚒ Bài khó'
@@ -141,7 +167,7 @@ function coTang2(r) {
 
         <!-- Tầng 1 mở rộng khi bấm cung -->
         <div v-if="expandedPalace === r.palace_name" class="ngu-uan-block l12-t1" @click.stop>
-          <h6 class="nu-title">Hiểu mình trong mảng {{ r.palace_name }}</h6>
+          <h6 class="nu-title">Hiểu mình trong mảng {{ hienTenCung(r.palace_name) }}</h6>
           <div class="nu-summary">
             <p class="nu-duongra">
               <span class="nu-lbl nu-lbl-out">Một việc nhỏ hôm nay</span>
@@ -198,8 +224,8 @@ function coTang2(r) {
         <!-- Tầng 3 (mặc định đóng): Ngăn kéo học thuật & sách cổ -->
         <details v-if="expandedPalace === r.palace_name
                        && (r.ngu_uan
-                           || cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
-                           || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length)"
+                           || cungDoc(r.palace_name)?.q1_passages?.length
+                           || cungDoc(r.palace_name)?.q3_passages?.length)"
                  class="l12-tier l12-t3" @click.stop>
           <summary>📜 Xem nguyên văn sách cổ &amp; số trang</summary>
           <div class="l12-tier-body">
@@ -214,8 +240,8 @@ function coTang2(r) {
               >📖 {{ sv.sao }}</button>
             </p>
             <p v-if="r.ngu_uan?.nhac_paradigm" class="nu-nhac">{{ r.ngu_uan.nhac_paradigm }}</p>
-            <p v-if="cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
-                     || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length"
+            <p v-if="cungDoc(r.palace_name)?.q1_passages?.length
+                     || cungDoc(r.palace_name)?.q3_passages?.length"
                class="cung-lib-link">
               📚 Kiến thức gốc cung này (Phú Thái Vi · nghĩa sao×cung) —
               <button type="button" class="cung-lib-btn" @click="emit('mo-phu')">đọc trong Thư viện →</button>
