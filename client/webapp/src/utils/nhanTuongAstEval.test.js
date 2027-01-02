@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import localAstPack from "../data/nhanTuongTuSoiCards.json";
+import face3dAstPack from "../data/nhanTuongFace3dCards.json";
 import {
   buildLocalStationFacts,
   evaluateRuleAst,
@@ -303,14 +304,14 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
     },
   ];
 
-  it("gói dữ liệu thật có >= 72 thẻ (40 thẻ 4 trạm cũ + 36 thẻ face_3d phủ kín 18 chỉ số)", () => {
-    expect(cards.length).toBeGreaterThanOrEqual(72);
-    expect(cards).toHaveLength(76);
-    expect(allCardIds.size).toBe(76);
+  it("gói 4 trạm gốc giữ đúng 40 thẻ khớp đồng bộ Python; gói face_3d riêng đủ 36 thẻ (tổng 76)", () => {
+    expect(cards).toHaveLength(40);
+    expect(allCardIds.size).toBe(40);
     for (const station of ["face", "palm", "fp", "voice"]) {
       expect(cards.filter((c) => c.station === station)).toHaveLength(10);
     }
-    expect(cards.filter((c) => c.station === "face_3d")).toHaveLength(36);
+    expect(face3dAstPack.cards).toHaveLength(36);
+    expect(cards.length + face3dAstPack.cards.length).toBeGreaterThanOrEqual(72);
   });
 
   it("phủ kín 40/40 thẻ qua buildLocalStationFacts() + matchLocalStationCards()", () => {
@@ -675,9 +676,9 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
   });
 });
 
-describe("nhanTuongTuSoiCards.json (kiểm phủ 76/76 thẻ & 18/18 chỉ số face_3d)", () => {
-  const cards = localAstPack.cards;
-  const face3dCards = cards.filter((c) => c.station === "face_3d");
+describe("nhanTuongTuSoiCards.json + nhanTuongFace3dCards.json (kiểm phủ 76/76 thẻ & 18/18 chỉ số face_3d)", () => {
+  const cards = [...localAstPack.cards, ...face3dAstPack.cards];
+  const face3dCards = face3dAstPack.cards;
   const REQUIRED_FACE_3D_METRICS = [
     "son_can",
     "chuan_dau",
