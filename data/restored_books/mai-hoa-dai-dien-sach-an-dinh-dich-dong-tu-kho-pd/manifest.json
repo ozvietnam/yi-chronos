@@ -1,0 +1,25 @@
+{
+  "book_id": "mai-hoa-dai-dien-sach-an-dinh-dich-dong-tu-kho-pd",
+  "title_vi": "Đại Diễn Sách Ẩn (Khâm Định Tứ Khố · Tống Đinh Dịch Đông · 3 Quyển Đủ)",
+  "title_orig": "Dai Dien Sach An (Kham Dinh Tu Kho · Tong Dinh Dich Dong · 3 Quyen Du)",
+  "author": "Đinh Dịch Đông (Tống)",
+  "author_vi": "Đinh Dịch Đông (Vũ Lăng · cuối Tống đầu Nguyên)",
+  "era_vi": "Tống – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "mai_hoa",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Đại Diễn Sách Ẩn 3 Quyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Thuật Số Loại · 5 Tệp Gồm Đề Yếu & Mục Lục)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Đại Diễn Sách Ẩn (Tống Đinh Dịch Đông · Khâm Định Tứ Khố · 5 tệp gồm Đề Yếu, Mục Lục và đủ 3 quyển): 1.123 dòng, 20.978 thô / 20.865 bỏ thẻ / 19.694 không trắng, 19.459 chữ Hán (72 Mở rộng A, 3 Mở rộng B, 1 Mở rộng D), 5 lượt 3 mã chỉ thị, 1 ô khuyết chữ dòng 125 và 0 ký tự vùng riêng. Bao quát 36 đồ Nguyên Diễn, 29 đồ Dực Diễn, 57 nhà Kê Diễn và phép tượng nhuận 19 năm 7 tháng.",
+  "bytes_utf8": 17448
+}

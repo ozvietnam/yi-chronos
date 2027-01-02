@@ -1,0 +1,25 @@
+{
+  "book_id": "luc-hao-su-ky-quy-sach-va-co-luan-boc-phe-q542-558-pd",
+  "title_vi": "Sử Ký Quy Sách & Bốc Phệ Bộ Tổng Luận (Đồ Thư Tích Thành · Q.542 & Q.558)",
+  "title_orig": "Su Ky Quy Sach & Boc Phe Bo Tong Luan (Do Thu Tich Thanh · Q.542 & Q.558)",
+  "author": "Tư Mã Thiên · Chử Thiếu Tôn · nhiều tác giả Tiên Tần – Minh (Trần Mộng Lôi biên)",
+  "author_vi": "Tư Mã Thiên · Chử Thiếu Tôn & 24 tác phẩm Bốc Phệ cổ đại (Trần Mộng Lôi biên)",
+  "era_vi": "Hán – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 542 & Quyển 558 (2 Tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng 10 trang sạch từ Cổ Kim Đồ Thư Tích Thành Quyển 542 (Sử Ký Quy Sách Liệt Truyện) và Quyển 558 (Bốc Phệ Bộ Tổng Luận 24 đầu sách): 1.473 dòng, 35.403 thô / 35.364 bỏ thẻ / 33.863 không trắng, 27.142 chữ Hán (1 Mở rộng A, 1 Mở rộng B), 2 chữ cổ và 5 khảo chứng, 0 ký tự vùng riêng.",
+  "bytes_utf8": 17800
+}
