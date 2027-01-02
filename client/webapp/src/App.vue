@@ -1113,7 +1113,7 @@ onBeforeUnmount(() => {
         </nav>
 
         <div v-show="libSubTab === 'tu-vi'">
-          <h3 class="schema-divider">Thư viện Tử Vi (Bắc Phái) — 14 chính tinh · phụ tinh · Cục · Thân-Mệnh · vòng sao</h3>
+          <h2 class="schema-divider">Thư viện Tử Vi (Bắc Phái) — 14 chính tinh · phụ tinh · Cục · Thân-Mệnh · vòng sao</h2>
           <ChinhTinhLibraryPanel ref="tuviLibRef" />
           <NguCucLibraryPanel />
           <ThanMenhLibraryPanel />

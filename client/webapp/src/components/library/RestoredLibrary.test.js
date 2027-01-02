@@ -161,9 +161,14 @@ it("mặc định ẩn bản tham khảo ngoài môn EN và cho phép lọc kệ
   const refBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
     b.textContent.includes("Tham khảo ngoài môn (1)")
   );
+  expect(refBtn.getAttribute("aria-pressed")).toBe("false");
   refBtn.click();
   await flush();
+  expect(refBtn.getAttribute("aria-pressed")).toBe("true");
   expect(el.textContent).toContain("Triết Lý Các Con Số");
+  expect(el.querySelector(".rlib-head h2")).toBeTruthy();
+  expect(el.querySelector(".rlib-cat h3")).toBeTruthy();
+  expect(el.querySelector(".rlib-cat h4")).toBeNull();
 });
 
 it("mở sách hiển thị chia chương thật và ngăn kéo từ điển cổ thư 4 cột", async () => {

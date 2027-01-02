@@ -189,7 +189,7 @@ function fmtDate(iso) {
     <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <template v-if="phasesData">
-      <h4 class="sec-title">Mặt Trăng tiến triển — chương cảm xúc</h4>
+      <h3 class="sec-title">Mặt Trăng tiến triển — chương cảm xúc</h3>
       <div class="ribbon-wrap">
         <svg :viewBox="`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`" class="ribbon">
           <g v-for="r in phaseRibbons" :key="`r-${r.age_start}`">
@@ -224,7 +224,7 @@ function fmtDate(iso) {
     </template>
 
     <template v-if="phasesData">
-      <h4 class="sec-title">Lá số tiến triển tại tuổi cụ thể</h4>
+      <h3 class="sec-title">Lá số tiến triển tại tuổi cụ thể</h3>
       <div class="age-slider">
         <input v-model.number="ageQuery" type="range" min="0" :max="phasesData?.span_years || 90" step="1"
           @change="refreshChartAtAge" />

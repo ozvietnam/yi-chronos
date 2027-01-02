@@ -355,10 +355,10 @@ function openOracle(card) {
               <span>Chưa có ảnh</span>
             </div>
             <header class="ctl-head">
-              <h5>
+              <h3>
                 {{ selected.co_ban.ten_vi }}
                 <span v-if="selected.co_ban.ten_zh" class="ctl-zh">{{ selected.co_ban.ten_zh }}</span>
-              </h5>
+              </h3>
               <div class="ctl-head-badges">
                 <span v-if="selected.co_ban.ngu_hanh" class="nh-badge"
                   :data-hanh="(selected.co_ban.ngu_hanh || '').split('/')[0].trim()">
@@ -606,9 +606,9 @@ function openOracle(card) {
 
           <!-- 📜 Luận giải sâu đa phái (build từ atoms 6 nguồn, có trích trang) -->
           <div v-if="selected.luan_giai_sau" class="ctl-deep">
-            <h6 class="ctl-deep-title">📜 Luận giải sâu đa phái
+            <h4 class="ctl-deep-title">📜 Luận giải sâu đa phái
               <small>tổng hợp từ {{ selected.luan_giai_sau.built_from_atoms }} mục tư liệu · 6 nguồn</small>
-            </h6>
+            </h4>
             <p v-if="selected.luan_giai_sau.tong_quan?.hinh_tuong" class="ctl-deep-p">
               <b>Hình tượng:</b> {{ selected.luan_giai_sau.tong_quan.hinh_tuong }}</p>
             <p v-if="selected.luan_giai_sau.tong_quan?.ban_chat" class="ctl-deep-p">
@@ -868,7 +868,7 @@ function openOracle(card) {
   cursor: default;
   border-style: dashed;
 }
-.ctl-head h5 { margin: 0 0 4px 0; font-size: 14.5px; color: var(--read-han); }
+.ctl-head h3 { margin: 0 0 4px 0; font-size: 14.5px; color: var(--read-han); }
 .ctl-zh { font-weight: 400; margin-left: 6px; color: var(--read-text-dim); }
 .ctl-head-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ctl-hoakhi, .ctl-chuve { font-size: 11.5px; color: var(--read-text-dim); font-style: italic; }

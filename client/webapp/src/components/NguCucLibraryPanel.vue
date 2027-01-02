@@ -68,7 +68,7 @@ async function toggle() {
             :data-hanh="c.element_key"
           >
             <header class="ncl-card-head">
-              <h5>{{ c.cuc_name }}</h5>
+              <h3>{{ c.cuc_name }}</h3>
               <span class="nh-badge" :data-hanh="c.element_key">{{ c.element }}</span>
             </header>
             <p class="ncl-nature">{{ c.nature }}</p>
@@ -122,7 +122,7 @@ async function toggle() {
 .ncl-card[data-hanh="kim"] { border-left-color: var(--hanh-kim); }
 .ncl-card[data-hanh="thủy"] { border-left-color: var(--hanh-thuy); }
 .ncl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.ncl-card-head h5 {
+.ncl-card-head h3 {
   margin: 0; font-size: calc(14px * var(--reading-scale, 1)); font-weight: 700;
   color: var(--read-heading);
 }
