@@ -707,6 +707,18 @@ def extract_loi_kinh_and_hao_brief(upper: str, lower: str, hao_num: int) -> dict
     }
 
 
+_BOLD_MD_RE = re.compile(r"\*\*([^*]{1,200})\*\*")
+_ITALIC_STAR_MD_RE = re.compile(r"(?<!\*)\*([^*\n]{1,200})\*(?!\*)")
+
+
+def _strip_markdown_stars(text: str) -> str:
+    """Xóa dấu Markdown **...** và *...* cho dữ liệu API công khai, giữ nguyên nội dung chữ (tuyến tính, 0 ReDoS)."""
+    s = str(text or "")
+    s = _BOLD_MD_RE.sub(r"\1", s)
+    s = _ITALIC_STAR_MD_RE.sub(r"\1", s)
+    return s
+
+
 def extract_hao_cards() -> list[dict]:
     """Extract 384 cards (64 quẻ × 6 hào) cho spaced repetition learning.
 
@@ -759,8 +771,8 @@ def extract_hao_cards() -> list[dict]:
                         "hexagram_structure": h["structure_unicode"],
                         "hao_num": hao_num,
                         "hao_name": hao_name_raw,
-                        "front": f"Quẻ {h['number']} {h['name_vi']} · {hao_name_raw}",
-                        "back": hao_content[:1000],  # cap
+                        "front": _strip_markdown_stars(f"Quẻ {h['number']} {h['name_vi']} · {hao_name_raw}"),
+                        "back": _strip_markdown_stars(hao_content)[:1000],  # cap
                         "lookup_key": f"{h['number']}.{hao_num}",
                     })
             continue
@@ -787,7 +799,7 @@ def extract_hao_cards() -> list[dict]:
         for row in rows[:6]:  # cap 6
             if len(row) < 2:
                 continue
-            hao_name = row[0].replace("**", "").strip()
+            hao_name = _strip_markdown_stars(row[0]).replace("**", "").strip()
             # Determine hao number (1-6)
             hao_num = 0
             for i, name in enumerate(hao_order, 1):
@@ -803,11 +815,11 @@ def extract_hao_cards() -> list[dict]:
                 continue
 
             # Build front/back
-            front = f"Quẻ {h['number']} {h['name_vi']} · {hao_name}"
+            front = _strip_markdown_stars(f"Quẻ {h['number']} {h['name_vi']} · {hao_name}")
             # Back: tất cả cells còn lại (Lời + tâm pháp)
             back_parts = []
             for cell in row[1:]:
-                cell_clean = cell.replace("**", "").strip()
+                cell_clean = _strip_markdown_stars(cell).replace("**", "").strip()
                 if cell_clean:
                     back_parts.append(cell_clean)
             back = "\n\n".join(back_parts)
@@ -1026,7 +1038,7 @@ def _extract_daily_excerpt(body: str, max_chars: int = 800) -> str:
         if found_first_quote and len("\n".join(out)) > 700:
             break
 
-    text = "\n".join(out).strip()
+    text = _strip_markdown_stars("\n".join(out).strip())
     if len(text) > max_chars:
         text = text[:max_chars] + "..."
     return text
