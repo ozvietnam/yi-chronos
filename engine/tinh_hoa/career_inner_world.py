@@ -152,7 +152,7 @@ _INDUSTRY_WORLD: dict[str, dict[str, str]] = {
 
 _ROLE_ALIASES: dict[str, str] = {
     "chu_dn": "chu_dn", "chu doanh nghiep": "chu_dn", "tu kinh doanh": "chu_dn", "founder": "chu_dn", "ceo": "chu_dn",
-    "quan_ly": "quan_ly", "quan ly": "quan_ly", "truong nhom": "quan_ly", "manager": "quan_ly",
+    "quan_ly": "quan_ly", "quan ly": "quan_ly", "quan ly dieu hanh": "quan_ly", "truong nhom": "quan_ly", "manager": "quan_ly",
     "chuyen_gia": "chuyen_gia", "chuyen gia": "chuyen_gia", "ky thuat": "chuyen_gia", "specialist": "chuyen_gia",
     "nhan_vien_vp": "nhan_vien_vp", "nhan vien": "nhan_vien_vp", "nhan vien van phong": "nhan_vien_vp", "office": "nhan_vien_vp",
     "sinh_vien_chuyen_nghe": "sinh_vien_chuyen_nghe", "sinh vien": "sinh_vien_chuyen_nghe", "chuyen nghe": "sinh_vien_chuyen_nghe", "student": "sinh_vien_chuyen_nghe",
@@ -160,7 +160,7 @@ _ROLE_ALIASES: dict[str, str] = {
 }
 
 _INDUSTRY_ALIASES: dict[str, str] = {
-    "thuong_mai_xnk": "thuong_mai_xnk", "thuong mai": "thuong_mai_xnk", "xnk": "thuong_mai_xnk", "xuat nhap khau": "thuong_mai_xnk", "logistics": "thuong_mai_xnk",
+    "thuong_mai_xnk": "thuong_mai_xnk", "thuong mai xnk": "thuong_mai_xnk", "thuong mai": "thuong_mai_xnk", "xnk": "thuong_mai_xnk", "xuat nhap khau": "thuong_mai_xnk", "logistics": "thuong_mai_xnk",
     "tai_chinh_bds": "tai_chinh_bds", "tai chinh": "tai_chinh_bds", "bds": "tai_chinh_bds", "bat dong san": "tai_chinh_bds",
     "cong_nghe_san_xuat": "cong_nghe_san_xuat", "cong nghe sx": "cong_nghe_san_xuat", "cong nghe": "cong_nghe_san_xuat", "san xuat": "cong_nghe_san_xuat", "it": "cong_nghe_san_xuat",
     "y_duoc_giao_duc_tu_van": "y_duoc_giao_duc_tu_van", "y duoc giao duc": "y_duoc_giao_duc_tu_van", "y duoc": "y_duoc_giao_duc_tu_van", "giao duc": "y_duoc_giao_duc_tu_van", "tu van": "y_duoc_giao_duc_tu_van",

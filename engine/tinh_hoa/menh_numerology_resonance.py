@@ -186,7 +186,7 @@ def _chon_chu_tinh_menh(la_so: dict | None) -> tuple[str, str]:
     raw_stars = ct.get(menh_chi)
     if not isinstance(raw_stars, (list, tuple, set)):
         return "vo_chinh_dieu", ""
-    seq = sorted(raw_stars) if isinstance(raw_stars, set) else raw_stars
+    seq = sorted(s for s in raw_stars if isinstance(s, str)) if isinstance(raw_stars, set) else raw_stars
     stars = list(dict.fromkeys(
         s for s in seq
         if isinstance(s, str) and s != "vo_chinh_dieu" and s in CHU_TINH_MENH_15
@@ -196,6 +196,20 @@ def _chon_chu_tinh_menh(la_so: dict | None) -> tuple[str, str]:
     chinh = stars[0]
     phu = CHU_TINH_MENH_15[stars[1]]["label"] if len(stars) > 1 else ""
     return chinh, phu
+
+
+def tom_tat_chu_tinh_menh(la_so: dict | None) -> dict[str, str]:
+    """Bản tóm tắt gọn (~120 byte) của Chủ tinh Mệnh cho FE tính giao thoa 0-LLM < 1ms (`decisions/0063`)."""
+    star_key, star_phu_label = _chon_chu_tinh_menh(la_so)
+    star = CHU_TINH_MENH_15[star_key]
+    ten_menh = f"{star['label']} đồng cung {star_phu_label}" if star_phu_label else star["label"]
+    return {
+        "key": star_key,
+        "label": ten_menh,
+        "axis": star["axis"],
+        "nhip": star["nhip"],
+        "diem_cang": star["diem_cang"],
+    }
 
 
 def giao_thoa_menh_than_so(

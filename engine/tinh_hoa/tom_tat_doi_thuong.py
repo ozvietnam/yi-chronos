@@ -430,6 +430,8 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
             "theo_cap": theo_cap,
         }
 
+    from engine.tinh_hoa.menh_numerology_resonance import tom_tat_chu_tinh_menh
+
     return {
         "nam_am": nam_am,
         "cuc": cuc_ten,
@@ -438,5 +440,6 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
         "bon_the": bon_the,
         "thau_kinh_0060": tk,
         "cau_noi_nghe_6x6": cau_noi_nghe,
+        "chu_tinh_menh_0063": tom_tat_chu_tinh_menh(la_so),
         "loi_nhac": "Bốn điểm tóm lược từ sách cổ để bạn hiểu tính mình và tự soi lại hiện tại, không phải lời đoán trước tương lai.",
     }

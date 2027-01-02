@@ -160,3 +160,14 @@ def test_p2_fixes_grammar_one_sided_career_and_malformed_stars():
     ls_fb.pop("menh_palace")
     out_fb = giao_thoa_menh_than_so({"soul_urge": 5, "personality": 8}, ls_fb)
     assert out_fb and out_fb["chu_tinh_key"] == "thien_co"
+
+
+def test_p3_mixed_type_set_and_tom_tat_chu_tinh_menh():
+    from engine.tinh_hoa.menh_numerology_resonance import tom_tat_chu_tinh_menh
+
+    ls_mixed = _sample_la_so("tu_vi", birth_year=1993)
+    ls_mixed["chinh_tinh_per_palace"]["ty"] = {"tu_vi", 123, "thien_phu"}
+    summary = tom_tat_chu_tinh_menh(ls_mixed)
+    assert summary["key"] == "thien_phu"
+    assert summary["label"] == "Thiên Phủ đồng cung Tử Vi"
+    assert set(summary.keys()) == {"key", "label", "axis", "nhip", "diem_cang"}
