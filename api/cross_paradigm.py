@@ -357,7 +357,7 @@ def _validate_optional_date_or_datetime(raw: Optional[str], field_label: str, co
 def get_tam_su_6_the_cards(
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Trả danh sách 6 Thẻ Tâm Sự Đời Thực tất định 0-LLM (công khai, không yêu cầu đăng nhập)."""
+    """Trả danh sách 6 Thẻ Tâm Sự Đời Thực thuần tất định, không dùng mô hình ngôn ngữ (công khai, không yêu cầu đăng nhập)."""
     from engine.cross_paradigm.tam_su_6_the import list_tam_su_cards
 
     rate_limit_caller(caller, bucket="tam-su-6-the-cards", limit=120, window_sec=60)
@@ -369,7 +369,7 @@ def post_tam_su_6_the(
     req: TamSuSauTheRequest,
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Giải đáp tất định 0-LLM, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
+    """Giải đáp thuần tất định, không dùng mô hình ngôn ngữ, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
     import unicodedata
     from datetime import datetime as _dt
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -631,7 +631,7 @@ def post_bu_khuyet_tang_7(
     req: BuKhuyetTang7Request,
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Tổng hợp tất định 0-LLM, Zero-PII bù khuyết Ngũ hành & Thần Số Tầng 7 (`decisions/0063`)."""
+    """Tổng hợp thuần tất định, không dùng mô hình ngôn ngữ, Zero-PII bù khuyết Ngũ hành & Thần Số Tầng 7 (`decisions/0063`)."""
     from zoneinfo import ZoneInfoNotFoundError
     from engine.cross_paradigm.bu_khuyet_tang_7 import build_tang_7_companions_summary
 
