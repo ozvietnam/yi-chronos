@@ -23,6 +23,9 @@ describe("Cỡ chữ thoáng --btk-scale cho ngăn kéo & hộp sách gốc (56+
         expect(l).toContain("var(--btk-scale, 1)");
       }
     }
+    const modalSrc = fs.readFileSync(path.join(__dirname, "TuViBookSourceModal.vue"), "utf8");
+    expect(modalSrc).toContain(".bsm-dialog.bsm-comfort");
+    expect(modalSrc.indexOf(".bsm-dialog.bsm-comfort")).toBeGreaterThan(modalSrc.indexOf(".bsm-dialog {"));
   });
 
   it("TuViBookSourceModal bật class bsm-comfort khi comfort=true", async () => {

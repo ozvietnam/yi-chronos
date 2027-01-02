@@ -261,7 +261,6 @@ onBeforeUnmount(() => {
   padding: 16px;
   background: rgba(34, 28, 20, 0.56);
 }
-.bsm-comfort { --btk-scale: 1.15; }
 .bsm-dialog {
   --btk-scale: 1;
   display: flex;
@@ -274,6 +273,9 @@ onBeforeUnmount(() => {
   color: var(--read-text, #2f281d);
   box-shadow: 0 20px 56px rgba(28, 22, 14, 0.28);
   overflow: hidden;
+}
+.bsm-dialog.bsm-comfort {
+  --btk-scale: 1.15;
 }
 .bsm-head {
   display: flex;
