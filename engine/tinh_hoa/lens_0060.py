@@ -86,9 +86,9 @@ _PHONG_KIEN_CAM = re.compile(
 _LECH_TUOI: dict[str, re.Pattern[str]] = {
     "tre_em": re.compile(
         r"\b(?:hôn\s+nhân|kết\s+hôn|ngoại\s+tình|ly\s+hôn|ly\s+dị|cưới\s+muộn|cưới\s+sớm|"
-        r"lấy\s+vợ|lấy\s+chồng|đời\s+vợ|đời\s+chồng|tái\s+giá|tái\s+hôn|bạn\s+đời|"
-        r"t[ìỳ]\s+thiếp|thứ\s+thất|thê\s+thiếp|vợ\s+bé|vợ\s+lẽ|nhân\s+tình|bồ\s+bịch|tiểu\s+tam|"
-        r"dâm\s+dật|dâm\s+loạn|dâm\s+đãng|sắc\s+dục|dục\s+tình|xướng\s+k[ĩỹ]|"
+        r"lấy\s+vợ|lấy\s+chồng|đời\s+vợ|đời\s+chồng|tái\s+giá|tái\s+hôn|bạn\s+đời|người\s+hôn\s+phối|vợ\s+chồng|"
+        r"t[ìỳ]\s+thiếp|thứ\s+thất|thê\s+thiếp|vợ\s+bé|vợ\s+lẽ|vợ\s+nhỏ|vợ\s+cả|tình\s+nhân|nhân\s+tình|bồ\s+bịch|tiểu\s+tam|"
+        r"dâm\s+dật|dâm\s+loạn|dâm\s+đãng|sắc\s+dục|dục\s+tình|xướng\s+k[ĩỹ]|thất\s+tiết|"
         r"nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|xế\s+bóng|chăm\s+cháu|"
         r"con\s+cháu\s+sum\s+vầy|tiền\s+mãn\s+kinh|mãn\s+kinh|bầu\s+bí|sinh\s+nở|sinh\s+con|có\s+con\s+riêng|"
         r"thai\s+sản|phòng\s+the|tình\s+dục|chuyện\s+giường\s+chiếu|"
@@ -325,7 +325,12 @@ def xac_dinh_thau_kinh(la_so: dict, nam_xem: int = NAM_XEM_MAC_DINH) -> dict:
     dv = la_so.get("dai_van_hien_tai") or {}
     tuoi_mu_raw = dv.get("age_mu")
     tuoi_mu: int | None = None
-    if isinstance(tuoi_mu_raw, (int, float)) and not isinstance(tuoi_mu_raw, bool) and tuoi_mu_raw > 0:
+    if (
+        isinstance(tuoi_mu_raw, (int, float))
+        and not isinstance(tuoi_mu_raw, bool)
+        and math.isfinite(tuoi_mu_raw)
+        and tuoi_mu_raw > 0
+    ):
         tuoi_mu = int(tuoi_mu_raw)
     else:
         by = _parse_birth_year(la_so.get("birth_year"))

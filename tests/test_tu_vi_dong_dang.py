@@ -161,3 +161,42 @@ def test_mot_menh_de_khong_dung_ca_hai_phia():
 def test_loi_ta_vo_khong_gan_cho_khach_nu_va_nguoc_lai(loi, nam, nu):
     assert dong_dang._dung_gioi(loi, "phu_the", {"gioi": "M"}) is nam
     assert dong_dang._dung_gioi(loi, "phu_the", {"gioi": "F"}) is nu
+
+
+def test_doc_cung_va_dong_dang_khoa_noi_dung_nguoi_lon_cho_tre_em(bang, monkeypatch):
+    from engine.tinh_hoa import doc_cung
+
+    # Nhận diện tuổi mụ < 18 cả từ dai_van_hien_tai lẫn fallback birth_year=2025
+    assert doc_cung._tuoi_tre_em({"dai_van_hien_tai": {"age_mu": 9}, "gender": "nam"}) == 9
+    assert doc_cung._tuoi_tre_em({"dai_van_hien_tai": None, "birth_year": 2025, "gender": "nam"}) == 3
+    assert doc_cung._tuoi_tre_em({"dai_van_hien_tai": {"age_mu": 18}, "gender": "nam"}) is None
+    assert doc_cung._tuoi_tre_em({"dai_van_hien_tai": {"age_mu": float("inf")}, "gender": "nam"}) is None
+
+    # Khóa đồng dạng khi tuoi_mu < 18 kể cả thiếu giới tính hoặc qua nhánh y_dong
+    bang("menh", hien=["Hiền."])
+    monkeypatch.setitem(dong_dang.Y, "menh", [("người bạn đời khá giả", None), ("hiền hòa, nhân hậu", None)])
+    cau_ydong = [
+        _c(1, "Hiền.", "Trung Châu, trang 1", y_dong=[("người bạn đời khá giả", "Lấy vợ giàu.")]),
+        _c(2, "Hiền.", "Hàm Số, trang 2", y_dong=[("người bạn đời khá giả", "Có chồng sang.")]),
+        _c(3, "Hiền.", "Trung Châu, trang 3", y_dong=[("hiền hòa, nhân hậu", "Tính hiền, yêu gia đình.")]),
+        _c(4, "Hiền.", "Hàm Số, trang 4", y_dong=[("hiền hòa, nhân hậu", "Sống chan hòa cùng bạn bè.")]),
+    ]
+    ra_tre = gom(cau_ydong, "menh", {**LA, "gioi": ""}, "mao", tuoi_mu=9)
+    assert [x["y"] for x in ra_tre] == ["hiền hòa, nhân hậu"]
+    ra_lon = gom(cau_ydong, "menh", {**LA, "gioi": "M"}, "mao", tuoi_mu=None)
+    assert {x["y"] for x in ra_lon} == {"người bạn đời khá giả", "hiền hòa, nhân hậu"}
+
+    # _gom_cau chặn cả khi nguyen_van sạch nhưng source_quote chứa từ người lớn, lẫn lam_chung & khac
+    monkeypatch.setattr(doc_cung, "nhan", lambda *_a, **_k: "nguoi")
+    monkeypatch.setattr(doc_cung, "nhan_loi", lambda _a: "Sách")
+    monkeypatch.setattr(doc_cung, "co_benh_nang", lambda _s: False)
+    cac = [
+        ({"atom_id": 10, "nguyen_van": "Câu chữ cổ ngắn.", "source_quote": "Có vợ nhỏ, tình nhân lấn quyền vợ cả."}, "trung_chau", "thien_dong", False),
+        ({"atom_id": 11, "book_corpus_id": doc_cung.PHIEN_AM, "source_quote": "Hôn nhân bất hòa, ngoại tình."}, "toan_thu_han", "thien_dong", False),
+        ({"atom_id": 12, "vi_rieng": "loi_che", "source_quote": "Dễ tự sát hoặc thất tiết."}, "trung_chau", "thien_dong", False),
+        ({"atom_id": 13, "source_quote": "Bé sáng dạ, thích đọc sách cùng cha mẹ."}, "trung_chau", "thien_dong", False),
+    ]
+    cau_ok, khac_ok, chung_ok = doc_cung._gom_cau(cac, "menh", gender="nam", tuoi_mu=9)
+    assert [c["atom_id"] for c in cau_ok] == [13]
+    assert khac_ok == []
+    assert chung_ok == []
