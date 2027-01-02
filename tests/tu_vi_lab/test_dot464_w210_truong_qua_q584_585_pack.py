@@ -125,3 +125,10 @@ def test_w210_prose_ratchet_and_base_rate_summary() -> None:
     assert s["measured_cards"] == s["total_cards"]
     assert s["by_band"]["chua_do"] == 0
     assert s["by_school"]["tu_vi"]["total"] >= 83
+    for slug in (
+        "tu-vi-w210-tq-01-cau-truc-4-tang",
+        "tu-vi-w210-tq-02-ngay-dem-va-nhat-nguyet-nghich-the",
+        "tu-vi-w210-tq-03-nu-menh-khao-chung-651",
+        "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi",
+    ):
+        assert slug in br["monographs"], f"Thiếu {slug} trong base_rate_empirical.json"

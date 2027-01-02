@@ -7728,7 +7728,7 @@
       "wilson95HighPct": 25.98,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-w210-tq-03-nu-menh-khao-chung-651",
-      "predicate_vi": "Tầng vận hạn ở pha bấp bênh (liên hệ đối chiếu tinh án nữ mệnh & Khảo Chứng 651)"
+      "predicate_vi": "Tầng vận hạn gặp >=1 sát kèm chính tinh hãm/Hóa Kỵ, >=2 sát đồng cung hoặc >=2 lớp hạn trùng sát/Kỵ (đối chiếu tinh án nữ mệnh & Khảo Chứng 651)"
     },
     "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi": {
       "slug": "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi",
@@ -24599,7 +24599,7 @@
       "wilson95HighPct": 25.98,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-w210-tq-03-nu-menh-khao-chung-651",
-      "predicate_vi": "Tầng vận hạn ở pha bấp bênh (liên hệ đối chiếu tinh án nữ mệnh & Khảo Chứng 651)",
+      "predicate_vi": "Tầng vận hạn gặp >=1 sát kèm chính tinh hãm/Hóa Kỵ, >=2 sát đồng cung hoặc >=2 lớp hạn trùng sát/Kỵ (đối chiếu tinh án nữ mệnh & Khảo Chứng 651)",
       "inherited_from_monograph": true
     },
     "card-tv-w210-05": {
@@ -24623,7 +24623,7 @@
       "wilson95HighPct": 25.98,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-w210-tq-03-nu-menh-khao-chung-651",
-      "predicate_vi": "Tầng vận hạn ở pha bấp bênh (liên hệ đối chiếu tinh án nữ mệnh & Khảo Chứng 651)",
+      "predicate_vi": "Tầng vận hạn gặp >=1 sát kèm chính tinh hãm/Hóa Kỵ, >=2 sát đồng cung hoặc >=2 lớp hạn trùng sát/Kỵ (đối chiếu tinh án nữ mệnh & Khảo Chứng 651)",
       "inherited_from_monograph": true
     },
     "card-tv-w210-06": {

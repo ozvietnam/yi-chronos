@@ -472,7 +472,7 @@
           "claim_id": "clm-tvw210-03-rev",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "tu_vi",
-          "statement_vi": "Đảo chiều thực hành: dù tam phương hội cát, nếu sát kỵ chồng lấn thì phải tách từng cung đánh giá độc lập; ngược lại, khi vận hạn bấp bênh nhưng giữ được yếu tố giữ nền (như Lộc Tồn hoặc Quốc Ấn Lâm Quan), cấu trúc ổn định được bảo toàn qua giai đoạn chuyển tiếp.",
+          "statement_vi": "Đảo chiều thực hành: dù tam phương hội cát, nếu sát kỵ chồng lấn thì phải tách từng cung đánh giá độc lập; ngược lại, khi vận hạn bấp bênh nhưng giữ được yếu tố giữ nền (trong Q.585 như Quốc Ấn Lâm Quan tại Án 644 hoặc Lộc tọa Đẩu Tiêu tại Án 645; ánh xạ sang biến Tử Vi co_loc_ton_giu_nen), cấu trúc ổn định được bảo toàn qua giai đoạn chuyển tiếp.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -805,8 +805,8 @@
         "field": "co_phuc_am_lam_chieu",
         "value": true
       },
-      "primary_statement_vi": "Tại Q.584 Án 620–631 (dòng 12–253 gốc), khi Nhật Nguyệt lệch thế hoặc kém sáng theo điều kiện sinh ngày hay sinh đêm (như Án 620, 623), lời phê cổ lưu ý độ chênh nội lực và nhấn mạnh giữ ba chữ liêm, thận, cần.",
-      "reversed_statement_vi": "Khi có phúc ấm lâm chiếu hoặc trợ quang đúng thời điểm ngày hay đêm (tương tự Hỏa trợ Nguyệt sinh đêm tại Án 622 và Án 624), thế cục nghịch được cân bằng lại thay vì đánh giá một chiều bất lợi.",
+      "primary_statement_vi": "Tại Q.584 Án 620–631 (dòng 12–253 gốc), khi Nhật Nguyệt lệch thế hoặc kém sáng theo điều kiện sinh ngày hay sinh đêm (như Án 620 và Án 623 có Hỏa trợ Nguyệt; riêng Án 623 dặn giữ ba chữ liêm, thận, cần), lời phê cổ lưu ý độ chênh nội lực để thận trọng hơn.",
+      "reversed_statement_vi": "Khi có phúc ấm lâm chiếu hoặc trợ quang đúng thời điểm ngày hay đêm (tương tự Hỏa sinh đêm tại Án 622 hoặc Nguyệt sáng đêm Sửu tại Án 624; Án 620 và Án 623 có Hỏa trợ Nguyệt), thế cục nghịch được cân bằng lại thay vì đánh giá một chiều bất lợi.",
       "why_root_vi": "Sức biểu đạt của sao phụ thuộc trực tiếp vào bối cảnh ngày đêm và sự chiếu trợ từ cung phúc.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -993,7 +993,7 @@
         "field": "co_cat_hoa_nang_do",
         "value": true
       },
-      "primary_statement_vi": "Trong 20 bài thi phán Đỗ Toàn (Q.585 dòng 283–402 gốc, Minh Thành Hóa 1465–1487), các trường hợp gặp sát tinh hay thế tương hình (như Bài 4 Cô Dương, Bài 10 Thủy u ám, Bài 16 Kim Mộc tương hình) được đọc cẩn trọng kèm kiểm dị tự khắc bản (Bài 5 chữ Khuyết/Quyết, Bài 15 dòng 374 gốc chữ Tây/Tứ).",
+      "primary_statement_vi": "Trong 20 bài thi phán Đỗ Toàn (Q.585 dòng 283–402 gốc, Minh Thành Hóa 1465–1487), các trường hợp gặp sát tinh hay thế tương hình (như Bài 4 Cô Dương, Bài 10 Thủy u ám, Bài 16 Kim Mộc tương hình; ánh xạ Tử Vi yêu cầu Không Vong đồng cung Kình/Đà/Hỏa/Linh tại Mệnh hoặc biến sáng tạo tường minh) được đọc cẩn trọng kèm kiểm dị tự khắc bản (Bài 5 chữ Khuyết/Quyết, Bài 15 dòng 374 gốc chữ Tây/Tứ).",
       "reversed_statement_vi": "Khi có cát hóa hoặc Ân tinh nâng đỡ (như Bài 11 Âm Dương giáp Ân tinh, Bài 16 nhờ Bột giải, Bài 20 Ân tinh hóa hung thành cát), cách đọc thi phán chuyển sang chiều cân bằng hơn.",
       "why_root_vi": "Thi phán thất ngôn thiếu đồ hình gốc nên càng phải đối chiếu đồng thời cơ chế hóa giải từ Ân tinh và độ chuẩn xác của văn bản.",
       "replaces_legacy_atom_ids": [],
