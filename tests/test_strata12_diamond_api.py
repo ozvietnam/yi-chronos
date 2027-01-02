@@ -65,6 +65,41 @@ def test_strata12_ratchet_bat_that_the_chua_pin(tmp_path):
     assert report["current_metrics"]["unpinned_leak_pct"] > 0.0
 
 
+def test_strata12_ratchet_bat_that_sai_sqlite_enum_hoac_fk(tmp_path):
+    import json
+
+    bad_enum = {
+        "pack_id": "bad_enum_pack",
+        "rule_cards": [
+            {
+                "card_id": "bad-enum-01",
+                "monograph_slug": "bat-tu-trung-hoa-va-dao-chieu-80",
+                "school": "bat_tu",
+                "cts_urn": "urn:yi:test:bad-enum-01",
+                "root_principle_id": "ROOT_YIN_YANG",
+                "root_relation": "THU_HOA",
+                "khi_vector": "CAN_BANG",
+                "epistemic_tier": "TIER_Z",
+                "when_ast": {"op": "EQ", "field": "school_active", "value": True},
+                "primary_statement_vi": "ok",
+                "why_root_vi": "ok",
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "exact_span_verified": True,
+                "status": "published",
+                "demo_scenarios": [
+                    {"id": "ok", "facts": {"school_active": True}, "expect_reversed": False}
+                ],
+            }
+        ],
+    }
+    (tmp_path / "bad_enum.json").write_text(json.dumps(bad_enum), encoding="utf-8")
+    report = audit_strata12_packs(tmp_path)
+    assert report["ok"] is False
+    joined = "\n".join(report["violations"])
+    for expected_key in ("root_principle_id", "root_relation", "khi_vector", "epistemic_tier"):
+        assert expected_key in joined, joined
+
+
 def test_sync_all_to_sqlite_ghi_du_6_bang():
     conn = sqlite3.connect(":memory:")
     try:
