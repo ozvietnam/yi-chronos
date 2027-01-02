@@ -635,34 +635,119 @@ def normalize_work_row(
     return out
 
 
+_EMPTY_ACTUAL_VALUES = frozenset({
+    "",
+    "không ghi",
+    "không ghi rõ",
+    "không ghi kết quả cụ thể",
+    "không ghi rõ kết quả cụ thể",
+    "không ghi kết quả thực tế",
+    "không ghi rõ kết quả thực tế",
+    "không rõ",
+    "không rõ kết quả cụ thể",
+    "không rõ kết quả thực tế",
+    "chưa ghi",
+    "chưa rõ",
+})
+
+
+def _norm_case_inputs(inputs: object) -> str:
+    if isinstance(inputs, (dict, list)):
+        return json.dumps(inputs, ensure_ascii=False, sort_keys=True, default=str)
+    if isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
+        try:
+            return json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True, default=str)
+        except (json.JSONDecodeError, TypeError):
+            return inputs.strip()
+    return "" if inputs is None else str(inputs).strip()
+
+
+def _norm_case_event(event: object) -> str:
+    text = unicodedata.normalize("NFC", str(event or "")).lower()
+    return " ".join(text.split())
+
+
+def _is_meaningful_case_actual(val: object) -> bool:
+    s = _norm_case_event(val).rstrip(".,;:!?… ")
+    return s not in _EMPTY_ACTUAL_VALUES
+
+
+def _case_meaning_tokens(row: dict) -> set[str]:
+    pred = _norm_case_event(row.get("output_predicted"))
+    act_raw = _norm_case_event(row.get("output_actual"))
+    act = act_raw if act_raw.rstrip(".,;:!?… ") not in _EMPTY_ACTUAL_VALUES else ""
+    return set(re.findall(r"\w+", f"{pred} {act}"))
+
+
+def _shares_case_meaning(row_a: dict, row_b: dict) -> bool:
+    pred_a = _norm_case_event(row_a.get("output_predicted"))
+    pred_b = _norm_case_event(row_b.get("output_predicted"))
+    if pred_a and pred_a == pred_b:
+        return True
+    ta = _case_meaning_tokens(row_a)
+    tb = _case_meaning_tokens(row_b)
+    if not ta or not tb:
+        return False
+    overlap = len(ta & tb)
+    return overlap >= 2 and overlap * 5 >= 2 * min(len(ta), len(tb))
+
+
+def _case_richness_key(row: dict) -> tuple[bool, int, int]:
+    pred = str(row.get("output_predicted") or "").strip()
+    act = str(row.get("output_actual") or "").strip()
+    meaningful = _is_meaningful_case_actual(act)
+    cid = row.get("case_id")
+    cid_rank = -cid if isinstance(cid, int) and not isinstance(cid, bool) else -(10**18)
+    return (meaningful, len(pred) + (len(act) if meaningful else 0), cid_rank)
+
+
 def dedupe_case_studies(rows: list[dict]) -> list[dict]:
-    """Khử trùng các bản ghi case_studies giống hệt nội dung, giữ thứ tự và case_id nhỏ nhất."""
+    """Khử trùng case_studies giống hệt và trùng sự kiện gần giống khi source_book rỗng.
+
+    Bước 1: khử trùng giống hệt mọi trường nội dung (giữ bản đầu tiên / case_id nhỏ nhất).
+    Bước 2: khi source_book rỗng và historical_event không rỗng, gom các bản cùng
+    (method_id, historical_event chuẩn hóa, inputs_recorded, accuracy_score, source_book)
+    chỉ khi cùng nghĩa (_shares_case_meaning) và giữ bản đầy đủ nhất tại vị trí đầu tiên.
+    """
     out: list[dict] = []
     seen: set[tuple] = set()
+    near_slots: dict[tuple, list[int]] = {}
     for raw in rows:
         row = dict(raw)
-        inputs = row.get("inputs_recorded")
-        if isinstance(inputs, (dict, list)):
-            inputs_norm = json.dumps(inputs, ensure_ascii=False, sort_keys=True)
-        elif isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
-            try:
-                inputs_norm = json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True)
-            except (json.JSONDecodeError, TypeError):
-                inputs_norm = inputs.strip()
-        else:
-            inputs_norm = str(inputs or "").strip()
+        inputs_norm = _norm_case_inputs(row.get("inputs_recorded"))
+        event_raw = str(row.get("historical_event") or "").strip()
+        source_book_norm = str(row.get("source_book") or "").strip()
         key = (
             row.get("method_id"),
-            str(row.get("historical_event") or "").strip(),
+            event_raw,
             inputs_norm,
             str(row.get("output_predicted") or "").strip(),
             str(row.get("output_actual") or "").strip(),
             row.get("accuracy_score"),
-            str(row.get("source_book") or "").strip(),
+            source_book_norm,
         )
         if key in seen:
             continue
         seen.add(key)
+        event_norm = _norm_case_event(event_raw)
+        if event_norm and source_book_norm == "":
+            near_key = (
+                row.get("method_id"),
+                event_norm,
+                inputs_norm,
+                row.get("accuracy_score"),
+                source_book_norm,
+            )
+            slots = near_slots.setdefault(near_key, [])
+            matched_slot = next(
+                (slot for slot in slots if _shares_case_meaning(out[slot], row)),
+                None,
+            )
+            if matched_slot is not None:
+                if _case_richness_key(row) > _case_richness_key(out[matched_slot]):
+                    out[matched_slot] = row
+                continue
+            slots.append(len(out))
         out.append(row)
     return out
 
