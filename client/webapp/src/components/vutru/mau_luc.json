@@ -598,118 +598,130 @@
      "id": "tu_vi",
      "ten": "Tử Vi",
      "loai": "ky_hieu",
-     "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+     "cach": "Mười hai ô của lá số nếu có người sinh đúng lúc này. Ô bản thân tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
      "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
-     "sach": "Tử Vi Đẩu Số (cổ pháp an cung Mệnh)",
+     "sach": "Tử Vi Đẩu Số (cổ pháp xác định ô bản thân)",
      "trang": 7,
      "o": [
       {
        "tu": 255.0,
        "den": 285.0,
        "nhan": "Tý · Huynh Đệ",
-       "loi": "cung Mệnh ở Tý, có Vũ Khúc và Thiên Phủ.",
+       "loi": "ô bản thân ở Tý, mang nét thực tế, đo đếm rõ nguồn lực/tài chính; tích trữ ổn định, giữ nền tảng sẵn có.",
        "sao": [
         "Vũ Khúc",
         "Thiên Phủ"
-       ]
+       ],
+       "plain_label": "thực tế, đo đếm rõ nguồn lực/tài chính; tích trữ ổn định, giữ nền tảng sẵn có"
       },
       {
        "tu": 285.0,
        "den": 315.0,
        "nhan": "Sửu · Mệnh",
-       "loi": "cung Mệnh ở Sửu, có Thái Dương và Thái Âm.",
+       "loi": "ô bản thân ở Sửu, mang nét bộc lộ công khai, gánh việc đối ngoại; chú trọng hậu phương, kế hoạch âm thầm dài hạn.",
        "sao": [
         "Thái Dương",
         "Thái Âm"
-       ]
+       ],
+       "plain_label": "bộc lộ công khai, gánh việc đối ngoại; chú trọng hậu phương, kế hoạch âm thầm dài hạn"
       },
       {
        "tu": 315.0,
        "den": 345.0,
        "nhan": "Dần · Phụ Mẫu",
-       "loi": "cung Mệnh ở Dần, có Tham Lang.",
+       "loi": "ô bản thân ở Dần, mang nét mở rộng quan hệ, thích trải nghiệm đa hướng.",
        "sao": [
         "Tham Lang"
-       ]
+       ],
+       "plain_label": "mở rộng quan hệ, thích trải nghiệm đa hướng"
       },
       {
        "tu": 345.0,
        "den": 375.0,
        "nhan": "Mão · Phúc Đức",
-       "loi": "cung Mệnh ở Mão, có Thiên Cơ và Cự Môn.",
+       "loi": "ô bản thân ở Mão, mang nét xoay chuyển kế hoạch, suy tính linh hoạt; đào sâu phản biện, dễ vướng tranh luận ngôn từ.",
        "sao": [
         "Thiên Cơ",
         "Cự Môn"
-       ]
+       ],
+       "plain_label": "xoay chuyển kế hoạch, suy tính linh hoạt; đào sâu phản biện, dễ vướng tranh luận ngôn từ"
       },
       {
        "tu": 15.0,
        "den": 45.0,
        "nhan": "Thìn · Điền Trạch",
-       "loi": "cung Mệnh ở Thìn, có Tử Vi và Thiên Tướng.",
+       "loi": "ô bản thân ở Thìn, mang nét chủ trì, gom đầu mối, đề cao tự chủ; điều phối trung gian, giữ chữ tín và khuôn phép.",
        "sao": [
         "Tử Vi",
         "Thiên Tướng"
-       ]
+       ],
+       "plain_label": "chủ trì, gom đầu mối, đề cao tự chủ; điều phối trung gian, giữ chữ tín và khuôn phép"
       },
       {
        "tu": 45.0,
        "den": 75.0,
        "nhan": "Tỵ · Quan Lộc",
-       "loi": "cung Mệnh ở Tỵ, có Thiên Lương.",
+       "loi": "ô bản thân ở Tỵ, mang nét cố vấn, che chở, trọng nề nếp kinh nghiệm.",
        "sao": [
         "Thiên Lương"
-       ]
+       ],
+       "plain_label": "cố vấn, che chở, trọng nề nếp kinh nghiệm"
       },
       {
        "tu": 75.0,
        "den": 105.0,
        "nhan": "Ngọ · Cộng sự",
-       "loi": "cung Mệnh ở Ngọ, có Thất Sát.",
+       "loi": "ô bản thân ở Ngọ, mang nét quyết đoán dứt khoát, ưa đột phá tự lập.",
        "sao": [
         "Thất Sát"
-       ]
+       ],
+       "plain_label": "quyết đoán dứt khoát, ưa đột phá tự lập"
       },
       {
        "tu": 105.0,
        "den": 135.0,
        "nhan": "Mùi · Thiên Di",
-       "loi": "cung Mệnh ở Mùi, không có chính tinh.",
-       "sao": []
+       "loi": "ô bản thân ở Mùi, không có sao chính.",
+       "sao": [],
+       "plain_label": "không có sao chính"
       },
       {
        "tu": 135.0,
        "den": 165.0,
        "nhan": "Thân · Tật Ách",
-       "loi": "cung Mệnh ở Thân, có Liêm Trinh.",
+       "loi": "ô bản thân ở Thân, mang nét kỷ luật ranh giới, giữ nguyên tắc chặt.",
        "sao": [
         "Liêm Trinh"
-       ]
+       ],
+       "plain_label": "kỷ luật ranh giới, giữ nguyên tắc chặt"
       },
       {
        "tu": 165.0,
        "den": 195.0,
        "nhan": "Dậu · Tài Bạch",
-       "loi": "cung Mệnh ở Dậu, không có chính tinh.",
-       "sao": []
+       "loi": "ô bản thân ở Dậu, không có sao chính.",
+       "sao": [],
+       "plain_label": "không có sao chính"
       },
       {
        "tu": 195.0,
        "den": 225.0,
        "nhan": "Tuất · Tử Tức",
-       "loi": "cung Mệnh ở Tuất, có Phá Quân.",
+       "loi": "ô bản thân ở Tuất, mang nét đập cũ xây mới, bước ngoặt lớn theo đợt.",
        "sao": [
         "Phá Quân"
-       ]
+       ],
+       "plain_label": "đập cũ xây mới, bước ngoặt lớn theo đợt"
       },
       {
        "tu": 225.0,
        "den": 255.0,
        "nhan": "Hợi · Phu Thê",
-       "loi": "cung Mệnh ở Hợi, có Thiên Đồng.",
+       "loi": "ô bản thân ở Hợi, mang nét ưa nhịp mềm dẻo, đổi môi trường khi quá căng.",
        "sao": [
         "Thiên Đồng"
-       ]
+       ],
+       "plain_label": "ưa nhịp mềm dẻo, đổi môi trường khi quá căng"
       }
      ],
      "dang": 1
@@ -1031,7 +1043,7 @@
      "ten": "Hoàng Cực",
      "loai": "ky_hieu",
      "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
-     "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+     "cau": "乾為夏至,泰、履為立夏,臨、同人為春分,明夷、無妄為立春 … 姤亦為夏至,訟、升為立秋,遯、師為秋分,謙、否為立冬,坤、復為冬至。",
      "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
      "sach": "Hoàng Cực Kinh Thế (Thiệu Khang Tiết — cổ tịch)",
      "trang": 394,
@@ -2676,118 +2688,130 @@
      "id": "tu_vi",
      "ten": "Tử Vi",
      "loai": "ky_hieu",
-     "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+     "cach": "Mười hai ô của lá số nếu có người sinh đúng lúc này. Ô bản thân tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
      "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
-     "sach": "Tử Vi Đẩu Số (cổ pháp an cung Mệnh)",
+     "sach": "Tử Vi Đẩu Số (cổ pháp xác định ô bản thân)",
      "trang": 7,
      "o": [
       {
        "tu": 255.0,
        "den": 285.0,
        "nhan": "Tý · Huynh Đệ",
-       "loi": "cung Mệnh ở Tý, có Vũ Khúc và Thiên Phủ.",
+       "loi": "ô bản thân ở Tý, mang nét thực tế, đo đếm rõ nguồn lực/tài chính; tích trữ ổn định, giữ nền tảng sẵn có.",
        "sao": [
         "Vũ Khúc",
         "Thiên Phủ"
-       ]
+       ],
+       "plain_label": "thực tế, đo đếm rõ nguồn lực/tài chính; tích trữ ổn định, giữ nền tảng sẵn có"
       },
       {
        "tu": 285.0,
        "den": 315.0,
        "nhan": "Sửu · Mệnh",
-       "loi": "cung Mệnh ở Sửu, có Thái Dương và Thái Âm.",
+       "loi": "ô bản thân ở Sửu, mang nét bộc lộ công khai, gánh việc đối ngoại; chú trọng hậu phương, kế hoạch âm thầm dài hạn.",
        "sao": [
         "Thái Dương",
         "Thái Âm"
-       ]
+       ],
+       "plain_label": "bộc lộ công khai, gánh việc đối ngoại; chú trọng hậu phương, kế hoạch âm thầm dài hạn"
       },
       {
        "tu": 315.0,
        "den": 345.0,
        "nhan": "Dần · Phụ Mẫu",
-       "loi": "cung Mệnh ở Dần, có Tham Lang.",
+       "loi": "ô bản thân ở Dần, mang nét mở rộng quan hệ, thích trải nghiệm đa hướng.",
        "sao": [
         "Tham Lang"
-       ]
+       ],
+       "plain_label": "mở rộng quan hệ, thích trải nghiệm đa hướng"
       },
       {
        "tu": 345.0,
        "den": 375.0,
        "nhan": "Mão · Phúc Đức",
-       "loi": "cung Mệnh ở Mão, có Thiên Cơ và Cự Môn.",
+       "loi": "ô bản thân ở Mão, mang nét xoay chuyển kế hoạch, suy tính linh hoạt; đào sâu phản biện, dễ vướng tranh luận ngôn từ.",
        "sao": [
         "Thiên Cơ",
         "Cự Môn"
-       ]
+       ],
+       "plain_label": "xoay chuyển kế hoạch, suy tính linh hoạt; đào sâu phản biện, dễ vướng tranh luận ngôn từ"
       },
       {
        "tu": 15.0,
        "den": 45.0,
        "nhan": "Thìn · Điền Trạch",
-       "loi": "cung Mệnh ở Thìn, có Tử Vi và Thiên Tướng.",
+       "loi": "ô bản thân ở Thìn, mang nét chủ trì, gom đầu mối, đề cao tự chủ; điều phối trung gian, giữ chữ tín và khuôn phép.",
        "sao": [
         "Tử Vi",
         "Thiên Tướng"
-       ]
+       ],
+       "plain_label": "chủ trì, gom đầu mối, đề cao tự chủ; điều phối trung gian, giữ chữ tín và khuôn phép"
       },
       {
        "tu": 45.0,
        "den": 75.0,
        "nhan": "Tỵ · Quan Lộc",
-       "loi": "cung Mệnh ở Tỵ, có Thiên Lương.",
+       "loi": "ô bản thân ở Tỵ, mang nét cố vấn, che chở, trọng nề nếp kinh nghiệm.",
        "sao": [
         "Thiên Lương"
-       ]
+       ],
+       "plain_label": "cố vấn, che chở, trọng nề nếp kinh nghiệm"
       },
       {
        "tu": 75.0,
        "den": 105.0,
        "nhan": "Ngọ · Cộng sự",
-       "loi": "cung Mệnh ở Ngọ, có Thất Sát.",
+       "loi": "ô bản thân ở Ngọ, mang nét quyết đoán dứt khoát, ưa đột phá tự lập.",
        "sao": [
         "Thất Sát"
-       ]
+       ],
+       "plain_label": "quyết đoán dứt khoát, ưa đột phá tự lập"
       },
       {
        "tu": 105.0,
        "den": 135.0,
        "nhan": "Mùi · Thiên Di",
-       "loi": "cung Mệnh ở Mùi, không có chính tinh.",
-       "sao": []
+       "loi": "ô bản thân ở Mùi, không có sao chính.",
+       "sao": [],
+       "plain_label": "không có sao chính"
       },
       {
        "tu": 135.0,
        "den": 165.0,
        "nhan": "Thân · Tật Ách",
-       "loi": "cung Mệnh ở Thân, có Liêm Trinh.",
+       "loi": "ô bản thân ở Thân, mang nét kỷ luật ranh giới, giữ nguyên tắc chặt.",
        "sao": [
         "Liêm Trinh"
-       ]
+       ],
+       "plain_label": "kỷ luật ranh giới, giữ nguyên tắc chặt"
       },
       {
        "tu": 165.0,
        "den": 195.0,
        "nhan": "Dậu · Tài Bạch",
-       "loi": "cung Mệnh ở Dậu, không có chính tinh.",
-       "sao": []
+       "loi": "ô bản thân ở Dậu, không có sao chính.",
+       "sao": [],
+       "plain_label": "không có sao chính"
       },
       {
        "tu": 195.0,
        "den": 225.0,
        "nhan": "Tuất · Tử Tức",
-       "loi": "cung Mệnh ở Tuất, có Phá Quân.",
+       "loi": "ô bản thân ở Tuất, mang nét đập cũ xây mới, bước ngoặt lớn theo đợt.",
        "sao": [
         "Phá Quân"
-       ]
+       ],
+       "plain_label": "đập cũ xây mới, bước ngoặt lớn theo đợt"
       },
       {
        "tu": 225.0,
        "den": 255.0,
        "nhan": "Hợi · Phu Thê",
-       "loi": "cung Mệnh ở Hợi, có Thiên Đồng.",
+       "loi": "ô bản thân ở Hợi, mang nét ưa nhịp mềm dẻo, đổi môi trường khi quá căng.",
        "sao": [
         "Thiên Đồng"
-       ]
+       ],
+       "plain_label": "ưa nhịp mềm dẻo, đổi môi trường khi quá căng"
       }
      ],
      "dang": 1
@@ -3109,7 +3133,7 @@
      "ten": "Hoàng Cực",
      "loai": "ky_hieu",
      "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
-     "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+     "cau": "乾為夏至,泰、履為立夏,臨、同人為春分,明夷、無妄為立春 … 姤亦為夏至,訟、升為立秋,遯、師為秋分,謙、否為立冬,坤、復為冬至。",
      "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
      "sach": "Hoàng Cực Kinh Thế (Thiệu Khang Tiết — cổ tịch)",
      "trang": 394,
