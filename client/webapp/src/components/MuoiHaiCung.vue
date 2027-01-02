@@ -52,6 +52,26 @@
 
         <p class="mhc-soi">Tự soi: <template v-for="(seg, si) in tachDam(c.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
+        <div class="mhc-actions" role="group" aria-label="Truy xuất nguyên lý và nguồn sách tại chỗ">
+          <button
+            type="button"
+            class="mhc-pill"
+            :aria-expanded="Boolean(moNguyenLy[c.cung])"
+            @click="moNguyenLy[c.cung] = !moNguyenLy[c.cung]"
+          >
+            Nguyên lý vận hành
+          </button>
+          <button
+            type="button"
+            class="mhc-pill mhc-pill-src"
+            @click="moNguonCung(c)"
+          >
+            Nguồn sách &amp; Trích dẫn gốc
+          </button>
+        </div>
+
+        <DinhLyInlineDrawer :open="Boolean(moNguyenLy[c.cung])" :context-key="c.cung" :toi-da="2" />
+
         <!-- Tầng 2 (mặc định đóng): Giải thích sâu vì sao có xu hướng này -->
         <details v-if="c.dong_dang?.length || c.khung || c.nhac || c.muon_sao" class="mhc-tier mhc-t2">
           <summary>Vì sao có xu hướng này?</summary>
@@ -106,6 +126,9 @@
                 <details class="mhc-nguon">
                   <summary>{{ cau.nguon.join(' · ') }}</summary>
                   <blockquote><template v-for="(seg, si) in tachDam(cau.nguyen_van)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></blockquote>
+                  <button type="button" class="mhc-open-book" @click="moNguonCau(c, cau)">
+                    Mở trang sách gốc
+                  </button>
                 </details>
               </li>
             </ul>
@@ -130,15 +153,80 @@
       Tử Vi mượn khung quán chiếu tâm lý để tự soi, không thay thế tư vấn y tế hay tâm lý chuyên môn.
       Câu có nhãn “Diễn giải” là lời tóm tắt, không phải nguyên văn sách cổ.
     </p>
+
+    <TuViBookSourceModal
+      :open="modalSach.open"
+      :title="modalSach.title"
+      :citation="modalSach.citation"
+      quote-label="Nguyên văn / ghi chú cung đang xem"
+      :quote-text="modalSach.quoteText"
+      :book-id="modalSach.bookId"
+      :page-hint="modalSach.pageHint"
+      :source-note="modalSach.sourceNote"
+      :is-pd="modalSach.isPd"
+      @close="modalSach.open = false"
+    />
   </section>
 </template>
 
 <script setup>
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
+import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
+import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
+import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
 const props = defineProps({ cung: { type: Array, default: () => [] } })
 const mo = reactive({})
-watch(() => props.cung, () => Object.keys(mo).forEach(k => delete mo[k]))  // đổi lá số thì thu gọn lại
+const moNguyenLy = reactive({})
+const modalSach = ref({
+  open: false,
+  title: '',
+  citation: '',
+  quoteText: '',
+  bookId: '',
+  pageHint: null,
+  sourceNote: '',
+  isPd: true,
+})
+watch(() => props.cung, () => {
+  Object.keys(mo).forEach(k => delete mo[k])
+  Object.keys(moNguyenLy).forEach(k => delete moNguyenLy[k])
+  modalSach.value.open = false
+})  // đổi lá số thì thu gọn lại
+
+function moNguonCau(c, cau) {
+  const nguonArr = Array.isArray(cau?.nguon) ? cau.nguon.filter(Boolean) : []
+  const info = giaiMaNguonSach(nguonArr[0] || '')
+  modalSach.value = {
+    open: true,
+    title: info.title,
+    citation: nguonArr.join(' · ') || 'Nguồn sách cổ đối chiếu',
+    quoteText: hienTenCung(cau?.nguyen_van || '').replace(/\*\*([^\n]+?)\*\*/g, '$1'),
+    bookId: info.bookId,
+    pageHint: info.pageHint,
+    sourceNote: `Cung ${hienTenCung(c?.ten || '')} · Sao ${cau?.sao || ''}.`,
+    isPd: info.isPd,
+  }
+}
+
+function moNguonCung(c) {
+  const dau = Array.isArray(c?.cau) && c.cau.length ? c.cau[0] : null
+  if (dau) {
+    moNguonCau(c, dau)
+    return
+  }
+  const info = giaiMaNguonSach('Tử Vi Đẩu Số Toàn Thư')
+  modalSach.value = {
+    open: true,
+    title: info.title,
+    citation: `Đối chiếu cung ${hienTenCung(c?.ten || '')}`,
+    quoteText: c?.doi_thuong?.van_hanh || '',
+    bookId: info.bookId,
+    pageHint: info.pageHint,
+    sourceNote: 'Kho sách chưa ghi câu trực tiếp riêng cho thế sao này; mở bản đối chiếu để tra cứu thêm.',
+    isPd: info.isPd,
+  }
+}
 
 const hienTenCung = s => String(s ?? '').replaceAll('Nô Bộc', 'Cộng sự')
 const tachDam = text => {
@@ -492,6 +580,43 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-tier > summary:hover { color: var(--read-han); }
 .mhc-tier > summary:focus-visible { outline: 2px solid var(--read-rule); outline-offset: 2px; }
 .mhc-tier-body { padding: 6px 0 4px 2px; }
+.mhc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.mhc-pill,
+.mhc-open-book {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-heading);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mhc-pill-src,
+.mhc-open-book {
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+}
+.mhc-open-book {
+  margin-top: 8px;
+}
+.mhc-pill:hover,
+.mhc-pill:focus-visible,
+.mhc-open-book:hover,
+.mhc-open-book:focus-visible {
+  border-color: var(--read-rule);
+  outline: 2px solid var(--read-rule);
+  outline-offset: 1px;
+}
 .mhc-soi {
   margin: 16px 0 0;
   padding-top: 10px;

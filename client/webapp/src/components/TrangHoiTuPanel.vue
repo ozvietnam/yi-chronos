@@ -34,6 +34,7 @@ import {
   requestOpenLocalMirrorTab,
 } from "../utils/localMirrorBridge.js";
 import { downloadHoiTuCardPng } from "../utils/hoiTuCardPng.js";
+import { openBookSource, parseUrnLabel, replaceUrnsInText } from "../utils/urnLabel.js";
 
 const emit = defineEmits(["open-page"]);
 
@@ -145,7 +146,7 @@ const selectedZi = computed(() => {
   return report.value?.active_convention?.selected || "early";
 });
 
-const cleanNote = (txt) => String(txt || "")
+const cleanNote = (txt) => replaceUrnsInText(String(txt || ""))
   .replace(/早\s*\/\s*晚子/g, "Tý sớm / Tý muộn")
   .replace(/早子/g, "Tý sớm")
   .replace(/晚子/g, "Tý muộn")
@@ -163,6 +164,9 @@ const cleanNote = (txt) => String(txt || "")
   .replace(/bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*/gi, "")
   .replace(/tuyệt đối KHÔNG bịa số điều văn[^.;]*[.;]?\s*/gi, "")
   .replace(/hãy xác định cung Lưu Niên theo đúng địa chi năm mới và\s*/gi, "với mỗi năm âm lịch, ")
+  .replace(/\(\s*đảo dấu trên\s*18[.,]99%\s*số lá\s*\)/gi, "")
+  .replace(/đảo dấu trên\s*18[.,]99%\s*số lá/gi, "khác chiều ở một số năm sinh")
+  .replace(/\b18[.,]99%\b/g, "")
   .replace(/\bmáy chủ\b/gi, "hệ thống")
   .replace(/\bADR-0042\s*:\s*/gi, "Lưu ý đối chiếu: ")
   .replace(/\bADR-\d{4}\s*:?\s*/gi, "")
@@ -173,6 +177,93 @@ const cleanNote = (txt) => String(txt || "")
   .replace(/[ \t]{2,}/g, " ")
   .replace(/[\s;,—-]+$/g, "")
   .trim();
+
+const _CAN_RX = "(?:Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý)";
+const _CHI_RX = "(?:Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi)";
+const _CAN_CHI_RX = `${_CAN_RX}\\s+${_CHI_RX}`;
+const _QUAI_RX = "(?:Càn|Khôn|Chấn|Tốn|Khảm|Ly|Cấn|Đoài)";
+
+const _VB = "(?:^|(?<=[\\s.,;:(\\[—–-]))";
+const _VE = "(?=[\\s.,;:)!?\\]—–·-]|$)";
+
+function simplifyTier1Text(raw) {
+  let s = cleanNote(raw);
+  if (!s) return "";
+  s = s
+    // 1) Gỡ cụm neo cổ học trong ngoặc (Can Chi, đường đời, mạch quẻ, mệnh chi, ngày âm)
+    .replace(new RegExp(`\\s*\\([^()]*?(?:${_CAN_CHI_RX}|đường\\s+\\d+|→|[–-]Quải|sang\\s+Quải|mệnh\\s+${_CHI_RX}|ngày\\s+\\d+/\\d+\\s+âm\\s+lịch)[^()]*?\\)`, "gi"), "")
+    // 2) Gỡ dải "— ngày Kỷ Tỵ, giờ Mậu Thìn, mệnh Tý —" trong câu hình ảnh
+    .replace(new RegExp(`\\s*[—–-]\\s*ngày\\s+${_CAN_CHI_RX}(?:,\\s*giờ\\s+${_CAN_CHI_RX})?(?:,\\s*mệnh\\s+${_CHI_RX})?\\s*(?=[—–-]|$)`, "gi"), "")
+    // 3) Gỡ "mạch X–Y tại Chi" / "mạch X→Y" / "mạch hành/hành:"
+    .replace(new RegExp(`(?:,\\s*)?${_VB}mạch\\s+[^\\s—–.,;:]+\\s*(?:→|[–-])\\s*[^\\s—–.,;:]+(?:\\s+tại\\s+${_CHI_RX})?`, "gi"), "")
+    .replace(new RegExp(`(?:,\\s*)?${_VB}mạch\\s+(?:mộc|hỏa|thổ|kim|thủy)(?:/(?:mộc|hỏa|thổ|kim|thủy))?(?:\\s*\\([^)]*\\))?\\s*:`, "gi"), "")
+    // 4) Gỡ "— góc Đoài, mệnh Tý" / "góc Đoài" / "mệnh Tý" / "tại Tý"
+    .replace(new RegExp(`\\s*[—–-]\\s*góc\\s+${_QUAI_RX}(?:,\\s*mệnh\\s+${_CHI_RX})?`, "gi"), "")
+    .replace(new RegExp(`(?:,\\s*)?${_VB}góc\\s+${_QUAI_RX}${_VE}`, "gi"), "")
+    .replace(new RegExp(`(?:,\\s*|\\s+|^)(?:tại|mệnh)\\s+${_CHI_RX}${_VE}`, "gi"), "")
+    // 5) Gỡ "Đường 8 (5/...): " / "đường 8" (KHÔNG dùng \b vì chữ Đ/đ có dấu không phải \w trong JS)
+    .replace(new RegExp(`${_VB}[Đđ]ường\\s+\\d+(?:\\s*\\([^)]*\\))?\\s*:\\s*`, "g"), "")
+    .replace(new RegExp(`${_VB}[Đđ]ường\\s+\\d+${_VE}`, "g"), "")
+    // 6) Gỡ "Hướng Đoài/Tý (Tụng→Quải) quẻ Sư" (dừng trước dấu phẩy để giữ vế đời thường phía sau)
+    .replace(new RegExp(`${_VB}(?:Hướng|Hợp\\s+hướng)\\s+${_QUAI_RX}(?:/${_CHI_RX})?(?:\\s+quẻ\\s+[^,.;]+)?`, "gi"), "")
+    // 7) Gỡ tiền tố Can Chi ("Mộc·Kỷ Tỵ: ", "Giờ Mậu Thìn: ", "Kỷ Tỵ nhắc ")
+    .replace(new RegExp(`${_VB}(?:Mộc|Hỏa|Thổ|Kim|Thủy)\\s*·\\s*${_CAN_CHI_RX}\\s*:\\s*`, "gi"), "")
+    .replace(new RegExp(`${_VB}giờ\\s+${_CAN_CHI_RX}\\s*:\\s*`, "gi"), "")
+    .replace(new RegExp(`${_VB}${_CAN_CHI_RX}\\s*:\\s*`, "gi"), "")
+    .replace(new RegExp(`${_VB}${_CAN_CHI_RX}\\s+nhắc\\s+`, "gi"), "")
+    .replace(new RegExp(`;\\s*${_CAN_CHI_RX}(?:\\s*·\\s*${_CAN_CHI_RX})?`, "gi"), "")
+    .replace(new RegExp(`${_VB}${_CAN_CHI_RX}(?:\\s*·\\s*${_CAN_CHI_RX})?${_VE}`, "gi"), "")
+    // 8) Gỡ vế còn sót sau khi lược Can Chi / quẻ
+    .replace(/(?:;\s*|,\s*)nền\s+(?:mộc|hỏa|thổ|kim|thủy)\s+mượn\s+(?:mộc|hỏa|thổ|kim|thủy)/gi, "")
+    .replace(/\s*,\s*[^.,;:]+→[^.,;:]+(?=[.,;]|$)/g, "")
+    .replace(/\s*ngày\s*,\s*giờ\s*,/gi, "")
+    .replace(/\(\s*\)/g, "")
+    .replace(/,\s*([.,;:])/g, "$1")
+    .replace(/([.,;:])\s*,/g, "$1")
+    .replace(/·\s*·/g, "·")
+    .replace(/\s*[—–-]\s*[—–-]\s*/g, " — ")
+    .replace(/^\s*[.,;:·—–-]+\s*/g, "")
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/([.!?]\s+)([a-zà-ỹđ])/g, (_, pre, ch) => `${pre}${ch.toUpperCase()}`)
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (!s) return "Ưu tiên giữ nhịp ổn định và tập trung vào việc thiết thực trước mắt.";
+  return s[0].toUpperCase() + s.slice(1);
+}
+
+const tier1TechAnchors = computed(() => {
+  const items = [];
+  const sd = report.value?.school_details || {};
+  if (sd.bat_tu?.day_pillar || sd.bat_tu?.hour_pillar) {
+    items.push(`Bát Tự: ${[sd.bat_tu.day_pillar, sd.bat_tu.hour_pillar].filter(Boolean).join(" · ")}`);
+  }
+  if (sd.tu_vi?.menh_branch) items.push(`Tử Vi: Mệnh tại ${sd.tu_vi.menh_branch}`);
+  if (sd.ha_lac?.tien_thien && sd.ha_lac?.hau_thien) {
+    items.push(`Hà Lạc: ${sd.ha_lac.tien_thien} – ${sd.ha_lac.hau_thien}`);
+  }
+  if (sd.than_so?.life_path != null) items.push(`Thần Số: Đường đời ${sd.than_so.life_path}`);
+  if (sd.phong_thuy?.cung_phi) items.push(`Bát Trạch: Cung ${sd.phong_thuy.cung_phi}`);
+  if (sd.hoang_cuc?.nam_que_vi) items.push(`Hoàng Cực: Quẻ năm ${sd.hoang_cuc.nam_que_vi}`);
+  return items;
+});
+
+function citationBookMeta(c) {
+  const rawTitle = typeof c?.book_title_vi === "string" ? c.book_title_vi.trim() : "";
+  const rawSlug = typeof c?.book_slug === "string" && c.book_slug.trim() ? c.book_slug.trim() : null;
+  if (rawTitle) {
+    return { title: rawTitle, bookSlug: rawSlug };
+  }
+  if (typeof c?.cts_urn === "string" && c.cts_urn.trim()) {
+    const parsed = parseUrnLabel(c.cts_urn);
+    if (parsed.title) return { title: parsed.title, bookSlug: rawSlug || parsed.bookSlug };
+  }
+  return { title: "", bookSlug: rawSlug };
+}
+
+function handleOpenCitationBook(c) {
+  const meta = citationBookMeta(c);
+  if (meta.bookSlug) openBookSource(meta.bookSlug, meta.title);
+}
 
 const plainOverview = computed(() => {
   const po = report.value?.plain_overview;
@@ -222,13 +313,13 @@ const plainOverview = computed(() => {
 
   if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
     return {
-      headline_vi: cleanNote(po.headline_vi),
-      imagery_vi: po.imagery_vi ? cleanNote(po.imagery_vi) : defaultImagery.imagery_vi,
+      headline_vi: simplifyTier1Text(po.headline_vi),
+      imagery_vi: po.imagery_vi ? simplifyTier1Text(po.imagery_vi) : defaultImagery.imagery_vi,
       imagery_nature_vi: po.imagery_nature_vi ? cleanNote(po.imagery_nature_vi) : defaultImagery.imagery_nature_vi,
       imagery_modern_vi: po.imagery_modern_vi ? cleanNote(po.imagery_modern_vi) : defaultImagery.imagery_modern_vi,
-      tempo_vi: cleanNote(po.tempo_vi),
-      tension_vi: cleanNote(po.tension_vi),
-      action_now_vi: cleanNote(po.action_now_vi),
+      tempo_vi: simplifyTier1Text(po.tempo_vi),
+      tension_vi: simplifyTier1Text(po.tension_vi),
+      action_now_vi: simplifyTier1Text(po.action_now_vi),
     };
   }
   if (tempoRaw.includes("tiết giảm")) {
@@ -296,7 +387,7 @@ const nhanTuongBridge = computed(() => {
 });
 
 function plainDomainSummary(dom) {
-  if (dom?.plain_summary_vi) return cleanNote(dom.plain_summary_vi);
+  if (dom?.plain_summary_vi) return simplifyTier1Text(dom.plain_summary_vi);
   const base = PLAIN_DOMAIN_FALLBACK[dom?.id] || "";
   const rawTopDate = report.value?.auspicious_windows?.[0]?.date;
   const topDay = typeof rawTopDate === "string" && rawTopDate ? formatDateVi(rawTopDate) : "";
@@ -817,6 +908,60 @@ onBeforeUnmount(() => {
       </details>
     </section>
 
+    <section
+      v-else
+      class="no-print ht-bridge-card ht-bridge-invite"
+      data-test="ht-local-mirror-invite"
+      aria-label="Mời ghép sắc diện và thần khí hôm nay vào lá số gốc"
+    >
+      <div class="ht-bridge-invite-row">
+        <div class="ht-bridge-invite-copy">
+          <span class="ht-tier1-kicker">Bồi đắp hồ sơ hôm nay · Không gửi ảnh lên máy chủ</span>
+          <p><strong>Ghép sắc diện &amp; thần khí hôm nay vào lá số gốc</strong></p>
+          <p class="ht-bridge-act">
+            Soi nhanh 30 giây ngay trên thiết bị (khuôn mặt, bàn tay, hoa tay hoặc giọng nói) để xem nhịp hôm nay đang hòa hợp hay lệch nhịp với nết gốc — không tải ảnh lên mạng, đóng tab là tự xóa.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="ht-bridge-invite-btn"
+          data-test="ht-local-mirror-invite-btn"
+          @click="reopenLocalMirrorStudio"
+        >
+          Mở Phòng Tự Soi
+        </button>
+      </div>
+      <details class="ht-bridge-habits ht-bridge-trace">
+        <summary>Nguyên lý vận hành &amp; nguồn sách gốc</summary>
+        <ul>
+          <li>
+            <strong>Nguyên lý:</strong> Lá số ngày sinh gợi mở nết gốc; sắc diện, hơi thở và giọng nói cho thấy trạng thái hiện tại. Luôn giữ thứ bậc <em>Dáng vẻ 10% &lt; Sắc mặt &amp; hơi thở 20% &lt; Ánh mắt &amp; giọng nói 30% &lt; Thói quen &amp; lòng thành 40%</em>.
+          </li>
+          <li>
+            <strong>Sách gốc đối chiếu (mở ở tab mới):</strong>
+            <a
+              href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Băng Giám &amp; Tuân Tử</a> ·
+            <a
+              href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Cheiro &amp; Galton (1892)</a> ·
+            <a
+              href="/api/library/restored-books/nhan-tuong-helmholtz-1895-pd/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Helmholtz (1895)</a>.
+          </li>
+        </ul>
+      </details>
+    </section>
+
     <div class="no-print ht-controls-panel">
       <ActivePersonBar />
 
@@ -959,6 +1104,11 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
+      <details v-if="tier1TechAnchors.length" class="ht-tier1-tech" data-tier="2">
+        <summary class="ht-tier1-tech-sum">Ký hiệu cổ học tham chiếu (tùy chọn)</summary>
+        <p class="ht-tier1-tech-line">{{ tier1TechAnchors.join(" · ") }}</p>
+      </details>
+
       <div class="ht-share-row no-print">
         <button
           type="button"
@@ -1032,7 +1182,18 @@ onBeforeUnmount(() => {
                     <span>{{ schoolLabel(c.school) }}</span>
                     <span v-if="tierText(c.epistemic_tier)"> · {{ tierText(c.epistemic_tier) }}</span>
                     <span v-if="c.is_reversed"> · góc đảo chiều</span>
-                    <span v-if="c.cts_urn"> · {{ c.cts_urn }}</span>
+                    <template v-if="citationBookMeta(c).title">
+                      <span> · </span>
+                      <button
+                        v-if="citationBookMeta(c).bookSlug"
+                        type="button"
+                        class="ht-cite-book-btn"
+                        @click="handleOpenCitationBook(c)"
+                      >
+                        {{ citationBookMeta(c).title }}
+                      </button>
+                      <span v-else>{{ citationBookMeta(c).title }}</span>
+                    </template>
                   </footer>
                 </blockquote>
               </div>
@@ -1682,6 +1843,75 @@ onBeforeUnmount(() => {
 }
 .ht-bridge-habits summary { cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--read-text-soft); }
 .ht-bridge-habits ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.48; color: var(--read-text); }
+.ht-tier1-tech {
+  border: 1px dashed var(--read-border-strong);
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: var(--read-bg-soft);
+  color: var(--read-text-dim);
+  font-size: 0.82rem;
+}
+.ht-tier1-tech-sum {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--read-text-soft);
+}
+.ht-tier1-tech-line {
+  margin: 6px 0 2px;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.ht-cite-book-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--read-han);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ht-cite-book-btn:hover { color: var(--read-heading); }
+.ht-bridge-invite {
+  background: var(--read-bg-soft);
+  border-color: var(--read-border-strong);
+  gap: 8px;
+}
+.ht-bridge-invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.ht-bridge-invite-copy {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ht-bridge-invite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ht-bridge-invite-btn:hover { border-color: var(--read-han); background: var(--read-cite-bg); }
+.ht-bridge-invite-btn:focus-visible { outline: 2px solid var(--read-accent); outline-offset: 2px; }
+.ht-bridge-pdf-link { color: var(--read-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 560px) {
+  .ht-bridge-invite-btn { width: 100%; }
+}
 .ht-tier1-tag {
   font-size: 0.74rem;
   font-weight: 600;

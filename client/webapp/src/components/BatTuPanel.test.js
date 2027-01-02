@@ -4,9 +4,13 @@
  * Python đòi tệp ấy khớp với máy). `vite build` không bắt được tên chưa khai báo trong khuôn; test này bắt:
  * không cảnh báo của Vue, không chữ "undefined", và mỗi mục có đủ câu sách kèm số trang.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 import MAU from "./__fixtures__/batTuMau.json";
+
+const PANEL_SOURCE = fs.readFileSync(path.resolve(__dirname, "BatTuPanel.vue"), "utf8");
 
 vi.mock("../stores/userDataStore.js", async (goc) => {
   const that = await goc();
@@ -2186,5 +2190,221 @@ describe("BatTuPanel: năm mục đời sống", () => {
       h.remove();
       globalThis.fetch = prevFetch;
     }
+  });
+
+  it("đặt Cái Tôi & nước đi 2027 (kèm TongVan2027Card) lên trước và cất học thuật vào 2 ngăn đóng mặc định (ADR-0060)", () => {
+    const caiToi = host.querySelector('[data-test="battu-cai-toi-2027"]');
+    const plainCard = host.querySelector('[data-test="battu-plain-vi-card"]');
+    const drawer1 = host.querySelector('[data-test="battu-academic-drawer-1"]');
+    const drawer2 = host.querySelector('[data-test="battu-academic-drawer-2"]');
+    const tv27 = caiToi?.querySelector('[data-test="tong-van-2027"]');
+
+    expect(caiToi).not.toBeNull();
+    expect(tv27).not.toBeNull();
+    expect(plainCard).not.toBeNull();
+    expect(drawer1?.tagName).toBe("DETAILS");
+    expect(drawer2?.tagName).toBe("DETAILS");
+    expect(drawer1.hasAttribute("open")).toBe(false);
+    expect(drawer2.hasAttribute("open")).toBe(false);
+    expect(caiToi.compareDocumentPosition(plainCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(plainCard.compareDocumentPosition(drawer1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(drawer1.compareDocumentPosition(drawer2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(drawer1.querySelector(".pillar-grid")).not.toBeNull();
+    expect(drawer2.querySelector(".truongsinh-grid")).not.toBeNull();
+    expect(drawer2.querySelector(".dai-van-list")).not.toBeNull();
+  });
+
+  it("TruyXuat3LopDrawer trong BatTuPanel mở được nguồn sách PD thật, không lộ mã nội bộ (ADR-0059)", async () => {
+    const prevFetch = globalThis.fetch;
+    const calls = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      calls.push(s);
+      if (s.includes("/api/library/restored-books/bat-tu-trich-thien-tuy-nguyen-ban-pd/content")) {
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => ({
+            status: "ok",
+            title: "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+            public_domain: true,
+            source_license_spdx: "PUBLIC-DOMAIN",
+            content_md: "## Nguyên văn\nĐọc đồng dạng khí thế bốn trụ.",
+          }),
+          text: async () => "",
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const drawer = h.querySelector('[data-test="battu-trace-drawer"]');
+      expect(drawer).not.toBeNull();
+      const tier3 = drawer.querySelector('details[data-tier="3"]');
+      expect(tier3).not.toBeNull();
+      expect(tier3.hasAttribute("open")).toBe(false);
+      tier3.open = true;
+      tier3.dispatchEvent(new Event("toggle"));
+      await cho();
+
+      expect(tier3.textContent).toContain("Trích Thiên Tủy");
+      expect(tier3.textContent).toContain("Uyên Hải Tử Bình");
+      expect(tier3.textContent).toContain("Tam Mệnh Thông Hội");
+      expect(tier3.textContent).toContain("Cùng Thông Bảo Giám");
+      expect(tier3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+
+      tier3.querySelector(".tx3l-open-btn").click();
+      await cho();
+      expect(
+        calls.some((u) => u.includes("/api/library/restored-books/bat-tu-trich-thien-tuy-nguyen-ban-pd/content")),
+      ).toBe(true);
+      expect(document.body.textContent).toContain("Đọc đồng dạng khí thế bốn trụ.");
+      expect(document.body.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("KhayMotCham đổi concern sắp ưu tiên lại thẻ đọc và truyền xuống TongVan2027Card", async () => {
+    const chip = host.querySelector('[data-test="kmc-concern-suc_khoe"]');
+    expect(chip).not.toBeNull();
+    chip.click();
+    await cho();
+
+    const firstCard = host.querySelector('[data-test="battu-priority-cards"] .bt-priority-card');
+    expect(firstCard?.dataset.concern).toBe("suc_khoe");
+    expect(firstCard?.dataset.priority).toBe("top");
+
+    const chipDecision = host.querySelector('[data-test="kmc-concern-quyet_dinh"]');
+    chipDecision.click();
+    await cho();
+    const firstAfter = host.querySelector('[data-test="battu-priority-cards"] .bt-priority-card');
+    expect(firstAfter?.dataset.concern).toBe("quyet_dinh");
+    expect(firstAfter?.dataset.priority).toBe("top");
+  });
+
+  it("nhóm 56+ tự áp fontScale 1.15 và KHÔNG ghi đè cỡ chữ tay nếu người dùng đã chỉnh", async () => {
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    try {
+      activePerson.value = {
+        ...origPerson,
+        person_key: "senior",
+        birth_datetime_local: "1965-03-15T08:20",
+        gender: "nam",
+      };
+      localStorage.removeItem("yi.reading.prefs.v1");
+      vi.resetModules();
+      const { default: BatTuPanelSenior } = await import("./BatTuPanel.vue");
+      const { activePerson: freshActive } = await import("../stores/userDataStore.js");
+      freshActive.value = activePerson.value;
+      const h1 = document.createElement("div");
+      document.body.appendChild(h1);
+      const a1 = createApp(BatTuPanelSenior);
+      a1.mount(h1);
+      await cho();
+      const sec1 = h1.querySelector("section.bt-panel");
+      expect(sec1.dataset.fontScale).toBe("1.15");
+      expect(sec1.style.getPropertyValue("--reading-scale")).toBe("1.15");
+      expect(h1.querySelector('[data-test="battu-font-scale-note"]')).not.toBeNull();
+      a1.unmount();
+      h1.remove();
+
+      localStorage.setItem("yi.reading.prefs.v1", JSON.stringify({ theme: "sepia", scale: 1.3 }));
+      vi.resetModules();
+      const { default: BatTuPanelManual } = await import("./BatTuPanel.vue");
+      const { activePerson: freshActive2 } = await import("../stores/userDataStore.js");
+      freshActive2.value = activePerson.value;
+      const h2 = document.createElement("div");
+      document.body.appendChild(h2);
+      const a2 = createApp(BatTuPanelManual);
+      a2.mount(h2);
+      await cho();
+      const sec2 = h2.querySelector("section.bt-panel");
+      expect(sec2.dataset.fontScale).toBeUndefined();
+      expect(sec2.style.getPropertyValue("--reading-scale")).toBe("");
+      expect(h2.querySelector('[data-test="battu-font-scale-note"]')).toBeNull();
+      a2.unmount();
+      h2.remove();
+    } finally {
+      localStorage.removeItem("yi.reading.prefs.v1");
+      activePerson.value = origPerson;
+    }
+  });
+
+  it("lọc cứng giới tính 0% rò trích dẫn chéo giới cho cả hồ sơ nam và nữ", async () => {
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const prevFetch = globalThis.fetch;
+    const mountWithGender = async (gender) => {
+      activePerson.value = { ...origPerson, person_key: `g-${gender}`, gender };
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/api/bat-tu/cast")) {
+          const cloned = structuredClone(MAU.bat_tu_state);
+          cloned.di_biet_sach.push({
+            ma: "cross_male_only",
+            tieu_de: "Đối chiếu nam mệnh",
+            sach_chuan: { sach: "Sách A", cau: "Nam mệnh khắc vợ cần cân nhắc.", trang: 10, ket_qua: "Ghi chú." },
+            sach_khac: { sach: "Sách B", cau: "Nữ mệnh khắc chồng cần cân nhắc.", trang: 11, ket_qua: "Ghi chú." },
+          });
+          return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => ({ bat_tu_state: cloned }), text: async () => "" };
+        }
+        if (u.endsWith("/api/bat-tu/hon-nhan")) {
+          const cloned = structuredClone(MAU.hon_nhan);
+          cloned.loi_sach.push(
+            { ma: "m1", cau: "Nam mệnh gặp sao này dễ khắc vợ.", vi_sao: "Đối chiếu.", trang: 21 },
+            { ma: "f1", cau: "Nữ mệnh gặp sao này dễ tái giá.", vi_sao: "Đối chiếu.", trang: 22 },
+          );
+          return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => ({ hon_nhan: cloned }), text: async () => "" };
+        }
+        const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+        const payload = duong ? DUONG[duong]() : {};
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => "" };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.mount(h);
+      await cho();
+      h.querySelector(".hn-trigger-btn")?.click();
+      await cho();
+      const txt = h.textContent.toLowerCase();
+      a.unmount();
+      h.remove();
+      return txt;
+    };
+
+    try {
+      const namTxt = await mountWithGender("nam");
+      for (const bad of ["nữ mệnh", "phái nữ", "khắc chồng", "tái giá", "đàn bà"]) {
+        expect(namTxt, `rò "${bad}" sang hồ sơ nam`).not.toContain(bad);
+      }
+      const nuTxt = await mountWithGender("nữ");
+      for (const bad of ["nam mệnh", "phái nam", "khắc vợ", "đàn ông"]) {
+        expect(nuTxt, `rò "${bad}" sang hồ sơ nữ`).not.toContain(bad);
+      }
+    } finally {
+      activePerson.value = origPerson;
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
+    expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
+    expect(PANEL_SOURCE).not.toMatch(/\bv-html\b/i);
+    expect(PANEL_SOURCE).not.toMatch(/bat-tu-ha-lac-va-quy-dao-doi-nguoi/i);
+    expect(PANEL_SOURCE).not.toMatch(/purple|violet|indigo/i);
+    expect(PANEL_SOURCE).toContain("var(--read-");
   });
 });

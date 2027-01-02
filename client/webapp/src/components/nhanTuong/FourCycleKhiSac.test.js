@@ -54,6 +54,9 @@ describe("FourCycleKhiSac — 4 chu kỳ động Khí Sắc (Băng Giám ch.7)",
     expect(src).toMatch(/\.fc-tab\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toMatch(/\.fc-phase\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toContain(":focus-visible");
+    const pdfLink = host.querySelector('a.fc-src-link[href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf"]');
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 
     app.unmount();
     host.remove();

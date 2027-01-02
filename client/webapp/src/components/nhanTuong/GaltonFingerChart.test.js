@@ -93,4 +93,15 @@ describe("GaltonFingerChart — Bảng I gốc (1892, N=5.000 ngón tay)", () =>
     expect(l / 10).toBe(67.5);
     expect(w / 10).toBe(26.0);
   });
+
+  it("nối nguồn Galton (1892) thẳng tới bản PDF A5 phạm vi công cộng", async () => {
+    const host = document.createElement("div");
+    const app = createApp(GaltonFingerChart, { fingers: {} });
+    app.mount(host);
+    await nextTick();
+    const pdfLink = host.querySelector('a.gf-src-link[href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf"]');
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
+    app.unmount();
+  });
 });

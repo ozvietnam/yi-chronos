@@ -3,6 +3,7 @@ import { createApp, nextTick } from "vue";
 import fs from "node:fs";
 import path from "node:path";
 import MythCheckQuiz from "./MythCheckQuiz.vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
 
 describe("MythCheckQuiz — tự kiểm nhanh 132 câu Nhân Tướng Học", () => {
   it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
@@ -292,6 +293,69 @@ describe("MythCheckQuiz — tự kiểm nhanh 132 câu Nhân Tướng Học", ()
     expect(src).toContain("cơ tim");
     expect(src).toContain("khuếch đại chính cảm xúc");
     expect(src).not.toContain("triều đình");
+
+    app.unmount();
+    host.remove();
+  });
+
+  it("gắn đủ liên kết PDF sách gốc cho 130/132 câu hỏi (bỏ qua 2 bài báo hiện đại Ward 2018 & Hönekopp 2010)", async () => {
+    const validIds = new Set(PDF_CATALOG.map((b) => b.id));
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(MythCheckQuiz);
+    app.mount(host);
+    await nextTick();
+
+    const items = [...host.querySelectorAll(".mq-item")];
+    expect(items).toHaveLength(132);
+
+    let questionsWithPdf = 0;
+    let totalLinks = 0;
+    for (let i = 0; i < items.length; i += 1) {
+      items[i].querySelector("button.mq-btn").click();
+      await nextTick();
+      const links = [...items[i].querySelectorAll("a.mq-pdf-link")];
+      if (i === 2 || i === 5) {
+        expect(links, `bài báo hiện đại câu #${i} không được gắn PDF sai`).toHaveLength(0);
+        continue;
+      }
+      expect(links.length, `thiếu link PDF ở câu #${i}`).toBeGreaterThan(0);
+      questionsWithPdf += 1;
+      for (const a of links) {
+        const href = a.getAttribute("href") || "";
+        const m = href.match(/^\/api\/library\/restored-books\/([a-z0-9-]+)\/export-pdf$/);
+        expect(m, `href sai ở câu #${i}: ${href}`).not.toBeNull();
+        expect(validIds.has(m[1]), `id lạ ở câu #${i}: ${m[1]}`).toBe(true);
+        expect(a.getAttribute("target")).toBe("_blank");
+        expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+        totalLinks += 1;
+      }
+      if (i >= 8) {
+        const expectedBook = PDF_CATALOG[i + 10];
+        expect(links[0].getAttribute("href")).toBe(
+          `/api/library/restored-books/${expectedBook.id}/export-pdf`,
+        );
+        const fold = (s) =>
+          s
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/gi, "d")
+            .toLowerCase();
+        const srcText = fold(items[i].querySelector(".mq-source")?.textContent || "");
+        const titleWords = fold(expectedBook.title)
+          .split(/[^a-z0-9]+/)
+          .filter((w) => w.length >= 3 && !/^(nhan|tuong|the|and|for|van|dao|vol|on|of|in|to)$/.test(w));
+        const hasMatch =
+          titleWords.some((w) => srcText.includes(w)) ||
+          srcText.includes(fold(expectedBook.title.replace(/^le ky · /i, "")));
+        expect(
+          hasMatch,
+          `lệch chỉ số PDF_CATALOG ở câu #${i}: ${srcText} vs ${expectedBook.title}`,
+        ).toBe(true);
+      }
+    }
+    expect(questionsWithPdf).toBe(130);
+    expect(totalLinks).toBe(132);
 
     app.unmount();
     host.remove();

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BookOpen, House, Link2, MessageCircle, RotateCcw, Shield } from "lucide-vue-next";
+import { BookOpen, House, Link2, RotateCcw, Shield } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import LaBanNguoiMoi from "./components/LaBanNguoiMoi.vue";
@@ -59,8 +59,6 @@ const TuViLaSoPanel = defineAsyncComponent(() => import("./components/TuViLaSoPa
 const DangSonPanel = defineAsyncComponent(() => import("./components/DangSonPanel.vue"));
 const CungPhuTheBacPhaiPanel = defineAsyncComponent(() => import("./components/CungPhuTheBacPhaiPanel.vue"));
 const ChieuDomKinhPanel = defineAsyncComponent(() => import("./components/ChieuDomKinhPanel.vue"));
-const YiHermesChat = defineAsyncComponent(() => import("./components/YiHermesChat.vue"));
-const HoiHermesPanel = defineAsyncComponent(() => import("./components/HoiHermesPanel.vue"));
 const ChanDungPanel = defineAsyncComponent(() => import("./components/ChanDungPanel.vue"));
 const TrangHoiTuPanel = defineAsyncComponent(() => import("./components/TrangHoiTuPanel.vue"));
 const DeepReadingPanel = defineAsyncComponent(() => import("./components/DeepReadingPanel.vue"));
@@ -143,7 +141,6 @@ const CAN_TAI_KHOAN = {
   "tu-vi": ["Lá số Tử Vi đầy đủ", "Đủ hơn một trăm sao, mười hai đại vận, và lời luận theo từng chủ đề của đời mình."],
   "bat-tu": ["Bát Tự và Hà Lạc", "Bốn trụ năm, tháng, ngày, giờ, năm hành cân lệch ra sao, và hai quẻ gốc của đời mình."],
   "chan-dung": ["Chân dung", "Gộp ba lá số thành một trang để soi mình là người thế nào."],
-  "hoi-hermes": ["Hỏi chuyên gia", "Đặt một câu hỏi của bạn. Nhiều trường phái cùng đọc rồi đối chiếu với nhau."],
   "deep-reading": ["Bài đọc sâu cả lá số", "Bài dài nhiều phần, in nguyên câu sách kèm tên sách và trang."],
   "my-publications": ["Kết quả đã lưu", "Các bài bạn từng xem được giữ ở đây."],
   settings: ["Cài đặt", "Chỉnh cách trang hoạt động cho tài khoản của bạn."],
@@ -175,7 +172,6 @@ const NAV_USER_GROUPS = [
   { label: "Luận giải", tabs: [
     { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ", desc: "Gom nhiều góc nhìn về đời mình" },
     { id: "chan-dung", icon: "chan-dung", label: "Chân dung", desc: "Nhìn rõ tính cách qua ba cách đọc" },
-    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia", desc: "Đặt câu hỏi và so nhiều góc nhìn" },
     { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu", desc: "Đọc bài phân tích dài có sách gốc" },
     { id: "my-publications", icon: "my-publications", label: "Bài luận đã lưu", desc: "Mở lại các bài bạn đã từng xem" },
   ] },
@@ -224,8 +220,12 @@ const adminInitialSection = ref("overview");
 const adminInitialSubTab = ref("dashboard");
 const adminNavNonce = ref(0);
 
-// 🔒 Chặn user thường / khách lạc vào khu vực quản trị (nếu điều hướng lập trình → đẩy về trang đầu).
+// 🔒 Chặn user thường / khách lạc vào khu vực quản trị và chuyển hướng mềm tuyến cũ hoi-hermes (0062).
 watch([isOwner, activeMainTab], () => {
+  if (activeMainTab.value === "hoi-hermes") {
+    activeMainTab.value = "trang-chu";
+    return;
+  }
   if (!isOwner.value && OWNER_ONLY_TABS.includes(activeMainTab.value)) {
     activeMainTab.value = "trang-chu";
     return;
@@ -289,10 +289,10 @@ function veTrangDau() {
   if (activeMainTab.value === "trang-chu") window.scrollTo({ top: 0, behavior: "smooth" });
   else activeMainTab.value = "trang-chu";
 }
-// Chân Dung → bấm sản phẩm tốt nhất → nhảy tab tương ứng (deep tạm về Hội Đồng — luận sâu nhất hiện có)
+// Chân Dung → bấm sản phẩm tương ứng → nhảy tab (0062: bỏ tuyến hoi-hermes mặt tiền, chuyển mềm về trang đầu)
 function onOpenProduct(key) {
-  const map = { council: "hoi-hermes", deep: "deep-reading", duyen: "gieo-duyen" };
-  activeMainTab.value = map[key] || "hoi-hermes";
+  const map = { council: "trang-chu", deep: "deep-reading", duyen: "gieo-duyen" };
+  activeMainTab.value = map[key] || "trang-chu";
 }
 // Chân Dung → nhảy sang TRANG CHUYÊN GIA luận sâu (Bát Tự 'bat-tu' / Tử Vi 'tu-vi' / Thần Số 'pytago')
 function onOpenPage(tab) {
@@ -597,7 +597,6 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="topbar-actions">
-          <YiHermesChat v-if="isAuthenticated" inline :active-tab="activeMainTab" @navigate="(tab) => (activeMainTab = tab)" />
           <ReadingControls inline />
           <UserBadge />
           <button v-if="tabHien === 'universe'" class="refresh-button" type="button" @click="loadUniverse" :title="loadingUniverse ? 'Đang tải dữ liệu vũ trụ' : 'Tải lại dữ liệu vũ trụ'">
@@ -625,7 +624,7 @@ onBeforeUnmount(() => {
           </template>
           <template v-else>
             <b>Mở ngay không cần tài khoản:</b> Trang đầu, Mai Hoa, Kỳ Môn, Phong Thủy, Thần số học, Tam Thức, Gia đạo.
-            <b>Cần đăng nhập để lưu hồ sơ &amp; xem sâu:</b> Tử Vi đầy đủ, Bát Tự &amp; Hà Lạc, Lục Hào, Chân dung, Hỏi chuyên gia, Sổ tay chuyên sâu.
+            <b>Cần đăng nhập để lưu hồ sơ &amp; xem sâu:</b> Tử Vi đầy đủ, Bát Tự &amp; Hà Lạc, Lục Hào, Chân dung, Sổ tay chuyên sâu.
           </template>
         </p>
         <button class="url-birth-dismiss" type="button" @click="urlBirthBannerDismissed = true" aria-label="Đóng">×</button>
@@ -636,9 +635,6 @@ onBeforeUnmount(() => {
           <House :size="15" /> Trang đầu
         </button>
         <template v-if="!isAuthenticated">
-          <button type="button" class="tab-phu" :class="{ active: activeMainTab === 'hoi-hermes' }" @click="activeMainTab = 'hoi-hermes'">
-            <MessageCircle :size="15" /> Hỏi chuyên gia
-          </button>
           <button type="button" class="tab-phu" :class="{ active: activeMainTab === 'deep-reading' }" @click="activeMainTab = 'deep-reading'">
             <BookOpen :size="15" /> Sổ tay chuyên sâu
           </button>
@@ -1192,10 +1188,6 @@ onBeforeUnmount(() => {
         <ChanDungPanel @open-product="onOpenProduct" @open-page="onOpenPage" />
       </section>
 
-      <section v-else-if="tabHien === 'hoi-hermes'" class="single-column" aria-label="Hỏi chuyên gia — đối chiếu nhiều môn">
-        <HoiHermesPanel />
-      </section>
-
       <section v-else-if="tabHien === 'deep-reading'" class="single-column" aria-label="Luận Sâu Trọn Đời">
         <DeepReadingPanel />
       </section>
@@ -1249,6 +1241,15 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   outline: 2px solid var(--read-han);
   outline-offset: 2px;
 }
+@media (max-width: 980px) {
+  .workspace > section,
+  .workspace > div,
+  .workspace [id],
+  .workspace :target,
+  .workspace :focus-visible {
+    scroll-margin-top: 72px;
+  }
+}
 @media print {
   body:has(.ht-shell),
   .app-shell:has(.ht-shell),
@@ -1265,9 +1266,7 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   .app-shell:has(.ht-shell) .main-tabs,
   .app-shell:has(.ht-shell) .lbnm,
   .app-shell:has(.ht-shell) .url-birth-banner,
-  .app-shell:has(.ht-shell) .rc-root,
-  .app-shell:has(.ht-shell) .hermes-fab,
-  .app-shell:has(.ht-shell) .hermes-overlay {
+  .app-shell:has(.ht-shell) .rc-root {
     display: none !important;
   }
 }

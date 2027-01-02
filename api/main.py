@@ -190,6 +190,11 @@ def _lam_nong() -> None:
         asyncio.run(render_from_birth(BirthInput(birth_datetime_local="2000-01-01T12:00", gender="nam")))
     except Exception as exc:
         logging.getLogger("yi.startup").warning("làm nóng phần đọc lá số hỏng (không ảnh hưởng trang): %s", type(exc).__name__)
+    try:
+        from engine.yi_library.restored_books import warm_search_index
+        warm_search_index(public_only=True)
+    except Exception as exc:
+        logging.getLogger("yi.startup").warning("làm nóng chỉ mục sách công cộng hỏng (không ảnh hưởng trang): %s", type(exc).__name__)
 
 
 @asynccontextmanager
@@ -5519,24 +5524,73 @@ def yi_library_restored_book_export_pdf(book_id: str):
     )
 
 
+def _set_restored_search_headers(response: Response, is_owner: bool) -> None:
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = (
+        "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
+    )
+
+
 @app.get("/api/library/restored-books/search")
 def yi_library_restored_books_search(
     q: str,
     request: Request,
     response: Response,
     max_results: int = 30,
+    book_id: str | None = None,
+    subject_id: str | None = None,
 ) -> dict:
     """Full-text search across restored books (khách chỉ tìm trong kho PUBLIC-DOMAIN)."""
+    import time
     from engine.yi_library.restored_books import search_books
 
+    t0 = time.perf_counter()
     is_owner = _is_owner_safe(request)
-    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
-    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
-    hits = search_books(q, max_results=max_results, public_only=not is_owner)
+    _set_restored_search_headers(response, is_owner)
+    hits = search_books(
+        q,
+        max_results=max_results,
+        public_only=not is_owner,
+        book_id=book_id,
+        subject_id=subject_id,
+    )
     return {
         "status": "ok",
         "query": q,
         "total_hits": len(hits),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        "hits": hits,
+    }
+
+
+@app.get("/api/library/restored-books/locate")
+def yi_library_restored_books_locate(
+    q: str,
+    request: Request,
+    response: Response,
+    book_id: str | None = None,
+    subject_id: str | None = None,
+    max_results: int = 10,
+) -> dict:
+    """Tra nhanh câu trích/đoạn văn -> `(slug sách, chương, trang)` phục vụ BookSourceModal (< 300ms)."""
+    import time
+    from engine.yi_library.restored_books import locate_book_quote
+
+    t0 = time.perf_counter()
+    is_owner = _is_owner_safe(request)
+    _set_restored_search_headers(response, is_owner)
+    hits = locate_book_quote(
+        q,
+        book_id=book_id,
+        subject_id=subject_id,
+        max_results=max_results,
+        public_only=not is_owner,
+    )
+    return {
+        "status": "ok",
+        "query": q,
+        "total_hits": len(hits),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         "hits": hits,
     }
 

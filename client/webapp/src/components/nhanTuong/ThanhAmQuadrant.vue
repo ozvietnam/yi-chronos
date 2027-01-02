@@ -266,7 +266,7 @@ function applyPreset(preset) {
     </div>
 
     <p class="taq-foot">
-      Gốc cổ điển: <em>Băng Giám</em> (ch. 6 — Thanh Âm): <em>“Thanh chủ mở, xem ở chỗ phát tiếng; Âm chủ thu, xem ở chỗ dừng câu.”</em> Chỉ dùng để tự quan sát hơi thở và nhịp giao tiếp — không đoán bệnh lý, giàu nghèo hay vận hạn.
+      Gốc cổ điển: <em><a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer" class="taq-src-link">Băng Giám</a></em> (ch. 6 — Thanh Âm): <em>“Thanh chủ mở, xem ở chỗ phát tiếng; Âm chủ thu, xem ở chỗ dừng câu.”</em> Đối chiếu thêm: <a href="/api/library/restored-books/nhan-tuong-helmholtz-1895-pd/export-pdf" target="_blank" rel="noopener noreferrer" class="taq-src-link">Helmholtz (1895)</a> &amp; <a href="/api/library/restored-books/nhan-tuong-le-ky-nhac-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer" class="taq-src-link">Nhạc Ký</a>. Chỉ dùng để tự quan sát hơi thở và nhịp giao tiếp — không đoán bệnh lý, giàu nghèo hay vận hạn.
     </p>
   </section>
 </template>
@@ -521,5 +521,10 @@ function applyPreset(preset) {
   .taq-wave-path {
     transition: none;
   }
+}
+.taq-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

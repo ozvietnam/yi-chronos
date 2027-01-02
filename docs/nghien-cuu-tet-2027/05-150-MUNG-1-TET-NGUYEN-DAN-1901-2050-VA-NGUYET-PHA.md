@@ -25,7 +25,7 @@
 
 - **Phân bố nhãn tổng hợp:** *Rất thuận (tham khảo)* **`59`**, *Bình hòa* **`50`**, *Thuận lợi (tham khảo)* **`28`**, *Nên cân nhắc / ưu tiên gọn nhẹ* **`13`**.
 - **Phân bố 12 Trực:** *Khai* `17`, *Mãn* `15`, *Chấp / Kiến / Nguy / Phá* mỗi trực `13`, *Định / Bình* `12`, *Bế / Trừ* `11`, *Thành / Thu* `10`.
-- **Phân bố 12 thần Hoàng/Hắc Đạo:** *Thiên Lao* `16`, *Kim Quỹ / Tư Mệnh / Thiên Hình* `15`, *Minh Đường / Bạch Hổ* `14`, *Thanh Long* `12`, *Thiên Đức / Huyền Vũ* `11`, *Ngọc Đường* `10`, *Chu Tước* `9`, *Câu Trận* `8`.
+- **Phân bố 12 thần Hoàng/Hắc Đạo:** *Thiên Lao* `16`, *Kim Quỹ / Tư Mệnh / Thiên Hình* `15`, *Minh Đường / Bạch Hổ* `14`, *Thanh Long* `12`, *Thiên Đức / Huyền Vũ* `11`, *Ngọc Đường* `10`, *Chu Tước* `9`, *Câu Trần* `8`.
 
 ---
 
@@ -41,7 +41,7 @@
 | `2029` | `2029-02-13` | Giáp Tuất | Thành | Tư Mệnh (HĐ) | Không | ĐB / ĐN | Hạ giới | Rất thuận (tham khảo) |
 | `2030` | `2030-02-03` | Kỷ Tỵ | Định | Ngọc Đường (HĐ) | Không | ĐB / Nam | Trùng Hỷ/Tài | Rất thuận (tham khảo) |
 | `2031` | `2031-01-23` | Quý Hợi | Khai | Minh Đường (HĐ) | Không | ĐN / TB | Trùng Hỷ/Tài | Rất thuận (tham khảo) |
-| `2032` | `2032-02-11` | Đinh Hợi | Thu | Câu Trận | Không | Nam / Đông | Hạ giới | Thuận lợi (tham khảo) |
+| `2032` | `2032-02-11` | Đinh Hợi | Thu | Câu Trần | Không | Nam / Đông | Hạ giới | Thuận lợi (tham khảo) |
 | `2033` | `2033-01-31` | Nhâm Ngọ | Chấp | Thiên Lao | Không | Nam / Tây | Hạ giới | Bình hòa |
 | `2034` | `2034-02-19` | Bính Ngọ | Định | Bạch Hổ | Không | TN / Đông | Tại thiên | Thuận lợi (tham khảo) |
 | `2035` | `2035-02-08` | Canh Tý | Khai | Thanh Long (HĐ) | Không | TB / TN | Tại thiên | Rất thuận (tham khảo) |

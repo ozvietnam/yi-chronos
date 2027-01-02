@@ -18,6 +18,7 @@ from .constants import (
     BRANCH_ELEMENT,
     CLASH_BRANCH,
     TIMING_FUNNEL_MATRIX_V2,
+    six_beasts_for_day_stem,
     void_branches_for_day_pillar,
 )
 from .jingfang import build_jingfang_scaffold
@@ -79,6 +80,7 @@ def cast_luc_hao(
                 "coin_values": coin_values,
                 "coin_sum": total,
                 "symbol": decoded["symbol"],
+                "symbol_han": decoded["symbol_han"],
                 "polarity": decoded["polarity"],
                 "moving": decoded["moving"],
             }
@@ -89,16 +91,24 @@ def cast_luc_hao(
     primary_hex = get_hexagram_by_binary(binary)
     transformed_hex = get_hexagram_by_binary(transformed_binary)
 
-    # 京房 chuẩn: 8 cung + Nạp Giáp + Lục thân theo hành cung + Thế/Ứng động + Phục Thần.
+    # Kinh Phòng cổ pháp (Hỏa Châu Lâm, Tăng San Bốc Dịch, Bốc Phệ Chính Tông):
+    # Quẻ Chánh lấy hành Bản Cung của chính nó; Quẻ Biến giữ Nạp Giáp riêng
+    # nhưng định Lục Thân theo Ngũ Hành Bản Cung của Quẻ Chánh.
     primary_jingfang = build_jingfang_scaffold(binary, king_wen_index=primary_hex.king_wen_index)
-    transformed_jingfang = build_jingfang_scaffold(transformed_binary, king_wen_index=transformed_hex.king_wen_index)
+    transformed_jingfang = build_jingfang_scaffold(
+        transformed_binary,
+        king_wen_index=transformed_hex.king_wen_index,
+        reference_palace_element=primary_jingfang.palace_element,
+    )
 
-    for line in lines:
+    luc_thu_list = six_beasts_for_day_stem(day_stem)
+    for idx, line in enumerate(lines):
         jf_line = primary_jingfang.najia_per_yao[line["line_position"] - 1]
         line["stem"] = jf_line["stem"]
         line["branch"] = jf_line["branch"]
         line["element"] = jf_line["element"]
         line["luc_than"] = jf_line["luc_than"]
+        line["luc_thu"] = luc_thu_list[idx] if luc_thu_list else None
 
     the_line = primary_jingfang.shih_yao_position
     ung_line = primary_jingfang.ying_yao_position
@@ -208,7 +218,8 @@ def cast_luc_hao(
             "tuan_khong_branches": list(tuan_khong_set),
         },
         "lines": lines,
-        # Thần sát theo can/chi ngày gieo (seed Thiệu Vĩ Hoa p99-103, nối 2026-07-16)
+        "luc_thu": list(luc_thu_list),
+        # Thần sát theo can/chi ngày gieo (bảng tra cổ truyền Tăng San Bốc Dịch / Bốc Phệ Chính Tông / Hỏa Châu Lâm)
         "than_sat": compute_than_sat(day_stem, day_branch, lines),
         "moving_line_analysis": moving_impact,
         "dung_than": {

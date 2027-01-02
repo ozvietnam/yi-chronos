@@ -800,154 +800,217 @@ _METHOD_LABELS_VN = {
 
 _MON_PLAIN_2027 = {
     "Hưu": {
-        "nhan": "nhịp nghỉ và kết nối",
-        "mo_ta": "Ưu tiên hồi phục năng lượng, trò chuyện nhẹ nhàng và làm ấm lại các mối liên hệ.",
-        "uu_tien": "Hẹn cà phê trao đổi, rà lại lịch nghỉ ngơi và sắp xếp nhịp làm việc bền hơn trong tuần.",
-        "cham_lai": "Tránh ép tiến độ gấp hoặc tranh cãi thắng thua ngay trong khung giờ này.",
+        "short": "nghỉ và kết nối",
+        "nhan": "nhịp nghỉ, kết nối",
+        "mo_ta": "hồi sức, trò chuyện nhẹ.",
+        "uu_tien": "hẹn ngắn, sắp lại lịch nghỉ.",
+        "cham_lai": "tránh ép tiến độ gấp.",
     },
     "Sinh": {
-        "nhan": "nhịp gieo mầm và tạo đà",
-        "mo_ta": "Thích hợp khởi động bước nhỏ, trồng ý tưởng mới và nuôi dưỡng kế hoạch dài hơn.",
-        "uu_tien": "Mở bản nháp dự án, gửi lời mời cộng tác hoặc thử nghiệm quy mô nhỏ có mốc đo rõ.",
-        "cham_lai": "Chưa nên dồn toàn bộ ngân sách hay nhân lực khi bước thử chưa có phản hồi thực tế.",
+        "short": "gieo mầm tạo đà",
+        "nhan": "nhịp gieo mầm, tạo đà",
+        "mo_ta": "thử bước nhỏ, ươm kế hoạch.",
+        "uu_tien": "mở nháp mới, thử quy mô nhỏ.",
+        "cham_lai": "chưa dồn hết lực khi thiếu phản hồi.",
     },
     "Thương": {
+        "short": "gỡ vướng thẳng thắn",
         "nhan": "nhịp gỡ vướng thẳng thắn",
-        "mo_ta": "Hợp đối diện trực tiếp với việc tồn đọng, đối chiếu số liệu và nói rõ ranh giới công việc.",
-        "uu_tien": "Chốt lại khoản công nợ cũ, rà lại điều khoản chưa rõ hoặc xử lý dứt điểm lỗi vận hành.",
-        "cham_lai": "Giữ giọng bình tĩnh khi góp ý và hạn chế di chuyển vội vã trong tâm trạng nóng nảy.",
+        "mo_ta": "xử lý tồn đọng, rõ ranh giới.",
+        "uu_tien": "soát công nợ cũ, sửa lỗi kẹt.",
+        "cham_lai": "giữ giọng êm, tránh vội di chuyển.",
     },
     "Đỗ": {
+        "short": "rà soát kín kẽ",
         "nhan": "nhịp rà soát kín kẽ",
-        "mo_ta": "Phù hợp làm sâu phía sau màn hình, bảo vệ thông tin riêng tư và khóa chặt chi tiết kỹ thuật.",
-        "uu_tien": "Dọn lại tệp lưu trữ, hoàn thiện tài liệu nội bộ và kiểm tra kỹ quyền truy cập dữ liệu.",
-        "cham_lai": "Chưa cần công bố rộng rãi kế hoạch khi bản nháp còn thiếu bước kiểm thử cuối.",
+        "mo_ta": "làm sâu hậu trường, giữ riêng tư.",
+        "uu_tien": "dọn tệp, khóa chi tiết kỹ thuật.",
+        "cham_lai": "chưa công bố khi thiếu bước kiểm.",
     },
     "Cảnh": {
-        "nhan": "nhịp trình bày và truyền thông",
-        "mo_ta": "Dễ tạo sự chú ý cho nội dung rõ ràng, hình ảnh chỉn chu và thông điệp ngắn gọn.",
-        "uu_tien": "Hoàn thiện bản trình bày, viết ghi chú chia sẻ hoặc gửi báo cáo tóm tắt dễ đọc.",
-        "cham_lai": "Tránh hứa vượt quá năng lực thực tế chỉ để tạo ấn tượng nhanh trong buổi trao đổi.",
+        "short": "trình bày truyền thông",
+        "nhan": "nhịp trình bày, truyền thông",
+        "mo_ta": "làm sáng thông điệp, bố cục gọn.",
+        "uu_tien": "viết tóm tắt, hoàn tất bản chia sẻ.",
+        "cham_lai": "tránh hứa quá năng lực thật.",
     },
     "Tử": {
-        "nhan": "nhịp khép lại và dọn gọn",
-        "mo_ta": "Thuận để dừng các đầu việc kém hiệu quả, thu hồi nguồn lực và giải phóng chỗ trống tinh thần.",
-        "uu_tien": "Gác lại mục tiêu đã lỗi thời, dọn gọn bàn làm việc và đóng dứt điểm các luồng tin đã xong.",
-        "cham_lai": "Hạn chế mở thêm cam kết mới ngay lúc chưa hoàn tất bước bàn giao việc cũ.",
+        "short": "khép lại dọn gọn",
+        "nhan": "nhịp khép lại, dọn gọn",
+        "mo_ta": "dừng việc kém hiệu quả, thu sức.",
+        "uu_tien": "gác mục tiêu cũ, đóng luồng xong.",
+        "cham_lai": "hạn chế mở việc mới khi chưa bàn giao.",
     },
     "Kinh": {
-        "nhan": "nhịp kiểm chứng và trao đổi rõ ràng",
-        "mo_ta": "Nhắc bạn nghe kỹ cả hai phía, hỏi thẳng chỗ còn mơ hồ và xác nhận bằng văn bản ngắn.",
-        "uu_tien": "Đọc lại lịch hẹn, đối chiếu thông báo mới nhận và ghi rõ người phụ trách từng đầu việc.",
-        "cham_lai": "Tránh kết luận vội chỉ qua một tin nhắn rời rạc khi chưa nghe đủ bối cảnh.",
+        "short": "kiểm chứng rõ ràng",
+        "nhan": "nhịp kiểm chứng rõ ràng",
+        "mo_ta": "nghe hai phía, chốt bằng chữ.",
+        "uu_tien": "soát lịch hẹn, ghi người phụ trách.",
+        "cham_lai": "tránh kết luận qua một tin rời.",
     },
     "Khai": {
-        "nhan": "nhịp mở lối và triển khai",
-        "mo_ta": "Thuận cho bước đi thẳng thắn, mở đầu cuộc trò chuyện mới và tháo gỡ nút thắt quy trình.",
-        "uu_tien": "Chủ động gửi đề xuất rõ mục tiêu, bắt đầu đầu việc trọng tâm và phân công người phối hợp.",
-        "cham_lai": "Đừng bỏ qua bước kiểm tra lịch và nguồn lực tối thiểu dù cảm hứng đang lên cao.",
+        "short": "mở lối triển khai",
+        "nhan": "nhịp mở lối, triển khai",
+        "mo_ta": "đi thẳng, tháo nút quy trình.",
+        "uu_tien": "gửi đề xuất, khởi động việc chính.",
+        "cham_lai": "nhớ soát lịch và nguồn lực nền.",
     },
 }
 
 _TINH_PLAIN_2027 = {
     "Thiên Bồng": {
-        "nhan": "góc nhìn táo bạo có khung giữ an toàn",
-        "mo_ta": "Dễ nảy ra hướng đi khác lối mòn nhưng cần đặt sẵn giới hạn thời gian và chi phí.",
-        "uu_tien": "Thử ý tưởng mới ở phạm vi nhỏ, ghi rõ điều kiện dừng nếu kết quả đi lệch dự kiến.",
+        "nhan": "táo bạo có khung an toàn",
+        "mo_ta": "ý mới cần trần giờ và chi phí.",
+        "uu_tien": "thử quy mô nhỏ, đặt mốc dừng.",
     },
     "Thiên Nhậm": {
-        "nhan": "góc nhìn bền bỉ, chắc từng bước",
-        "mo_ta": "Hợp xây nền dài hạn, giữ cam kết đều đặn và hoàn tất việc đòi hỏi sự kiên nhẫn.",
-        "uu_tien": "Chia mục tiêu lớn thành các chặng nhỏ và xử lý trọn từng phần không bỏ lửng.",
+        "nhan": "bền bỉ, chắc từng bước",
+        "mo_ta": "hợp xây nền dài, giữ cam kết.",
+        "uu_tien": "chia nhỏ mục tiêu, làm trọn từng chặng.",
     },
     "Thiên Xung": {
-        "nhan": "góc nhìn nhanh gọn, dứt khoát",
-        "mo_ta": "Hợp tháo gỡ việc bị kẹt lâu, tăng tốc khâu chuẩn bị và giảm bớt khâu vòng vo.",
-        "uu_tien": "Chọn một đầu việc tồn đọng quan trọng nhất để giải quyết gọn trong khung giờ.",
+        "nhan": "nhanh gọn, dứt khoát",
+        "mo_ta": "tháo việc kẹt, bỏ khâu vòng vo.",
+        "uu_tien": "giải quyết dứt một việc tồn lâu.",
     },
     "Thiên Phụ": {
-        "nhan": "góc nhìn học hỏi, nâng đỡ",
-        "mo_ta": "Thuận cho trao đổi kiến thức, hướng dẫn đồng nghiệp mới và hoàn thiện kỹ năng nghề.",
-        "uu_tien": "Dành thời gian đọc tài liệu chuẩn, nhờ người có kinh nghiệm góp ý hoặc kèm cặp nhóm nhỏ.",
+        "nhan": "học hỏi, nâng đỡ",
+        "mo_ta": "hợp đọc tài liệu, kèm nhóm nhỏ.",
+        "uu_tien": "xin góp ý, trau dồi kỹ năng lõi.",
     },
     "Thiên Cầm": {
-        "nhan": "góc nhìn cân bằng từ điểm giữa",
-        "mo_ta": "Giúp nhìn đủ các bên liên quan trước khi điều phối lịch hoặc dung hòa ý kiến trái chiều.",
-        "uu_tien": "Tóm tắt chung mục tiêu của các bên để mọi người đồng thuận trên cùng một mặt bằng.",
+        "nhan": "cân bằng từ điểm giữa",
+        "mo_ta": "bao quát đủ bên, dung hòa ý kiến.",
+        "uu_tien": "tóm mục tiêu chung để dễ đồng thuận.",
     },
     "Thiên Tâm": {
-        "nhan": "góc nhìn mạch lạc, chăm sóc",
-        "mo_ta": "Hợp tổ chức lại quy trình, sắp xếp ưu tiên và chú ý sức khỏe thể chất lẫn tinh thần.",
-        "uu_tien": "Lập bảng việc gọn theo thứ tự quan trọng và nhắc mình nghỉ ngắn giữa các phiên tập trung.",
+        "nhan": "mạch lạc, chăm sóc",
+        "mo_ta": "xếp ưu tiên, giữ sức thể–tâm.",
+        "uu_tien": "lập bảng việc gọn, xen nghỉ ngắn.",
     },
     "Thiên Trụ": {
-        "nhan": "góc nhìn phản biện để làm vững",
-        "mo_ta": "Dễ phát hiện chỗ hổng trong kế hoạch, câu chữ chưa chặt hoặc giả định chưa được kiểm tra.",
-        "uu_tien": "Rà lại các điểm dễ phát sinh sai sót và chuẩn bị phương án dự phòng thực tế.",
+        "nhan": "phản biện để làm vững",
+        "mo_ta": "nhạy phát hiện lỗ hổng kế hoạch.",
+        "uu_tien": "soát điểm lệch, chuẩn bị dự phòng.",
     },
     "Thiên Anh": {
-        "nhan": "góc nhìn sáng ý, giàu cảm hứng",
-        "mo_ta": "Hợp phác thảo ý tưởng mới, thiết kế bố cục và diễn đạt câu chuyện cho dễ nhớ.",
-        "uu_tien": "Ghi lại các ý tưởng thoáng qua vào sổ chung rồi chọn lọc lại khi đầu óc dịu xuống.",
+        "nhan": "sáng ý, giàu cảm hứng",
+        "mo_ta": "hợp phác ý mới, kể chuyện gọn.",
+        "uu_tien": "ghi sổ ý tưởng rồi lọc lại sau.",
     },
     "Thiên Nhuế": {
-        "nhan": "góc nhìn soi chi tiết, bảo trì",
-        "mo_ta": "Phù hợp kiểm tra chất lượng, sửa lỗi nhỏ tích tụ và chăm sóc lại các khâu vận hành quen.",
-        "uu_tien": "Dọn lại các đầu việc lặt vặt còn bỏ sót và lắng nghe tín hiệu mệt mỏi của cơ thể.",
+        "nhan": "soi chi tiết, bảo trì",
+        "mo_ta": "vá lỗi nhỏ, lắng tín hiệu mệt.",
+        "uu_tien": "dọn việc lặt vặt sót lại.",
     },
 }
 
 _THAN_PLAIN_2027 = {
     "Trị Phù": {
-        "nhan": "tác phong điềm đạm, dẫn dắt bằng sự rõ ràng",
-        "mo_ta": "Giữ vai trò neo ổn định cho cả nhóm khi cần quyết định gọn và công bằng.",
-        "phoi_hop": "Nói rõ mục tiêu chung trước khi giao việc, ưu tiên cách giải quyết minh bạch và tôn trọng.",
+        "nhan": "điềm đạm, dẫn dắt rõ",
+        "mo_ta": "giữ neo ổn định, công bằng.",
+        "phoi_hop": "nêu mục tiêu chung, giao việc minh bạch.",
     },
     "Đằng Xà": {
-        "nhan": "tác phong linh hoạt nhưng nên xác nhận lại",
-        "mo_ta": "Nhạy với chi tiết thay đổi nhanh, dễ đổi ý nếu chưa chốt văn bản cụ thể.",
-        "phoi_hop": "Sau mỗi cuộc gọi hay trao đổi nhanh, gửi lại ba dòng tóm tắt để cả hai phía cùng khớp.",
+        "nhan": "linh hoạt, cần chốt chữ",
+        "mo_ta": "nhạy biến động, dễ đổi ý.",
+        "phoi_hop": "gửi ba dòng xác nhận sau trao đổi.",
     },
     "Thái Âm": {
-        "nhan": "tác phong lặng lẽ, ưu tiên chuẩn bị hậu trường",
-        "mo_ta": "Hợp làm sâu trong yên tĩnh, quan sát tinh tế trước khi phát biểu trước tập thể.",
-        "phoi_hop": "Trao đổi một đối một khi cần nói chuyện tế nhị và giữ kín thông tin chưa đến lúc công bố.",
+        "nhan": "lặng lẽ, lo hậu trường",
+        "mo_ta": "làm sâu yên tĩnh, quan sát kỹ.",
+        "phoi_hop": "trao đổi riêng khi bàn chuyện tế nhị.",
     },
     "Lục Hợp": {
-        "nhan": "tác phong phối hợp, đồng thuận",
-        "mo_ta": "Thuận cho kết nối đối tác, ghép nhóm làm chung và tìm điểm gặp nhau giữa hai đề xuất.",
-        "phoi_hop": "Lắng nghe nhu cầu chính của người đối diện rồi cùng thống nhất phần việc mỗi bên.",
+        "nhan": "phối hợp, đồng thuận",
+        "mo_ta": "ghép nhóm, tìm điểm gặp nhau.",
+        "phoi_hop": "nghe nhu cầu lõi rồi chia phần.",
     },
     "Câu Trần": {
-        "nhan": "tác phong kiên nhẫn với khâu nhiều bước",
-        "mo_ta": "Các thủ tục dễ kéo dài hơn dự kiến nên cần chừa sẵn thời gian đệm.",
-        "phoi_hop": "Theo sát từng mốc bàn giao nhỏ thay vì chờ đến sát hạn mới kiểm tra toàn bộ.",
+        "nhan": "kiên nhẫn việc nhiều bước",
+        "mo_ta": "dễ kéo dài, cần đệm giờ.",
+        "phoi_hop": "bám từng mốc nhỏ thay vì sát hạn.",
     },
     "Chu Tước": {
-        "nhan": "tác phong diễn đạt gãy gọn, tránh lan man",
-        "mo_ta": "Nhịp trao đổi bằng lời nói và tin nhắn khá sôi nổi, cần lọc bớt câu chữ dư.",
-        "phoi_hop": "Kiểm tra lại giọng điệu trước khi gửi tin nhắn và giữ nội dung bám sát sự việc.",
+        "nhan": "diễn đạt gãy gọn",
+        "mo_ta": "lời nói sôi nổi, lọc câu dư.",
+        "phoi_hop": "soát giọng văn, bám sát sự việc.",
     },
     "Cửu Địa": {
-        "nhan": "tác phong vững vàng, hướng về đường dài",
-        "mo_ta": "Ưu tiên giải pháp chắc chắn, tích lũy đều và giữ nền nếp sinh hoạt ổn định.",
-        "phoi_hop": "Chọn cách làm ít ồn ào nhưng bền bỉ, xây dựng lòng tin qua việc hoàn thành đúng hẹn.",
+        "nhan": "vững vàng, đường dài",
+        "mo_ta": "tích lũy đều, giữ nền nếp.",
+        "phoi_hop": "làm bền, giữ hẹn đúng giờ.",
     },
     "Cửu Thiên": {
-        "nhan": "tác phong nhìn xa, đặt khung mục tiêu rộng",
-        "mo_ta": "Dễ thấy bức tranh toàn cảnh và kết nối các việc rời rạc thành định hướng rõ.",
-        "phoi_hop": "Chia sẻ tầm nhìn ngắn gọn trước rồi chốt lại một bước làm ngay trong hôm nay.",
+        "nhan": "nhìn xa, khung rộng",
+        "mo_ta": "thấy toàn cảnh, nối việc lẻ.",
+        "phoi_hop": "nêu hướng rộng rồi chốt một bước.",
     },
     "Huyền Vũ": {
-        "nhan": "tác phong kín đáo, kiểm chứng kỹ nguồn tin",
-        "mo_ta": "Thông tin dễ bị nhiễu hoặc hiểu lệch nếu chỉ truyền miệng, nên bám chứng từ rõ ràng.",
-        "phoi_hop": "Xác nhận lại nguồn tin chính thức và lưu lại ghi chú ngắn sau mỗi thỏa thuận.",
+        "nhan": "kín đáo, kiểm nguồn tin",
+        "mo_ta": "bám chứng từ, lọc tin truyền miệng.",
+        "phoi_hop": "xác minh gốc tin, ghi chú kín đáo.",
     },
     "Bạch Hổ": {
-        "nhan": "tác phong dứt khoát, giữ nhịp kiểm soát",
-        "mo_ta": "Nhịp xử lý nhanh và mạnh, dễ tạo áp lực nếu không có bước giảm tốc hợp lý.",
-        "phoi_hop": "Nói thẳng trọng tâm bằng giọng điềm tĩnh và chừa khoảng nghỉ giữa các phần việc căng.",
+        "nhan": "dứt khoát, giữ nhịp kiểm soát",
+        "mo_ta": "nhịp mạnh, cần quãng giảm tốc.",
+        "phoi_hop": "nói dứt khoát trọng tâm bằng giọng êm.",
     },
+}
+
+_CACH_CUC_PLAIN_2027 = {
+    "Bạch Hổ Xương Cuồng": "nhịp va chạm nhanh, nên hạ giọng và đi chậm",
+    "Bột Cách": "dễ lệch nhịp với tập thể, nên đối chiếu kỳ vọng",
+    "Chu Tước Đầu Giang": "lời nói dễ bị hiểu lệch, nên viết lại ngắn gọn",
+    "Cự Trá": "thông tin còn hai chiều, nên kiểm chứng kỹ",
+    "Giao Thái": "thiên–địa thông suốt, thuận nối lại việc dở",
+    "Hoa Nghĩa": "khí ôn hòa, thuận học hỏi và hoàn thiện chi tiết",
+    "Hoán Đi": "vai trò dễ đổi chỗ, cần cập nhật rõ người phụ trách",
+    "Huỳnh Nhập Thái Bạch": "thẳng thắn dễ thành gấp gáp, nên giảm tốc",
+    "Hình Cách": "dễ cọ xát về quy trình, nên giữ rõ biên bản",
+    "Hưu Trá": "dễ tìm khoảng nghỉ khéo để tái nạp sức",
+    "Hổ Độn": "nhịp quyết mạnh, hợp rà kỹ trước khi mở bước",
+    "Long Độn": "dễ xoay chuyển êm trong hậu trường",
+    "Lục Nghi Kích Hình": "áp lực nội tại dâng nhẹ, nên chia nhỏ đầu việc",
+    "Môn Cung Chế Bức": "bối cảnh chật nhịp, nên lược bớt việc phụ",
+    "Nguyệt Cách": "nhịp tháng tạo cản nhẹ, ưu tiên việc quen",
+    "Ngũ Bất Ngộ": "nhịp thời điểm chưa khớp hẳn, nên giữ bước thăm dò",
+    "Ngọc Nữ Thủ Môn": "khung hậu trường kín đáo, hợp làm sâu",
+    "Nhân Giả": "có chỗ nhờ phối hợp khéo giữa người với việc",
+    "Nhân Độn": "thuận gặp gỡ tinh gọn, bồi đắp lòng tin",
+    "Nhị Cơ đắc Sử": "nút phối hợp sáng rõ, dễ bắt tay triển khai",
+    "Niên Cách": "nhịp dài hạn nhắc giữ kỷ luật nền",
+    "Phi Can Cách": "ý đi trước lịch, nên đồng bộ lại các bên",
+    "Phi Cung Cách": "thay đổi vị trí nhanh, nên chừa đệm di chuyển",
+    "Phi Điểu Trật Huyệt": "điểm sáng dễ tụ lại, thuận đón nhận tín hiệu mới",
+    "Phong Độn": "nhịp linh động, thuận truyền tin ngắn và gọn",
+    "Phản Ngâm (Tinh/Môn)": "nhịp bật ngược nhanh, dễ phải sửa lại phương án",
+    "Phục Can Cách": "dễ lặp lại nếp cũ, nên chủ động rà lối làm",
+    "Phục Cung Cách": "tín hiệu chậm chuyển, hợp củng cố tại chỗ",
+    "Phục Ngâm (Tinh/Môn)": "tiến độ chậm hơn dự tính, hợp kiên nhẫn rà lại",
+    "Quy Giả": "hợp kiểm tra kỹ nguồn tin trước khi tin hẳn",
+    "Quỷ Độn": "tinh tế khi xử lý việc khuất phía sau",
+    "Tam Cơ Thăng Điện": "ba điểm sáng nâng nhau, thuận mở việc quan trọng",
+    "Tam Kỳ Nhập Mộ": "điểm sáng tạm lắng, hợp ủ ý chờ thời điểm thoáng",
+    "Tam Kỳ đắc Lộc": "nguồn lực sáng dễ tìm, hợp sắp xếp hợp tác",
+    "Thanh Long Hồi Thủ": "quay lại rà gốc để tìm đà mới vững hơn",
+    "Thanh Long Đào Tẩu": "nên chủ động buông hướng đã cạn dư địa",
+    "Thiên Phá": "cấu trúc dễ xô lệch nhẹ, cần soát số liệu",
+    "Thiên Độn": "nhịp thoáng sáng, hợp trình bày ý rõ ràng",
+    "Thái Bạch Nhập Huỳnh": "dễ phát sinh bước cản nhỏ, nên dự phòng giờ",
+    "Thần Độn": "dễ nhìn sâu vấn đề, hợp lên khung chiến lược",
+    "Tiểu Cách": "chướng ngại nhỏ nhắc giữ cẩn trọng từng chặng",
+    "Trùng Trá": "thêm lớp kiểm lại giúp giảm nhầm lẫn",
+    "Trực Phù Phản Ngâm": "đầu tàu đổi hướng nhanh, cần cập nhật cả nhóm",
+    "Tương Tá": "các vai hỗ trợ nhau khá đều",
+    "Vân Độn": "dễ giữ thế linh hoạt, không phô trương",
+    "Vật Giả": "hợp kiểm lại công cụ, thiết bị và tài nguyên",
+    "Yêu Vận Xương Khí": "khí hăng dễ quá đà, nên nghỉ giữa chặng",
+    "Đại Cách": "độ vênh lớn hơn thường lệ, ưu tiên giữ an toàn",
+    "Đại Giả": "nhắc phân định rõ vai trò và chứng từ",
+    "Đằng Xà Yêu Dược": "nhịp dao động nhanh, nên ghi chép xác nhận",
+    "Địa Giả": "hợp sắp lại không gian, lưu trữ hậu cần",
+    "Địa Độn": "nền ổn định, thuận bồi đắp việc đường dài",
 }
 
 _EXTRA_THAN_VN = {
@@ -980,18 +1043,39 @@ _EXTRA_TINH_VN = {
 }
 
 _MON_CUNG_PLAIN_2027 = {
-    "tỷ hòa": "nhịp tự thân đồng điệu với bối cảnh nên dễ giữ tốc độ ổn định.",
-    "môn sinh cung": "bước chủ động của bạn dễ được xung quanh tiếp nhận êm và tạo thiện cảm.",
-    "cung sinh môn": "bối cảnh xung quanh sẵn sàng nâng đỡ, thích hợp tận dụng đà sẵn có.",
-    "môn khắc cung": "ý định đi khá mạnh so với bối cảnh, nên giảm bớt sự gắt khi trao đổi để giữ hòa khí.",
-    "cung khắc môn": "bối cảnh đang đặt ra nhiều ràng buộc, nên chia nhỏ mục tiêu thay vì dồn hết một lượt.",
+    "tỷ hòa": "giữ nhịp đều",
+    "môn sinh cung": "dễ tạo thiện cảm",
+    "cung sinh môn": "bối cảnh nâng đỡ",
+    "môn khắc cung": "nên hạ giọng khi bàn",
+    "cung khắc môn": "nên chia nhỏ mục tiêu",
 }
 
 _NGUYEN_PLAIN_2027 = {
-    "Thượng nguyên": "đầu đợt — hợp lên khung và thử bước nhỏ",
-    "Trung nguyên": "giữa đợt — hợp duy trì nhịp và phối hợp đều",
-    "Hạ nguyên": "cuối đợt — hợp tổng kết, khép gọn việc dở",
+    "Thượng nguyên": "đầu đợt",
+    "Trung nguyên": "giữa đợt",
+    "Hạ nguyên": "cuối đợt",
 }
+
+_CACH_CUC_CAUTION_SET = {
+    "Bạch Hổ Xương Cuồng", "Bột Cách", "Chu Tước Đầu Giang", "Cự Trá", "Hoán Đi",
+    "Huỳnh Nhập Thái Bạch", "Hình Cách", "Lục Nghi Kích Hình", "Môn Cung Chế Bức",
+    "Nguyệt Cách", "Ngũ Bất Ngộ", "Niên Cách", "Phi Can Cách", "Phi Cung Cách",
+    "Phản Ngâm (Tinh/Môn)", "Phục Can Cách", "Phục Cung Cách", "Phục Ngâm (Tinh/Môn)",
+    "Tam Kỳ Nhập Mộ", "Thanh Long Đào Tẩu", "Thiên Phá", "Thái Bạch Nhập Huỳnh",
+    "Tiểu Cách", "Trực Phù Phản Ngâm", "Yêu Vận Xương Khí", "Đại Cách", "Đằng Xà Yêu Dược",
+}
+
+_STEM_REL_PLAIN = {
+    "tỷ hòa": "đồng khí",
+    "môn sinh cung": "thiên nuôi địa",
+    "cung sinh môn": "địa nuôi thiên",
+    "môn khắc cung": "thiên lấn địa",
+    "cung khắc môn": "địa ghìm thiên",
+}
+
+
+def _cap_first(text: str) -> str:
+    return (text[0].upper() + text[1:]) if text else ""
 
 _FOCUS_ANGLES_2027 = {
     "cong_viec": "Áp dụng cho công việc: giữ một đầu việc chính thật rõ rồi mới chuyển sang việc phụ.",
@@ -1298,50 +1382,244 @@ def build_ky_mon_hourly_3layer_reading(
             "loai": _strip_empty_or_none_text(cc.get("loai")),
         })
 
-    # ─── Tầng 1: Ngôn ngữ đời thường 2027 (0 chữ Hán, 0 nhãn đánh giá hù dọa) ───
+    # ─── Tầng 1: Ngôn ngữ đời thường (0 chữ Hán, 0 nhãn đánh giá hù dọa, cá nhân hóa theo bàn giờ) ───
     if "Dương" in duong_am:
-        polarity_label = "giai đoạn mở rộng theo nhịp tiến dần"
-        polarity_short = "mở rộng từng bước"
+        polarity_label = "giai đoạn mở rộng dần"
+        polarity_short = "mở rộng dần"
     elif "Âm" in duong_am:
-        polarity_label = "giai đoạn thu gọn, tinh chỉnh và hoàn thiện"
-        polarity_short = "thu gọn và tinh chỉnh"
+        polarity_label = "giai đoạn thu gọn tinh chỉnh"
+        polarity_short = "thu gọn tinh chỉnh"
     else:
-        polarity_label = "nhịp điều phối cân bằng theo thời điểm hiện tại"
-        polarity_short = "giữ nhịp cân bằng"
+        polarity_label = "nhịp điều phối cân bằng"
+        polarity_short = "giữ cân bằng"
 
-    nhip_nen_parts = [polarity_label]
+    date_short = (
+        f"{inp['day']:02d}/{inp['month']:02d}/{inp['year']}"
+        if all(_is_real_int(inp.get(k)) for k in ("year", "month", "day"))
+        else ""
+    )
+    day_cc = tu_tru_vn.get("day", {}).get("can_chi_vn", "")
+    hour_cc = tu_tru_vn.get("hour", {}).get("can_chi_vn", "")
+    month_cc = tu_tru_vn.get("month", {}).get("can_chi_vn", "")
+
+    cung_vn_by_dir = {
+        v: CUNG_VN[k] for k, v in CUNG_DIRECTION.items() if k in CUNG_VN
+    }
+    ts_dir_clean = ts_dir or ("Trung tâm" if ts_cung_vn == "Trung" else "")
+    ts_cung_disp = (
+        "Trung cung (xét kèm Khôn)"
+        if ts_cung_vn == "Trung"
+        else (f"{ts_cung_vn} ({ts_dir_clean})" if (ts_cung_vn and ts_dir_clean) else (ts_cung_vn or ts_dir_clean))
+    )
+    tp_cung_disp = (
+        f"{tp_landing_vn} ({tp_landing_dir})"
+        if (tp_landing_vn and tp_landing_dir)
+        else (tp_landing_vn or tp_landing_dir)
+    )
+    ts_thien_cell = thien.get(ts_lookup_cung, {})
+    ts_dia_cell = dia.get(ts_lookup_cung, {})
+    ts_thien_can_vn = _strip_empty_or_none_text(ts_thien_cell.get("can_vn")) or CAN_VN.get(_strip_empty_or_none_text(ts_thien_cell.get("can_zh")), "")
+    ts_dia_can_vn = _strip_empty_or_none_text(ts_dia_cell.get("can_vn")) or CAN_VN.get(_strip_empty_or_none_text(ts_dia_cell.get("can_zh")), "")
+    ts_thien_nh = _strip_empty_or_none_text(ts_thien_cell.get("ngu_hanh")) or CAN_NGU_HANH.get(_strip_empty_or_none_text(ts_thien_cell.get("can_zh")), "")
+    ts_dia_nh = _strip_empty_or_none_text(ts_dia_cell.get("ngu_hanh")) or CAN_NGU_HANH.get(_strip_empty_or_none_text(ts_dia_cell.get("can_zh")), "")
+
+    tp_thien_cell = thien.get(tp_landing_vn, {})
+    tp_dia_cell = dia.get(tp_landing_vn, {})
+    tp_mon_cell = mon.get(tp_landing_vn, {})
+    tp_than_cell = than.get(tp_landing_vn, {})
+    tp_thien_can_vn = _strip_empty_or_none_text(tp_thien_cell.get("can_vn")) or CAN_VN.get(_strip_empty_or_none_text(tp_thien_cell.get("can_zh")), "")
+    tp_dia_can_vn = _strip_empty_or_none_text(tp_dia_cell.get("can_vn")) or CAN_VN.get(_strip_empty_or_none_text(tp_dia_cell.get("can_zh")), "")
+    tp_mon_vn_raw = _strip_empty_or_none_text(tp_mon_cell.get("mon_vn"))
+    tp_mon_nh = _strip_empty_or_none_text(tp_mon_cell.get("ngu_hanh")) or MON_NGU_HANH.get(_strip_empty_or_none_text(tp_mon_cell.get("mon_zh")), "")
+    tp_cung_nh = _strip_empty_or_none_text(tp_thien_cell.get("cung_ngu_hanh")) or CUNG_NGU_HANH.get(cung_vn_to_zh.get(tp_landing_vn, ""), "")
+    tp_relation = _ngu_hanh_relation(tp_mon_nh, tp_cung_nh) if tp_mon_vn_raw else ""
+    tp_mon_plain = _MON_PLAIN_2027.get(tp_mon_vn_raw, {}).get("short", "")
+    tp_than_vn = _resolve_than_vn(tp_than_cell.get("than_zh"), tp_than_cell.get("than_vn"))
+
+    ma_parts_l1: list[str] = []
+    dich_ma_zh = ma_tinh_struct["dich_ma_zh"]
+    dich_ma_vn = ma_tinh_struct["dich_ma_vn"]
+    dich_ma_cung = _CHI_TO_CUNG_VN.get(dich_ma_zh, "")
+    dich_ma_dir = CUNG_DIRECTION.get(cung_vn_to_zh.get(dich_ma_cung, ""), "")
+    if dich_ma_vn and dich_ma_cung:
+        ma_parts_l1.append(f"Dịch Mã {dich_ma_vn} ({dich_ma_cung} — {dich_ma_dir})")
+    elif dich_ma_vn:
+        ma_parts_l1.append(f"Dịch Mã {dich_ma_vn}")
+    if ma_tinh_struct["thien_ma_vn"]:
+        tm_cung = _CHI_TO_CUNG_VN.get(ma_tinh_struct["thien_ma_zh"], "")
+        ma_parts_l1.append(
+            f"Thiên Mã {ma_tinh_struct['thien_ma_vn']} ({tm_cung})" if tm_cung else f"Thiên Mã {ma_tinh_struct['thien_ma_vn']}"
+        )
+    if ma_tinh_struct["dinh_ma_vn"]:
+        dm_cung = _CHI_TO_CUNG_VN.get(ma_tinh_struct["dinh_ma_zh"], "")
+        ma_parts_l1.append(
+            f"Đinh Mã {ma_tinh_struct['dinh_ma_vn']} ({dm_cung})" if dm_cung else f"Đinh Mã {ma_tinh_struct['dinh_ma_vn']}"
+        )
+
+    tam_ky_spots: list[str] = []
+    for tk_item in tam_ky_thien:
+        tk_c = tk_item["cung_vn"]
+        tk_d = tk_item["direction"]
+        tk_ten = tk_item["ten_ky"]
+        tk_can = tk_item["can_vn"]
+        tk_m_short = _MON_PLAIN_2027.get(_strip_empty_or_none_text(mon.get(tk_c, {}).get("mon_vn")), {}).get("short", "")
+        loc = f"{tk_c} ({tk_d})" if (tk_c and tk_d and tk_c != "Trung") else (tk_c or tk_d)
+        extra = f", {tk_m_short}" if tk_m_short else ""
+        tam_ky_spots.append(f"{tk_ten} {tk_can} ở {loc}{extra}")
+
+    cach_cuc_support: list[str] = []
+    cach_cuc_caution: list[str] = []
+    for cc_item in cach_cuc_struct:
+        cc_plain = _CACH_CUC_PLAIN_2027.get(cc_item["name"])
+        if cc_plain:
+            cc_c = cc_item["cung_vn"]
+            cc_d = CUNG_DIRECTION.get(cung_vn_to_zh.get(cc_c, ""), "")
+            cc_loc = f" tại {cc_c} ({cc_d})" if (cc_c and cc_d) else (f" tại {cc_c}" if cc_c else "")
+            entry_txt = f"{cc_plain}{cc_loc}"
+            if cc_item["name"] in _CACH_CUC_CAUTION_SET:
+                cach_cuc_caution.append(entry_txt)
+            else:
+                cach_cuc_support.append(entry_txt)
+    cach_cuc_notes = cach_cuc_support + cach_cuc_caution
+
+    tk_cung_dir_pairs = [
+        f"{c_vn} ({CUNG_DIRECTION.get(cung_vn_to_zh.get(c_vn, ''), '')})" if CUNG_DIRECTION.get(cung_vn_to_zh.get(c_vn, ''), "") else c_vn
+        for c_vn in cung_gio_khong
+    ]
+    tk_cung_dir_str = ", ".join(tk_cung_dir_pairs)
+    tk_occupants: list[str] = []
+    for c_vn in cung_gio_khong:
+        occ_bits = []
+        occ_ti = _resolve_tinh_vn(tinh.get(c_vn, {}).get("tinh_zh"), tinh.get(c_vn, {}).get("tinh_vn"))
+        occ_th = _resolve_than_vn(than.get(c_vn, {}).get("than_zh"), than.get(c_vn, {}).get("than_vn"))
+        occ_can = _strip_empty_or_none_text(thien.get(c_vn, {}).get("can_vn"))
+        if occ_ti:
+            occ_bits.append(occ_ti)
+        if occ_th:
+            occ_bits.append(occ_th)
+        if occ_can:
+            occ_bits.append(f"can {occ_can}")
+        if occ_bits:
+            tk_occupants.append(f"{c_vn}: {' + '.join(occ_bits)}")
+
+    # Hai cung đối diện tiêu biểu (Khảm–Ly, Cấn–Khôn, Chấn–Đoài, Tốn–Càn) làm dấu vân tay thực của bàn 9 cung
+    axis_briefs: list[str] = []
+    for c_a, c_b in (("Khảm", "Ly"), ("Cấn", "Khôn"), ("Chấn", "Đoài"), ("Tốn", "Càn")):
+        m_a = _MON_PLAIN_2027.get(_strip_empty_or_none_text(mon.get(c_a, {}).get("mon_vn")), {}).get("short", "")
+        m_b = _MON_PLAIN_2027.get(_strip_empty_or_none_text(mon.get(c_b, {}).get("mon_vn")), {}).get("short", "")
+        th_a = _resolve_than_vn(than.get(c_a, {}).get("than_zh"), than.get(c_a, {}).get("than_vn"))
+        th_b = _resolve_than_vn(than.get(c_b, {}).get("than_zh"), than.get(c_b, {}).get("than_vn"))
+        can_a = _strip_empty_or_none_text(thien.get(c_a, {}).get("can_vn"))
+        can_b = _strip_empty_or_none_text(thien.get(c_b, {}).get("can_vn"))
+        d_can_a = _strip_empty_or_none_text(dia.get(c_a, {}).get("can_vn"))
+        d_can_b = _strip_empty_or_none_text(dia.get(c_b, {}).get("can_vn"))
+        pair_a = f"{can_a}/{d_can_a}" if (can_a and d_can_a) else can_a
+        pair_b = f"{can_b}/{d_can_b}" if (can_b and d_can_b) else can_b
+        bits_a = " · ".join(x for x in (pair_a, th_a, m_a) if x)
+        bits_b = " · ".join(x for x in (pair_b, th_b, m_b) if x)
+        if bits_a and bits_b:
+            axis_briefs.append(f"{c_a} ({bits_a}) – {c_b} ({bits_b})")
+
+    # Quan hệ ngũ hành Thiên can – Địa can tại cung Trực Sử và cung Trị Phù
+    ts_stem_rel = _STEM_REL_PLAIN.get(_ngu_hanh_relation(ts_thien_nh, ts_dia_nh), "")
+    tp_thien_nh = _strip_empty_or_none_text(tp_thien_cell.get("ngu_hanh")) or CAN_NGU_HANH.get(_strip_empty_or_none_text(tp_thien_cell.get("can_zh")), "")
+    tp_dia_nh = _strip_empty_or_none_text(tp_dia_cell.get("ngu_hanh")) or CAN_NGU_HANH.get(_strip_empty_or_none_text(tp_dia_cell.get("can_zh")), "")
+    tp_stem_rel = _STEM_REL_PLAIN.get(_ngu_hanh_relation(tp_thien_nh, tp_dia_nh), "")
+
+    nhip_nen_parts = []
+    if tiet_khi_vn:
+        nhip_nen_parts.append(f"Tiết {tiet_khi_vn}")
+    nhip_nen_parts.append(polarity_label)
     if cuc_so is not None:
         nhip_nen_parts.append(f"mức {cuc_so}/9")
     if nguyen in _NGUYEN_PLAIN_2027:
         nhip_nen_parts.append(_NGUYEN_PLAIN_2027[nguyen])
-    nhip_nen = ", ".join(nhip_nen_parts) + "."
+    if tp_can_vn:
+        nhip_nen_parts.append(f"tuần {tp_can_vn}")
+    elif tuan_thu_vn:
+        nhip_nen_parts.append(f"ẩn {tuan_thu_vn}")
+    if day_cc or hour_cc:
+        tru_bits = " · ".join(
+            x for x in (f"tháng {month_cc}" if month_cc else "", f"ngày {day_cc}" if day_cc else "", f"giờ {hour_cc}" if hour_cc else "") if x
+        )
+        nhip_nen_parts.append(tru_bits)
+    if ma_parts_l1:
+        nhip_nen_parts.append("; ".join(ma_parts_l1))
+    nhip_nen = "; ".join(nhip_nen_parts) + "."
 
     mon_info = _MON_PLAIN_2027.get(eff_mon_vn)
     tinh_info = _TINH_PLAIN_2027.get(eff_tinh_vn)
     than_info = _THAN_PLAIN_2027.get(eff_than_vn)
 
-    hanh_dong_chinh = (
-        f"Trọng tâm giờ này là {mon_info['nhan']}. {mon_info['mo_ta']}"
-        if mon_info
-        else "Chưa đủ dữ liệu nhịp hành động riêng của giờ này; nên đi chậm và làm rõ mục tiêu trước."
-    )
-    phong_cach_nhin_nhan = (
-        f"Góc nhìn nổi bật là {tinh_info['nhan']}. {tinh_info['mo_ta']}"
-        if tinh_info
-        else "Giữ góc nhìn bình tĩnh, kiểm chứng thông tin từ nguồn tin cậy trước khi chốt."
-    )
-    if than_info:
-        cach_phoi_hop = f"Phong cách phối hợp gợi ý: {than_info['nhan']}. {than_info['phoi_hop']}"
+    ts_stem_pair = ""
+    if ts_thien_can_vn and ts_dia_can_vn:
+        nh_tag = f" {ts_thien_nh}–{ts_dia_nh}" if (ts_thien_nh and ts_dia_nh) else ""
+        sr_tag = f", {ts_stem_rel}" if ts_stem_rel else ""
+        ts_stem_pair = f"{ts_thien_can_vn}/{ts_dia_can_vn}{nh_tag}{sr_tag}"
+    if mon_info:
+        hd_lead_bits = []
+        if ts_cung_disp:
+            hd_lead_bits.append(f"ở {ts_cung_disp}")
+        if ts_stem_pair:
+            hd_lead_bits.append(f"can {ts_stem_pair}")
+        if ts_tinh_vn:
+            hd_lead_bits.append(f"gặp {ts_tinh_vn}")
+        hd_prefix = (", ".join(hd_lead_bits) + ": ") if hd_lead_bits else ""
+        hanh_dong_chinh = f"{_cap_first(mon_info['nhan'])} {hd_prefix}{mon_info['mo_ta']}"
+        if axis_briefs:
+            hanh_dong_chinh += f" Trục dọc {axis_briefs[0]}."
     else:
-        cach_phoi_hop = "Ưu tiên trao đổi rõ ràng, ghi ngắn gọn người phụ trách và thời điểm phản hồi."
-    if tp_landing_dir and tp_landing_vn and tp_landing_vn != ts_lookup_cung:
-        cach_phoi_hop += f" Khi cần điểm neo bình tĩnh để bàn bạc, có thể quay về hướng {tp_landing_dir}."
+        hanh_dong_chinh = "Thiếu dữ kiện nhịp chính của giờ; tạm đi chậm, chốt rõ đích."
 
-    quan_he_cua_cung = (
-        f"Độ khớp giữa nhịp hành động và bối cảnh: {_MON_CUNG_PLAIN_2027[ts_relation]}"
-        if ts_relation in _MON_CUNG_PLAIN_2027
-        else "Độ khớp với bối cảnh phụ thuộc nhiều vào cách bạn sắp xếp thứ tự ưu tiên ngay lúc bắt đầu."
-    )
+    if tinh_info:
+        pc_bits = [eff_tinh_vn] if eff_tinh_vn else []
+        if tp_cung_goc_vn and tp_landing_vn and tp_cung_goc_vn != tp_landing_vn:
+            pc_bits.append(f"{tp_cung_goc_vn}→{tp_cung_disp}")
+        elif tp_cung_disp:
+            pc_bits.append(f"ở {tp_cung_disp}")
+        if tp_thien_can_vn and tp_dia_can_vn:
+            tp_sr = f" ({tp_stem_rel})" if tp_stem_rel else ""
+            pc_bits.append(f"can {tp_thien_can_vn}/{tp_dia_can_vn}{tp_sr}")
+        if tp_mon_plain:
+            pc_bits.append(tp_mon_plain)
+        pc_head = " (" + ", ".join(pc_bits) + ")" if pc_bits else ""
+        phong_cach_nhin_nhan = f"{_cap_first(tinh_info['nhan'])}{pc_head}: {tinh_info['mo_ta']}"
+        if len(axis_briefs) >= 3:
+            phong_cach_nhin_nhan += f" Trục ngang {axis_briefs[2]}."
+    else:
+        phong_cach_nhin_nhan = "Giữ điềm tĩnh, soát tin từ nguồn tin cậy."
+
+    if than_info:
+        ph_head = f"{eff_than_vn} · {ts_lookup_cung}" if (eff_than_vn and ts_lookup_cung) else (eff_than_vn or "")
+        ph_tag = f" ({ph_head})" if ph_head else ""
+        cach_phoi_hop = f"{_cap_first(than_info['nhan'])}{ph_tag}: {than_info['phoi_hop']}"
+    else:
+        cach_phoi_hop = "Trao đổi gọn, ghi người phụ trách và hạn phản hồi."
+    if tp_cung_disp and tp_landing_vn and tp_landing_vn != ts_lookup_cung:
+        tp_neo_extra = f" · {tp_than_vn}" if tp_than_vn else ""
+        cach_phoi_hop += f" Neo ở {tp_cung_disp}{tp_neo_extra}."
+    if len(axis_briefs) >= 4:
+        cach_phoi_hop += f" Chéo {axis_briefs[3]}."
+    if cach_cuc_notes:
+        cach_phoi_hop += f" Nét bàn: {cach_cuc_notes[0]}."
+
+    rel_plain_pair = {
+        "tỷ hòa": "đồng điệu",
+        "môn sinh cung": "trục sinh cung",
+        "cung sinh môn": "cung sinh trục",
+        "môn khắc cung": "trục ép cung",
+        "cung khắc môn": "cung bó trục",
+    }
+    if ts_relation in _MON_CUNG_PLAIN_2027:
+        elem_tag = f"{ts_mon_nh}–{ts_cung_nh} ({rel_plain_pair[ts_relation]})" if (ts_mon_nh and ts_cung_nh) else rel_plain_pair[ts_relation]
+        quan_he_cua_cung = f"{ts_cung_disp}: {elem_tag}, {_MON_CUNG_PLAIN_2027[ts_relation]}."
+        if tp_relation in rel_plain_pair and tp_landing_vn and tp_landing_vn != ts_cung_vn:
+            tp_el_tag = f"{tp_mon_nh}–{tp_cung_nh}" if (tp_mon_nh and tp_cung_nh) else tp_relation
+            quan_he_cua_cung += f" Neo {tp_cung_disp}: {tp_el_tag} ({rel_plain_pair[tp_relation]})."
+        elif len(axis_briefs) >= 2:
+            quan_he_cua_cung += f" Chéo {axis_briefs[1]}."
+    else:
+        quan_he_cua_cung = "Mức khớp tùy thứ tự ưu tiên bạn xếp đầu giờ."
 
     huong_tham_khao: list[dict] = []
     if tp_landing_dir:
@@ -1357,9 +1635,9 @@ def build_ky_mon_hourly_3layer_reading(
             "co_khoang_dem": ts_lookup_cung in cung_gio_khong,
         })
     open_role_map = {
-        "Khai": "mở đầu và triển khai",
-        "Hưu": "nghỉ ngơi và kết nối",
-        "Sinh": "gieo mầm và tạo đà",
+        "Khai": "mở lối",
+        "Hưu": "nghỉ nối",
+        "Sinh": "gieo mầm",
     }
     seen_dirs = {item["huong"] for item in huong_tham_khao}
     for c_vn in _CUU_CUNG_ORDER:
@@ -1368,43 +1646,95 @@ def build_ky_mon_hourly_3layer_reading(
         d_txt = _strip_empty_or_none_text(m_cell.get("direction"))
         if m_vn in open_role_map and d_txt and d_txt not in seen_dirs:
             seen_dirs.add(d_txt)
+            o_ti = _resolve_tinh_vn(tinh.get(c_vn, {}).get("tinh_zh"), tinh.get(c_vn, {}).get("tinh_vn"))
+            o_th = _resolve_than_vn(than.get(c_vn, {}).get("than_zh"), than.get(c_vn, {}).get("than_vn"))
+            o_can = _strip_empty_or_none_text(thien.get(c_vn, {}).get("can_vn"))
+            o_dcan = _strip_empty_or_none_text(dia.get(c_vn, {}).get("can_vn"))
+            o_pair = f"{o_can}/{o_dcan}" if (o_can and o_dcan) else o_can
+            o_detail = ", ".join(x for x in (o_pair, o_th, c_vn, o_ti) if x)
             huong_tham_khao.append({
                 "huong": d_txt,
-                "vai_tro": f"hướng gợi ý để {open_role_map[m_vn]}",
+                "vai_tro": f"{open_role_map[m_vn]} ({o_detail})" if o_detail else open_role_map[m_vn],
                 "co_khoang_dem": c_vn in cung_gio_khong,
+            })
+    if not huong_tham_khao and cung_vn_by_dir:
+        first_cung = next((c for c in _CUU_CUNG_ORDER if thien.get(c, {}).get("direction")), "")
+        if first_cung:
+            huong_tham_khao.append({
+                "huong": thien[first_cung]["direction"],
+                "vai_tro": f"tham chiếu ({first_cung})",
+                "co_khoang_dem": first_cung in cung_gio_khong,
             })
 
     if huong_gio_khong:
+        branch_part = f"{', '.join(gio_khong_vn)} → " if gio_khong_vn else ""
+        occ_part = f" ({'; '.join(tk_occupants)})" if tk_occupants else ""
+        day_tk_part = f" Đệm ngày: {', '.join(ngay_khong_vn)}." if ngay_khong_vn else ""
         khoang_dem_kiem_tra = (
-            f"Khung giờ này có khoảng đệm cần rà lại ở hướng {', '.join(huong_gio_khong)}. "
-            "Trước khi chốt lịch, gửi tệp hoặc thống nhất chi phí liên quan, bạn nên kiểm tra lại một lượt."
+            f"Đệm giờ {branch_part}{tk_cung_dir_str}{occ_part}.{day_tk_part} "
+            f"Soát lịch và chi phí hướng {', '.join(huong_gio_khong)}."
         )
     else:
-        khoang_dem_kiem_tra = (
-            "Không có hướng nào trùng khoảng đệm của giờ trong dữ liệu hiện có; vẫn nên rà lại thông tin trước khi chốt."
-        )
+        day_tk_part = f" (đệm ngày: {', '.join(ngay_khong_vn)})" if ngay_khong_vn else ""
+        khoang_dem_kiem_tra = f"Chưa có đệm giờ{day_tk_part}; vẫn soát dữ kiện trước khi chốt."
 
     viec_nen_uu_tien = []
     if mon_info:
-        viec_nen_uu_tien.append(mon_info["uu_tien"])
+        loc_m = f"{ts_cung_vn}" if ts_cung_vn else "Trục giờ"
+        if ts_thien_can_vn and ts_dia_can_vn:
+            loc_m += f" ({ts_thien_can_vn}/{ts_dia_can_vn})"
+        if day_cc:
+            loc_m += f", ngày {day_cc}"
+        viec_nen_uu_tien.append(f"{loc_m}: {mon_info['uu_tien']}")
     if tinh_info:
-        viec_nen_uu_tien.append(tinh_info["uu_tien"])
-    if than_info:
-        viec_nen_uu_tien.append(than_info["phoi_hop"])
-    if not viec_nen_uu_tien:
-        viec_nen_uu_tien.append("Ưu tiên hoàn tất một đầu việc nhỏ, rõ tiêu chí và dễ kiểm tra ngay.")
+        same_palace = bool(tp_landing_vn and ts_lookup_cung and tp_landing_vn == ts_lookup_cung)
+        if same_palace:
+            loc_t = f"Cùng {tp_landing_vn} ({tp_can_vn or eff_tinh_vn})"
+        elif eff_tinh_vn and tp_cung_disp:
+            loc_t = f"{eff_tinh_vn} ở {tp_cung_disp}"
+        else:
+            loc_t = eff_tinh_vn or "Góc nhìn"
+        if tp_than_vn:
+            loc_t += f" · {tp_than_vn}"
+        viec_nen_uu_tien.append(f"{loc_t}: {tinh_info['uu_tien']}")
+    if tam_ky_spots:
+        viec_nen_uu_tien.append("Tam Kỳ: " + "; ".join(tam_ky_spots) + ".")
+    elif than_info and eff_than_vn:
+        viec_nen_uu_tien.append(f"{eff_than_vn}: {than_info['mo_ta']}")
+    if cach_cuc_support:
+        viec_nen_uu_tien.append("Điểm thuận bàn: " + "; ".join(cach_cuc_support[:2]) + ".")
+    while len(viec_nen_uu_tien) < 3:
+        if ma_parts_l1 and len(viec_nen_uu_tien) == 2:
+            viec_nen_uu_tien.append("Động điểm: " + "; ".join(ma_parts_l1) + ".")
+        else:
+            viec_nen_uu_tien.append(
+                f"Gọn một việc tại {tp_cung_disp or 'hướng thuận'}."
+                if len(viec_nen_uu_tien) == 2
+                else "Hoàn tất một đầu việc nhỏ, dễ soát."
+            )
 
     viec_nen_de_nhip_cham = []
     if mon_info:
-        viec_nen_de_nhip_cham.append(mon_info["cham_lai"])
+        el_note = f" ({ts_mon_nh}–{ts_cung_nh})" if (ts_mon_nh and ts_cung_nh) else ""
+        loc_c = f"{ts_cung_vn or ts_cung_disp}{el_note}"
+        if hour_cc:
+            loc_c += f", giờ {hour_cc}"
+        viec_nen_de_nhip_cham.append(f"{loc_c}: {mon_info['cham_lai']}")
     if huong_gio_khong:
+        tk_b_note = f"nhánh {', '.join(gio_khong_vn)}, " if gio_khong_vn else ""
         viec_nen_de_nhip_cham.append(
-            f"Hạn chế chốt gấp các cam kết xoay quanh hướng {', '.join(huong_gio_khong)} khi chưa kiểm tra đủ thông tin."
+            f"Chưa chốt gấp {tk_b_note}{tk_cung_dir_str}."
         )
     elif nguyen == "Hạ nguyên":
-        viec_nen_de_nhip_cham.append("Tránh mở đồng loạt nhiều việc mới khi các việc cũ của đợt trước chưa khép gọn.")
+        viec_nen_de_nhip_cham.append("Tránh mở ồ ạt khi đợt cũ chưa khép.")
     else:
-        viec_nen_de_nhip_cham.append("Tránh quyết định dựa vào cảm tính nhanh mà bỏ qua bước đối chiếu lịch thực tế.")
+        viec_nen_de_nhip_cham.append("Soát lịch trước khi quyết theo cảm hứng.")
+    if cach_cuc_caution:
+        viec_nen_de_nhip_cham.append(f"Lưu ý {cach_cuc_caution[0]}.")
+    elif ts_relation in {"môn khắc cung", "cung khắc môn"} and ts_cung_disp:
+        viec_nen_de_nhip_cham.append(
+            f"Lệch {ts_mon_nh}–{ts_cung_nh} ở {ts_cung_disp}: chia nhỏ bước."
+        )
 
     gio_head = (
         f"{inp['hour']:02d}:{inp.get('minute', 0) if _is_real_int(inp.get('minute')) else 0:02d}"
@@ -1412,26 +1742,47 @@ def build_ky_mon_hourly_3layer_reading(
         else "hiện tại"
     )
     tiet_suffix = f" ({tiet_khi_vn})" if tiet_khi_vn else ""
+    date_tag = f" {date_short}" if date_short else ""
     tieu_de_nhan = mon_info["nhan"] if mon_info else polarity_short
-    tieu_de = f"Gợi ý khung giờ {gio_head}{tiet_suffix}: {tieu_de_nhan.capitalize()}"
+    ts_title_loc = f" · {ts_cung_vn} ({ts_dir_clean})" if (ts_cung_vn and ts_dir_clean) else (f" · {ts_cung_vn}" if ts_cung_vn else "")
+    tieu_de = f"Khung giờ {gio_head}{date_tag}{tiet_suffix}: {_cap_first(tieu_de_nhan)}{ts_title_loc}"
 
     tom_tat_parts = []
-    if mon_info:
-        tom_tat_parts.append(f"Khung giờ này hợp {mon_info['nhan']}, đi theo mạch {polarity_short}.")
+    head_ctx = ", ".join(x for x in (f"ngày {day_cc}" if day_cc else "", f"giờ {hour_cc}" if hour_cc else "") if x)
+    cuc_short = f"{duong_am} số {cuc_so}" if (duong_am and cuc_so is not None) else (duong_am or "")
+    lead_bits = " ".join(x for x in (head_ctx, f"({cuc_short})" if cuc_short else "") if x)
+    if lead_bits and mon_info and ts_cung_disp:
+        tom_tat_parts.append(f"{_cap_first(lead_bits)}: {mon_info['nhan']} tại {ts_cung_disp}.")
+    elif mon_info:
+        tom_tat_parts.append(f"{_cap_first(mon_info['nhan'])}, {polarity_short}.")
     else:
-        tom_tat_parts.append(f"Khung giờ này đi theo mạch {polarity_short}.")
-    if tinh_info and than_info:
-        tom_tat_parts.append(
-            f"Bạn nên giữ {tinh_info['nhan']} và {than_info['nhan']}."
-        )
-    elif tinh_info:
-        tom_tat_parts.append(f"Bạn nên giữ {tinh_info['nhan']}.")
+        tom_tat_parts.append(f"Mạch {polarity_short}.")
+    if eff_tinh_vn and tp_cung_disp:
+        tom_tat_parts.append(f"Neo {eff_tinh_vn} · {tp_cung_disp}.")
+    if eff_than_vn and than_info:
+        tom_tat_parts.append(f"Kiểu {eff_than_vn} ({than_info['nhan']}).")
 
-    cau_goi_y = (
-        f"Làm một bước vừa sức theo {mon_info['nhan']}, kiểm tra lại trước khi chốt."
-        if mon_info
-        else "Giữ nhịp rõ ràng, làm gọn từng việc và rà lại thông tin trước khi chốt."
+    cau_bits = []
+    if hour_cc:
+        cau_bits.append(f"Giờ {hour_cc}")
+    if ts_cung_disp and mon_info:
+        cau_bits.append(f"{ts_cung_disp}: {mon_info['short']}")
+    elif mon_info:
+        cau_bits.append(mon_info["short"])
+    else:
+        cau_bits.append("làm gọn từng bước")
+    if eff_tinh_vn and tp_cung_disp:
+        cau_bits.append(f"neo {eff_tinh_vn} ({tp_landing_vn or tp_landing_dir})")
+    if huong_gio_khong:
+        cau_bits.append(f"soát {', '.join(huong_gio_khong)}")
+    cau_goi_y = ", ".join(cau_bits) + "."
+
+    chart_tag_l1 = "bàn ngày tham chiếu" if method == "gpan" else "bàn giờ"
+    luu_y_ctx = ", ".join(
+        x for x in (cuc_short, tiet_khi_vn) if x
     )
+    luu_y_detail = f"{chart_tag_l1} {method_vn}, {luu_y_ctx}" if luu_y_ctx else f"{chart_tag_l1} {method_vn}"
+    luu_y_su_dung = f"Tự quan sát ({luu_y_detail}); không đoán cố định."
 
     layer_1: dict = {
         "tieu_de": tieu_de,
@@ -1446,10 +1797,7 @@ def build_ky_mon_hourly_3layer_reading(
         "viec_nen_uu_tien": viec_nen_uu_tien,
         "viec_nen_de_nhip_cham": viec_nen_de_nhip_cham,
         "cau_goi_y_mot_cau": cau_goi_y,
-        "luu_y_su_dung": (
-            "Đây là khung gợi ý tự quan sát và sắp xếp nhịp làm việc đời thường, "
-            "không phải lời khẳng định cố định về kết quả."
-        ),
+        "luu_y_su_dung": luu_y_su_dung,
     }
     focus_key = _strip_empty_or_none_text(focus).lower()
     if focus_key in _FOCUS_ANGLES_2027:

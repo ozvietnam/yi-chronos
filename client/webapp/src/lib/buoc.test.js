@@ -34,4 +34,32 @@ describe("ghiBuoc", () => {
     const { ghiBuoc } = await nap(); ghiBuoc("mo_trang"); await cho();
     expect(gui()).toHaveLength(0);
   });
+  it("ưu tiên sendBeacon khi trình duyệt hỗ trợ và nuốt lỗi khi fetch hỏng", async () => {
+    const beacon = vi.fn(() => true);
+    Object.defineProperty(navigator, "sendBeacon", { value: beacon, configurable: true });
+    try {
+      const { ghiBuoc } = await nap(); ghiBuoc("mo_trang"); await cho();
+      expect(beacon).toHaveBeenCalledTimes(1);
+      expect(beacon.mock.calls[0][0]).toBe("/api/buoc");
+      expect(gui()).toHaveLength(0);
+    } finally {
+      delete navigator.sendBeacon;
+    }
+
+    const beaconFalse = vi.fn(() => false);
+    Object.defineProperty(navigator, "sendBeacon", { value: beaconFalse, configurable: true });
+    try {
+      const { ghiBuoc: ghiFb } = await nap(); ghiFb("mo_trang"); await cho();
+      expect(beaconFalse).toHaveBeenCalledTimes(1);
+      expect(gui()).toHaveLength(1);
+    } finally {
+      delete navigator.sendBeacon;
+    }
+
+    vi.stubGlobal("fetch", vi.fn(async (u) => {
+      if (u === "/api/buoc") throw new TypeError("aborted");
+      return { ok: true, json: async () => tra };
+    }));
+    const { ghiBuoc: ghi2 } = await nap(); ghi2("mo_trang"); await cho();
+  });
 });

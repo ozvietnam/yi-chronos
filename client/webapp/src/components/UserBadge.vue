@@ -9,14 +9,12 @@
  *     - Đăng xuất
  * - Owner sees "Trung tâm Quản trị" & "Quản lý tài khoản" items
  */
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
-import { lazyPanel } from "../lib/lazyPanel.js";
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
 import {
-  currentUser, currentPerson, isAuthenticated, isOwner, sessionToken,
+  currentUser, currentPerson, isAuthenticated, isOwner,
   logout, changePassword, login, signup,
   forgotPassword, resetPassword,
 } from "../stores/authStore.js";
-import { lanViDoi } from "../stores/viXu.js";
 import { ghiBuoc } from "../lib/buoc.js";
 // MỘT NGUỒN hồ sơ (Anh 2026-07-18): modal chuyển hồ sơ dùng CÙNG list với tab Hồ sơ +
 // các panel (userDataStore), KHÔNG dùng listPersons cũ (chỉ có seed founder → sót người đã thêm).
@@ -26,8 +24,6 @@ import {
   setActivePerson,
   loadMyPersons,
 } from "../stores/userDataStore.js";
-// Ví xu chỉ mở khi bấm → tải riêng, không nằm trong chunk đầu.
-const WalletModal = lazyPanel(() => import("./WalletModal.vue"));
 
 const showLogin = ref(false);
 const loginTab = ref("login"); // 'login' | 'signup' | 'forgot'
@@ -55,26 +51,6 @@ onBeforeUnmount(() => window.removeEventListener("yi-mo-dang-ky", onMoDangKy));
 watch([showLogin, loginTab], () => { if (showLogin.value && loginTab.value === "signup") ghiBuoc("mo_dang_ky"); });
 const showPasswordModal = ref(false);
 const showSwitchPersonModal = ref(false);
-const showWallet = ref(false);
-const walletBalance = ref(null);   // số dư hiện trên chip (at-a-glance)
-let walletReqSeq = 0;
-const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
-async function loadWalletBalance() {
-  const seq = ++walletReqSeq;
-  if (!isAuthenticated.value) { walletBalance.value = null; return; }
-  try {
-    const h = {}; if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
-    const r = await fetch("/api/wallet", { headers: h, credentials: "include" });
-    if (!r.ok) return;
-    let raw = null;
-    try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== walletReqSeq || !isAuthenticated.value) return;
-    const d = asPlainObj(raw);
-    if (d) walletBalance.value = d.balance ?? null;
-  } catch (e) { /* im lặng — chip không có xu thì thôi */ }
-}
-onMounted(loadWalletBalance);
-watch([isAuthenticated, lanViDoi], loadWalletBalance);
 
 // Link trong email "quên mật khẩu" trỏ về /?reset_token=xxx — bắt token ngay
 // khi trang tải, mở modal đặt lại mật khẩu, rồi xoá param khỏi URL (đừng để
@@ -109,13 +85,53 @@ function onDocClickCloseMenu(e) {
   if (rootBadge.value && rootBadge.value.contains(e.target)) return;
   showMenu.value = false;
 }
+const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const anyUbModalOpen = computed(() => (
+  showLogin.value || showPasswordModal.value || showResetModal.value || showSwitchPersonModal.value
+));
+let ubPrevFocusEl = null;
+
+watch(anyUbModalOpen, async (open, prevOpen) => {
+  if (open && !prevOpen) {
+    ubPrevFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    await nextTick();
+    const dlg = document.body.querySelector(".ub-modal");
+    const first = dlg?.querySelector(FOCUSABLE_SEL);
+    first?.focus?.();
+  } else if (!open && prevOpen) {
+    const prev = ubPrevFocusEl;
+    ubPrevFocusEl = null;
+    if (prev && typeof prev.focus === "function" && prev.isConnected) {
+      await nextTick();
+      prev.focus();
+    }
+  }
+});
+
 function onEscCloseMenu(e) {
-  if (e.key !== "Escape") return;
-  showMenu.value = false;
-  showLogin.value = false;
-  showPasswordModal.value = false;
-  showResetModal.value = false;
-  showSwitchPersonModal.value = false;
+  if (e.key === "Escape") {
+    showMenu.value = false;
+    showLogin.value = false;
+    showPasswordModal.value = false;
+    showResetModal.value = false;
+    showSwitchPersonModal.value = false;
+    return;
+  }
+  if (e.key === "Tab" && anyUbModalOpen.value) {
+    const dlg = document.body.querySelector(".ub-modal");
+    if (!dlg) return;
+    const items = [...dlg.querySelectorAll(FOCUSABLE_SEL)];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !dlg.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 }
 onMounted(() => {
   window.addEventListener("yi:popover-open", onOtherPopoverOpen);
@@ -275,6 +291,12 @@ function pickPerson(p) {
   showSwitchPersonModal.value = false;
 }
 
+function openSoulmateProfile() {
+  showMenu.value = false;
+  window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "trang-chu" }));
+  window.dispatchEvent(new CustomEvent("yi:open-soulmate-profile"));
+}
+
 function openUsers() {
   showMenu.value = false;
   window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "admin-users" }));
@@ -315,7 +337,6 @@ async function submitChangePassword() {
         <span class="ub-avatar">名</span>
         <span class="ub-name">{{ displayName }}</span>
         <span class="ub-role" :class="{ 'is-owner': isOwner }">{{ userRole }}</span>
-        <span v-if="walletBalance !== null" class="ub-xu" title="Ví xu của tôi">{{ walletBalance }} xu</span>
         <span class="ub-caret">▾</span>
       </button>
       <div v-if="showMenu" class="ub-menu">
@@ -329,7 +350,7 @@ async function submitChangePassword() {
           <small>{{ fmtBirthClean(currentPerson.birth_datetime_local) }}</small>
         </div>
         <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">Chuyển hồ sơ</button>
-        <button class="ub-item" @click="showWallet = true; showMenu = false">Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
+        <button type="button" class="ub-item ub-soulmate" @click="openSoulmateProfile">🌿 Hồ sơ Tri Kỷ</button>
         <button class="ub-item" @click="showPasswordModal = true; showMenu = false">Đổi mật khẩu</button>
         <button v-if="isOwner" class="ub-item" @click="openAdminCenter">Trung tâm Quản trị</button>
         <button v-if="isOwner" class="ub-item" @click="openUsers">Quản lý tài khoản</button>
@@ -345,8 +366,6 @@ async function submitChangePassword() {
     </template>
 
     <!-- Login / Signup modal -->
-    <Teleport to="body"><WalletModal v-if="showWallet" @close="showWallet = false; loadWalletBalance()" /></Teleport>
-
     <Teleport to="body"><div v-if="showLogin" class="ub-modal-backdrop" @click.self="showLogin = false">
       <div class="ub-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập hoặc đăng ký tài khoản">
         <div class="ub-tabs">
@@ -603,22 +622,9 @@ async function submitChangePassword() {
   border-radius: 5px;
 }
 .ub-item:hover { background: var(--read-cite-bg); color: var(--read-heading); }
-.ub-item-bal { margin-left: auto; font-size: 0.8125rem; font-weight: 600; color: var(--read-han); font-variant-numeric: tabular-nums; }
+.ub-soulmate { min-height: 44px; font-weight: 600; color: var(--read-heading); }
 .ub-danger { color: var(--read-red); }
 .ub-danger:hover { background: var(--read-cite-bg); }
-
-/* Số dư xu trên chip header (at-a-glance) */
-.ub-xu {
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 1px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-  color: var(--read-heading);
-  background: var(--read-cite-bg);
-  border: 1px solid var(--read-border);
-}
 
 .ub-modal-backdrop {
   position: fixed; inset: 0;
@@ -770,10 +776,6 @@ async function submitChangePassword() {
   .ub-role,
   .ub-caret {
     display: none;
-  }
-  .ub-xu {
-    font-size: 0.7rem;
-    padding: 1px 5px;
   }
   .ub-menu {
     position: fixed;
