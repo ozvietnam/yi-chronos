@@ -63,7 +63,7 @@ def test_monograph_html_svg_and_author_clean_373() -> None:
         for bad in ("CEO", "Anh Thắng", "Đèn Đỏ", "tuan_khong", "triet_khong", "W2-07", "CONTAINER_BOUNDARY", "0-LLM SVG", "hiệu chỉnh hiệu chỉnh"):
             assert bad not in html, f"{slug} còn rò {bad!r}"
         if slug == "tu-vi-am-chat-tu-than-doi-chieu-van":
-            assert "ở hiệu chỉnh đa kiểm định &lt; 0.01" in html
+            assert "sau hiệu chỉnh đa kiểm định &lt; 0.01" in html
 
 
 def test_raw_monograph_html_cleans_svg_directly_373() -> None:
