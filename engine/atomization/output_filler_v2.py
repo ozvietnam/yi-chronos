@@ -249,8 +249,8 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
             dong += [f"- {d}" for d in tk["ba_diem_cham"]]
             dong += ["", f"**Năm {tk['nam_am_xem']} {tk['nam_xem']}:** {tk['loi_ich_2027']}"]
             dong += [f"**Một việc áp dụng ngay tuần này:** {tk['nuoc_di_tuan_nay']}"]
-    except Exception:
-        _log.exception("lỗi dựng thấu kính decisions/0060 ở lớp 1")
+    except Exception as exc:
+        _log.warning("lỗi dựng thấu kính decisions/0060 ở lớp 1 (%s)", type(exc).__name__)
     menh, than = la_so.get("menh_palace"), la_so.get("than_palace")
     if menh:
         cau = f"**Cung Mệnh** ({_CUNG_LA_GI['menh']}) ở {vi_chi(menh)}: {sao_o(menh)}."
