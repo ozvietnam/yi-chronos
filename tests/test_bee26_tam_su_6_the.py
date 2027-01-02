@@ -663,3 +663,139 @@ def test_trach_nhat_compat_uses_lap_xuan_birth_year_ca403() -> None:
     assert pre_lx_2027["signals"]["trach_nhat"]["best_day"]["can_chi_day"] == "Giáp Tý"
     assert pre_lx_2027["signals"]["trach_nhat"]["best_day"]["compat_loai"] == "luc_xung_chi"
     assert _extract_trach_nhat("2027-02-10", 2027, "Asia/Ho_Chi_Minh")["best_day"]["compat_loai"] == "binh_hoa"
+
+
+def test_true_solar_time_dien_bien_tphcm_parity_and_shift() -> None:
+    from engine.bat_tu.cast import cast_bat_tu
+    from engine.bat_tu.luu_nien import analyze_luu_nien
+
+    def _call(bdt: str, **kw: object) -> dict:
+        out = resolve_tam_su_card(
+            "mo_rong_lam_an",
+            birth_datetime_local=bdt,
+            gender="nam",
+            as_of_iso="2027-02-10T09:30:00",
+            reference_year=2027,
+            **kw,
+        )
+        out.pop("elapsed_ms", None)
+        return out
+
+    # 1) Điện Biên (103.02°Đ) lúc 23:10 ngày 15/02/1990 -> solar 22:48, đổi trụ ngày/giờ, Dụng thần, Nhật chủ, verdict.
+    db_prov = _call("1990-02-15T23:10:00", birth_province="Điện Biên")
+    db_lon = _call("1990-02-15T23:10:00", birth_longitude=103.02)
+    db_none = _call("1990-02-15T23:10:00")
+    db_explicit_none = _call("1990-02-15T23:10:00", birth_province=None, birth_longitude=None)
+
+    assert db_none == db_explicit_none
+    assert db_prov == db_lon
+    assert db_prov["signals"]["luu_nguyet"]["dung_element"] == "kim"
+    assert db_prov["signals"]["luu_nguyet"]["day_element"] == "kim"
+    assert db_prov["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert db_none["signals"]["luu_nguyet"]["dung_element"] == "thổ"
+    assert db_none["signals"]["luu_nguyet"]["day_element"] == "thủy"
+    assert db_none["signals"]["luu_nguyet"]["overall_verdict"] == "thuận"
+    assert db_prov["signals"]["luu_nguyet"] != db_none["signals"]["luu_nguyet"]
+
+    # Đối chiếu khớp 100% trực tiếp với cast_bat_tu + analyze_luu_nien
+    bt_db = cast_bat_tu(
+        birth_datetime_local="1990-02-15T23:10:00",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_longitude=103.02,
+        birth_mien="bac",
+    )
+    ln_db = analyze_luu_nien(bt_db, target_year=2027, timezone="Asia/Ho_Chi_Minh", include_luu_nguyet=True)
+    assert db_prov["signals"]["luu_nguyet"]["dung_element"] == bt_db["dung_than"]["dung_than_element"]
+    assert db_prov["signals"]["luu_nguyet"]["day_element"] == bt_db["tu_tru"]["day_master"]["element"]
+    assert db_prov["signals"]["luu_nguyet"]["thap_than_year"] == ln_db["luu_nien"]["thap_than_vs_dm"]
+    assert db_prov["signals"]["luu_nguyet"]["overall_verdict"] == ln_db["overall_verdict"]["verdict"]
+    # Zero-PII: không lộ tên tỉnh hay kinh độ gốc trong payload trả về
+    db_blob = json.dumps(db_prov, ensure_ascii=False).lower()
+    assert "điện biên" not in db_blob
+    assert "103.02" not in db_blob
+
+    # 2) TP.HCM (106.70°Đ) lúc 06:55 ngày 17/05/1990 -> solar 07:06, đổi trụ giờ Quý Mão → Giáp Thìn.
+    hcm_prov = _call("1990-05-17T06:55:00", birth_province="TP.HCM")
+    hcm_lon = _call("1990-05-17T06:55:00", birth_longitude=106.70)
+    hcm_none = _call("1990-05-17T06:55:00")
+    assert hcm_prov == hcm_lon
+    assert hcm_prov["signals"]["luu_nguyet"]["dung_element"] == "thủy"
+    assert hcm_prov["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert hcm_none["signals"]["luu_nguyet"]["dung_element"] == "thổ"
+    assert hcm_none["signals"]["luu_nguyet"]["overall_verdict"] == "thuận"
+
+    # Tỉnh không nhận diện được -> fallback về giờ dân dụng (khớp bao_menh_pdf / tong_van_2027)
+    assert _call("1990-05-17T06:55:00", birth_province="Vùng Đất Không Tồn Tại") == hcm_none
+
+
+def test_true_solar_time_adr0040_no_double_rollback_and_greenwich_zero() -> None:
+    def _call(bdt: str, tz: str = "Asia/Ho_Chi_Minh", **kw: object) -> dict:
+        out = resolve_tam_su_card(
+            "mo_rong_lam_an",
+            birth_datetime_local=bdt,
+            gender="nam",
+            as_of_iso="2027-02-10T09:30:00",
+            reference_year=2027,
+            timezone=tz,
+            **kw,
+        )
+        out.pop("elapsed_ms", None)
+        return out
+
+    # Bẫy ADR-0040: TP.HCM 1970-06-15T07:30 (Asia/Ho_Chi_Minh) chỉ lùi 1h đúng 1 lần -> 06:30+07 -> solar 06:37.
+    hcm_1970 = _call("1970-06-15T07:30:00", "Asia/Ho_Chi_Minh", birth_province="TP.HCM")
+    hcm_1970_gmt8 = _call("1970-06-15T07:30:00", "Etc/GMT-8", birth_province="TP.HCM")
+    bkk_1970 = _call("1970-06-15T06:30:00", "Asia/Bangkok", birth_longitude=106.70)
+    hn_1970 = _call("1970-06-15T07:30:00", "Asia/Ho_Chi_Minh", birth_province="Hà Nội")
+    none_1970 = _call("1970-06-15T07:30:00", "Asia/Ho_Chi_Minh")
+    assert hcm_1970 == hcm_1970_gmt8 == bkk_1970
+    assert hcm_1970["signals"]["luu_nguyet"]["dung_element"] == "hỏa"
+    assert hcm_1970["signals"]["luu_nguyet"]["overall_verdict"] == "thuận"
+    assert hn_1970["signals"]["luu_nguyet"]["dung_element"] == "thủy"
+    assert hn_1970["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert hcm_1970 != hn_1970
+    assert hcm_1970 != none_1970
+
+    # Greenwich 0.0° hợp lệ, KHÔNG bị coi là falsy/None và thắng birth_province.
+    gw_utc_zero = _call("1990-11-03T12:45:00", "UTC", birth_longitude=0.0)
+    gw_utc_none = _call("1990-11-03T12:45:00", "UTC")
+    assert gw_utc_zero["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert gw_utc_none["signals"]["luu_nguyet"]["overall_verdict"] == "trung"
+    assert gw_utc_zero != gw_utc_none
+
+    gw_vn_zero = _call("1990-05-17T08:30:00", "Asia/Ho_Chi_Minh", birth_longitude=0.0)
+    gw_vn_override = _call(
+        "1990-05-17T08:30:00", "Asia/Ho_Chi_Minh", birth_province="TP.HCM", birth_longitude=0.0
+    )
+    gw_vn_hcm = _call("1990-05-17T08:30:00", "Asia/Ho_Chi_Minh", birth_province="TP.HCM")
+    assert gw_vn_zero == gw_vn_override
+    assert gw_vn_zero["signals"]["luu_nguyet"]["dung_element"] == "hỏa"
+    assert gw_vn_hcm["signals"]["luu_nguyet"]["dung_element"] != "hỏa"
+
+
+def test_true_solar_time_fail_closed_validation_zero_pii() -> None:
+    secret_prov = "Tỉnh-Bí-Mật-" + ("X" * 80)
+    bad_kwargs: list[dict[str, object]] = [
+        {"birth_longitude": True},
+        {"birth_longitude": False},
+        {"birth_longitude": "103.02-bi-mat"},
+        {"birth_longitude": float("nan")},
+        {"birth_longitude": float("inf")},
+        {"birth_longitude": float("-inf")},
+        {"birth_longitude": 180.1},
+        {"birth_longitude": -180.1},
+        {"birth_province": secret_prov},
+        {"birth_province": 12345},
+    ]
+    for kw in bad_kwargs:
+        with pytest.raises(ValueError) as exc_info:
+            resolve_tam_su_card(
+                "mo_rong_lam_an",
+                birth_datetime_local="1990-05-17T08:30:00",
+                **kw,
+            )
+        msg = str(exc_info.value)
+        assert "103.02-bi-mat" not in msg
+        assert "Tỉnh-Bí-Mật" not in msg
+        assert "1990-05-17" not in msg

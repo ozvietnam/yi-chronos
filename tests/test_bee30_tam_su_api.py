@@ -242,3 +242,143 @@ def test_post_tam_su_6_the_converts_aware_tz_outside_1943_1975() -> None:
     res_ny_local = _call("1990-05-16T21:30:00", "America/New_York")
     assert res_ny_utc == res_ny_local
 
+
+def test_post_tam_su_6_the_true_solar_time_dien_bien_tphcm_adr0040_and_zero() -> None:
+    def _post(body: dict) -> dict:
+        resp = _client.post("/api/cross-paradigm/tam-su-6-the", json=body)
+        assert resp.status_code == 200, resp.text
+        data = resp.json()
+        data.pop("elapsed_ms", None)
+        return data
+
+    base = {
+        "card_id": "mo_rong_lam_an",
+        "gender": "nam",
+        "as_of_iso": "2027-02-10T09:30:00",
+        "reference_year": 2027,
+    }
+
+    # 1) Điện Biên 1990-02-15T23:10 -> solar 22:48, đổi Dụng thần/Nhật chủ/verdict, không rò tên tỉnh/kinh độ.
+    db_prov = _post({**base, "birth_datetime_local": "1990-02-15T23:10:00", "birth_province": "Điện Biên"})
+    db_lon = _post({**base, "birth_datetime_local": "1990-02-15T23:10:00", "birth_longitude": 103.02})
+    db_none = _post({**base, "birth_datetime_local": "1990-02-15T23:10:00"})
+    assert db_prov == db_lon
+    assert db_prov["signals"]["luu_nguyet"]["dung_element"] == "kim"
+    assert db_prov["signals"]["luu_nguyet"]["day_element"] == "kim"
+    assert db_prov["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert db_none["signals"]["luu_nguyet"]["dung_element"] == "thổ"
+    assert db_none["signals"]["luu_nguyet"]["day_element"] == "thủy"
+    assert db_none["signals"]["luu_nguyet"]["overall_verdict"] == "thuận"
+    dump_db = json.dumps(db_prov, ensure_ascii=False).lower()
+    assert "điện biên" not in dump_db
+    assert "103.02" not in dump_db
+
+    # 2) TP.HCM 1990-05-17T06:55 -> solar 07:06, đổi trụ giờ.
+    hcm_prov = _post({**base, "birth_datetime_local": "1990-05-17T06:55:00", "birth_province": "TP.HCM"})
+    hcm_none = _post({**base, "birth_datetime_local": "1990-05-17T06:55:00"})
+    assert hcm_prov["signals"]["luu_nguyet"]["dung_element"] == "thủy"
+    assert hcm_none["signals"]["luu_nguyet"]["dung_element"] == "thổ"
+
+    # 3) ADR-0040 qua API: TP.HCM 1970-06-15T07:30 (Asia/Ho_Chi_Minh) chỉ lùi 1h đúng 1 lần.
+    hcm_1970 = _post({
+        **base,
+        "birth_datetime_local": "1970-06-15T07:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "birth_province": "TP.HCM",
+    })
+    bkk_1970 = _post({
+        **base,
+        "birth_datetime_local": "1970-06-15T06:30:00",
+        "timezone": "Asia/Bangkok",
+        "birth_longitude": 106.70,
+    })
+    hn_1970 = _post({
+        **base,
+        "birth_datetime_local": "1970-06-15T07:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "birth_province": "Hà Nội",
+    })
+    assert hcm_1970 == bkk_1970
+    assert hcm_1970 != hn_1970
+    assert hcm_1970["signals"]["luu_nguyet"]["dung_element"] == "hỏa"
+    assert hn_1970["signals"]["luu_nguyet"]["dung_element"] == "thủy"
+
+    # 4) Greenwich 0.0° (và int 0) được chấp nhận hợp lệ, KHÔNG bị coi là falsy/None.
+    gw_float = _post({**base, "birth_datetime_local": "1990-11-03T12:45:00", "timezone": "UTC", "birth_longitude": 0.0})
+    gw_int = _post({**base, "birth_datetime_local": "1990-11-03T12:45:00", "timezone": "UTC", "birth_longitude": 0})
+    gw_none = _post({**base, "birth_datetime_local": "1990-11-03T12:45:00", "timezone": "UTC"})
+    assert gw_float == gw_int
+    assert gw_float != gw_none
+    assert gw_float["signals"]["luu_nguyet"]["overall_verdict"] == "thử thách"
+    assert gw_none["signals"]["luu_nguyet"]["overall_verdict"] == "trung"
+
+
+def test_post_tam_su_6_the_rejects_bad_location_422_without_pii_echo() -> None:
+    from api.main import app as main_app
+
+    main_client = TestClient(main_app)
+    secret_name = "Nguyễn Văn Bí Mật"
+    secret_prov = "Tỉnh-Bí-Mật-" + ("A" * 80)
+    secret_lon_str = "103.02-bi-mat"
+
+    # Các trường biên trên router độc lập (khớp BuKhuyetTang7Request): 422 tuyệt đối không phản chiếu `input`.
+    for raw_lon in ("999.0", "-181.0", "NaN", "Infinity", "-Infinity"):
+        resp = _client.post(
+            "/api/cross-paradigm/tam-su-6-the",
+            content=(
+                f'{{"card_id":"doi_viec","full_birth_name":"{secret_name}",'
+                f'"birth_datetime_local":"1990-05-17T08:30:00","birth_longitude":{raw_lon}}}'
+            ),
+            headers={"Content-Type": "application/json"},
+        )
+        assert resp.status_code == 422, f"Mong 422 cho birth_longitude={raw_lon}, nhận {resp.status_code}"
+        assert '"input"' not in resp.text
+        assert secret_name not in resp.text
+        assert "1990-05-17" not in resp.text
+
+    standalone_bad_cases = [
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": True},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": "106.7"},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_province": "X" * 81},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_province": 123},
+    ]
+    for bad in standalone_bad_cases:
+        resp = _client.post("/api/cross-paradigm/tam-su-6-the", json=bad)
+        assert resp.status_code == 422, f"Mong 422 trên router độc lập cho {bad}, nhận {resp.status_code}"
+        body_text = resp.text
+        assert '"input"' not in body_text
+        assert secret_name not in body_text
+        assert "1990-05-17" not in body_text
+        assert "106.7" not in body_text
+        assert ("X" * 81) not in body_text
+        assert "123" not in body_text
+
+    # Toàn bộ trường bị Pydantic chặn (bool, string, province > 80 ký tự) trên app chính có handler lọc `input`.
+    for bad in (
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": True},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": False},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": secret_lon_str},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_province": secret_prov},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": 999.0},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": -181.0},
+    ):
+        resp = main_client.post("/api/cross-paradigm/tam-su-6-the", json=bad)
+        assert resp.status_code == 422, f"Mong 422 cho {bad}, nhận {resp.status_code}"
+        assert secret_name not in resp.text
+        assert "1990-05-17" not in resp.text
+        assert "Tỉnh-Bí-Mật" not in resp.text
+        assert secret_lon_str not in resp.text
+
+    for raw_lon in ("NaN", "Infinity", "-Infinity"):
+        resp = main_client.post(
+            "/api/cross-paradigm/tam-su-6-the",
+            content=(
+                f'{{"card_id":"doi_viec","full_birth_name":"{secret_name}",'
+                f'"birth_datetime_local":"1990-05-17T08:30:00","birth_longitude":{raw_lon}}}'
+            ),
+            headers={"Content-Type": "application/json"},
+        )
+        assert resp.status_code == 422
+        assert secret_name not in resp.text
+        assert "1990-05-17" not in resp.text
+
