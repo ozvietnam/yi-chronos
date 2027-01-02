@@ -179,7 +179,6 @@ async function submitCreateUser() {
       email: emailCreated,
       display_name: newUserForm.value.display_name.trim() || emailCreated,
       password: newUserForm.value.password,
-      role: newUserForm.value.role,
     });
     newUserSuccess.value = `Đã tạo tài khoản ${emailCreated}.`;
     newUserForm.value = { email: "", display_name: "", password: "", role: "user" };
