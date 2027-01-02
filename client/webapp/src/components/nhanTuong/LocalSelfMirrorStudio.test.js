@@ -760,4 +760,19 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(host.querySelector("button.lsm-png-btn")?.textContent).toContain("Chia sẻ");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("hiện nhãn tiếng Việt bình dân Tam Đình (trán · mũi · cằm) & ký hiệu Ngũ Nhạc T/G1/M/G2/C ngay trên khung mặt", async () => {
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+    const zones = [...host.querySelectorAll(".lsm-zone-pill")].map((el) => el.textContent.trim());
+    expect(zones).toEqual(["Thượng đình Trán", "Trung đình Mũi", "Hạ đình Cằm"]);
+    const peaks = [...host.querySelectorAll(".lsm-peak-tag")].map((el) => el.textContent.trim());
+    expect(peaks).toEqual(["T", "G1", "M", "G2", "C"]);
+    expect(host.textContent).toContain("3 khoảng mặt (trán · mũi · cằm):");
+    expect(host.textContent).not.toContain("Tỷ lệ Tam Đình hiện tại:");
+    expect(host.textContent).toContain("G1 · Gò má trái");
+  });
 });

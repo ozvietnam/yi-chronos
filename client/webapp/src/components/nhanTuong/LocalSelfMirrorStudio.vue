@@ -1129,11 +1129,35 @@ onBeforeUnmount(() => {
               />
             </g>
           </svg>
+          <div class="lsm-face-labels" aria-hidden="true">
+            <span
+              class="lsm-zone-pill"
+              :style="{ top: `${((displayLines.hairline + displayLines.brow) / 2) * 100}%` }"
+            >Thượng đình <small>Trán</small></span>
+            <span
+              class="lsm-zone-pill"
+              :style="{ top: `${((displayLines.brow + displayLines.noseBase) / 2) * 100}%` }"
+            >Trung đình <small>Mũi</small></span>
+            <span
+              class="lsm-zone-pill"
+              :style="{ top: `${((displayLines.noseBase + displayLines.chin) / 2) * 100}%` }"
+            >Hạ đình <small>Cằm</small></span>
+            <span
+              v-for="peak in NGU_NHAC_LIST"
+              :key="`lbl-${peak.id}`"
+              class="lsm-peak-tag"
+              :class="{ 'is-active': selectedPeak === peak.id }"
+              :style="{
+                left: `${Math.min(91, Math.max(9, nguNhac[peak.id].x * 100))}%`,
+                top: `${Math.min(93, Math.max(8, nguNhac[peak.id].y * 100 - 4.2))}%`,
+              }"
+            >{{ peak.short }}</span>
+          </div>
         </div>
 
         <div class="lsm-controls">
           <p class="lsm-mini-note">
-            Tỷ lệ Tam Đình hiện tại: <strong>{{ tamDinhPct.thuong }}% · {{ tamDinhPct.trung }}% · {{ tamDinhPct.ha }}%</strong>
+            3 khoảng mặt (trán · mũi · cằm): <strong>{{ tamDinhPct.thuong }}% · {{ tamDinhPct.trung }}% · {{ tamDinhPct.ha }}%</strong>
           </p>
           <label class="lsm-slider">Chân tóc <input v-model.number="lines.hairline" type="range" min="0.05" max="0.32" step="0.01" @input="recalcStation('face')" /></label>
           <label class="lsm-slider">Ngang chân mày <input v-model.number="lines.brow" type="range" min="0.24" max="0.52" step="0.01" @input="recalcStation('face')" /></label>
@@ -1148,7 +1172,7 @@ onBeforeUnmount(() => {
               type="button"
               :class="['lsm-chip', { 'is-selected': selectedPeak === peak.id }]"
               @click="selectedPeak = peak.id"
-            >{{ peak.label }}</button>
+            >{{ peak.short }} · {{ peak.label }}</button>
           </div>
 
           <div class="lsm-peak-row">
@@ -1662,6 +1686,44 @@ onBeforeUnmount(() => {
 }
 .lsm-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lsm-canvas-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.lsm-face-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lsm-zone-pill {
+  position: absolute;
+  left: 4px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  padding: 2px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.35));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.lsm-zone-pill small {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--read-text-soft, #bfa98b);
+}
+.lsm-peak-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--read-bg-soft, #16110d);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  color: var(--read-text, #f0e6d5);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.lsm-peak-tag.is-active {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-accent, #e8be5a);
+}
 .lsm-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .lsm-overlay:active { cursor: grabbing; }
 .lsm-face-oval { fill: none; stroke: var(--read-text-soft, #6f6558); stroke-width: 0.8; stroke-dasharray: 2 2; }
