@@ -1146,6 +1146,7 @@ onBeforeUnmount(() => {
   color: var(--read-jade-soft, #9ecbb3);
 }
 .fid-actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

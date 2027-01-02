@@ -10,7 +10,7 @@
  * - Kết quả mở đầu bằng Bản đọc chân dung 4 tầng (`Tâm → Thần → Khí → Hình`), điển tịch dịch nghĩa
  *   và lịch thực hành 7 ngày; toàn bộ thông số kỹ thuật / mã thẻ thu gọn trong `<details class="nt-tech-audit">`.
  */
-import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { useSoulmateProfile } from "../composables/useSoulmateProfile.js";
@@ -892,7 +892,7 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Cổng mở nhanh Gương 3D & Tải 1 Ảnh ngay mặt tiền (decisions/0069) -->
-    <section class="nt-hero-3d no-print" data-test="nt-hero-3d" aria-label="Gương 3D và soi 1 ảnh tại máy">
+    <section v-if="inputMode !== 'local'" class="nt-hero-3d no-print" data-test="nt-hero-3d" aria-label="Gương 3D và soi 1 ảnh tại máy">
       <div class="nt-hero-3d-copy">
         <strong>Gương Đầu 3D · 478 điểm tại máy</strong>
         <span>Quét 3 nhịp (~3 giây) hoặc tải 1 ảnh tĩnh — không gửi ảnh đi, trả Chân Dung Thực Chứng 6 phần.</span>
