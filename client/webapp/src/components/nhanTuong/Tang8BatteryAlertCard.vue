@@ -13,14 +13,53 @@ import {
   toLayer8Payload,
 } from "../../utils/nhanTuongTang8Battery.js";
 
+const STORAGE_HIDDEN_PREFIX = "yi_tang8_hidden_v1:";
+const SAFE_SCOPE_RE = /^[A-Za-z0-9_-]{1,80}$/;
+
 const props = defineProps({
   yearlyOpen: { type: Boolean, default: false },
   seasonLabel: { type: String, default: "" },
   initialSleepBand: { type: String, default: "" },
   initialEnergyLevel: { type: String, default: "" },
+  storageScope: { type: String, default: "" },
 });
 
 const emit = defineEmits(["update-layer8", "open-mirror"]);
+
+const safeScope = computed(() => {
+  const s = String(props.storageScope || "").trim();
+  return SAFE_SCOPE_RE.test(s) ? s : "";
+});
+const canPersist = computed(() => safeScope.value !== "" && safeScope.value !== "anon");
+const hiddenAfterDone = ref(false);
+
+function readHidden() {
+  if (typeof window === "undefined" || !canPersist.value) return false;
+  try {
+    return window.localStorage.getItem(`${STORAGE_HIDDEN_PREFIX}${safeScope.value}`) === "1";
+  } catch {
+    return false;
+  }
+}
+function writeHidden(val) {
+  if (typeof window === "undefined" || !canPersist.value) return;
+  try {
+    if (val) window.localStorage.setItem(`${STORAGE_HIDDEN_PREFIX}${safeScope.value}`, "1");
+    else window.localStorage.removeItem(`${STORAGE_HIDDEN_PREFIX}${safeScope.value}`);
+  } catch {
+    /* bỏ qua khi bộ nhớ bị khóa */
+  }
+}
+watch(safeScope, () => { hiddenAfterDone.value = readHidden(); }, { immediate: true });
+
+function hideAfterSave() {
+  hiddenAfterDone.value = true;
+  writeHidden(true);
+}
+function reopenCard() {
+  hiddenAfterDone.value = false;
+  writeHidden(false);
+}
 
 const sleepBand = ref(props.initialSleepBand);
 const energyLevel = ref(props.initialEnergyLevel);
@@ -77,7 +116,17 @@ function openSelfMirror() {
 </script>
 
 <template>
+  <button
+    v-if="hiddenAfterDone"
+    type="button"
+    class="t8-reopen-pill"
+    data-test="tang8-reopen-pill"
+    @click="reopenCard"
+  >
+    {{ assessment.batteryPct !== null ? `Đã ghi bình pin ${assessment.batteryPct}% · Mở chỉnh lại` : "Đã ẩn đo bình pin · Mở lại" }}
+  </button>
   <section
+    v-else
     class="t8-card"
     :class="`is-${assessment.tone}`"
     data-test="tang8-battery-card"
@@ -140,6 +189,15 @@ function openSelfMirror() {
       </span>
       <button type="button" class="t8-mirror-btn" @click="openSelfMirror">
         {{ assessment.mirror_connected ? "Soi lại Phòng Tự Soi" : "Ghép thêm Phòng Tự Soi (30s)" }}
+      </button>
+      <button
+        v-if="sleepBand && energyLevel"
+        type="button"
+        class="t8-hide-btn"
+        data-test="tang8-done-hide-btn"
+        @click="hideAfterSave"
+      >
+        Lưu &amp; ẩn
       </button>
     </div>
 
@@ -262,6 +320,23 @@ function openSelfMirror() {
   cursor: pointer;
 }
 .t8-mirror-btn:hover { border-color: var(--read-han); background: var(--read-cite-bg); }
+.t8-hide-btn,
+.t8-reopen-pill {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-text-soft);
+  font-size: calc(0.8rem * var(--reading-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.t8-hide-btn:focus-visible,
+.t8-reopen-pill:focus-visible {
+  outline: 2px solid var(--read-accent);
+  outline-offset: 2px;
+}
 @media (max-width: 560px) {
   .t8-mirror-btn { width: 100%; }
 }

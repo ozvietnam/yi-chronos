@@ -41,7 +41,21 @@ describe("KheTinhThucAwakeningCard (decisions/0063)", () => {
     expect(a1.host.querySelector('[data-test="khe-tinh-thuc-selected"]').textContent).toContain("Tâm chuyển Mệnh");
     expect(emitted.at(-1).schema).toBe("nt-awakening-v1");
     expect(emitted.at(-1).khe_id).toBe("mung_1_binh_tam");
+    // decisions/0064: hỏi xong lưu & ẩn vĩnh viễn theo scope
+    const hideBtn = a1.host.querySelector('[data-test="khe-done-hide-btn"]');
+    expect(hideBtn).not.toBeNull();
+    hideBtn.click();
+    await nextTick();
+    expect(a1.host.querySelector('[data-test="khe-tinh-thuc-card"]')).toBeNull();
     a1.unmount();
+
+    // Tải lại đúng User A -> vẫn ẩn vĩnh viễn sau 1 dòng "Xem lại"
+    const a2Hidden = mountCard({ termVi: "Đông Chí", storageScope: "u_101--5" });
+    await nextTick();
+    expect(a2Hidden.host.querySelector('[data-test="khe-tinh-thuc-card"]')).toBeNull();
+    a2Hidden.host.querySelector('[data-test="khe-reopen-pill"]').click();
+    await nextTick();
+    a2Hidden.unmount();
 
     // Tải lại đúng User A -> vẫn giữ dấu ấn Đông Chí
     const a2 = mountCard({ termVi: "Đông Chí", storageScope: "u_101--5" });

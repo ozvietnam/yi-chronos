@@ -44,6 +44,18 @@ describe("Tang8BatteryAlertCard (decisions/0061)", () => {
     expect(layerEvents[1].energy_level).toBe("low");
     expect(layerEvents[1].mirror_present).toBe(false);
 
+    // decisions/0064: hiện nút "Lưu & ẩn" sau khi chọn đủ ngủ + năng lượng
+    const hideBtn = host.querySelector('[data-test="tang8-done-hide-btn"]');
+    expect(hideBtn).not.toBeNull();
+    hideBtn.click();
+    await nextTick();
+    expect(host.querySelector('[data-test="tang8-battery-card"]')).toBeNull();
+    const reopen = host.querySelector('[data-test="tang8-reopen-pill"]');
+    expect(reopen).not.toBeNull();
+    reopen.click();
+    await nextTick();
+    expect(host.querySelector('[data-test="tang8-battery-card"]')).not.toBeNull();
+
     // Gắn tín hiệu Phòng Tự Soi cục bộ
     saveLocalMirrorSummary({
       generatedAt: "2027-01-02T03:00:00.000Z",
