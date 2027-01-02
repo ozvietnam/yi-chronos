@@ -1801,7 +1801,9 @@ def update_my_person_layer(
             expected_raw = row[0] if row[0] is not None else "{}"
             candidate = _parse_layers_json(expected_raw)
             candidate[layer_name] = clean_data
-            serialized = json.dumps(candidate, ensure_ascii=False, separators=(",", ":"))
+            serialized = json.dumps(
+                candidate, ensure_ascii=False, separators=(",", ":"), allow_nan=False,
+            )
             cur = db.execute(
                 """
                 UPDATE user_persons
