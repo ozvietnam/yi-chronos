@@ -19,6 +19,7 @@ Internal modules:
 
 from .casting import InteractionSignal
 from .cast import cast_luc_hao
+from .constants import SIX_BEASTS, six_beasts_for_day_stem
 from .relations import (
     _detect_hidden_line_candidates,
     _detect_target_relation,
@@ -29,8 +30,10 @@ from .timing import calculate_timing
 
 __all__ = [
     "InteractionSignal",
+    "SIX_BEASTS",
     "cast_luc_hao",
     "calculate_timing",
+    "six_beasts_for_day_stem",
     "_detect_target_relation",
     "_select_dung_than_line",
     "_detect_hidden_line_candidates",

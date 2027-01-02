@@ -75,6 +75,7 @@ def calculate_timing(
         candidates.append(
             {
                 "trigger_type": "void_release",
+                "trigger_label_vi": "Xuất Không (điền thực)",
                 "branch": release_branch,
                 "offset_days": days_to_release,
                 "reason": "Ra khỏi Tuần Không (điền thực theo địa chi hào)",
@@ -84,6 +85,7 @@ def calculate_timing(
         candidates.append(
             {
                 "trigger_type": "void_clash_activation",
+                "trigger_label_vi": "Xung thực khi Tuần Không",
                 "branch": clash_branch,
                 "offset_days": days_to_xung,
                 "reason": "Xung thực để kích hoạt hào đang Không",
@@ -94,6 +96,7 @@ def calculate_timing(
         candidates.append(
             {
                 "trigger_type": "moving_to_harmony",
+                "trigger_label_vi": "Hào động gặp Hợp",
                 "branch": harmony_branch,
                 "offset_days": days_to_hop,
                 "reason": "Hào Dụng Thần động -> ưu tiên ngày Hợp",
@@ -104,6 +107,7 @@ def calculate_timing(
         candidates.append(
             {
                 "trigger_type": "static_to_clash",
+                "trigger_label_vi": "Hào tĩnh gặp Xung",
                 "branch": clash_branch,
                 "offset_days": days_to_xung,
                 "reason": "Hào Dụng Thần tĩnh -> ưu tiên ngày Xung",
@@ -115,6 +119,7 @@ def calculate_timing(
         candidates.append(
             {
                 "trigger_type": "break_recovery_by_harmony",
+                "trigger_label_vi": "Gỡ phá bằng Hợp",
                 "branch": harmony_branch,
                 "offset_days": days_to_hop,
                 "reason": "Hào bị phá -> chờ Hợp để gỡ thế phá",
@@ -125,6 +130,7 @@ def calculate_timing(
     candidates.append(
         {
             "trigger_type": "mai_hoa_formula",
+            "trigger_label_vi": "Số thành quẻ Mai Hoa",
             "branch": "",
             "offset_days": mai_hoa_total,
             "reason": "Mai Hoa số thành quẻ (thượng + hạ + hào động)",
