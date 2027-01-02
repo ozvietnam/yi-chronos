@@ -126,3 +126,37 @@ def test_output_filler_lop1_renders_0063_resonance():
     assert "Giao thoa Chủ tinh Mệnh × Khát Tâm/Nhân Cách" in text
     assert "Khát Tâm 7" in text and "Nhân Cách 1" in text
     assert "Điểm cân bằng trong–ngoài tuần này" in text
+
+
+def test_p2_fixes_grammar_one_sided_career_and_malformed_stars():
+    ls = _sample_la_so("tu_vi", birth_year=1993)
+    # P2-1: chi_khat_tam không còn cụm gãy "về việc muốn/khát/cần..."
+    for su in sorted(VALID_NUMS):
+        out_su = giao_thoa_menh_than_so({"soul_urge": su}, ls)
+        assert out_su and out_su["muc_venh"] == "chi_khat_tam"
+        assert "hướng mạnh về việc" not in out_su["loi_giao_thoa_lop_1"]
+    out_pe = giao_thoa_menh_than_so({"personality": 6}, ls)
+    assert out_pe and out_pe["muc_venh"] == "chi_nhan_cach"
+
+    # P2-2: career_context 1 chiều sạch dấu · treo & không hiện "Chưa rõ vai trò"
+    out_role = giao_thoa_menh_than_so({"soul_urge": 1, "personality": 2}, ls, career_context={"role": "chu_dn"})
+    assert out_role and " · )" not in out_role["loi_giao_thoa_lop_1"] and "Chưa rõ" not in out_role["loi_giao_thoa_lop_1"]
+    ls_vcd = _sample_la_so(None, birth_year=1993)
+    out_ind = giao_thoa_menh_than_so({"soul_urge": 1, "personality": 2}, ls_vcd, career_context={"industry": "thuong_mai_xnk"})
+    assert out_ind and "( · " not in out_ind["loi_giao_thoa_lop_1"] and "Chưa rõ" not in out_ind["loi_giao_thoa_lop_1"]
+
+    # P2-3: không crash TypeError khi malformed list, loại vo_chinh_dieu khỏi song tinh, fallback fn_to_chi
+    ls_bad = _sample_la_so("tu_vi", birth_year=1993)
+    ls_bad["chinh_tinh_per_palace"]["ty"] = 123
+    out_bad = giao_thoa_menh_than_so({"soul_urge": 4, "personality": 4}, ls_bad)
+    assert out_bad and out_bad["chu_tinh_key"] == "vo_chinh_dieu"
+
+    ls_mix = _sample_la_so("tu_vi", birth_year=1993)
+    ls_mix["chinh_tinh_per_palace"]["ty"] = ["vo_chinh_dieu", "tu_vi"]
+    out_mix = giao_thoa_menh_than_so({"soul_urge": 4, "personality": 4}, ls_mix)
+    assert out_mix and out_mix["chu_tinh_label"] == "Tử Vi"
+
+    ls_fb = _sample_la_so("thien_co", birth_year=1993)
+    ls_fb.pop("menh_palace")
+    out_fb = giao_thoa_menh_than_so({"soul_urge": 5, "personality": 8}, ls_fb)
+    assert out_fb and out_fb["chu_tinh_key"] == "thien_co"

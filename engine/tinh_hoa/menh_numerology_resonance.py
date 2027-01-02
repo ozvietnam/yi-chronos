@@ -177,10 +177,20 @@ def _chon_chu_tinh_menh(la_so: dict | None) -> tuple[str, str]:
     if not isinstance(la_so, dict):
         return "vo_chinh_dieu", ""
     menh_chi = la_so.get("menh_palace")
+    if not isinstance(menh_chi, str) or not menh_chi:
+        fn_to_chi = la_so.get("fn_to_chi")
+        menh_chi = fn_to_chi.get("menh") if isinstance(fn_to_chi, dict) else None
     ct = la_so.get("chinh_tinh_per_palace")
     if not isinstance(menh_chi, str) or not isinstance(ct, dict):
         return "vo_chinh_dieu", ""
-    stars = [s for s in (ct.get(menh_chi) or []) if isinstance(s, str) and s in CHU_TINH_MENH_15]
+    raw_stars = ct.get(menh_chi)
+    if not isinstance(raw_stars, (list, tuple, set)):
+        return "vo_chinh_dieu", ""
+    seq = sorted(raw_stars) if isinstance(raw_stars, set) else raw_stars
+    stars = list(dict.fromkeys(
+        s for s in seq
+        if isinstance(s, str) and s != "vo_chinh_dieu" and s in CHU_TINH_MENH_15
+    ))
     if not stars:
         return "vo_chinh_dieu", ""
     chinh = stars[0]
@@ -227,7 +237,7 @@ def giao_thoa_menh_than_so(
         )
     elif su is not None:
         gap, muc_venh, nhan_venh = None, "chi_khat_tam", "Điểm tựa Khát Tâm"
-        parts.append(f"nội tâm (Khát Tâm {su}) hướng mạnh về việc {SOUL_URGE_12[su]}.")
+        parts.append(f"bên trong (Khát Tâm {su}) bạn {SOUL_URGE_12[su]}.")
     else:
         gap, muc_venh, nhan_venh = None, "chi_nhan_cach", "Ấn tượng Nhân Cách"
         parts.append(f"vỏ ngoài (Nhân Cách {pe}) dễ tạo ấn tượng {PERSONALITY_12[pe]}.")
@@ -237,10 +247,14 @@ def giao_thoa_menh_than_so(
         from engine.tinh_hoa.career_inner_world import dich_noi_tam_nghe
         nghe = dich_noi_tam_nghe(career_context, la_so)
         if nghe:
-            nghe_note = (
-                f" Khi đặt vào vai {nghe['wealth_role_label']} ({nghe['role_label']} · {nghe['industry_label']}), "
-                f"hãy để ý điểm căng quen thuộc: {star['diem_cang']}."
-            )
+            boi_canh = " · ".join(p for p in (nghe.get("role_label"), nghe.get("industry_label")) if p)
+            if boi_canh:
+                cum_vai = (
+                    f"vai {nghe['wealth_role_label']} ({boi_canh})"
+                    if nghe.get("wealth_role") and nghe.get("wealth_role_label")
+                    else f"bối cảnh {boi_canh}"
+                )
+                nghe_note = f" Khi đặt vào {cum_vai}, hãy để ý điểm căng quen thuộc: {star['diem_cang']}."
 
     nuoc_di = (
         f"Giữ 1 khoảnh khắc nói thẳng ý thật với người đáng tin và {_AXIS_ACTION[star['axis']]}."
