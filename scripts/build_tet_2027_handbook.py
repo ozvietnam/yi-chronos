@@ -336,7 +336,7 @@ def _build_ky_mon_da_ty_section() -> list[str]:
         f"Tổng hợp {m60['n_evals']} lượt xét: bình hòa {m60['owner_kind_counts']['binh_hoa']}, "
         f"lục xung chi {m60['owner_kind_counts']['luc_xung_chi']}, thiên khắc địa xung {m60['owner_kind_counts']['thien_khac_dia_xung']}.",
         f"- **Độ nhạy giờ Dạ Tý (23:00–23:59):** Đổi quy ước tính trụ ngày ở khung 23h làm lật trụ ngày **{_vn_pct(dt['day_pillar_changed_pct'])}**, "
-        f"đổi Dụng thần **{_vn_pct(dt['dung_than_changed_pct'])}** và đổi nhãn tương hợp **{_vn_pct(dt['compat_label_flip_pct'])}** "
+        f"đổi hành điều tiết **{_vn_pct(dt['dung_than_changed_pct'])}** và đổi nhãn tương hợp **{_vn_pct(dt['compat_label_flip_pct'])}** "
         f"(trên {_vn_int(dt['n_pairs'])} cặp mô phỏng). Ai sinh trong khung 23:00–23:59 nên đối chiếu song song cả hai quy ước *Tý sớm* và *Tý muộn* trước khi kết luận.",
         "",
         "### 6.3. Phiếu thực hành 5 bước cho gia đình dịp Tết Đinh Mùi 2027",
@@ -442,10 +442,10 @@ def _build_2027_empirical_part7_section() -> list[str]:
         f"{_vn_pct(ts27['century_1900_1999_hidden_master_pct'])}).",
         f"- **Đối sánh 3 công thức Đường Đời trên {_vn_int(d12['n_days'])} ngày ({d12['range']}):** "
         f"số đơn 1..9 **lệch {t30['diff_single_digit_mod9_count']}/{_vn_int(d12['n_days'])} (0,00%)** do đồng dư mô-đun 9; "
-        f"toàn bộ **{_vn_pct(t30['diff_any_pct'])}** khác biệt giữa chuẩn *Decoz cách A* và 2 cách tính tắt đều do Số Chủ 11/22/33 "
+        f"toàn bộ **{_vn_pct(t30['diff_any_pct'])}** khác biệt giữa *chuẩn cộng tách phần (cách A)* và 2 cách tính tắt đều do Số Chủ 11/22/33 "
         f"(cộng ngang đổi 6 thành 33 ở {_vn_int(t30['decoz_vs_digit_string_top_pairs']['6 vs 33'])} ngày so với "
         f"{t30['decoz_vs_digit_string_top_pairs']['33 vs 6']} ngày chiều ngược lại).",
-        f"- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở "
+        f"- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *chuẩn cộng tách phần (cách A)* xuất hiện ở "
         f"**{_vn_pct(t30['karmic_decoz_any_pct'])}** ({_vn_int(t30['karmic_decoz_any_count'])}/{_vn_int(d12['n_days'])}) ngày sinh; "
         f"*Thử thách chính* số 1 chiếm **{_vn_pct(c3['1']['pct'])}**, nhóm 0/1/2 chiếm **{_vn_pct(c3_012_pct)}**, còn số 8 chỉ **{_vn_pct(c3['8']['pct'])}**.",
         "",

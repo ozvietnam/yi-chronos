@@ -237,7 +237,7 @@ Trên 1.000 mốc giờ ngẫu nhiên giai đoạn 2020–2029, hai phái khác 
 ### 6.2. Ma trận 60 Hoa Giáp & Lưu ý giờ Dạ Tý (23:00–23:59)
 
 - **Phủ kín 60/60 tuổi (1960–2019) dịp Mùng 1–10:** **60/60** (100,00%) tuổi đều có ít nhất 1 ngày Hoàng Đạo sạch cờ kỵ và không xung tuổi. Tổng hợp 600 lượt xét: bình hòa 550, lục xung chi 30, thiên khắc địa xung 20.
-- **Độ nhạy giờ Dạ Tý (23:00–23:59):** Đổi quy ước tính trụ ngày ở khung 23h làm lật trụ ngày **100,00%**, đổi Dụng thần **64,70%** và đổi nhãn tương hợp **60,78%** (trên 10.000 cặp mô phỏng). Ai sinh trong khung 23:00–23:59 nên đối chiếu song song cả hai quy ước *Tý sớm* và *Tý muộn* trước khi kết luận.
+- **Độ nhạy giờ Dạ Tý (23:00–23:59):** Đổi quy ước tính trụ ngày ở khung 23h làm lật trụ ngày **100,00%**, đổi hành điều tiết **64,70%** và đổi nhãn tương hợp **60,78%** (trên 10.000 cặp mô phỏng). Ai sinh trong khung 23:00–23:59 nên đối chiếu song song cả hai quy ước *Tý sớm* và *Tý muộn* trước khi kết luận.
 
 ### 6.3. Phiếu thực hành 5 bước cho gia đình dịp Tết Đinh Mùi 2027
 
@@ -278,8 +278,8 @@ Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`),
 ### 7.3. Thần Số Học năm 2027 (Số Chủ 11/2) & phân bố nền 1900–2050
 
 - **Năm thế giới 2027 (2 + 0 + 2 + 7 = 11):** Nếu giữ Số Chủ 11/22/33 ở bước cuối năm cá nhân, có **38/366 (10,38%)** tổ hợp ngày–tháng sinh (gồm 9 ngày 11, 27 ngày 22, 2 ngày 33) đạt Số Chủ thay vì số đơn (trên thế kỷ 1900–1999: 3.800/36.524 = 10,40%).
-- **Đối sánh 3 công thức Đường Đời trên 55.152 ngày (1900-01-01..2050-12-31):** số đơn 1..9 **lệch 0/55.152 (0,00%)** do đồng dư mô-đun 9; toàn bộ **20,90%** khác biệt giữa chuẩn *Decoz cách A* và 2 cách tính tắt đều do Số Chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại).
-- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở **25,20%** (13.900/55.152) ngày sinh; *Thử thách chính* số 1 chiếm **25,95%**, nhóm 0/1/2 chiếm **61,42%**, còn số 8 chỉ **0,62%**.
+- **Đối sánh 3 công thức Đường Đời trên 55.152 ngày (1900-01-01..2050-12-31):** số đơn 1..9 **lệch 0/55.152 (0,00%)** do đồng dư mô-đun 9; toàn bộ **20,90%** khác biệt giữa *chuẩn cộng tách phần (cách A)* và 2 cách tính tắt đều do Số Chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại).
+- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *chuẩn cộng tách phần (cách A)* xuất hiện ở **25,20%** (13.900/55.152) ngày sinh; *Thử thách chính* số 1 chiếm **25,95%**, nhóm 0/1/2 chiếm **61,42%**, còn số 8 chỉ **0,62%**.
 
 ## Phần 8 — Toàn Cảnh 12 Tháng Âm Lịch Đinh Mùi 2027 (354 Ngày) & Đối Xứng 12 Con Giáp
 
@@ -390,17 +390,17 @@ Theo bảng 10 Thiên Can truyền thống, **8 hướng không xuất hiện đ
 |---|---|---|---|
 | Số Chủ (11/22/33) | 385 / 3.652 | **10,54%** `[9,59% – 11,58%]` | **Thường gặp** — cứ ~9 người có 1 người, không phải "rất hiếm" |
 | Nợ Nghiệp (13/14/16/19) | 870 / 3.652 | **23,82%** `[22,47% – 25,23%]` | **Thường gặp** — gần 1/4 mẫu ngày kiểm |
-| Lệch giữa công thức tách phần (Decoz) & cách cộng tắt | 902 / 3.652 | **24,70%** `[23,33% – 26,12%]` | Sai lệch lớn khi trang web cộng gộp sai công thức |
+| Lệch giữa công thức tách phần (cách A) & cách cộng tắt | 902 / 3.652 | **24,70%** `[23,33% – 26,12%]` | Sai lệch lớn khi trang web cộng gộp sai công thức |
 | Cách cộng tắt che mất Nợ Nghiệp trung gian | 791 / 3.652 | **21,66%** `[20,35% – 23,02%]` | Cần hiển thị rõ từng bước cộng để bạn đọc tự kiểm |
 | **Bất đồng giữa hệ Pytago và Chaldean (Số Sứ Mệnh)** | 108 / 120 | **90,00%** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi rõ trường phái |
-| Lệch cách tách họ–đệm–tên (Decoz) so với cộng phẳng | 13 / 120 | **10,83%** `[6,44% – 17,66%]` | Giữ chuẩn tách họ, đệm, tên riêng biệt |
+| Lệch cách tách họ–đệm–tên (cách A) so với cộng phẳng | 13 / 120 | **10,83%** `[6,44% – 17,66%]` | Giữ chuẩn tách họ, đệm, tên riêng biệt |
 | Trùng lặp từ ngữ giữa các bản luận (cùng 1 tên, 9 ngày đủ Đường Đời 1–9) | 36 cặp | **trung bình 0,8645** (cao nhất 1,0) | Cùng họ tên cố định nên giữ phần lặp tên riêng; khi chỉ xét tập câu chữ: 0,8522; trên nhóm 9 họ tên khác nhau: **0,6638** |
 | **Độ phân biệt giữa 9 số đơn 1–9** | 36 cặp | **trung bình 0,1357** (cao nhất 0,1848) | **Đạt (< 0,45)**; xét đủ cả 12 số (1–9, 11, 22, 33; 66 cặp): trung bình 0,1275 (cao nhất 0,2083) |
 | **Trung bình ghép cặp cùng mục đọc trên 9 hồ sơ khác nhau (13 mục)** | 36 cặp/mục | **trung bình 0,2762** | **Đạt (< 0,45)**; có ghi rõ tên trường phái tiếng Việt |
 
 ### 2. Giải Thích Trung Thực Mức Trùng Từ Ngữ & Giới Hạn Còn Lại
-- Các mục **Bài Học Còn Thiếu**, **Đam Mê Ẩn** và **Số Cầu Nối** được trình bày ngắn gọn, lược câu lặp ở phần tóm tắt lời thường (giữ ghi chú Số Chủ trên từng ý và tránh cách diễn đạt mang nghĩa "tiên đoán" ở gợi ý chu kỳ); đồng thời gắn nhãn trường phái tiếng Việt rõ ràng (*Pytago* ghi chú rõ công thức Decoz riêng so với nền Balliett ~1908; *Chaldean* theo tư liệu Cheiro 1926 phạm vi công cộng chỉ áp cho các số tính từ tên, còn Đường Đời và Chu kỳ giữ hệ Pytago).
+- Các mục **Bài Học Còn Thiếu**, **Đam Mê Ẩn** và **Số Cầu Nối** được trình bày ngắn gọn, lược câu lặp ở phần tóm tắt lời thường (giữ ghi chú Số Chủ trên từng ý và tránh cách diễn đạt mang nghĩa "tiên đoán" ở gợi ý chu kỳ); đồng thời gắn nhãn trường phái tiếng Việt rõ ràng (*Pytago* ghi chú rõ công thức cộng tách phần riêng so với nền Balliett ~1908; *Chaldean* theo tư liệu Cheiro 1926 phạm vi công cộng chỉ áp cho các số tính từ tên, còn Đường Đời và Chu kỳ giữ hệ Pytago).
 - **Lý do vẫn còn độ trùng nền của 6 số cốt lõi:** sáu số này đều rút **có lặp lại** từ tập 1–9 (đôi khi kèm 11/22/33); trên 9 hồ sơ mẫu (mỗi hồ sơ có 3–6 số khác nhau), mức trùng lặp thuần giữa hai tập giá trị đã là **0,3345** (cao nhất 0,6667).
 - **Chi tiết mức trùng từ ngữ của 13 mục đọc (nhóm 9 tên khác nhau):** Số Thái Độ 0,1335 (cao nhất 0,1652) · Năm Cá Nhân 0,1335 (cao nhất 0,1652) · Số Ngày Sinh 0,1394 (cao nhất 0,1810) · Số Đường Đời 0,1480 (cao nhất 0,1810) · Đam Mê Ẩn 0,1963 (cao nhất 1,0) · Số Biểu Đạt (Sứ Mệnh) 0,2120 (cao nhất 1,0) · Số Trưởng Thành 0,2107 (cao nhất 1,0) · Số Linh Hồn 0,2157 (cao nhất 1,0) · Số Nhân Cách 0,2326 (cao nhất 1,0) · Nợ Nghiệp 0,2710 (cao nhất 0,9512) · Bài Học Còn Thiếu 0,3625 (cao nhất 0,7778) · Tóm tắt lời thường 0,5764 (cao nhất 0,7801) · **Số Cầu Nối 0,7593 (cao nhất 1,0)** *(6 mục đạt mức cao nhất 1,0 khi hai hồ sơ trùng đúng cùng 1 con số; riêng Số Cầu Nối cùng tên đạt 0,6603 do phần nhãn tiếng Việt lặp lại trong mô tả ngắn)*.
 
-> *Bản quyền:* Tư liệu nền phạm vi công cộng (*Balliett ~1908* & *Cheiro 1926*); công thức Decoz hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, không dùng mô hình ngôn ngữ trả phí.
+> *Bản quyền:* Tư liệu nền phạm vi công cộng (*Balliett ~1908* & *Cheiro 1926*); biến thể cộng tách phần hệ Pytago hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, không dùng mô hình ngôn ngữ trả phí.
