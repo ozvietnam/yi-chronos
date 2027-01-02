@@ -162,3 +162,21 @@ def test_engine_internal_loi_hao_untouched() -> None:
     rec = loi_hao_for_stage("Càn", 1)
     assert rec is not None
     assert "ngô tất tố" in rec["source"].lower()
+
+
+def test_ha_lac_cast_sanitizes_bi_hao5_public_sources() -> None:
+    from api.main import require_caller
+
+    app.dependency_overrides[require_caller] = lambda: {"id": "test-user", "role": "user"}
+    try:
+        client = TestClient(app)
+        resp = client.post(
+            "/api/ha-lac/cast",
+            json={"birth_datetime_local": "1955-08-26T08:00", "gender": "nam"},
+        )
+        assert resp.status_code == 200, resp.text
+        blob = json.dumps(resp.json(), ensure_ascii=False).lower()
+        for bad in ("ngô tất tố", "ngo_tat_to", "kinh dịch trọn bộ", "xuân cang", "nguyễn hiến lê", "p.132", "tr. "):
+            assert bad not in blob, f"Rò {bad!r} trong /api/ha-lac/cast"
+    finally:
+        app.dependency_overrides.pop(require_caller, None)

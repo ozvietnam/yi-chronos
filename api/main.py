@@ -2767,11 +2767,10 @@ def ha_lac_cast(request: HaLacCastRequest, caller: dict = Depends(require_caller
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
-    return {
+    return _sanitize_ha_lac_luan_giai_public({
         "algorithm_version": ALGORITHM_VERSION,
-        "ha_lac_state": sanitize_bat_tu_public(result),
-    }
+        "ha_lac_state": result,
+    })
 
 
 @app.get("/api/chu-de-catalog")
