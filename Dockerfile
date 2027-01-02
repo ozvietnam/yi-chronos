@@ -14,7 +14,7 @@ RUN npm install --no-audit --no-fund
 # Build Vue dist (tự host MediaPipe WASM + face_landmarker.task — decisions/0065)
 COPY client/webapp/ ./
 COPY scripts/fetch-mediapipe-models.mjs /fetch-mediapipe-models.mjs
-RUN node /fetch-mediapipe-models.mjs --wasm-dir /build/node_modules/@mediapipe/tasks-vision/wasm --out /build/public/models/mediapipe
+RUN node /fetch-mediapipe-models.mjs --pkg-dir /build/node_modules/@mediapipe/tasks-vision --out /build/public/models/mediapipe
 RUN npm run build
 
 # ════════════════════════════════════════════════════════════

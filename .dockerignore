@@ -674,3 +674,6 @@ deep-research-report.md
 
 # Văn bản OCR thô từng trang — không đoạn code nào đọc lúc chạy (chỉ content.md + manifest.json)
 data/restored_books/**/pages/*.raw.txt
+
+# MediaPipe WASM/model cục bộ — Stage 1 Dockerfile tự sinh sạch từ node_modules + nguồn chính thức
+client/webapp/public/models/

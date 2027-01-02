@@ -1,28 +1,31 @@
 #!/usr/bin/env node
 /**
- * Tự host MediaPipe WASM + face_landmarker.task (decisions/0065).
+ * Tự host MediaPipe Tasks Vision (decisions/0065 — khớp bố cục PR #2251):
+ *   - <out>/vision_bundle.mjs
+ *   - <out>/wasm/vision_wasm_*.{js,wasm}  (bỏ mask_tracker_wasm_* để giảm ~35.6 MiB)
+ *   - <out>/face_landmarker.task          (float16, tải từ Google Storage + kiểm SHA-256)
  *
- * - Chép toàn bộ tệp `.wasm` và `.js` từ `@mediapipe/tasks-vision/wasm` sang thư mục đích.
- * - Tải `face_landmarker.task` (float16) từ nguồn chính thức duy nhất của Google Storage,
- *   kiểm SHA-256 cố định, ghi nguyên tử qua `.tmp` rồi `renameSync`.
- * - Idempotent: bỏ qua nếu tệp đích đã tồn tại và khớp nội dung / SHA-256.
- * - CHỈ chấp nhận HTTPS từ Google Storage (`googleapis.com`), không nhận URL tùy ý qua CLI.
+ * Bảo mật & độ tin cậy:
+ *   - CHỈ chấp nhận HTTPS tới đúng `storage.googleapis.com` (không port/user/pass, không URL CLI).
+ *   - Dùng `lstatSync` để không theo symlink khi đọc/chép tài sản.
+ *   - Ghi nguyên tử qua tệp tạm duy nhất `.tmp.<pid>.<rand>` rồi `renameSync`.
+ *   - Idempotent: bỏ qua nếu tệp đích đã tồn tại và khớp nội dung / SHA-256.
+ *   - Retry tối đa 3 lần (backoff), timeout 30s.
  *
  * Sử dụng:
  *   node scripts/fetch-mediapipe-models.mjs \
- *     [--wasm-dir <path>] [--out <path>] [--dry-run] [--verify-only]
+ *     [--pkg-dir <path>] [--wasm-dir <path>] [--out <path>] [--dry-run] [--verify-only]
  */
 
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import {
   copyFileSync,
-  existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   renameSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -31,14 +34,13 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-const DEFAULT_WASM_DIR = path.join(
+const DEFAULT_PKG_DIR = path.join(
   REPO_ROOT,
   "client",
   "webapp",
   "node_modules",
   "@mediapipe",
   "tasks-vision",
-  "wasm",
 );
 const DEFAULT_OUT_DIR = path.join(
   REPO_ROOT,
@@ -49,6 +51,9 @@ const DEFAULT_OUT_DIR = path.join(
   "mediapipe",
 );
 
+const BUNDLE_FILENAME = "vision_bundle.mjs";
+const VISION_WASM_RE = /^vision_wasm_.*\.(js|wasm)$/i;
+
 const MODEL_URL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 const MODEL_FILENAME = "face_landmarker.task";
@@ -56,10 +61,18 @@ const EXPECTED_BYTES = 3_758_596;
 const EXPECTED_SHA256 =
   "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff";
 
-const ALLOWED_HOST_RE = /^(storage\.googleapis\.com|[a-z0-9-]+\.googleapis\.com)$/;
 const MAX_RETRIES = 3;
 const MAX_REDIRECTS = 3;
 const TIMEOUT_MS = 30_000;
+
+function lstatOrNull(targetPath) {
+  try {
+    return lstatSync(targetPath);
+  } catch (err) {
+    if (err && (err.code === "ENOENT" || err.code === "ENOTDIR")) return null;
+    throw err;
+  }
+}
 
 function sha256Buffer(buf) {
   return createHash("sha256").update(buf).digest("hex");
@@ -69,65 +82,161 @@ function sha256File(filePath) {
   return sha256Buffer(readFileSync(filePath));
 }
 
-function assertAllowedUrl(rawUrl) {
+function makeTempPath(destPath) {
+  return `${destPath}.tmp.${process.pid}.${randomBytes(6).toString("hex")}`;
+}
+
+export function assertAllowedUrl(rawUrl) {
   const parsed = new URL(rawUrl);
   if (parsed.protocol !== "https:") {
     throw new Error(`Từ chối URL không phải HTTPS: ${rawUrl}`);
   }
-  if (!ALLOWED_HOST_RE.test(parsed.hostname)) {
-    throw new Error(`Từ chối host ngoài googleapis.com: ${parsed.hostname}`);
+  if (parsed.hostname !== "storage.googleapis.com") {
+    throw new Error(`Từ chối host ngoài storage.googleapis.com: ${parsed.hostname}`);
+  }
+  if (parsed.port || parsed.username || parsed.password) {
+    throw new Error(`Từ chối URL có port hoặc thông tin đăng nhập: ${rawUrl}`);
   }
   return parsed.toString();
 }
 
 function parseArgs(argv) {
-  const opts = {
-    wasmDir: DEFAULT_WASM_DIR,
-    outDir: DEFAULT_OUT_DIR,
-    dryRun: false,
-    verifyOnly: false,
-  };
+  let pkgDir = null;
+  let wasmDir = null;
+  let outDir = DEFAULT_OUT_DIR;
+  let dryRun = false;
+  let verifyOnly = false;
+
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === "--wasm-dir") {
+    if (arg === "--pkg-dir") {
+      const val = argv[++i];
+      if (!val) throw new Error("Thiếu giá trị cho --pkg-dir");
+      pkgDir = path.resolve(val);
+    } else if (arg === "--wasm-dir") {
       const val = argv[++i];
       if (!val) throw new Error("Thiếu giá trị cho --wasm-dir");
-      opts.wasmDir = path.resolve(val);
+      wasmDir = path.resolve(val);
     } else if (arg === "--out") {
       const val = argv[++i];
       if (!val) throw new Error("Thiếu giá trị cho --out");
-      opts.outDir = path.resolve(val);
+      outDir = path.resolve(val);
     } else if (arg === "--dry-run") {
-      opts.dryRun = true;
+      dryRun = true;
     } else if (arg === "--verify-only") {
-      opts.verifyOnly = true;
+      verifyOnly = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "Cách dùng: node scripts/fetch-mediapipe-models.mjs [--wasm-dir <path>] [--out <path>] [--dry-run] [--verify-only]",
+        "Cách dùng: node scripts/fetch-mediapipe-models.mjs [--pkg-dir <path>] [--wasm-dir <path>] [--out <path>] [--dry-run] [--verify-only]",
       );
       process.exit(0);
     } else {
       throw new Error(`Tham số không được hỗ trợ: ${arg}`);
     }
   }
-  return opts;
+
+  const pkgExplicit = pkgDir !== null;
+  const wasmExplicit = wasmDir !== null;
+
+  if (!pkgDir && !wasmDir) {
+    pkgDir = DEFAULT_PKG_DIR;
+    wasmDir = path.join(pkgDir, "wasm");
+  } else if (pkgDir && !wasmDir) {
+    wasmDir = path.join(pkgDir, "wasm");
+  } else if (!pkgDir && wasmDir) {
+    pkgDir = path.dirname(wasmDir);
+  }
+
+  // Bắt buộc vision_bundle.mjs khi dùng mặc định hoặc truyền --pkg-dir;
+  // khi chỉ truyền --wasm-dir (tương thích cũ), chép bundle nếu tồn tại ở thư mục cha.
+  const requireBundle = pkgExplicit || !wasmExplicit;
+  return { pkgDir, wasmDir, outDir, dryRun, verifyOnly, requireBundle };
 }
 
 function listWasmAssets(wasmDir) {
-  if (!existsSync(wasmDir) || !statSync(wasmDir).isDirectory()) {
-    throw new Error(`Không tìm thấy thư mục WASM: ${wasmDir}`);
+  const dirStat = lstatOrNull(wasmDir);
+  if (!dirStat || dirStat.isSymbolicLink() || !dirStat.isDirectory()) {
+    throw new Error(`Không tìm thấy thư mục WASM hợp lệ (không symlink): ${wasmDir}`);
   }
-  const files = readdirSync(wasmDir)
-    .filter((name) => {
-      const lower = name.toLowerCase();
-      if (!lower.endsWith(".wasm") && !lower.endsWith(".js")) return false;
-      return statSync(path.join(wasmDir, name)).isFile();
-    })
-    .sort();
-  if (!files.some((name) => name.toLowerCase().endsWith(".wasm"))) {
-    throw new Error(`Thư mục WASM không chứa tệp .wasm nào: ${wasmDir}`);
+  const files = [];
+  for (const name of readdirSync(wasmDir).sort()) {
+    if (!VISION_WASM_RE.test(name)) continue;
+    const fullPath = path.join(wasmDir, name);
+    const st = lstatOrNull(fullPath);
+    if (!st) continue;
+    if (st.isSymbolicLink() || !st.isFile()) {
+      throw new Error(`Từ chối tệp WASM không phải tệp thường (hoặc symlink): ${fullPath}`);
+    }
+    files.push({ name, src: fullPath, bytes: st.size });
+  }
+  if (!files.some((f) => f.name.toLowerCase().endsWith(".wasm"))) {
+    throw new Error(`Thư mục WASM không chứa tệp vision_wasm_*.wasm nào: ${wasmDir}`);
   }
   return files;
+}
+
+function resolveBundleAsset(pkgDir, requireBundle) {
+  const bundleSrc = path.join(pkgDir, BUNDLE_FILENAME);
+  const st = lstatOrNull(bundleSrc);
+  if (!st) {
+    if (requireBundle) {
+      throw new Error(`Không tìm thấy ${BUNDLE_FILENAME} tại: ${bundleSrc}`);
+    }
+    return null;
+  }
+  if (st.isSymbolicLink() || !st.isFile()) {
+    throw new Error(`Từ chối ${BUNDLE_FILENAME} không phải tệp thường (hoặc symlink): ${bundleSrc}`);
+  }
+  return { name: BUNDLE_FILENAME, src: bundleSrc, bytes: st.size };
+}
+
+function collectCopyEntries(opts) {
+  if (opts.requireBundle) {
+    const pkgStat = lstatOrNull(opts.pkgDir);
+    if (!pkgStat || pkgStat.isSymbolicLink() || !pkgStat.isDirectory()) {
+      throw new Error(`Không tìm thấy thư mục gói hợp lệ (không symlink): ${opts.pkgDir}`);
+    }
+  }
+  const entries = [];
+  const bundle = resolveBundleAsset(opts.pkgDir, opts.requireBundle);
+  if (bundle) {
+    entries.push({
+      label: BUNDLE_FILENAME,
+      src: bundle.src,
+      dst: path.join(opts.outDir, BUNDLE_FILENAME),
+      bytes: bundle.bytes,
+    });
+  }
+  const wasmOutDir = path.join(opts.outDir, "wasm");
+  for (const asset of listWasmAssets(opts.wasmDir)) {
+    entries.push({
+      label: `wasm/${asset.name}`,
+      src: asset.src,
+      dst: path.join(wasmOutDir, asset.name),
+      bytes: asset.bytes,
+    });
+  }
+  return entries;
+}
+
+function isValidExistingFile(filePath, expectedBytes = null, expectedSha = null) {
+  const st = lstatOrNull(filePath);
+  if (!st || st.isSymbolicLink() || !st.isFile()) return false;
+  if (expectedBytes !== null && st.size !== expectedBytes) return false;
+  if (expectedSha !== null && sha256File(filePath) !== expectedSha) return false;
+  return true;
+}
+
+function copyFileAtomic(src, dst) {
+  mkdirSync(path.dirname(dst), { recursive: true });
+  const tmpPath = makeTempPath(dst);
+  try {
+    copyFileSync(src, tmpPath);
+    renameSync(tmpPath, dst);
+  } catch (err) {
+    rmSync(tmpPath, { force: true });
+    throw err;
+  }
 }
 
 async function fetchModelOnce(startUrl) {
@@ -151,8 +260,7 @@ async function fetchModelOnce(startUrl) {
       await res.body?.cancel();
       throw new Error(`HTTP ${res.status} khi tải ${currentUrl}`);
     }
-    const buf = Buffer.from(await res.arrayBuffer());
-    return buf;
+    return Buffer.from(await res.arrayBuffer());
   }
   throw new Error(`Vượt quá ${MAX_REDIRECTS} lần chuyển hướng khi tải ${startUrl}`);
 }
@@ -162,10 +270,10 @@ function sleep(ms) {
 }
 
 async function downloadAndVerifyModel(destPath) {
-  const tmpPath = `${destPath}.tmp`;
+  mkdirSync(path.dirname(destPath), { recursive: true });
   let lastError = null;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    rmSync(tmpPath, { force: true });
+    const tmpPath = makeTempPath(destPath);
     try {
       const buf = await fetchModelOnce(MODEL_URL);
       writeFileSync(tmpPath, buf);
@@ -202,54 +310,35 @@ async function downloadAndVerifyModel(destPath) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const wasmFiles = listWasmAssets(opts.wasmDir);
+  const copyEntries = collectCopyEntries(opts);
   const modelDest = path.join(opts.outDir, MODEL_FILENAME);
   const results = [];
   let totalBytes = 0;
 
   if (opts.verifyOnly) {
-    for (const name of wasmFiles) {
-      const src = path.join(opts.wasmDir, name);
-      const dst = path.join(opts.outDir, name);
-      if (!existsSync(dst)) {
-        throw new Error(`Thiếu tệp WASM/JS đích: ${dst}`);
+    for (const entry of copyEntries) {
+      const srcSha = sha256File(entry.src);
+      if (!isValidExistingFile(entry.dst, entry.bytes, srcSha)) {
+        throw new Error(`Tệp đích thiếu hoặc sai nội dung: ${entry.dst}`);
       }
-      const srcSha = sha256File(src);
-      const dstSha = sha256File(dst);
-      if (srcSha !== dstSha) {
-        throw new Error(`Tệp WASM/JS đích sai nội dung: ${dst}`);
-      }
-      const bytes = statSync(dst).size;
-      totalBytes += bytes;
-      results.push(`${name} (${bytes} B, verified)`);
+      totalBytes += entry.bytes;
+      results.push(`${entry.label} (${entry.bytes} B, verified)`);
     }
-    if (!existsSync(modelDest)) {
-      throw new Error(`Thiếu tệp mô hình đích: ${modelDest}`);
+    if (!isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256)) {
+      throw new Error(`Tệp ${MODEL_FILENAME} thiếu hoặc sai kích thước/SHA-256: ${modelDest}`);
     }
-    const modelBytes = statSync(modelDest).size;
-    const modelSha = sha256File(modelDest);
-    if (modelBytes !== EXPECTED_BYTES || modelSha !== EXPECTED_SHA256) {
-      throw new Error(
-        `Tệp ${MODEL_FILENAME} sai kích thước/SHA-256: ${modelBytes} B, ${modelSha}`,
-      );
-    }
-    totalBytes += modelBytes;
-    results.push(`${MODEL_FILENAME} (${modelBytes} B, sha256=${modelSha.slice(0, 12)}..., verified)`);
+    totalBytes += EXPECTED_BYTES;
+    results.push(`${MODEL_FILENAME} (${EXPECTED_BYTES} B, sha256=${EXPECTED_SHA256.slice(0, 12)}..., verified)`);
     console.log(`[mediapipe] OK verify-only (${results.length} tệp, ${totalBytes} bytes): ${results.join(", ")}`);
     return;
   }
 
   if (opts.dryRun) {
-    for (const name of wasmFiles) {
-      const src = path.join(opts.wasmDir, name);
-      const bytes = statSync(src).size;
-      totalBytes += bytes;
-      results.push(`${name} (${bytes} B, would-copy)`);
+    for (const entry of copyEntries) {
+      totalBytes += entry.bytes;
+      results.push(`${entry.label} (${entry.bytes} B, would-copy)`);
     }
-    const hasValidModel =
-      existsSync(modelDest) &&
-      statSync(modelDest).size === EXPECTED_BYTES &&
-      sha256File(modelDest) === EXPECTED_SHA256;
+    const hasValidModel = isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256);
     totalBytes += EXPECTED_BYTES;
     results.push(
       `${MODEL_FILENAME} (${EXPECTED_BYTES} B, ${hasValidModel ? "already-valid" : "would-download"})`,
@@ -260,32 +349,18 @@ async function main() {
 
   mkdirSync(opts.outDir, { recursive: true });
 
-  for (const name of wasmFiles) {
-    const src = path.join(opts.wasmDir, name);
-    const dst = path.join(opts.outDir, name);
-    const bytes = statSync(src).size;
-    if (existsSync(dst) && sha256File(src) === sha256File(dst)) {
-      results.push(`${name} (${bytes} B, cached)`);
+  for (const entry of copyEntries) {
+    const srcSha = sha256File(entry.src);
+    if (isValidExistingFile(entry.dst, entry.bytes, srcSha)) {
+      results.push(`${entry.label} (${entry.bytes} B, cached)`);
     } else {
-      const tmp = `${dst}.tmp`;
-      rmSync(tmp, { force: true });
-      try {
-        copyFileSync(src, tmp);
-        renameSync(tmp, dst);
-      } catch (err) {
-        rmSync(tmp, { force: true });
-        throw err;
-      }
-      results.push(`${name} (${bytes} B, copied)`);
+      copyFileAtomic(entry.src, entry.dst);
+      results.push(`${entry.label} (${entry.bytes} B, copied)`);
     }
-    totalBytes += bytes;
+    totalBytes += entry.bytes;
   }
 
-  if (
-    existsSync(modelDest) &&
-    statSync(modelDest).size === EXPECTED_BYTES &&
-    sha256File(modelDest) === EXPECTED_SHA256
-  ) {
+  if (isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256)) {
     totalBytes += EXPECTED_BYTES;
     results.push(`${MODEL_FILENAME} (${EXPECTED_BYTES} B, sha256=${EXPECTED_SHA256.slice(0, 12)}..., cached)`);
   } else {
@@ -297,7 +372,13 @@ async function main() {
   console.log(`[mediapipe] OK (${results.length} tệp, ${totalBytes} bytes): ${results.join(", ")}`);
 }
 
-main().catch((err) => {
-  console.error(`[mediapipe] LỖI: ${err?.message ?? err}`);
-  process.exit(1);
-});
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(`[mediapipe] LỖI: ${err?.message ?? err}`);
+    process.exit(1);
+  });
+}

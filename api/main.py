@@ -10239,9 +10239,10 @@ _CACHE_DAY = "public, max-age=86400"
 # Tệp lẻ ở gốc web (PDF, video...): giữ 1 giờ.
 _CACHE_HOUR = {"Cache-Control": "public, max-age=3600"}
 
-# `/models`: WASM + mô hình MediaPipe tự host (decisions/0065) — đăng ký MIME `.wasm`/`.task` trước khi mount.
+# `/models`: WASM + mô hình MediaPipe tự host (decisions/0065) — đăng ký MIME `.wasm`/`.task`/`.mjs` trước khi mount.
 mimetypes.add_type("application/wasm", ".wasm")
 mimetypes.add_type("application/octet-stream", ".task")
+mimetypes.add_type("text/javascript", ".mjs")
 
 _DIST_ROOT = _Path(__file__).resolve().parent.parent / "client" / "webapp" / "dist"
 if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
