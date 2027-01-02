@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chương 2 — VẼ LẠI 大小四象图 (bảng đối ứng tổng) + 经世变化图 (đồ sinh hóa).
+"""Chương 2 — VẼ LẠI 大小四象圖 (bảng đối ứng tổng) + 經世變化圖 (đồ sinh hóa).
 Dữ liệu giải mã + verify từ tr.263-264 (qwen-VL). Đọc → hiểu → vẽ lại."""
 from pathlib import Path
 
@@ -11,20 +11,20 @@ def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&g
 # (thời, quẻ, thiên-thể, khí-hậu, mùa/kinh, cai-trị/đạo, đức/giai-cấp, tính/sinh-vật, pháp/đoạn, số)
 TROI = [
  ("元","Nguyên","乾","Càn","日","Nhật","暑","Thử·nóng","春","Xuân","皇","Hoàng","仁","Nhân","性","Tính","化","Hóa","1"),
- ("会","Hội","兑","Đoài","月","Nguyệt","寒","Hàn·lạnh","夏","Hạ","帝","Đế","义","Nghĩa","情","Tình","教","Giáo","10"),
- ("运","Vận","离","Ly","星","Tinh","昼","Trú·ngày","秋","Thu","王","Vương","礼","Lễ","形","Hình","劝","Khuyến","100"),
- ("世","Thế","震","Chấn","辰","Thần","夜","Dạ·đêm","冬","Đông","伯","Bá","智","Trí","体","Thể","率","Suất","1.000"),
+ ("會","Hội","兌","Đoài","月","Nguyệt","寒","Hàn·lạnh","夏","Hạ","帝","Đế","義","Nghĩa","情","Tình","教","Giáo","10"),
+ ("運","Vận","離","Ly","星","Tinh","晝","Trú·ngày","秋","Thu","王","Vương","禮","Lễ","形","Hình","勸","Khuyến","100"),
+ ("世","Thế","震","Chấn","辰","Thần","夜","Dạ·đêm","冬","Đông","伯","Bá","智","Trí","體","Thể","率","Suất","1.000"),
 ]
 DAT = [
- ("岁","Tuế","坤","Khôn","水","Thủy","雨","Vũ·mưa","易","Dịch","道","Đạo","士","Sĩ","走","Tẩu·thú","生","Sinh","1"),
- ("月","Nguyệt","艮","Cấn","火","Hỏa","风","Phong·gió","书","Thư","德","Đức","农","Nông","飞","Phi·chim","长","Trưởng","10"),
- ("日","Nhật","坎","Khảm","土","Thổ","露","Lộ·sương","诗","Thi","功","Công","工","Thợ","草","Thảo·cỏ","收","Thu","100"),
+ ("歲","Tuế","坤","Khôn","水","Thủy","雨","Vũ·mưa","易","Dịch","道","Đạo","士","Sĩ","走","Tẩu·thú","生","Sinh","1"),
+ ("月","Nguyệt","艮","Cấn","火","Hỏa","風","Phong·gió","書","Thư","德","Đức","農","Nông","飛","Phi·chim","長","Trưởng","10"),
+ ("日","Nhật","坎","Khảm","土","Thổ","露","Lộ·sương","詩","Thi","功","Công","工","Thợ","草","Thảo·cỏ","收","Thu","100"),
  ("辰","Thần","巽","Tốn","石","Thạch","雷","Lôi·sấm","春秋","Xuân Thu","力","Lực","商","Thương","木","Mộc·cây","藏","Tàng","1.000"),
 ]
 HEADS = ["Thời","Quẻ","Thiên thể","Khí hậu","Mùa / Kinh","Cai trị/Đạo","Đức/Giai cấp","Tính/Sinh vật","Pháp/Đoạn","Số"]
 TC, DC = "#b8862a", "#2f5d8a"
 
-# ── ĐỒ A: 大小四象图 ────────────────────────────────────────
+# ── ĐỒ A: 大小四象圖 ────────────────────────────────────────
 colw = [86, 86, 108, 128, 124, 120, 128, 142, 118, 72]
 ox, oy, rh = 40, 200, 62
 W = ox + sum(colw) + 40
@@ -32,7 +32,7 @@ H = oy + 8*rh + 56
 s = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
 s.append(f'<text x="{W/2}" y="48" text-anchor="middle" font-size="31" fill="#2a2018" font-weight="bold">BẢNG ĐỐI ỨNG TỔNG — ĐẠI TIỂU TỨ TƯỢNG</text>')
-s.append(f'<text x="{W/2}" y="80" text-anchor="middle" font-size="17" fill="#7a5a2a">大小四象图 · Hoàng Cực Kinh Thế — mọi tầng vạn vật quy về 8 đẳng</text>')
+s.append(f'<text x="{W/2}" y="80" text-anchor="middle" font-size="17" fill="#7a5a2a">大小四象圖 · Hoàng Cực Kinh Thế — mọi tầng vạn vật quy về 8 đẳng</text>')
 s.append(f'<text x="{W/2}" y="104" text-anchor="middle" font-size="13.5" fill="#888">Trên = TRỜI (4 đẳng · dương · động) · Dưới = ĐẤT (4 đẳng · âm · tĩnh) — đối xứng qua Thái Cực</text>')
 hx = ox
 for i, h in enumerate(HEADS):
@@ -58,17 +58,17 @@ def draw_rows(rows, base_y, color, label):
             cx += colw[i]
         s.append(f'<line x1="{ox}" y1="{y+rh}" x2="{ox+sum(colw)}" y2="{y+rh}" stroke="#e3d9c2"/>')
 
-draw_rows(TROI, oy, TC, "TRỜI 阳动")
-draw_rows(DAT, oy+4*rh+6, DC, "ĐẤT 阴静")
+draw_rows(TROI, oy, TC, "TRỜI 陽動")
+draw_rows(DAT, oy+4*rh+6, DC, "ĐẤT 陰靜")
 s.append('</svg>')
 (OUT/"dai_tieu_tu_tuong.svg").write_text("\n".join(s))
 
-# ── ĐỒ B: 经世变化图 (Thái Cực → 2 nghi → 8 đẳng) ────────────
+# ── ĐỒ B: 經世變化圖 (Thái Cực → 2 nghi → 8 đẳng) ────────────
 W2, H2 = 1060, 760
 s2 = [f'<svg viewBox="0 0 {W2} {H2}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s2.append(f'<rect width="{W2}" height="{H2}" fill="#fbf7ef"/>')
 s2.append(f'<text x="{W2/2}" y="46" text-anchor="middle" font-size="28" fill="#2a2018" font-weight="bold">ĐỒ SINH HÓA — KINH THẾ BIẾN HÓA</text>')
-s2.append(f'<text x="{W2/2}" y="74" text-anchor="middle" font-size="15.5" fill="#7a5a2a">经世变化图 · TRỜI BIẾN tính-tình-hình-thể (暑寒昼夜) · ĐẤT HÓA tẩu-phi-thảo-mộc (雨风露雷)</text>')
+s2.append(f'<text x="{W2/2}" y="74" text-anchor="middle" font-size="15.5" fill="#7a5a2a">經世變化圖 · TRỜI BIẾN tính-tình-hình-thể (暑寒晝夜) · ĐẤT HÓA tẩu-phi-thảo-mộc (雨風露雷)</text>')
 midy = 400
 
 def line(x1, y1, x2, y2, c="#c9b896", w=1.4):
@@ -79,11 +79,11 @@ tcx, tcy = 116, midy
 s2.append(f'<circle cx="{tcx}" cy="{tcy}" r="46" fill="#fff" stroke="#2a2018" stroke-width="2.5"/>')
 s2.append(f'<path d="M{tcx} {tcy-46} A23 23 0 0 1 {tcx} {tcy} A23 23 0 0 0 {tcx} {tcy+46} A46 46 0 0 0 {tcx} {tcy-46} Z" fill="#2a2018"/>')
 s2.append(f'<circle cx="{tcx}" cy="{tcy-23}" r="6" fill="#fff"/><circle cx="{tcx}" cy="{tcy+23}" r="6" fill="#2a2018"/>')
-s2.append(f'<text x="{tcx}" y="{tcy+72}" text-anchor="middle" font-size="15" fill="#2a2018" font-weight="bold">THÁI CỰC 太极</text>')
+s2.append(f'<text x="{tcx}" y="{tcy+72}" text-anchor="middle" font-size="15" fill="#2a2018" font-weight="bold">THÁI CỰC 太極</text>')
 
 nyT, nyD = 230, 570
 line(164, tcy, 236, nyT); line(164, tcy, 236, nyD)
-for ny, han, vi, sub, col in [(nyT,"动 Dương","TRỜI","biến 变","#b8862a"), (nyD,"静 Âm","ĐẤT","hóa 化","#2f5d8a")]:
+for ny, han, vi, sub, col in [(nyT,"動 Dương","TRỜI","biến 變","#b8862a"), (nyD,"靜 Âm","ĐẤT","hóa 化","#2f5d8a")]:
     s2.append(f'<circle cx="276" cy="{ny}" r="40" fill="{col}" opacity="0.92"/>')
     s2.append(f'<text x="276" y="{ny-3}" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">{esc(han)}</text>')
     s2.append(f'<text x="276" y="{ny+15}" text-anchor="middle" font-size="11" fill="#fff">{esc(vi)}</text>')

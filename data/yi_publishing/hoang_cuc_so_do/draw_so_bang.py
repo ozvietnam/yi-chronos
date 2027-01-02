@@ -7,7 +7,7 @@ from pathlib import Path
 D = json.loads(Path("data/yi_publishing/hoang_cuc_so_do/so_bang_64.json").read_text())
 cells = {c["que_kep"]: c for c in D["cells"]}
 S = D["S_nen"]
-TRI = ["乾","兑","离","震","巽","坎","艮","坤"]
+TRI = ["乾","兌","離","震","巽","坎","艮","坤"]
 TRI_VI = ["Càn","Đoài","Ly","Chấn","Tốn","Khảm","Cấn","Khôn"]
 TIME_VI = ["Nguyên","Hội","Vận","Thế","Tuế","Nguyệt","Nhật","Thời"]
 BODY_VI = ["Nhật","Nguyệt","Tinh","Thần","Thạch","Thổ","Hỏa","Thủy"]
@@ -32,7 +32,7 @@ FONT = "Georgia, STKaiti, Songti SC, serif"
 s = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
 s.append(f'<text x="{W/2}" y="46" text-anchor="middle" font-size="32" fill="#2a2018" font-weight="bold">BẢNG SỐ KHỞI–CHUNG CỦA TRỜI ĐẤT</text>')
-s.append(f'<text x="{W/2}" y="78" text-anchor="middle" font-size="18" fill="#7a5a2a">天地始终之数表 · Hoàng Cực Kinh Thế — Thiệu Khang Tiết · 64 quẻ = 64 vị thời gian</text>')
+s.append(f'<text x="{W/2}" y="78" text-anchor="middle" font-size="18" fill="#7a5a2a">天地始終之數表 · Hoàng Cực Kinh Thế — Thiệu Khang Tiết · 64 quẻ = 64 vị thời gian</text>')
 s.append(f'<text x="{W/2}" y="104" text-anchor="middle" font-size="14" fill="#888">Số mỗi ô = S[quẻ thượng] × S[quẻ hạ] · S = [1, 12, 360, 4.320, 129.600, 1.555.200, 46.656.000, 559.872.000]</text>')
 # header cột (quẻ THƯỢNG = ngoài = a)
 s.append(f'<text x="{ox-90}" y="{oy-46}" font-size="14" fill="#555">THƯỢNG quái →</text>')

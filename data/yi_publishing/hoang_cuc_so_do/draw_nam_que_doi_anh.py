@@ -61,11 +61,11 @@ s.append(f'<rect x="{xn:.1f}" y="{sy-2}" width="{cw:.1f}" height="{sh+4}" fill="
 s.append(f'<text x="{xn+cw/2:.1f}" y="{sy+sh+34:.0f}" text-anchor="middle" font-size="12.5" fill="#c0392b" font-weight="bold">NAY 2026 · 同人 Đồng Nhân · 38 tuổi</text>')
 # mốc ~80
 x80 = X(2068)
-s.append(f'<text x="{x80+cw/2:.1f}" y="{sy+sh+34:.0f}" text-anchor="end" font-size="11" fill="#888">2068 · 晋 Tấn · ~80t</text>')
+s.append(f'<text x="{x80+cw/2:.1f}" y="{sy+sh+34:.0f}" text-anchor="end" font-size="11" fill="#888">2068 · 晉 Tấn · ~80t</text>')
 
 # ── hàng chứng cứ kiểm chéo: chính văn 304-313 ──────────────
 ey = sy + sh + 70
-s.append(f'<text x="{x0}" y="{ey-8}" font-size="12.5" fill="#2f5d8a" font-weight="bold">⤷ CHỨNG CỨ KIỂM CHÉO — chính văn 皇极经世 ghi cho 304-313 CN (thế 2245):</text>')
+s.append(f'<text x="{x0}" y="{ey-8}" font-size="12.5" fill="#2f5d8a" font-weight="bold">⤷ CHỨNG CỨ KIỂM CHÉO — chính văn 皇極經世 ghi cho 304-313 CN (thế 2245):</text>')
 ccw = 70
 for i in range(304, 314):
     q = nam_que(i); xx = x0 + (i-304)*ccw

@@ -43,7 +43,7 @@ COVER_HTML = f"""<div class="cover">
   Biết rằng muôn việc đều sẵn nơi ta, mới dám đặt nền móng cho Tam Tài."<br/>
   <span class="cover-epi-src">— Thiệu Khang Tiết, Vận Pháp Thi</span></div>
   <div class="cover-authors">Dịch &amp; biên soạn: <b>Anh Thắng</b> &amp; <b>học trò</b> (YI-Chronos)<br/>
-  Phỏng theo 《皇极经世书今说》bộ trọn Thượng–Hạ · {VERSION} · {PUB_DATE}</div>
+  Phỏng theo 《皇極經世書今說》bộ trọn Thượng–Hạ · {VERSION} · {PUB_DATE}</div>
 </div>"""
 
 PARADIGM_HTML = """<div class="paradigm">

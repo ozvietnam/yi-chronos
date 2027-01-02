@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ĐỒ THIÊN CƠ — đồng hồ một NGUYÊN (129.600 năm).
 12 hội = 12 bích quái tiêu-tức = câu chuyện trời-đất-người: sinh→đỉnh→suy→đóng→tái sinh.
-Số năm thật từ engine (NGUYEN_START -67016). 天开于子·人生于寅·物闭于戌 (dòng 1403)."""
+Số năm thật từ engine (NGUYEN_START -67016). 天開於子·人生於寅·物閉於戌 (dòng 1403)."""
 import sys, math
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -14,9 +14,9 @@ def vy(y): return f"{y}" if y > 0 else f"{-y+1}TCN"
 
 # 12 bích quái (hào dưới→trên) + góc trên đồng hồ (乾 đỉnh, 坤 đáy)
 BICH = {  # chi: (bits, góc°, mốc cosmogenesis, màu)
- "Tý":  ([1,0,0,0,0,0], 240, "天开 · trời mở", "#3f7d54"),
- "Sửu": ([1,1,0,0,0,0], 210, "地辟 · đất thành", "#3f7d54"),
- "Dần": ([1,1,1,0,0,0], 180, "人生 · người/vật sinh (开物)", "#2f6d44"),
+ "Tý":  ([1,0,0,0,0,0], 240, "天開 · trời mở", "#3f7d54"),
+ "Sửu": ([1,1,0,0,0,0], 210, "地闢 · đất thành", "#3f7d54"),
+ "Dần": ([1,1,1,0,0,0], 180, "人生 · người/vật sinh (開物)", "#2f6d44"),
  "Mão": ([1,1,1,1,0,0], 150, "", "#c9a13b"),
  "Thìn":([1,1,1,1,1,0], 120, "", "#c9a13b"),
  "Tỵ":  ([1,1,1,1,1,1],  90, "đỉnh · cực dương", "#c0392b"),
@@ -24,7 +24,7 @@ BICH = {  # chi: (bits, góc°, mốc cosmogenesis, màu)
  "Mùi": ([0,0,1,1,1,1],  30, "", "#a85a3a"),
  "Thân":([0,0,0,1,1,1],   0, "天地 bất giao (否)", "#7a5a3a"),
  "Dậu": ([0,0,0,0,1,1], 330, "", "#5a4a6a"),
- "Tuất":([0,0,0,0,0,1], 300, "物闭 · đóng vật (闭物)", "#3a3a5a"),
+ "Tuất":([0,0,0,0,0,1], 300, "物閉 · đóng vật (閉物)", "#3a3a5a"),
  "Hợi": ([0,0,0,0,0,0], 270, "混沌 · hỗn mang → tái sinh", "#2f3a5a"),
 }
 
@@ -80,7 +80,7 @@ s.append(f'<text x="{cx}" y="{cy+12}" text-anchor="middle" font-size="11" fill="
 s.append(f'<text x="{cx}" y="{cy+28}" text-anchor="middle" font-size="9.5" fill="#aaa">67017 TCN→62583 CN</text>')
 
 # chốt
-s.append(f'<text x="{W/2}" y="{H-44}" text-anchor="middle" font-size="13.5" fill="#2f5d8a">Ta đang ở <tspan fill="#c0392b" font-weight="bold">hội Ngọ</tspan> — vừa qua đỉnh (Càn), một âm mới sinh (Cấu): "vương giáng nhi bá". Còn ~39.000 năm tới 闭物.</text>')
+s.append(f'<text x="{W/2}" y="{H-44}" text-anchor="middle" font-size="13.5" fill="#2f5d8a">Ta đang ở <tspan fill="#c0392b" font-weight="bold">hội Ngọ</tspan> — vừa qua đỉnh (Càn), một âm mới sinh (Cấu): "vương giáng nhi bá". Còn ~39.000 năm tới 閉物.</text>')
 s.append(f'<text x="{W/2}" y="{H-22}" text-anchor="middle" font-size="12" fill="#999">"Khang Tiết vốn là học KINH THẾ — coi nó chỉ để đoán việc tương lai là làm NHỎ học vấn ông" (尹和靖) · thiên cơ để HÀNH, không để bói</text>')
 s.append('</svg>')
 (OUT/"thien_co.svg").write_text("\n".join(s))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""ĐỒ HẬU THIÊN (后天八卦 Văn Vương) — bát quái "để DÙNG", đồng hồ bốn mùa.
-Nguồn: Quan Vật Ngoại Thiên ch.5 后天象数 (tr.461); 说卦传 "帝出乎震…成言乎艮".
-先天为体 后天为用; 离南坎北震东兑西; 震春离夏兑秋坎冬; nằm trên số Lạc Thư."""
+"""ĐỒ HẬU THIÊN (後天八卦 Văn Vương) — bát quái "để DÙNG", đồng hồ bốn mùa.
+Nguồn: Quan Vật Ngoại Thiên ch.5 後天象數 (tr.461); 說卦傳 "帝出乎震…成言乎艮".
+先天為體 後天為用; 離南坎北震東兌西; 震春離夏兌秋坎冬; nằm trên số Lạc Thư."""
 import sys, math
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -13,8 +13,8 @@ def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&g
 W, H = 1180, 860
 s = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
-s.append(f'<text x="{W/2}" y="40" text-anchor="middle" font-size="27" fill="#2a2018" font-weight="bold">ĐỒ HẬU THIÊN (后天八卦 Văn Vương) — bát quái "để DÙNG"</text>')
-s.append(f'<text x="{W/2}" y="68" text-anchor="middle" font-size="14" fill="#7a5a2a">"先天为体，后天为用" · 帝出乎震 → … → 成言乎艮 · đồng hồ bốn mùa · trên Nam dưới Bắc trái Đông phải Tây</text>')
+s.append(f'<text x="{W/2}" y="40" text-anchor="middle" font-size="27" fill="#2a2018" font-weight="bold">ĐỒ HẬU THIÊN (後天八卦 Văn Vương) — bát quái "để DÙNG"</text>')
+s.append(f'<text x="{W/2}" y="68" text-anchor="middle" font-size="14" fill="#7a5a2a">"先天為體，後天為用" · 帝出乎震 → … → 成言乎艮 · đồng hồ bốn mùa · trên Nam dưới Bắc trái Đông phải Tây</text>')
 
 def yao(cx, y, yang, w=42, h=6):
     if yang: return f'<rect x="{cx-w/2:.1f}" y="{y}" width="{w}" height="{h}" fill="#7a3410"/>'
@@ -29,13 +29,13 @@ def gua(cx, cy, bits):           # bits=(dưới,giữa,trên); vẽ trên→dư
 
 cx, cy, R = 430, 450, 250
 # 8 quái hậu thiên: (tên, vi, bits, góc°, mùa/phương, số Lạc Thư, màu)
-BG = [("离","Ly",(1,0,1),90,"Nam · Hạ",9,"#c0392b"),
+BG = [("離","Ly",(1,0,1),90,"Nam · Hạ",9,"#c0392b"),
       ("巽","Tốn",(0,1,1),135,"Đông-Nam",4,"#6a8a3a"),
       ("震","Chấn",(1,0,0),180,"Đông · Xuân",3,"#3f7d54"),
       ("艮","Cấn",(0,0,1),225,"Đông-Bắc",8,"#7a6a52"),
       ("坎","Khảm",(0,1,0),270,"Bắc · mùa Đông",1,"#2f5d8a"),
       ("乾","Càn",(1,1,1),315,"Tây-Bắc",6,"#8a7a55"),
-      ("兑","Đoài",(1,1,0),0,"Tây · Thu",7,"#c9a13b"),
+      ("兌","Đoài",(1,1,0),0,"Tây · Thu",7,"#c9a13b"),
       ("坤","Khôn",(0,0,0),45,"Tây-Nam",2,"#7a6a52")]
 # vòng dẫn + tâm
 s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#d8c89a" stroke-dasharray="5 5"/>')
@@ -43,7 +43,7 @@ s.append(f'<circle cx="{cx}" cy="{cy}" r="30" fill="#c9a13b" fill-opacity="0.18"
 s.append(f'<text x="{cx}" y="{cy-2}" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">5</text>')
 s.append(f'<text x="{cx}" y="{cy+15}" text-anchor="middle" font-size="9.5" fill="#999">Trung</text>')
 def pos(ang, r): rad=math.radians(ang); return cx+r*math.cos(rad), cy-r*math.sin(rad)
-# mũi tên 帝出乎震 (chu trình: 震→巽→离→坤→兑→乾→坎→艮, theo chiều kim đồng hồ)
+# mũi tên 帝出乎震 (chu trình: 震→巽→離→坤→兌→乾→坎→艮, theo chiều kim đồng hồ)
 order=[180,135,90,45,0,315,270,225]
 for i in range(8):
     a0,a1=order[i], order[(i+1)%8]
@@ -60,17 +60,17 @@ for zh,vi,bits,ang,mp,lac,col in BG:
     lx,ly=pos(ang,R+72)
     s.append(f'<text x="{lx:.0f}" y="{ly-4:.0f}" text-anchor="middle" font-size="12" fill="{col}" font-weight="bold">{vi} · Lạc {lac}</text>')
     s.append(f'<text x="{lx:.0f}" y="{ly+11:.0f}" text-anchor="middle" font-size="10" fill="#888">{esc(mp)}</text>')
-s.append(f'<text x="{cx}" y="{cy+R+95:.0f}" text-anchor="middle" font-size="11" fill="#999">Mũi tên = 帝出乎震 (chu trình năm) · số Lạc = vị trí trên Lạc Thư (洛书 → Hậu Thiên)</text>')
+s.append(f'<text x="{cx}" y="{cy+R+95:.0f}" text-anchor="middle" font-size="11" fill="#999">Mũi tên = 帝出乎震 (chu trình năm) · số Lạc = vị trí trên Lạc Thư (洛書 → Hậu Thiên)</text>')
 
 # ── panel phải: THỂ vs DỤNG ──────────────────────────────────
 px=820
 s.append(f'<rect x="{px}" y="120" width="320" height="300" rx="10" fill="#2f5d8a" fill-opacity="0.05" stroke="#2f5d8a" stroke-opacity="0.3"/>')
 s.append(f'<text x="{px+160}" y="148" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">TIÊN THIÊN vs HẬU THIÊN</text>')
 rows=[("","Tiên Thiên (Ch8)","Hậu Thiên (đây)"),
-      ("Vai","THỂ 体 (gốc)","DỤNG 用 (dùng)"),
+      ("Vai","THỂ 體 (gốc)","DỤNG 用 (dùng)"),
       ("Tổ","Phục Hy","Văn Vương"),
-      ("Trên-dưới","乾南 坤北","离南 坎北"),
-      ("Đông-Tây","日东 月西","震东 兑西"),
+      ("Trên-dưới","乾南 坤北","離南 坎北"),
+      ("Đông-Tây","日東 月西","震東 兌西"),
       ("Nghĩa","lập thể · vũ trụ","mặt phẳng · bốn mùa"),
       ("Gốc số","Hà Đồ (55)","Lạc Thư (45)")]
 for i,(a,b,c) in enumerate(rows):
@@ -84,9 +84,9 @@ s.append(f'<rect x="{px}" y="440" width="320" height="250" rx="10" fill="#3f7d54
 s.append(f'<text x="{px+160}" y="468" text-anchor="middle" font-size="14" fill="#2f6d44" font-weight="bold">帝出乎震 — chu trình mùa</text>')
 cyc=[("震 Chấn","Xuân — vạn vật khởi động","#3f7d54"),
      ("巽 Tốn","cuối xuân — đều khắp",""),
-     ("离 Ly","Hạ — sáng tỏ, gặp nhau","#c0392b"),
+     ("離 Ly","Hạ — sáng tỏ, gặp nhau","#c0392b"),
      ("坤 Khôn","cuối hạ — nuôi dưỡng",""),
-     ("兑 Đoài","Thu — vui, thu hoạch","#c9a13b"),
+     ("兌 Đoài","Thu — vui, thu hoạch","#c9a13b"),
      ("乾 Càn","cuối thu — giao tranh",""),
      ("坎 Khảm","Đông — nhọc, ẩn tàng","#2f5d8a"),
      ("艮 Cấn","cuối đông — thành, dừng","")]

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""HÀ ĐỒ – LẠC THƯ (河图洛书) — hai đồ số nguyên thủy.
+"""HÀ ĐỒ – LẠC THƯ (河圖洛書) — hai đồ số nguyên thủy.
 Hà Đồ: 55 = thiên-địa-số (1-6 Thủy·2-7 Hỏa·3-8 Mộc·4-9 Kim·5-10 Thổ); lẻ=trắng/dương,
 chẵn=đen/âm; sinh-số trong, thành-số ngoài. Lạc Thư: 45, ma phương 3×3, mọi hàng=15.
-Nguồn: Quan Vật Ngoại Thiên ch.1 "河图天地全数" (tr.276, 57 tiết); dòng 7566, 7848."""
+Nguồn: Quan Vật Ngoại Thiên ch.1 "河圖天地全數" (tr.276, 57 tiết); dòng 7566, 7848."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -15,7 +15,7 @@ W, H = 1180, 720
 s = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
 s.append(f'<text x="{W/2}" y="40" text-anchor="middle" font-size="27" fill="#2a2018" font-weight="bold">HÀ ĐỒ – LẠC THƯ — gốc của mọi con số</text>')
-s.append(f'<text x="{W/2}" y="67" text-anchor="middle" font-size="14" fill="#7a5a2a">河图 (55 = thiên-địa-số) · 洛书 (45 = ma phương) · lẻ=○ trắng/dương · chẵn=● đen/âm · trên Nam dưới Bắc trái Đông phải Tây</text>')
+s.append(f'<text x="{W/2}" y="67" text-anchor="middle" font-size="14" fill="#7a5a2a">河圖 (55 = thiên-địa-số) · 洛書 (45 = ma phương) · lẻ=○ trắng/dương · chẵn=● đen/âm · trên Nam dưới Bắc trái Đông phải Tây</text>')
 
 def dots(cx, cy, n, yang, r=4.5, pitch=12):
     """n chấm thành 2 cột, trắng(dương/lẻ) hoặc đen(âm/chẵn), tâm (cx,cy)."""
@@ -31,7 +31,7 @@ def dots(cx, cy, n, yang, r=4.5, pitch=12):
 
 # ── HÀ ĐỒ (trái) ─────────────────────────────────────────────
 hx, hy = 320, 400
-s.append(f'<text x="{hx}" y="110" text-anchor="middle" font-size="17" fill="#a8621c" font-weight="bold">① HÀ ĐỒ (河图) — tổng 55</text>')
+s.append(f'<text x="{hx}" y="110" text-anchor="middle" font-size="17" fill="#a8621c" font-weight="bold">① HÀ ĐỒ (河圖) — tổng 55</text>')
 # vị trí: (tên, sinh-số, thành-số, ngũ hành, phương, dx, dy)  trên Nam dưới Bắc trái Đông phải Tây
 POS=[("Nam·Hỏa",2,7,"火",0,-1),("Bắc·Thủy",1,6,"水",0,1),
      ("Đông·Mộc",3,8,"木",-1,0),("Tây·Kim",4,9,"金",1,0),("Trung·Thổ",5,10,"土",0,0)]
@@ -54,7 +54,7 @@ s.append(f'<text x="{hx}" y="658" text-anchor="middle" font-size="11" fill="#999
 
 # ── LẠC THƯ (phải) ───────────────────────────────────────────
 lcx, lcy = 860, 400; cell=110
-s.append(f'<text x="{lcx}" y="110" text-anchor="middle" font-size="17" fill="#2f5d8a" font-weight="bold">② LẠC THƯ (洛书) — tổng 45, ma phương</text>')
+s.append(f'<text x="{lcx}" y="110" text-anchor="middle" font-size="17" fill="#2f5d8a" font-weight="bold">② LẠC THƯ (洛書) — tổng 45, ma phương</text>')
 MAGIC=[[4,9,2],[3,5,7],[8,1,6]]
 gx0,gy0 = lcx-1.5*cell, lcy-1.5*cell
 for r in range(3):
