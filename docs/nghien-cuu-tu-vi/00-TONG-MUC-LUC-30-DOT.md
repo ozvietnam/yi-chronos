@@ -924,3 +924,27 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Live API `#1976`/`#1978`:** `POST /api/tu-vi/holistic-verify` → **`verifier_revision=2`**, `tier1_plain_vi.lines=6`.
 - **Live chunks trước `#2017`:** `namAmLich-BbsY6NMi.js` (`2027-02-06=1`), `DangSonPanel-BR8Fk4P6.js` (`Cộng sự=1`), `ChanDungPanel-CxVF-o2Z.js` (`Cộng sự=1`, `Nô Bộc=0`).
 - **Bất biến trên `origin/main @ ad5800cfa`:** **`EXPECTED_FILES=534`** (`40m` timeout); **`299` PDF công cộng Docker** (`35 layer Stage 2`); **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+
+## 37. Mốc `462` PR, Phủ Trọn `13/13` Cổ Thư Công Cộng (`+73` Thẻ AST), `128` Định Lý Gốc & Đồng Bộ `635/635` Thẻ Thực Nghiệm
+
+> **Quy ước kiểm đếm:** `455` (Mục 36) `+ 7` PR chuỗi `yi-tu-vi` đã gộp (`#2039, #2040, #2041, #2049, #2078, #2080, #2099`) `= 462` PR đã gộp; **`86`** chuyên khảo Markdown (`01..86`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–36). Trên `origin/main @ fb8babd0c`, cổng CI đạt **`EXPECTED_FILES=539`** (tăng `534 → 539`, `+5` từ 5 lô sách cổ anh em `W206 #2042` `853583e81`, `W207 #2051` `76e378c36`, `W208 #2057` `3ac1ba395`, `W209 #2062` `11eb6861c`, `W210 #2082` `50f9948f9`, ngoài bộ đếm `+7`) và Docker nhúng tường minh **`299` PDF công cộng** (`35 layer Stage 2`).
+
+### 37.1. Danh sách `+7` PR mới đã gộp (`#2039..#2099`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#2039` | `82c37dfa9` | Cập nhật Tổng Mục Lục Mục 36 mốc `455` PR & khóa `test_dot455_index_455.py`. |
+| `#2040` | `05d37995e` | Khóa biên `int64` `FPath` cho `GET /api/atomization/atom/{atom_id}` & chuẩn OpenAPI `StrictInt`/`maxItems=500` cho `verify-bulk`. |
+| `#2041` | `68ad1ad19` | Khép sạch `P3` trên 3 panel (`LuuNguyet2027Card.vue`, `DaiVanPanel.vue`, `AtomVerifyPanel.vue`): `.trim()`, `statsSeq`/`busyAtoms`, `type="button"`, `:disabled`, thêm kiểm thử biên. |
+| `#2049` | `1dd648d0e` | Gói `pack_tu_vi_la_hong_tien_pd.json`: **`+5` chuyên khảo & `+5` thẻ AST** từ *Tử Vi Đẩu Số Toàn Thư* (La Hồng Tiên 1550, `PUBLIC-DOMAIN`). |
+| `#2078` | `7fb427d14` | Mở rộng `dinh_ly_goc_trung_dao.json`: **`63 → 128`** mục (`14/14` nhãn môn `>= 8`, giữ nguyên `24` Tử Vi, 5 tầng + Cặp Hình Tượng Kép 2027); thăng **`5/10` `chua_ro`** nguyên văn sang `bac="sach", quyen=3` Toàn Thư Q3 (`goc_khi.json`: `71 → 66`, `chua_ro: 10 → 5`, `269 Q1 + 5 Q3` đều `0` lệch). |
+| `#2080` | `5fa280b2c` | Gói `pack_tu_vi_pd_tinh_menh.json` + `pack_tu_vi_pd_dai_thanh_chieu_dom.json`: **`+32` chuyên khảo & `+50` thẻ AST `when_ast: EQ`** phủ **9 cổ thư công cộng** (Tinh Học Đại Thành Q1–30, Trương Quả Tinh Tông, Đạo Tạng Chiếu Đởm, Diễn Cầm, Linh Đài, Tinh Mệnh Tô Nguyên, Gia Luật Thuần). |
+| `#2099` | `fb8babd0c` | Gói `pack_tu_vi_pd_thien_van_dao_tang.json`: **`+12` chuyên khảo & `+18` thẻ AST `when_ast: EQ`** phủ nốt **3 cổ thư công cộng** (Cầm Đường Bích Áo, Sử Ký/Tấn Thư Thiên Văn Chí, Đạo Tạng Thông Chiêm); sửa lỗi chính tả `source_url` `星學大書成 → 星學大成` tại `manifest.json` Q11–30; siết kiểm nội dung dòng URN (`_is_content()`). |
+
+### 37.2. Xác thực sống `https://kinhdich.online` & đồng bộ `635/635` thẻ
+- **Live `GET /api/health`:** **`200`**.
+- **Live `#2049`:** `GET /api/wiki-12-tang/monographs/tu-vi-lht-tu-tinh-bien-hoa-khong-phi-tinh` → **`200`**.
+- **Live `/openapi.json` (`#2035`/`#2040`):** `atom_id` khóa `minimum: 1`, `maximum: 9223372036854775807`; docstring `/api/tu-vi/luu-nien-12-thang` sạch `0-LLM`/`ADR-`.
+- **Đồng bộ thực nghiệm `base_rate_empirical.json` (gộp cả `+135` thẻ từ `#2097` `d1d962c9f`):** **`335/335` chuyên khảo, `635/635` thẻ AST (`chua_do: 0`, tái lập tất định 100%)**; riêng `tu_vi`: **`79/79` chuyên khảo** (`103` thẻ trong `6` gói `pack_tu_vi*.json`: `18+12+5+25+25+18`); dải `{'hiem': 38, 'thuong_gap': 172, 'pho_bien_nen': 125, 'chua_do': 0}`.
+- **Bất biến trên `origin/main @ fb8babd0c`:** **`EXPECTED_FILES=539`** (`40m` timeout); **`299` PDF công cộng Docker** (`35 layer Stage 2`); **`86`** chuyên khảo (`01..86`); **`128/128`** Định Lý Gốc (`14/14` nhãn, `min=8`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 66`** (`chua_ro=5, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Lưu ý triển khai sống:** tại thời điểm chốt Mục 37, `/api/tu-vi/dinh-ly-goc` trên `kinhdich.online` còn trả `63` (chờ lượt `deploy.yml` không bị hủy chồng sau `#2078/#2080/#2099`).
