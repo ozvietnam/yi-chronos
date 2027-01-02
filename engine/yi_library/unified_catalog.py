@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -239,6 +240,69 @@ def resolve_extractor_rank(extractor: str | None) -> int:
     if "markitdown" in ext:
         return 2
     return 1
+
+
+_VIET_TRANS_TABLE = str.maketrans("đĐ", "dD")
+
+_FILTER_TOKEN_CANON: dict[str, str] = {
+    "tu_vi_dau_so": "tu_vi",
+    "numerology": "than_so",
+    "tu_tru": "bat_tu",
+}
+
+_SEARCH_TAG_ALIASES: dict[str, tuple[str, ...]] = {
+    "than_so": ("than_so", "than_so_hoc"),
+    "than_so_hoc": ("than_so", "than_so_hoc"),
+    "numerology": ("than_so", "than_so_hoc"),
+    "tu_vi": ("tu_vi",),
+    "tu_vi_dau_so": ("tu_vi",),
+    "bat_tu": ("bat_tu", "tu_binh"),
+    "tu_binh": ("bat_tu", "tu_binh"),
+    "tu_tru": ("bat_tu", "tu_binh"),
+    "lich_phong_thuy": ("lich_phong_thuy", "phong_thuy", "trach_nhat"),
+    "nhan_tuong": ("nhan_tuong", "nhan_tuong_hoc"),
+    "nhan_tuong_hoc": ("nhan_tuong", "nhan_tuong_hoc"),
+}
+
+
+def normalize_book_filter_token(value: str | None) -> str | None:
+    """Chuẩn hóa bộ lọc môn/trường phái (`Thần Số`, `than-so-hoc`, `tu_binh`...) cho chỉ mục sách."""
+    raw = _clean_str(value)
+    if not raw:
+        return None
+    folded = unicodedata.normalize("NFD", raw.translate(_VIET_TRANS_TABLE))
+    ascii_txt = "".join(ch for ch in folded if unicodedata.category(ch) != "Mn")
+    token = re.sub(r"[^a-z0-9]+", "_", ascii_txt.lower()).strip("_")
+    if not token:
+        return None
+    return _FILTER_TOKEN_CANON.get(token, token)
+
+
+def resolve_book_search_tags(
+    book_id: str,
+    *,
+    school_hint: str | None = None,
+    subject_info: dict[str, Any] | None = None,
+) -> tuple[str, ...]:
+    """Trả về bộ nhãn tìm kiếm chuẩn hóa (shelf + school + bí danh) không làm đổi 8+1 kệ của `resolve_subject`."""
+    subj = subject_info if subject_info is not None else resolve_subject(book_id, school_hint=school_hint)
+    ordered: list[str] = []
+
+    def _add_tag(tag: str | None) -> None:
+        norm = normalize_book_filter_token(tag)
+        if not norm:
+            return
+        if norm not in ordered:
+            ordered.append(norm)
+        for alias in _SEARCH_TAG_ALIASES.get(norm, ()):
+            if alias not in ordered:
+                ordered.append(alias)
+
+    _add_tag(subj.get("subject_id"))
+    for tag in subj.get("school_tags") or ():
+        _add_tag(str(tag))
+    _add_tag(school_hint)
+    return tuple(ordered)
 
 
 def resolve_subject(book_id: str, *, school_hint: str | None = None) -> dict[str, Any]:

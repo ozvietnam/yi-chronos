@@ -25,6 +25,7 @@ from typing import Any
 from engine.yi_library.unified_catalog import (
     REFERENCE_SUBJECT_ID,
     match_lexicon_4cot_for_book,
+    resolve_book_search_tags,
     resolve_extractor_rank,
     resolve_maturity,
     resolve_subject,
@@ -962,6 +963,7 @@ def _scan_books(root: Path) -> list[dict[str, Any]]:
 
         school_hint = manifest.get("school") if isinstance(manifest.get("school"), str) else None
         subj = resolve_subject(bid, school_hint=school_hint)
+        search_tags = list(resolve_book_search_tags(bid, school_hint=school_hint, subject_info=subj))
         is_pd = is_public_domain_manifest(manifest)
         license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
         maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
@@ -976,6 +978,7 @@ def _scan_books(root: Path) -> list[dict[str, Any]]:
             "category": subj["subject_label"],
             "subject_id": subj["subject_id"],
             "subject_label": subj["subject_label"],
+            "school_tags": search_tags,
             "maturity_rung": maturity_rung,
             "maturity_label": maturity_label,
             "source_pdf": manifest.get("source_pdf", ""),
@@ -1624,6 +1627,7 @@ def search_books(
     *,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
 ) -> list[dict[str, Any]]:
     """Tra cứu nhanh toàn văn các sách phục chế, trả đoạn trích kèm `(book_id, chapter, page, line)`."""
     from engine.yi_library.book_search_index import search_books_indexed
@@ -1638,6 +1642,7 @@ def search_books(
         public_only=public_only,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
         root=root,
         sig=sig,
         list_books_fn=list_books,
@@ -1652,6 +1657,7 @@ def locate_book_quote(
     *,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
     max_results: int = 10,
     public_only: bool = True,
 ) -> list[dict[str, Any]]:
@@ -1666,6 +1672,7 @@ def locate_book_quote(
         quote_text,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
         max_results=max_results,
         public_only=public_only,
         root=root,

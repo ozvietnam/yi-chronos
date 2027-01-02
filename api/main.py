@@ -5546,6 +5546,7 @@ def yi_library_restored_books_search(
     max_results: int = 30,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
 ) -> dict:
     """Full-text search across restored books (khách chỉ tìm trong kho PUBLIC-DOMAIN)."""
     import time
@@ -5560,6 +5561,7 @@ def yi_library_restored_books_search(
         public_only=not is_owner,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
     )
     return {
         "status": "ok",
@@ -5577,6 +5579,7 @@ def yi_library_restored_books_locate(
     response: Response,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
     max_results: int = 10,
 ) -> dict:
     """Tra nhanh câu trích/đoạn văn -> `(slug sách, chương, trang)` phục vụ BookSourceModal (< 300ms)."""
@@ -5590,6 +5593,7 @@ def yi_library_restored_books_locate(
         q,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
         max_results=max_results,
         public_only=not is_owner,
     )
