@@ -461,5 +461,15 @@ describe("TongVan2027Card", () => {
     expect(COMPONENT_SOURCE).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
     expect(COMPONENT_SOURCE.toLowerCase()).not.toMatch(/(?:^|[^\p{L}\p{N}_])xu(?:[^\p{L}\p{N}_]|$)|bảng giá|thanh toán/iu);
     expect(COMPONENT_SOURCE).toContain("var(--read-");
+    const style = COMPONENT_SOURCE.match(/<style\b[^>]*>([\s\S]*?)<\/style>/)?.[1] || "";
+    const decls = [...style.matchAll(/font-size\s*:\s*([^;}\n]+)/g)];
+    expect(decls.length).toBeGreaterThan(0);
+    for (const [, raw] of decls) {
+      const val = raw.trim();
+      const mPx = val.match(/^([0-9.]+)px$/) || val.match(/^calc\(\s*([0-9.]+)px\s*\*\s*var\(--reading-scale(?:,\s*1)?\)\s*\)$/);
+      const mRem = val.match(/^([0-9.]+)rem$/) || val.match(/^([0-9.]+)em$/);
+      const px = mPx ? Number(mPx[1]) : mRem ? Number(mRem[1]) * 16 : NaN;
+      expect(px, `font-size không hợp lệ hoặc < 12px: ${val}`).toBeGreaterThanOrEqual(12);
+    }
   });
 });

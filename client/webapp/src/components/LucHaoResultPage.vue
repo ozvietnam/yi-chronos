@@ -861,7 +861,7 @@ h3 {
   display: block;
 }
 .fusion-grid span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .fusion-grid strong {
@@ -969,6 +969,7 @@ h3 {
   font-weight: 700;
   padding: 8px 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1000,7 +1001,7 @@ h3 {
   border-radius: 999px;
   border: 1px solid transparent;
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1095,7 +1096,7 @@ h3 {
 }
 .jf-cell { display: flex; flex-direction: column; gap: 2px; }
 .jf-cell span {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1106,7 +1107,7 @@ h3 {
   color: var(--read-heading, #f5e6b1);
 }
 .jf-cell small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim, var(--read-text-dim));
 }
 
@@ -1118,7 +1119,7 @@ h3 {
 .jf-table th {
   text-align: left;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1137,10 +1138,12 @@ h3 {
 }
 .tag-shih, .tag-ying, .tag-shen {
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 3px;
   margin-right: 4px;
+  margin-bottom: 2px;
+  white-space: nowrap;
   font-weight: 700;
 }
 .tag-shih { background: var(--read-cite-bg); color: var(--read-han, #e8c95a); }
@@ -1215,7 +1218,7 @@ h3 {
 }
 .xiu-meta { margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .xiu-pill {
-  font-size: 11px;
+  font-size: 12px;
   padding: 2px 8px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
@@ -1241,7 +1244,7 @@ h3 {
 }
 .luc-hao-dual-card .luc-hao-dual-kicker {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -1290,5 +1293,15 @@ h3 {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .jf-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .jf-table th,
+  .jf-table td {
+    padding: 6px;
+  }
 }
 </style>

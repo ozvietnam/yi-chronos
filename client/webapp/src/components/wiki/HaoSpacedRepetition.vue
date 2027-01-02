@@ -284,12 +284,12 @@ onMounted(() => {
   margin-top: 1rem;
 }
 .btn-rate {
-  padding: 0.55rem 0.4rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--read-border);
+  padding: 0.55rem 0.25rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--read-border);
   text-align: center; font-size: 0.85rem; transition: filter 150ms var(--ease-out-quart);
   font-weight: 600;
 }
 .btn-rate:hover { filter: brightness(1.08); }
-.btn-rate small { opacity: 0.85; font-size: 0.7rem; font-weight: 400; }
+.btn-rate small { opacity: 0.85; font-size: 0.75rem; font-weight: 400; }
 .btn-again { background: var(--read-vermilion); color: #fffaf0; border-color: var(--read-vermilion); }
 .btn-hard { background: var(--read-cite-bg); color: var(--read-han); border-color: var(--read-han); }
 .btn-good { background: var(--read-jade); color: #fffaf0; border-color: var(--read-jade); }
