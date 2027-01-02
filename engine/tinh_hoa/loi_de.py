@@ -100,6 +100,8 @@ IN_SAI = {"Thiên Tường": "Thiên Tướng", "Linh Tỉnh": "Linh Tinh", "H�
           "Hóa Kị": "Hóa Kỵ", "Hoá Kỵ": "Hóa Kỵ", "Hóa Kỷ": "Hóa Kỵ", "chính điệu": "chính diệu", "đông độ": "đồng độ", "đồng đô": "đồng độ", "đổng độ": "đồng độ", "sát tính": "sát tinh", "cát tính": "cát tinh",
           "Tài Ất giáp ấn": "Tài Ấm giáp ấn", "Tử Vị": "Tử Vi", "Hỏa Tình": "Hỏa Tinh", "Hỏa Tượng": "Hỏa Tinh",
           "Có điểu": "Có điều", "có điểu": "có điều", "nhiểu": "nhiều",
+          "văn niên": "vãn niên", "Văn niên": "Vãn niên",
+          "vợ chổng": "vợ chồng", "Vợ chổng": "Vợ chồng",
           "Có nhân nói": "Cổ nhân nói", "đính tới": "dính tới", "tạp điệu": "tạp diệu", "Vương Đình " + "Chỉ": "Vương Đình Chi", "Vương Đình " + "Chị": "Vương Đình Chi"}
 _IN_SAI_RE = re.compile(r"(?<!\w)(" + "|".join(IN_SAI) + r")(?!\w)")
 _TEN = sorted({*STAR_VI.values(), *PALACE_VI.values(), "Tả Phụ", "Nguyệt Đức", "Thiên Nguyệt", "Âm Dương", "Dương Nhận", "Hình Tinh"}, key=len, reverse=True)

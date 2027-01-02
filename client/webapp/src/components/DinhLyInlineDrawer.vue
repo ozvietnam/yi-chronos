@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
 .dli-note,
 .dli-err {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--btk-scale, 1));
   color: #5b4628;
 }
 .dli-err {
@@ -124,11 +124,11 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .dli-title {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
   color: #3c2f1c;
 }
 .dli-mon {
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--btk-scale, 1));
   font-weight: 600;
   padding: 1px 8px;
   border-radius: 999px;
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
 }
 .dli-short {
   margin: 4px 0 0;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--btk-scale, 1));
   line-height: 1.48;
   color: #4f4331;
 }
@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
 }
 .dli-ht p {
   margin: 2px 0;
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--btk-scale, 1));
   line-height: 1.44;
   color: #362c1e;
 }
@@ -160,13 +160,13 @@ onBeforeUnmount(() => {
   gap: 5px;
 }
 .dli-tier dt {
-  font-size: 0.77rem;
+  font-size: calc(0.77rem * var(--btk-scale, 1));
   font-weight: 700;
   color: #7b5d2b;
 }
 .dli-tier dd {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   line-height: 1.48;
   color: #2f281d;
 }

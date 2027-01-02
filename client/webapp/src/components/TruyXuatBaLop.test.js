@@ -215,13 +215,19 @@ describe("decisions/0059 — Truy xuất 3 lớp tại chỗ", () => {
     const { host: el } = mountComp(BonTheKetQua, { tomTat, onXemCung: (c) => { cungChon = c; } });
     await nextTick();
 
-    const pills = el.querySelectorAll(".btk-pill");
-    expect(pills).toHaveLength(2);
-    pills[0].click();
-    await vi.waitFor(() => expect(el.textContent).toContain("Sáng lộ và nuôi sâu cần đổi ca"));
-    expect(pills[0].getAttribute("aria-expanded")).toBe("true");
+    const drawers = el.querySelectorAll(".btk-drawer");
+    expect(drawers).toHaveLength(2);
+    expect(drawers[0].open).toBe(false);
+    expect(drawers[1].open).toBe(false);
 
-    pills[1].click();
+    drawers[0].open = true;
+    drawers[0].dispatchEvent(new Event("toggle"));
+    await vi.waitFor(() => expect(el.textContent).toContain("Sáng lộ và nuôi sâu cần đổi ca"));
+
+    drawers[1].open = true;
+    drawers[1].dispatchEvent(new Event("toggle"));
+    await nextTick();
+    el.querySelector(".btk-pill-src").click();
     await vi.waitFor(() => expect(document.body.querySelector(".bsm-dialog")).not.toBeNull());
     expect(document.body.querySelector(".bsm-cite")?.textContent).toContain("Toàn Thư, trang 10");
 
