@@ -5,6 +5,23 @@ import * as astEval from "../../utils/nhanTuongAstEval.js";
 import LocalSelfMirrorStudio from "./LocalSelfMirrorStudio.vue";
 import { buildNhanTuong6dPayload, clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 
+function findChildByName(vnode, name) {
+  if (!vnode) return null;
+  if (vnode.component?.type?.__name === name || vnode.type?.__name === name) {
+    return vnode.component;
+  }
+  if (Array.isArray(vnode.children)) {
+    for (const child of vnode.children) {
+      const found = findChildByName(child, name);
+      if (found) return found;
+    }
+  }
+  if (vnode.component?.subTree) {
+    return findChildByName(vnode.component.subTree, name);
+  }
+  return null;
+}
+
 describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
   let app = null;
   let host = null;
@@ -783,23 +800,6 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     app.mount(host);
     await nextTick();
 
-    const findChildByName = (vnode, name) => {
-      if (!vnode) return null;
-      if (vnode.component?.type?.__name === name || vnode.type?.__name === name) {
-        return vnode.component;
-      }
-      if (Array.isArray(vnode.children)) {
-        for (const child of vnode.children) {
-          const found = findChildByName(child, name);
-          if (found) return found;
-        }
-      }
-      if (vnode.component?.subTree) {
-        return findChildByName(vnode.component.subTree, name);
-      }
-      return null;
-    };
-
     const scannerComp = findChildByName(app._instance.subTree, "FaceIdGuidedScanner");
     expect(scannerComp).not.toBeNull();
 
@@ -1199,6 +1199,87 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(astDetails).not.toBeNull();
     expect(astDetails.querySelectorAll(".lsm-ast-item").length).toBe(6);
     expect(astDetails.querySelector('[data-test="lsm-ast-count-note"]')?.textContent).toMatch(/Hiển thị 6\/\d+ thẻ khớp/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("gắn lazy KhiSac24TietMirrorCard (Trạm 1) & BanTay3dMirrorCard (Trạm 2) với trần 65% và cảnh báo tự đo ~46%", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const khiSacDrawer = host.querySelector('details[data-test="lsm-khisac-drawer"]');
+    expect(khiSacDrawer).not.toBeNull();
+    expect(khiSacDrawer.open).toBe(false);
+    expect(findChildByName(app._instance.subTree, "KhiSac24TietMirrorCard")).toBeNull();
+
+    khiSacDrawer.open = true;
+    khiSacDrawer.dispatchEvent(new Event("toggle"));
+    await nextTick();
+
+    const khiSacComp = findChildByName(app._instance.subTree, "KhiSac24TietMirrorCard");
+    expect(khiSacComp).not.toBeNull();
+    expect(khiSacComp.props.analysis.dynamicQualified).toBe(false);
+    expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
+    expect(khiSacComp.props.analysis.confidencePct).toBeLessThanOrEqual(65);
+    const khiSacText = khiSacDrawer.textContent || "";
+    expect(khiSacText).toContain("Ảnh tĩnh · trần 65%");
+    expect(khiSacText).toMatch(/\d+% \/ 65%/);
+    expect(khiSacText).not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
+
+    const tabs = host.querySelectorAll('button[role="tab"]');
+    tabs[1].click();
+    await nextTick();
+
+    const banTayDrawer = host.querySelector('details[data-test="lsm-bantay3d-drawer"]');
+    expect(banTayDrawer).not.toBeNull();
+    expect(banTayDrawer.open).toBe(false);
+    expect(findChildByName(app._instance.subTree, "BanTay3dMirrorCard")).toBeNull();
+
+    banTayDrawer.open = true;
+    banTayDrawer.dispatchEvent(new Event("toggle"));
+    await nextTick();
+
+    const banTayComp = findChildByName(app._instance.subTree, "BanTay3dMirrorCard");
+    expect(banTayComp).not.toBeNull();
+    expect(banTayComp.props.analysis.calibrated3d).toBe(false);
+    expect(banTayComp.props.analysis.confidenceCapPct).toBe(65);
+    expect(banTayComp.props.analysis.confidencePct).toBe(0);
+    expect(banTayDrawer.textContent || "").toContain("0% / 65%");
+    expect(banTayDrawer.textContent || "").toContain("Chờ khung hình");
+
+    const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
+    ratioInput.value = "0.96";
+    ratioInput.dispatchEvent(new Event("input"));
+    await nextTick();
+
+    expect(banTayComp.props.analysis.calibrated3d).toBe(false);
+    expect(banTayComp.props.analysis.confidencePct).toBe(65);
+    const banTayText = banTayDrawer.textContent || "";
+    expect(banTayText).toContain("65% / 65%");
+    expect(banTayText).toContain("Khóa phối cảnh · trần 65%");
+    expect(banTayText).toContain("Tự đo ~46%");
+    expect(banTayText).toContain("khoảng 46%");
+    expect(banTayText).not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
+
+    const scannerComp = findChildByName(app._instance.subTree, "FaceIdGuidedScanner");
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "trung_binh",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 82 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+        khi_sac_dong: { available: true, contrast: 72, evennessScore: 40, isOverExposed: true, isLowLight: false, isUnevenLight: false },
+        co_bieu_cam_52: { available: true, tensionScore: 10 },
+      },
+    });
+    await nextTick();
+    expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
+    expect(khiSacComp.props.analysis.confidencePct).toBe(55);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
