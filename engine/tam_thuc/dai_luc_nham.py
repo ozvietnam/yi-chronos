@@ -337,94 +337,94 @@ def _norm_branch(raw: str) -> str:
 DAI_LUC_NHAM_3LAYER_SCHEMA = "dai_luc_nham_3layer_2027_v1"
 
 _GIO_DOI_THUONG: dict[str, tuple[str, str]] = {
-    "Tý": ("23:00–01:00", "đêm muộn, nhịp lắng lại và khép vòng ngày cũ"),
-    "Sửu": ("01:00–03:00", "khuya sâu, hợp nghỉ ngơi và sắp lại ghi chú tĩnh"),
-    "Dần": ("03:00–05:00", "rạng sáng, nhịp chuyển mình chuẩn bị khởi động ngày mới"),
-    "Mão": ("05:00–07:00", "sáng sớm, không khí tươi tỉnh để mở lịch việc đầu ngày"),
-    "Thìn": ("07:00–09:00", "buổi sáng, nhịp tăng tốc để vào việc chính"),
-    "Tỵ": ("09:00–11:00", "giữa buổi sáng, độ tập trung cao cho trao đổi và xử lý hồ sơ"),
-    "Ngọ": ("11:00–13:00", "giữa trưa, nhịp sáng rõ và thích hợp tạm dừng nạp năng lượng"),
-    "Mùi": ("13:00–15:00", "đầu giờ chiều, nhịp ổn định để phối hợp nhóm và rà tiến độ"),
-    "Thân": ("15:00–17:00", "cuối buổi chiều, phù hợp gom đầu mối và chốt việc trong ngày"),
-    "Dậu": ("17:00–19:00", "chiều muộn, nhịp thu gọn và bàn giao sang sinh hoạt gia đình"),
-    "Tuất": ("19:00–21:00", "buổi tối, hợp nhìn lại cả ngày và lên danh sách cho ngày mai"),
-    "Hợi": ("21:00–23:00", "đêm yên, nhịp thư giãn để thả lỏng trước khi nghỉ"),
+    "Tý": ("23:00–01:00", "đêm khuya lắng lại"),
+    "Sửu": ("01:00–03:00", "khuya tĩnh hợp nghỉ ngơi"),
+    "Dần": ("03:00–05:00", "rạng sáng chuyển nhịp mới"),
+    "Mão": ("05:00–07:00", "sáng sớm mở lịch đầu ngày"),
+    "Thìn": ("07:00–09:00", "buổi sáng tăng tốc việc chính"),
+    "Tỵ": ("09:00–11:00", "giữa sáng dễ tập trung sâu"),
+    "Ngọ": ("11:00–13:00", "giữa trưa sáng rõ, nên nghỉ ngắn"),
+    "Mùi": ("13:00–15:00", "đầu chiều êm hợp phối hợp"),
+    "Thân": ("15:00–17:00", "cuối chiều gọn đầu mối"),
+    "Dậu": ("17:00–19:00", "chiều muộn thu gọn bàn giao"),
+    "Tuất": ("19:00–21:00", "buổi tối soát ngày mai"),
+    "Hợi": ("21:00–23:00", "đêm yên thả lỏng tâm trí"),
 }
 
 _MUA_KHI_DOI_THUONG: dict[str, str] = {
-    "Hợi": "nhịp giao mùa cuối đông sang đầu xuân, ẩm và mở mầm (quanh tiết Vũ Thủy)",
-    "Tuất": "nhịp cân bằng ngày đêm giữa xuân (quanh tiết Xuân Phân)",
-    "Dậu": "nhịp mưa xuân nuôi đất, dễ nảy sáng kiến thực tế (quanh tiết Cốc Vũ)",
-    "Thân": "nhịp đầu hè, đầu việc bắt đầu vào guồng và dày thêm (quanh tiết Tiểu Mãn)",
-    "Mùi": "nhịp giữa hè, ban ngày dài và sức bật mở rộng (quanh tiết Hạ Chí)",
-    "Ngọ": "nhịp cao điểm mùa hè, cần xen kẽ nghỉ ngắn để giữ bền sức (quanh tiết Đại Thử)",
-    "Tỵ": "nhịp dịu nóng cuối hè, hợp gom gọn phần dư (quanh tiết Xử Thử)",
-    "Thìn": "nhịp cân bằng ngày đêm giữa thu (quanh tiết Thu Phân)",
-    "Mão": "nhịp trời mát cuối thu, hợp rà soát và khóa sổ gọn gàng (quanh tiết Sương Giáng)",
-    "Dần": "nhịp se lạnh đầu đông, ưu tiên giữ ấm và tích lũy nền tảng (quanh tiết Tiểu Tuyết)",
-    "Sửu": "nhịp sâu giữa đông, ngày ngắn và hướng về gia cố gốc rễ (quanh tiết Đông Chí)",
-    "Tý": "nhịp cuối đông rét sâu, tĩnh lại để chuẩn bị chu kỳ mới (quanh tiết Đại Hàn)",
+    "Hợi": "cuối đông sang xuân (tiết Vũ Thủy)",
+    "Tuất": "giữa xuân cân bằng ngày đêm (Xuân Phân)",
+    "Dậu": "mưa xuân nảy sáng kiến (Cốc Vũ)",
+    "Thân": "đầu hè việc bắt đầu dày (Tiểu Mãn)",
+    "Mùi": "giữa hè ngày dài sức bật mở (Hạ Chí)",
+    "Ngọ": "cao điểm hè cần giữ bền sức (Đại Thử)",
+    "Tỵ": "cuối hè dịu nóng, dễ gom phần dư (Xử Thử)",
+    "Thìn": "giữa thu cân bằng ngày đêm (Thu Phân)",
+    "Mão": "cuối thu mát trời hợp khóa sổ (Sương Giáng)",
+    "Dần": "đầu đông se lạnh tích nền (Tiểu Tuyết)",
+    "Sửu": "giữa đông gia cố gốc rễ (Đông Chí)",
+    "Tý": "cuối đông rét tĩnh chờ chu kỳ (Đại Hàn)",
 }
 
 _TONG_MON_DOI_THUONG: dict[str, dict[str, str]] = {
     "Tặc Khắc (Trọng Thẩm)": {
         "nhan": "Điểm nghẽn từ nền bên dưới đẩy lên",
         "tom_tat": "Tín hiệu nổi lên từ phần nền tảng hoặc khâu thực thi đang nhắc cần chỉnh lại ngay từ gốc.",
-        "nhip_chinh": "Hôm nay ưu tiên kiểm tra quy trình bên dưới, sửa chỗ vướng nhỏ trước khi mở rộng thêm đầu việc.",
+        "nhip_chinh": "Rà quy trình nền trước, sửa chỗ vướng nhỏ rồi mới mở rộng.",
         "co_che": "Có duy nhất 1 khóa hạ tặc thượng (lớp dưới khắc lớp trên), khởi truyền từ thượng thần của khóa đó.",
     },
     "Tặc Khắc (Nguyên Thủ)": {
         "nhan": "Áp lực từ bên ngoài đặt xuống",
         "tom_tat": "Yêu cầu, kỳ vọng hoặc giới hạn từ phía trên đang định hình nhịp xử lý ngay từ đầu.",
-        "nhip_chinh": "Làm rõ phạm vi, hạn chót và tiêu chuẩn đầu ra trước khi bắt tay làm chi tiết để khỏi phải sửa lại.",
+        "nhip_chinh": "Chốt rõ phạm vi, hạn chót và đầu ra trước khi làm chi tiết.",
         "co_che": "Không có hạ tặc thượng và có duy nhất 1 khóa thượng khắc hạ (lớp trên khắc lớp dưới), khởi truyền từ thượng thần của khóa đó.",
     },
     "Tỷ Dụng": {
         "nhan": "Nhiều đầu việc cùng bật, chọn đúng nhịp chính",
         "tom_tat": "Cùng lúc xuất hiện nhiều điểm cần chú ý có sức nặng gần nhau nên cần một tiêu chí lọc rõ ràng.",
-        "nhip_chinh": "Ghi hết các việc đang gọi tên lên một danh sách, chọn đúng một việc sát với nhịp hiện tại để làm trước.",
+        "nhip_chinh": "Liệt kê đủ đầu việc, chọn đúng một việc sát nhịp nhất làm trước.",
         "co_che": "Có từ 2 khóa tương khắc cùng chiều trở lên; lọc theo đồng âm dương với Thiên Can ngày còn đúng 1 ứng viên khởi truyền.",
     },
     "Thiệp Hại": {
         "nhan": "Nhiều lớp việc chồng nhau, gỡ từng tầng",
         "tom_tat": "Tình huống có nhiều mắt xích đan xen nên không phù hợp xử lý vội trong một bước.",
-        "nhip_chinh": "Chia nhỏ vấn đề thành từng lớp tuần tự, tháo xong điểm vướng sâu nhất rồi mới chuyển sang phần kế tiếp.",
+        "nhip_chinh": "Tách từng lớp việc, tháo điểm vướng sâu nhất rồi mới sang khâu kế.",
         "co_che": "Các khóa tương khắc chưa phân định được sau bước Tỷ Dụng nên đếm độ sâu chịu khắc trên vòng Thiên–Địa bàn (ưu tiên Mạnh, Trọng, Quý).",
     },
     "Dao Khắc": {
         "nhan": "Tác động gián tiếp từ xa, nghe kỹ trước khi đáp",
         "tom_tat": "Các tín hiệu không va trực tiếp ngay trước mắt mà đến qua trao đổi vòng ngoài hoặc tác động gián tiếp.",
-        "nhip_chinh": "Xác minh nguồn thông tin từ phía liên quan trước khi phản hồi, tránh suy diễn khi dữ kiện chưa đủ gần.",
+        "nhip_chinh": "Xác minh nguồn tin vòng ngoài trước khi đáp lời hay cam kết.",
         "co_che": "Tứ Khóa không có khắc trực tiếp giữa trên và dưới, nên xét quan hệ khắc từ xa giữa Thiên Can ngày và thượng thần các khóa 2, 3, 4.",
     },
     "Mão Tinh": {
         "nhan": "Mặt bàn yên ả, giữ tâm thế quan sát",
         "tom_tat": "Chưa có lực ép trực diện nổi bật; nhịp chuyển động diễn ra êm và đòi hỏi tự chủ lịch trình.",
-        "nhip_chinh": "Tận dụng khoảng lặng để sắp xếp lại bàn làm việc, rà soát kế hoạch dài hạn và nuôi thói quen đều đặn.",
+        "nhip_chinh": "Tận dụng khoảng lặng dọn bàn, rà kế hoạch xa và giữ nhịp đều.",
         "co_che": "Đủ 4 khóa phân biệt và không có khắc trực tiếp hay khắc từ xa; Can dương lấy thần trên Dậu của Thiên bàn, Can âm lấy thần dưới Dậu của Địa bàn.",
     },
     "Biệt Trách": {
         "nhan": "Thiếu mảnh ghép thông tin, cần hỏi thêm",
         "tom_tat": "Các góc nhìn đang bị trùng lặp khiến bức tranh chưa đủ bốn mảnh rõ ràng để kết luận ngay.",
-        "nhip_chinh": "Tạm dừng để tìm thêm một góc nhìn độc lập hoặc đặt câu hỏi mở nhằm bổ sung dữ kiện còn thiếu.",
+        "nhip_chinh": "Hỏi thêm góc nhìn độc lập để bù dữ kiện còn khuyết.",
         "co_che": "Tứ Khóa bị trùng nên còn ít hơn 4 khóa phân biệt và không có khắc trực tiếp/gián tiếp; Can dương mượn thần trên Can hợp, Can âm lấy tam hợp tiền tứ của Chi ngày.",
     },
     "Bát Chuyên": {
         "nhan": "Lực dồn về một mối, tránh nhìn một chiều",
         "tom_tat": "Hai trục gốc đứng sát nhau tạo độ tập trung rất cao nhưng dễ lặp lại cùng một cách nhìn.",
-        "nhip_chinh": "Rất hợp gom sức cho một mục tiêu cụ thể, đồng thời nên nhờ thêm một người phản biện để giữ cân bằng.",
+        "nhip_chinh": "Gom sức cho một mục tiêu, nhớ nhờ người phản biện giữ cân bằng.",
         "co_che": "Can ký cung trùng với Chi ngày và không có khắc trực tiếp/gián tiếp; Can dương tiến 2 vị trí từ thần trên Can, Can âm lùi 2 vị trí từ thần trên khóa 4.",
     },
     "Phục Ngâm": {
         "nhan": "Nhịp dậm chân tại chỗ, rà soát gốc cũ",
         "tom_tat": "Khung trên và khung dưới trùng khít khiến cảm giác tiến độ chậm, dễ chạm lại các đầu việc cũ còn dang dở.",
-        "nhip_chinh": "Hợp kiểm kê, dọn gọn tồn đọng và chỉnh sửa nền móng thay vì nóng vội thúc nhanh kế hoạch mới.",
+        "nhip_chinh": "Ưu tiên kiểm kê, dọn tồn đọng và củng cố nền cũ thay vì thúc mới.",
         "co_che": "Độ lệch Thiên–Địa bàn bằng 0 (trùng khít 12 cung); lập Tam Truyền theo chuỗi Địa Chi tương hình có xử lý tự hình.",
     },
     "Phản Ngâm": {
         "nhan": "Nhịp đổi chiều nhanh, chuẩn bị phương án dự phòng",
         "tom_tat": "Khung trên và khung dưới đối ngược nhau nên dễ có cảm giác đảo kế hoạch hoặc cần đổi hướng giữa chừng.",
-        "nhip_chinh": "Giữ lịch linh hoạt, chốt sẵn phương án dự phòng đơn giản và trao đổi sớm nếu cần điều chỉnh hẹn.",
+        "nhip_chinh": "Giữ lịch mở, thủ sẵn phương án dự phòng và báo sớm khi đổi hẹn.",
         "co_che": "Độ lệch Thiên–Địa bàn bằng 6 (12 cung đối xung hoàn toàn); hữu khắc lấy khóa khắc khởi truyền, vô khắc dùng Dịch Mã của Chi ngày.",
     },
 }
@@ -460,11 +460,315 @@ _THIEN_TUONG_DOI_THUONG: dict[str, tuple[str, str]] = {
     "Thiên Hậu": ("vai nâng đỡ", "nhịp mềm mại, lắng nghe, chăm lo nội bộ và giữ không khí dễ chịu"),
 }
 
-_BUOC_META_2027: tuple[tuple[str, str, str], ...] = (
-    ("mo_dau", "Mở đầu", "Khởi nhịp trong 15 phút đầu bằng việc rõ ràng nhất"),
-    ("chuyen_tiep", "Chuyển tiếp", "Khi việc đã vào guồng, giữ đúng mạch bàn giao và điều chỉnh nhẹ"),
-    ("thu_hoach", "Thu hoạch", "Khép vòng bằng một đầu ra gọn gàng để dễ dùng lại về sau"),
+_BUOC_META_2027: tuple[tuple[str, str], ...] = (
+    ("mo_dau", "Mở đầu"),
+    ("chuyen_tiep", "Chuyển tiếp"),
+    ("thu_hoach", "Thu hoạch"),
 )
+
+_TONG_MON_NHAN_NGAN: dict[str, str] = {
+    "Tặc Khắc (Trọng Thẩm)": "gỡ vướng từ gốc",
+    "Tặc Khắc (Nguyên Thủ)": "chốt rõ yêu cầu ngoài",
+    "Tỷ Dụng": "chọn đúng việc chính",
+    "Thiệp Hại": "bóc tách từng tầng",
+    "Dao Khắc": "lắng tín hiệu vòng ngoài",
+    "Mão Tinh": "thong thả tự chủ",
+    "Biệt Trách": "bù mảnh dữ kiện thiếu",
+    "Bát Chuyên": "dồn sức một đầu mối",
+    "Phục Ngâm": "soát lại phần nền cũ",
+    "Phản Ngâm": "xoay trục linh hoạt",
+}
+
+_TONG_MON_TOM_TAT_BIEN_THE: dict[str, tuple[str, str]] = {
+    "Tặc Khắc (Trọng Thẩm)": (
+        "Khâu nền báo cần chỉnh sớm.",
+        "Chi tiết gốc đòi rà ngay đầu giờ.",
+    ),
+    "Tặc Khắc (Nguyên Thủ)": (
+        "Yêu cầu ngoài định hình khung việc.",
+        "Đích đến phía ngoài nhắc chốt chuẩn trước.",
+    ),
+    "Tỷ Dụng": (
+        "Nhiều việc nặng ngang nhau cùng bật.",
+        "Vài hướng gọi tên song song, cần chọn một.",
+    ),
+    "Thiệp Hại": (
+        "Nhiều mắt xích lồng vào nhau.",
+        "Vấn đề vắt nhiều lớp, hợp gỡ từng nút.",
+    ),
+    "Dao Khắc": (
+        "Tin tức đi đường vòng tới tai.",
+        "Tác động xa nhắc hỏi kỹ trước khi đáp.",
+    ),
+    "Mão Tinh": (
+        "Mặt bàn êm, tự chủ xếp lịch.",
+        "Khoảng tĩnh hiếm giúp thong thả chọn việc.",
+    ),
+    "Biệt Trách": (
+        "Góc nhìn trùng nhau, còn khuyết mảnh.",
+        "Dữ kiện chưa đủ bốn chiều, tránh vội chốt.",
+    ),
+    "Bát Chuyên": (
+        "Hai trục gốc đứng sát dồn lực.",
+        "Tập trung cao dễ kéo về một lối quen.",
+    ),
+    "Phục Ngâm": (
+        "Khung đứng yên, nhịp tiến chậm hẳn.",
+        "Việc cũ quay vòng mời dọn gọn tồn đọng.",
+    ),
+    "Phản Ngâm": (
+        "Trên dưới đảo chiều, dễ đổi kế hoạch.",
+        "Gió lật nhanh, nên thủ sẵn phương án phụ.",
+    ),
+}
+
+_DAY_STEM_TONE: dict[str, str] = {
+    "Giáp": "thẳng mạch mở hướng",
+    "Ất": "mềm dẻo lách khe",
+    "Bính": "rạng rỡ bộc trực",
+    "Đinh": "tỉ mỉ giữ lửa",
+    "Mậu": "đầm chắc gánh việc",
+    "Kỷ": "chu toàn vun gốc",
+    "Canh": "gọn ghẽ rạch ròi",
+    "Tân": "sắc nét tinh chỉnh",
+    "Nhâm": "rộng mở xoay trở",
+    "Quý": "tĩnh lắng quan sát",
+}
+
+_CHI_NHIP: dict[str, str] = {
+    "Tý": "lắng sâu giữ mạch",
+    "Sửu": "bền bỉ dậm nền",
+    "Dần": "vươn mở khởi bước",
+    "Mão": "uyển chuyển nảy mầm",
+    "Thìn": "gom tụ mở rộng",
+    "Tỵ": "sắc sảo tập trung",
+    "Ngọ": "sáng rõ lan tỏa",
+    "Mùi": "ôn hòa điều tiết",
+    "Thân": "linh hoạt tháo vát",
+    "Dậu": "tinh lọc gọt thừa",
+    "Tuất": "chặt chẽ giữ chốt",
+    "Hợi": "tròn đầy khép vòng",
+}
+
+_CHI_NGAY_KHI: dict[str, str] = {
+    "Tý": "trục ngày hướng thu gọn nội lực",
+    "Sửu": "nền ngày ưa nhịp chậm chắc tay",
+    "Dần": "khí ngày thiên bật mở bước mới",
+    "Mão": "ngày dễ nối mềm qua đối thoại",
+    "Thìn": "nếp ngày gom nhiều mối về tâm",
+    "Tỵ": "ngày chuộng rõ ràng từng mũi nhọn",
+    "Ngọ": "khí ngày sáng tỏ dễ trao đổi rộng",
+    "Mùi": "nhịp ngày êm ấm hợp dung hòa",
+    "Thân": "ngày nhanh nhẹn hợp xử lý khâu kẹt",
+    "Dậu": "nền ngày gạn kỹ trước khi nhận lời",
+    "Tuất": "trục ngày giữ nguyên tắc và biên độ",
+    "Hợi": "ngày thuận hoàn tất khâu còn dở",
+}
+
+_CHI_KHUNG_4: dict[str, int] = {
+    "Dần": 0, "Mão": 0, "Thìn": 0,
+    "Tỵ": 1, "Ngọ": 1, "Mùi": 1,
+    "Thân": 2, "Dậu": 2, "Tuất": 2,
+    "Hợi": 3, "Tý": 3, "Sửu": 3,
+}
+
+_OFFSET_MOOD: dict[int, str] = {
+    0: "đứng trùng khít một chỗ, hợp dọn việc tồn",
+    1: "lệch nhẹ một cung, đủ tạo bước khởi êm",
+    2: "nhích hai bước, mở đường thử từng phần nhỏ",
+    3: "xoay vuông góc đầu vòng, gợi đổi góc nhìn",
+    4: "chuyển bốn cung, tạo đà phối hợp liên tiếp",
+    5: "nghiêng năm cung, đòi cân kỹ trước khi chuyển",
+    6: "đối ngược hẳn nhau, cần giữ lối dự phòng",
+    7: "lùi bảy cung, nhắc soi lại quyết định cũ",
+    8: "mở tám cung, thuận gom kết nối rời rạc",
+    9: "vuông góc cuối vòng, nên giản lược danh sách",
+    10: "sát điểm khép vòng, hợp kiểm và chỉnh sai số",
+    11: "áp sát vòng mới, nhắc hạ nhiệt chuẩn bị tới",
+}
+
+_BUOC_LT_3: tuple[dict[str, tuple[str, str]], ...] = (
+    {
+        "Phụ Mẫu": ("mở hồ sơ", "giấy tờ nền hay biên bản sẵn"),
+        "Huynh Đệ": ("gọi đồng sự", "trao đổi ngang hàng cùng nhóm"),
+        "Tử Tôn": ("khơi ý mới", "góc thử nghiệm nhẹ buổi đầu"),
+        "Quan Quỷ": ("chốt kỷ luật", "hạn chót và trách nhiệm rõ"),
+        "Thê Tài": ("điểm nguồn lực", "ngân sách hay công cụ sẵn tay"),
+    },
+    {
+        "Phụ Mẫu": ("soi quy trình", "tài liệu đối chiếu hay mẫu cũ"),
+        "Huynh Đệ": ("phối nhóm", "chia phần giữa các bên chung việc"),
+        "Tử Tôn": ("giữ đà sáng tạo", "sản phẩm đang hình thành hoặc quãng nghỉ"),
+        "Quan Quỷ": ("giữ chuẩn", "khâu rà soát cùng cam kết đang theo"),
+        "Thê Tài": ("cân chi dùng", "thời lượng thực và đầu việc ra số"),
+    },
+    {
+        "Phụ Mẫu": ("lưu tư liệu", "ghi chép bàn giao cho lượt sau"),
+        "Huynh Đệ": ("gắn kết nhóm", "lời phản hồi tới người đồng hành"),
+        "Tử Tôn": ("gặt thành quả", "bản hoàn chỉnh cùng nhịp thư giãn"),
+        "Quan Quỷ": ("bàn giao chuẩn", "biên bản chốt hạn đã trọn vẹn"),
+        "Thê Tài": ("gom kết quả", "con số thực nhận và phần giữ lại"),
+    },
+)
+
+_BUOC_HANH_3: tuple[dict[str, tuple[str, str]], ...] = (
+    {
+        "Mộc": ("mở lối", "phác sơ đồ nhánh chọn hướng nhẹ"),
+        "Hỏa": ("bật sáng", "nói rõ mục tiêu trong hai câu"),
+        "Thổ": ("bám đất", "gom tài liệu về một thư mục"),
+        "Kim": ("sắc gọn", "cắt bớt việc thừa khỏi danh sách"),
+        "Thủy": ("dò mạch", "hỏi vài câu mở gom đủ dữ kiện"),
+    },
+    {
+        "Mộc": ("nảy đà", "đẩy bản nháp sang thử nghiệm thật"),
+        "Hỏa": ("giữ nhiệt", "trao đổi thẳng điểm còn vướng"),
+        "Thổ": ("đầm nhịp", "kiểm tiến độ theo mốc nhỏ"),
+        "Kim": ("gọt tinh", "so số liệu và lược khâu lặp"),
+        "Thủy": ("lựa thế", "chỉnh lịch theo phản hồi mới"),
+    },
+    {
+        "Mộc": ("mở dư địa", "chép ý phát sinh cho đợt kế"),
+        "Hỏa": ("truyền đạt", "gửi tóm tắt gọn cho mọi bên"),
+        "Thổ": ("lưu kho", "xếp đầu ra vào chỗ dễ tra"),
+        "Kim": ("khóa chốt", "gạch rõ việc xong và phần bỏ"),
+        "Thủy": ("lắng lại", "dành ít phút ngắm lại tổng thể"),
+    },
+)
+
+_BUOC_TUONG_3: tuple[dict[str, str], ...] = (
+    {
+        "Quý Nhân": "có người chỉ lối giúp khởi đầu thuận",
+        "Đằng Xà": "tâm trí nhạy quá mức trước tiểu tiết",
+        "Chu Tước": "tin nhắn mở đầu đến dày đặc",
+        "Lục Hợp": "ăn ý ngay lần trao đổi đầu",
+        "Câu Trần": "hơi chậm vì chờ thủ tục cũ",
+        "Thanh Long": "hứng khởi muốn thử lối mới",
+        "Thiên Không": "giả định đầu còn hổng, cần hỏi kiểm",
+        "Bạch Hổ": "nhịp bật nhanh, nhớ giữ đều hơi sức",
+        "Thái Thường": "nếp quen quanh sinh hoạt thường nhật",
+        "Huyền Vũ": "đầu mối chưa lộ hết mặt sáng",
+        "Thái Âm": "lặng lẽ chuẩn bị trước khi lên tiếng",
+        "Thiên Hậu": "giọng ôn hòa giữ thiện cảm chung",
+    },
+    {
+        "Quý Nhân": "trung gian điều phối rành mạch",
+        "Đằng Xà": "ý nghĩ hay vòng lại, nên ghi ra giấy",
+        "Chu Tước": "đối thoại cần câu ngắn rõ nghĩa",
+        "Lục Hợp": "mảnh việc rời ghép khít với nhau",
+        "Câu Trần": "nhịp giữa dễ khựng, gỡ từng mắt",
+        "Thanh Long": "mạch thông thoáng mở rộng tầm nhìn",
+        "Thiên Không": "lỗ hổng số liệu lộ rõ cần lấp",
+        "Bạch Hổ": "sức ép tăng, thao tác dứt khoát",
+        "Thái Thường": "giữ đều ăn nghỉ đỡ mệt sức",
+        "Huyền Vũ": "chi tiết mờ cần đối chiếu gốc",
+        "Thái Âm": "gọt giũa âm thầm ở hậu trường",
+        "Thiên Hậu": "nâng đỡ nội bộ cho dịu bầu khí",
+    },
+    {
+        "Quý Nhân": "điểm chốt được người kinh nghiệm đồng thuận",
+        "Đằng Xà": "bớt nghĩ lan man khi đã xong chính",
+        "Chu Tước": "văn bản rõ giúp khỏi hiểu nhầm",
+        "Lục Hợp": "khép êm đẹp giữ đường hợp tác",
+        "Câu Trần": "kéo dài chút vì rà giấy tờ",
+        "Thanh Long": "mở cửa sẵn cho đợt kế tiếp",
+        "Thiên Không": "tổng kết nhẹ, để ngỏ chỗ kiểm thêm",
+        "Bạch Hổ": "đóng việc nhanh gọn, thả lỏng vai",
+        "Thái Thường": "khép ngày ấm áp bên nếp sinh hoạt",
+        "Huyền Vũ": "giữ kín phần nhạy, cất kỹ chứng từ",
+        "Thái Âm": "hoàn tất kín đáo sạch từng góc",
+        "Thiên Hậu": "dư âm dịu, ai cũng thấy lắng nghe",
+    },
+)
+
+_BUOC_LEAD: tuple[tuple[str, ...], ...] = (
+    ("Vừa vào nhịp", "Lúc khởi động", "Mười phút đầu", "Chạm việc mới"),
+    ("Vào giữa chặng", "Khi chạy đều", "Khúc giao nhau", "Ngang lưng buổi"),
+    ("Lúc thu gọn", "Gần khép sổ", "Đoạn về đích", "Cuối vòng giờ"),
+)
+
+_KHUNG_DETAIL_MO_DAU: tuple[str, ...] = (
+    "Mở màn tại nhánh {chi} ({el}) gợi nét {nhip}; tâm điểm đặt vào {domain}, {tt}.",
+    "Khởi trên {chi} ({nhip}), ưu tiên {domain} khi {tt}.",
+    "Nhịp {chi} — {nhip} — dẫn về {domain}; dáng vẻ đầu là {tt}.",
+    "Đặt chân ở {chi} mang khí {el} ({nhip}), gặp {domain}; {tt}.",
+)
+
+_KHUNG_DETAIL_CHUYEN_TIEP: tuple[str, ...] = (
+    "Sang {chi} ({el}), trọng tâm là {domain} — {tt}, giữ thế {nhip}.",
+    "Tới chặng {chi}, trọng lượng ngả về {domain}; {tt} nên đi kiểu {nhip}.",
+    "Chuyển qua {chi} ({nhip}) chạm {domain}, dấu ấn giữa là {tt}.",
+    "Bước giữa {chi} đẩy {domain} ra trước; {tt}, hợp dáng {nhip}.",
+)
+
+_KHUNG_DETAIL_THU_HOACH: tuple[str, ...] = (
+    "Khép tại {chi} ({el}) về {domain} với dáng {nhip}; {tt}.",
+    "Về {chi}, kết quả tụ quanh {domain} ({nhip}); lưu ý {tt}.",
+    "Cửa cuối {chi} chạm {domain}: giữ {nhip} để {tt}.",
+    "Đích {chi} mang chất {el} hướng {domain}; {nhip}, {tt}.",
+)
+
+_KHUNG_GOI_Y: tuple[tuple[str, ...], ...] = (
+    (
+        "{lead}: {act} nhằm {title} ({chi}).",
+        "{lead}, hãy {act} cho việc {title} tại {chi}.",
+        "{lead} — thử {act}, bám {title} ở {chi}.",
+        "{lead} ở {chi}: {act} để {title}.",
+    ),
+    (
+        "{lead}: {act} để {title} ({chi}).",
+        "{lead}, nên {act} giữ mạch {title} qua {chi}.",
+        "{lead} — {act}, đồng bộ {title} với {chi}.",
+        "{lead} tại {chi}: {act}, tiếp nối {title}.",
+    ),
+    (
+        "{lead}: {act}, giúp {title} ({chi}).",
+        "{lead}, chọn {act} để xong phần {title} tại {chi}.",
+        "{lead} — {act}, khóa gọn {title} ở {chi}.",
+        "{lead} với {chi}: {act} cho việc {title}.",
+    ),
+)
+
+_TK_GAP_NOTE: tuple[tuple[str, ...], ...] = (
+    (
+        "Riêng {chi} đang tạm rỗng nên dữ kiện đầu còn bỏ ngỏ.",
+        "Nhánh {chi} trống chỗ khiến bước mở cần thêm xác nhận.",
+    ),
+    (
+        "Đoạn giữa ghé {chi} vốn chưa đủ thông tin.",
+        "Tại {chi} xuất hiện khoảng lặng nên dễ thiếu chi tiết.",
+    ),
+    (
+        "Phần chốt rơi {chi}, dễ còn điều hẹn kiểm sau.",
+        "Nhánh cuối {chi} tạm hở, chớ khóa cứng sớm.",
+    ),
+)
+
+_TK_GAP_ACTION: tuple[tuple[str, ...], ...] = (
+    (" Khoan cam kết vội.", " Giữ mở bước khởi."),
+    (" Chừa một vòng đối chiếu.", " Hỏi thêm trước khi chuyển."),
+    (" Ghi chú tạm thay vì chốt.", " Đợi xác nhận lần chót."),
+)
+
+_RANH_GIOI_VARIANTS: tuple[str, ...] = (
+    "Khung tham chiếu cổ điển hỗ trợ xếp việc, không phán đoán tương lai.",
+    "Bản đọc gợi ý nhịp sinh hoạt hằng ngày, mọi chọn lựa vẫn ở bạn.",
+    "Cách soi cổ truyền phục vụ tổ chức công việc, không ấn định kết quả.",
+    "Dữ liệu giúp sắp xếp ưu tiên thực tế, tránh xem như lời đoán trước.",
+    "Góc nhìn cấu trúc chỉ để tự kiểm nhịp làm, không khẳng định chuyện sắp tới.",
+    "Tham khảo mô hình xưa nhằm giữ tỉnh táo trong ngày, không thay quyết định thật.",
+    "Trình bày nhịp giờ theo phép cổ để dễ quản việc, không dự báo chắc chắn.",
+    "Khung quan sát nhẹ nhàng giúp cân lịch, không mang tính đoán trước vận trình.",
+    "Gợi ý mang tính tổ chức thời gian, kết quả phụ thuộc hành động cụ thể.",
+    "Công cụ chiếu cấu trúc giờ chiêm để tham khảo, không khóa cứng hướng đi.",
+    "Nhịp đọc hỗ trợ tự rà kế hoạch cá nhân, chẳng phải lời chốt chuyện tương lai.",
+    "Cấu trúc cổ dùng làm gương soi công việc, không thay thế cân nhắc thực tiễn.",
+)
+
+_KHOA_QH_VI: dict[str, str] = {
+    "ha_tac_thuong": "nền dưới nhắc ngược lên",
+    "thuong_khac_ha": "lớp trên siết khung xuống",
+    "none": "hai lớp ngang bình yên",
+}
 
 
 def _ngu_hanh_rel_technical(src_el: str, dst_el: str) -> str:
@@ -479,20 +783,52 @@ def _ngu_hanh_rel_technical(src_el: str, dst_el: str) -> str:
     return f"Khắc ngược ({dst_el} khắc {src_el})"
 
 
-def _ngu_hanh_rel_plain(src_el: str, dst_el: str) -> str:
+def _ngu_hanh_rel_code(src_el: str, dst_el: str) -> str:
     if src_el == dst_el:
-        return "giữ cùng một nhịp đều đặn"
+        return "dong"
     if _GEN[src_el] == dst_el:
-        return "nối tiếp trôi chảy, bước trước nuôi bước sau"
+        return "sinh"
     if _GEN[dst_el] == src_el:
-        return "cần bồi thêm công sức, bước sau đòi hỏi chuẩn bị kỹ từ bước trước"
+        return "duoc_sinh"
     if _CTL[src_el] == dst_el:
-        return "chủ động gọt giũa, bước trước đặt khung gọn cho bước sau"
-    return "tạo nhịp phản biện, bước sau nhắc rà lại giả định của bước trước"
+        return "khac"
+    return "bi_khac"
+
+
+def _ngu_hanh_rel_clause(src_el: str, dst_el: str, seg: int) -> str:
+    code = _ngu_hanh_rel_code(src_el, dst_el)
+    if seg == 0:
+        mapping = {
+            "dong": f"{src_el} giữ nguyên sang {dst_el}, đà mở đầu liền một tông",
+            "sinh": f"{src_el} tiếp lực cho {dst_el}, phần khởi động nuôi mượt khúc giữa",
+            "duoc_sinh": f"{dst_el} phải bồi ngược cho {src_el}, nhớ chuẩn bị kỹ trước khi rẽ nhịp",
+            "khac": f"{src_el} gọt bớt {dst_el}, bước đầu đặt sẵn khuôn cho khâu kế",
+            "bi_khac": f"{dst_el} phản biện lại {src_el}, giữa đường nhắc soát lại giả định đầu",
+        }
+    else:
+        mapping = {
+            "dong": f"từ {src_el} qua {dst_el} vẫn đều giọng, khép vòng khá êm",
+            "sinh": f"{src_el} chảy thuận sang {dst_el}, kết quả tự đơm từ nhịp giữa",
+            "duoc_sinh": f"khâu cuối ({dst_el}) còn phải đỡ thêm {src_el}, chớ vội đóng sổ sớm",
+            "khac": f"{src_el} thu gọn {dst_el}, giúp đầu ra sạch và rạch ròi",
+            "bi_khac": f"{dst_el} siết lại {src_el}, buộc kiểm lần chót trước khi bàn giao",
+        }
+    return mapping[code]
+
+
+def _ngu_hanh_rel_summary_tag(src_el: str, dst_el: str) -> str:
+    code = _ngu_hanh_rel_code(src_el, dst_el)
+    return {
+        "dong": "ngang vai cùng nhịp",
+        "sinh": "tiếp đà tự nhiên",
+        "duoc_sinh": "tựa nền nuôi sức",
+        "khac": "cần đặt khuôn rõ",
+        "bi_khac": "nhắc soi phản biện",
+    }[code]
 
 
 def build_dai_luc_nham_3layer_reading(chart: dict[str, Any]) -> dict[str, Any]:
-    """Dựng bản đọc 3 tầng đời thường 2027 (tất định 0-LLM) từ kết quả `cast_dai_luc_nham`.
+    """Dựng bản đọc 3 tầng đời thường (tất định 0-LLM) từ kết quả `cast_dai_luc_nham`.
 
     - `layer_1_doi_thuong`: ngôn ngữ đời thường Việt Nam bình dân, `0` chữ Hán, `0` nhãn Hung/Cát,
       chuyển mạch Sơ–Trung–Mạt truyền thành nhịp Mở đầu → Chuyển tiếp → Thu hoạch.
@@ -515,102 +851,187 @@ def build_dai_luc_nham_3layer_reading(chart: dict[str, Any]) -> dict[str, Any]:
     tuan_khong = list(chart["tuan_khong"])
 
     day_el = STEM_EL[day_stem]
+    day_yang = _is_yang_stem(day_stem)
     dc = CAN_KY_CUNG[day_stem]
+    h_idx = BRANCHES.index(hour_branch)
+    db_idx = BRANCHES.index(day_branch)
+    ds_idx = STEMS.index(day_stem)
+    nt_idx = BRANCHES.index(nguyet_tuong)
+    db_frame = _CHI_KHUNG_4[day_branch]
+    qn_chieu = quy_nhan["chieu"]
     gio_range, gio_mood = _GIO_DOI_THUONG[hour_branch]
-    mua_khi = _MUA_KHI_DOI_THUONG[nguyet_tuong]
+    mua_khi = _MUA_KHI_DOI_THUONG[nguyet_tuong].replace("nhịp ", "", 1)
     tm_plain = _TONG_MON_DOI_THUONG[tong_mon]
+    tm_nhan_ngan = _TONG_MON_NHAN_NGAN[tong_mon]
+    tm_tom_tat_pair = _TONG_MON_TOM_TAT_BIEN_THE[tong_mon]
     day_night_plain = "ban ngày" if is_day else "ban đêm"
 
-    # Layer 1 — Nhịp 3 bước (Mở đầu -> Chuyển tiếp -> Thu hoạch)
+    distinct_khoa = len({(k["duoi"], k["tren"]) for k in tu_khoa})
+    khac_khoa = sum(1 for k in tu_khoa if k["quan_he"] != "none")
+    ha_tac_cnt = sum(1 for k in tu_khoa if k["quan_he"] == "ha_tac_thuong")
+    thuong_khac_cnt = sum(1 for k in tu_khoa if k["quan_he"] == "thuong_khac_ha")
+
+    # Đối chiếu khóa gắn với Chi ngày (khóa 3 & 4) để 2 ngày cùng Can vẫn mang câu chuyện khác nhau
+    k3_top = tu_khoa[2]["tren"]
+    k3_qh = tu_khoa[2]["quan_he"]
+    k4_top = tu_khoa[3]["tren"]
+    tk_pair_str = " và ".join(tuan_khong)
+    tk_idx_pick = db_idx % 2
+
+    # Layer 1 — Nhịp 3 bước (Mở đầu -> Chuyển tiếp -> Thu hoạch) cá nhân hóa theo cấu trúc khóa thật
     nhip_3_buoc: dict[str, dict[str, str]] = {}
     tuan_khong_plain_steps: list[str] = []
     tuan_khong_tech_steps: list[str] = []
+    detail_frames_all = (_KHUNG_DETAIL_MO_DAU, _KHUNG_DETAIL_CHUYEN_TIEP, _KHUNG_DETAIL_THU_HOACH)
     for idx, item in enumerate(tam_truyen):
-        key, label_buoc, lead_goi_y = _BUOC_META_2027[idx]
-        hanh_nhan, hanh_hanh_dong = _HANH_DOI_THUONG[item["ngu_hanh"]]
-        lt_nhan, lt_mo_ta = _LUC_THAN_DOI_THUONG[item["luc_than"]]
-        tt_vai, tt_mo_ta = _THIEN_TUONG_DOI_THUONG[item["thien_tuong"]]
+        key, label_buoc = _BUOC_META_2027[idx]
+        step_chi = item["chi"]
+        step_el = item["ngu_hanh"]
+        step_lt = item["luc_than"]
+        step_tt = item["thien_tuong"]
+        chi_nhip = _CHI_NHIP[step_chi]
+        lt_title, lt_domain = _BUOC_LT_3[idx][step_lt]
+        el_tag, el_act = _BUOC_HANH_3[idx][step_el]
+        tt_desc = _BUOC_TUONG_3[idx][step_tt]
+        lead_choices = _BUOC_LEAD[idx]
+        lead_pick = lead_choices[(BRANCHES.index(step_chi) + db_frame + (0 if is_day else 1)) % len(lead_choices)]
+        frame_idx = (db_frame + (0 if k3_qh == "none" else 1) + idx) % 4
+        # Tránh lặp câu giữa 2 ngày cùng Can/Giờ bằng khung xoay theo Chi ngày & vị trí Tuần Không
+        detail_base = detail_frames_all[idx][frame_idx].format(
+            chi=step_chi,
+            el=step_el,
+            nhip=chi_nhip,
+            domain=lt_domain,
+            tt=tt_desc,
+        )
+        # Gắn thêm dấu ấn Chi ngày / Khóa 3-4 thật tại từng chặng cho người đọc thấy mạch ngày cụ thể
+        if idx == 0:
+            khoa_ctx = f" (gốc {day_branch} lên {k3_top}: {_KHOA_QH_VI[k3_qh]})"
+        elif idx == 1:
+            khoa_ctx = f" (điểm nối qua {k4_top} · cặp trống {tuan_khong[0]}/{tuan_khong[1]})"
+        else:
+            khoa_ctx = f" (khép vòng cùng {day_branch} → {step_chi})"
         gap_note = ""
         gap_action = ""
         if item["is_tuan_khong"]:
-            tuan_khong_plain_steps.append(label_buoc)
+            tuan_khong_plain_steps.append(f"{label_buoc} ({step_chi})")
             tuan_khong_tech_steps.append(item["bac"])
-            gap_note = " Bước này rơi vào khoảng trống tạm thời nên thông tin dễ còn khuyết hoặc thay đổi thêm."
-            gap_action = " Khoan chốt cứng ngay; dành thêm một vòng kiểm tra lại số liệu và xác nhận rõ."
+            gap_note = f" {_TK_GAP_NOTE[idx][tk_idx_pick].format(chi=step_chi)}"
+            gap_action = _TK_GAP_ACTION[idx][tk_idx_pick]
+
+        goi_y_tpl = _KHUNG_GOI_Y[idx][(db_frame + (1 if item["is_tuan_khong"] else 0) + (0 if qn_chieu == "thuận" else 2)) % 4]
+        goi_y = goi_y_tpl.format(lead=lead_pick, act=el_act, title=lt_title, chi=step_chi) + gap_action
         nhip_3_buoc[key] = {
             "buoc": label_buoc,
-            "title_vi": f"{lt_nhan.capitalize()} — nhịp {hanh_nhan}",
-            "detail_vi": (
-                f"Trọng tâm xoay quanh {lt_mo_ta}, mang {tt_vai} ({tt_mo_ta}) "
-                f"với cách vận hành {hanh_nhan}.{gap_note}"
-            ),
-            "goi_y_thuc_hanh_vi": f"{lead_goi_y}: ưu tiên {hanh_hanh_dong} (nhấn vào {lt_nhan}).{gap_action}",
+            "title_vi": f"{lt_title.capitalize()} · {step_chi} ({el_tag})",
+            "detail_vi": f"{detail_base[:-1]}{khoa_ctx}.{gap_note}",
+            "goi_y_thuc_hanh_vi": goi_y,
         }
 
     el0, el1, el2 = (t["ngu_hanh"] for t in tam_truyen)
-    rel_01_plain = _ngu_hanh_rel_plain(el0, el1)
-    rel_12_plain = _ngu_hanh_rel_plain(el1, el2)
-    if rel_01_plain == rel_12_plain:
+    c0, c1, c2 = (t["chi"] for t in tam_truyen)
+    rel_01_code = _ngu_hanh_rel_code(el0, el1)
+    rel_12_code = _ngu_hanh_rel_code(el1, el2)
+    if rel_01_code == "sinh" and rel_12_code == "sinh":
         mach_van_hanh_vi = (
-            f"Cả hai nhịp nối từ Mở đầu qua Chuyển tiếp tới Thu hoạch đều {rel_01_plain}."
+            "Cả hai nhịp nối từ Mở đầu qua Chuyển tiếp tới Thu hoạch đều "
+            "nối tiếp trôi chảy, bước trước nuôi bước sau."
+        )
+    elif rel_01_code == rel_12_code and rel_01_code == "dong":
+        mach_van_hanh_vi = (
+            f"Cả ba chặng {c0}–{c1}–{c2} đồng nhất hành {el0}, mạch làm việc giữ nguyên một tốc độ từ đầu đến cuối."
         )
     else:
-        mach_van_hanh_vi = (
-            f"Từ Mở đầu sang Chuyển tiếp: {rel_01_plain}. "
-            f"Từ Chuyển tiếp sang Thu hoạch: {rel_12_plain}."
-        )
+        seg_0 = _ngu_hanh_rel_clause(el0, el1, 0)
+        seg_1 = _ngu_hanh_rel_clause(el1, el2, 1)
+        tail_note = f"Khởi từ nền {day_branch} lên {k3_top}."
+        if db_frame % 2 == 0:
+            mach_van_hanh_vi = f"{c0}→{c1}: {seg_0}. Tiếp {c1}→{c2}: {seg_1}. {tail_note}"
+        else:
+            mach_van_hanh_vi = f"Trên nền {day_branch}, {c0}→{c1} ({seg_0}); rồi {c1}→{c2} ({seg_1})."
 
-    if offset == 0:
-        phase_plain = "khung trời đất đang trùng nhịp tại chỗ, hợp rà lại phần gốc cũ"
-    elif offset == 6:
-        phase_plain = "khung trời đất đang đối chiều rõ rệt, hợp giữ lịch linh hoạt và phương án dự phòng"
+    if db_frame == 0:
+        mood_head = f"{hour_branch} ({gio_range}, {day_night_plain}): {gio_mood}."
+    elif db_frame == 1:
+        mood_head = f"Tại {gio_range} (giờ {hour_branch}, {day_night_plain}), không gian {gio_mood}."
+    elif db_frame == 2:
+        mood_head = f"Khoảng {gio_range} giờ {hour_branch} mang nét {gio_mood}."
     else:
-        phase_plain = f"khung trời đất xoay lệch {offset} nấc, tạo độ chuyển động vừa phải qua từng giờ"
-
-    opening_mood_vi = (
-        f"Khung giờ {hour_branch} ({gio_range}, {day_night_plain}): {gio_mood}. "
-        f"Bối cảnh theo mùa là {mua_khi}; {phase_plain}."
+        mood_head = f"Giờ {hour_branch} ({gio_range}) gợi cảm giác {gio_mood}."
+    day_khi = _CHI_NGAY_KHI[day_branch]
+    season_line = (
+        f"Mùa {mua_khi}; {day_khi}, trục bàn {_OFFSET_MOOD[offset]}."
+        if qn_chieu == "thuận"
+        else f"Không khí {mua_khi} gặp {day_khi}, bàn {_OFFSET_MOOD[offset]}."
     )
+    opening_mood_vi = f"{mood_head} {season_line}"
 
     if len(tuan_khong_plain_steps) == 0:
-        diem_dung_kiem_tra_vi = (
-            "Cả ba bước đều có điểm tựa thông tin đầy đủ trong vòng giờ này; "
-            "chỉ cần tạm dừng một nhịp giữa các chặng để xem tiến độ có đi đúng trọng tâm."
-        )
+        if qn_chieu == "thuận":
+            diem_dung_kiem_tra_vi = (
+                f"Hai nhánh trống {tk_pair_str} nằm ngoài ba chặng {c0}–{c1}–{c2}, "
+                f"nên ngày {day_stem} {day_branch} giờ {hour_branch} có điểm tựa thông tin đầy đủ."
+            )
+        else:
+            diem_dung_kiem_tra_vi = (
+                f"Cặp {tk_pair_str} không chạm tới {c0}, {c1} hay {c2}; "
+                f"mạch ngày {day_branch} giờ {hour_branch} có điểm tựa thông tin đầy đủ để đi chắc tay."
+            )
     elif len(tuan_khong_plain_steps) == 3:
         diem_dung_kiem_tra_vi = (
-            "Cả ba bước Mở đầu, Chuyển tiếp và Thu hoạch đều chạm khoảng trống tạm thời; "
-            "hợp thu thập thêm dữ kiện, phác thảo nhẹ và hẹn rà lại trước khi cam kết dài hạn."
+            f"Cả ba chặng {c0}, {c1}, {c2} đều ghé khoảng trống tạm thời ({tk_pair_str}); "
+            f"ngày {day_stem} {day_branch} hợp gom thêm chứng cứ rồi mới chốt cam kết."
         )
     else:
-        joined = ", ".join(tuan_khong_plain_steps)
-        diem_dung_kiem_tra_vi = (
-            f"Bước {joined} đang chạm khoảng trống tạm thời; "
-            "nên kiểm chứng thêm chứng từ hoặc trao đổi trực tiếp trước khi khóa quyết định ở phần đó."
+        joined = " và ".join(tuan_khong_plain_steps)
+        tk_frames = (
+            f"Chặng {joined} đụng khoảng trống tạm thời của {tk_pair_str}; hỏi xác nhận lại riêng phần ấy.",
+            f"Cặp {tk_pair_str} tạo khoảng trống tạm thời tại {joined}; thêm lượt rà giấy tờ cho chắc.",
+            f"Nền {day_branch} để lộ khoảng trống tạm thời ngay {joined} thuộc cặp {tk_pair_str}; khoan chốt sớm.",
+            f"Mạch {c0}→{c2} vướng khoảng trống tạm thời ở {joined} (trống {tk_pair_str}); kiểm kỹ chứng từ.",
         )
+        diem_dung_kiem_tra_vi = tk_frames[(db_frame + (0 if day_yang else 1)) % 4]
 
+    # Tóm tắt gắn chặt Can/Chi ngày, Khóa 3 (gốc Chi ngày), số khóa khắc và chuỗi hành Tam Truyền
+    tm_lead = tm_tom_tat_pair[(db_frame + (0 if qn_chieu == "thuận" else 1)) % 2]
+    stem_tone = _DAY_STEM_TONE[day_stem]
+    day_vs_so = _ngu_hanh_rel_summary_tag(day_el, el0)
+    if khac_khoa == 0:
+        khoa_hint = f"{distinct_khoa} mặt đối chiếu yên"
+    elif ha_tac_cnt and thuong_khac_cnt:
+        khoa_hint = f"{ha_tac_cnt} nhắc dưới, {thuong_khac_cnt} lực ép trên"
+    elif ha_tac_cnt:
+        khoa_hint = f"{ha_tac_cnt} nhắc từ nền"
+    else:
+        khoa_hint = f"{thuong_khac_cnt} lực ép ngoài"
+
+    arc_frames = (
+        f"Mạch đi {c0} ({el0}) → {c1} ({el1}) → {c2} ({el2}), neo {day_branch} lên {k3_top}.",
+        f"Từ {day_branch}–{k3_top} kéo {c0} qua {c1} về {c2} ({el2}).",
+        f"Bàn {day_branch}–{k3_top}–{k4_top} mở ba chặng {c0} ({el0}), {c1} ({el1}), {c2} ({el2}).",
+        f"Đường chuyển {c0} ({el0}) tới {c2} ({el2}) qua {c1}, khởi từ {day_branch} gặp {k3_top}.",
+    )
+    sum_mid_frames = (
+        f"{day_stem} {day_branch} ({stem_tone}) gặp {khoa_hint}, mở {day_vs_so}.",
+        f"Khí {stem_tone} ở {day_stem} {day_branch} đối {khoa_hint}; đầu chặng {day_vs_so}.",
+        f"{day_stem} {day_branch} mang nét {stem_tone} trước {khoa_hint}, khởi {day_vs_so}.",
+        f"Dáng {stem_tone} nơi {day_stem} {day_branch} chạm {khoa_hint}; bước đầu {day_vs_so}.",
+    )
+    summary_vi = f"{tm_lead} {sum_mid_frames[(ds_idx + db_idx) % 4]} {arc_frames[(nt_idx + h_idx) % 4]}"
+
+    rg_idx = (offset + db_idx + ds_idx + nt_idx + h_idx) % len(_RANH_GIOI_VARIANTS)
     layer_1_doi_thuong = {
-        "title_vi": f"Nhịp giờ {hour_branch} ({gio_range}) — {tm_plain['nhan']}",
-        "summary_vi": (
-            f"{tm_plain['tom_tat']} "
-            f"Mạch đi qua ba nhịp: Mở đầu ({nhip_3_buoc['mo_dau']['title_vi'].lower()}), "
-            f"Chuyển tiếp ({nhip_3_buoc['chuyen_tiep']['title_vi'].lower()}) "
-            f"và Thu hoạch ({nhip_3_buoc['thu_hoach']['title_vi'].lower()})."
-        ),
+        "title_vi": f"Giờ {hour_branch} ({gio_range}) · {day_stem} {day_branch}: {tm_nhan_ngan}",
+        "summary_vi": summary_vi,
         "opening_mood_vi": opening_mood_vi,
         "nhip_3_buoc": nhip_3_buoc,
         "mach_van_hanh_vi": mach_van_hanh_vi,
         "nhip_chinh_2027_vi": tm_plain["nhip_chinh"],
         "diem_dung_kiem_tra_vi": diem_dung_kiem_tra_vi,
-        "ranh_gioi_vi": (
-            "Đây là khung gợi ý nhịp sắp xếp công việc và quan sát bản thân từ cấu trúc cổ điển, "
-            "không thay thế quyết định thực tế và không dùng để khẳng định trước kết quả tương lai."
-        ),
+        "ranh_gioi_vi": _RANH_GIOI_VARIANTS[rg_idx],
     }
 
     # Layer 2 — Cấu trúc kỹ thuật tất định
-    distinct_khoa = len({(k["duoi"], k["tren"]) for k in tu_khoa})
-    khac_khoa = sum(1 for k in tu_khoa if k["quan_he"] != "none")
     if offset == 0:
         dang_xoay = "Phục Ngâm (offset = 0)"
     elif offset == 6:
