@@ -359,5 +359,57 @@ describe("MythCheckQuiz — tự kiểm nhanh 132 câu Nhân Tướng Học", ()
 
     app.unmount();
     host.remove();
+    window.localStorage.clear();
+  });
+
+  it("tự lưu tiến độ 132 câu trên máy, lọc 'Chỉ câu chưa làm', chặn JSON lỗi và xóa sạch khi 'Làm lại'", async () => {
+    window.localStorage.clear();
+    // Dữ liệu rác / id lạ / kiểu sai đều phải bị lọc bỏ an toàn
+    window.localStorage.setItem(
+      "yi_nt_myth_quiz_v1",
+      JSON.stringify({ "sinh-dao": false, "__proto__": true, "khong-ton-tai": true, "hoa-tay": "not-bool" }),
+    );
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(MythCheckQuiz);
+    app.mount(host);
+    await nextTick();
+
+    // Chỉ còn đúng 1 câu hợp lệ ("sinh-dao") được khôi phục
+    expect(host.textContent).toContain("1/132");
+    expect(host.textContent).toContain("Tự lưu tiến độ trên máy");
+    const filterBtn = host.querySelector('[data-test="mq-only-unanswered"]');
+    expect(filterBtn).not.toBeNull();
+    expect(filterBtn.textContent).toContain("131");
+
+    // Bật lọc "Chỉ câu chưa làm" -> chỉ còn 131 câu
+    filterBtn.click();
+    await nextTick();
+    expect(host.querySelectorAll(".mq-item")).toHaveLength(131);
+
+    // Tắt lọc và trả lời thêm câu thứ 2 ("hoa-tay"), tải lại -> khôi phục 2/132
+    filterBtn.click();
+    await nextTick();
+    host.querySelectorAll(".mq-item")[1].querySelector("button.mq-btn").click();
+    await nextTick();
+    expect(host.textContent).toContain("2/132");
+    app.unmount();
+    host.remove();
+
+    const host2 = document.createElement("div");
+    document.body.appendChild(host2);
+    const app2 = createApp(MythCheckQuiz);
+    app2.mount(host2);
+    await nextTick();
+    expect(host2.textContent).toContain("2/132");
+
+    // Nhấn "Làm lại" xóa sạch cả localStorage lẫn giao diện
+    host2.querySelector("button.mq-reset").click();
+    await nextTick();
+    expect(host2.textContent).toContain("0/132");
+    expect(window.localStorage.getItem("yi_nt_myth_quiz_v1")).toBeNull();
+    app2.unmount();
+    host2.remove();
+    window.localStorage.clear();
   });
 });
