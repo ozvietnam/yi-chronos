@@ -1,12 +1,15 @@
-"""Kiểm tự host 478-point 3D Face Mesh / MediaPipe WASM (decisions/0065, khớp PR #2251).
+"""Kiểm tự host 478-point 3D Face Mesh & Hand Landmarker / MediaPipe WASM (decisions/0065, 0068, khớp PR #2251).
 
 Đảm bảo:
 - `mimetypes` đăng ký `application/wasm` (`.wasm`), `application/octet-stream` (`.task`), `text/javascript` (`.mjs`).
 - `_serve_spa` chặn fallback HTML cho `/models`, `/models/`, `/models?x=1`, `/models/mediapipe/missing.task`, `/models/..%2Findex.html`.
-- `_CachedStatic` phục vụ `vision_bundle.mjs`, `wasm/vision_wasm_*.wasm`, `face_landmarker.task` với đúng MIME & `Cache-Control: immutable`.
+- `_CachedStatic` phục vụ `vision_bundle.mjs`, `wasm/vision_wasm_*.wasm`, `face_landmarker.task`, `hand_landmarker.task`
+  với đúng MIME, `Cache-Control: immutable`, và không nén gzip `.task` qua `_SelectiveGZip`.
 - `scripts/fetch-mediapipe-models.mjs` chép `vision_bundle.mjs` + 4 tệp `vision_wasm_*` vào `wasm/`, loại `mask_tracker_wasm_*`,
-  siết `storage.googleapis.com`, từ chối symlink, dùng tệp tạm `.tmp.<pid>.<rand>`, từ chối cờ URL lạ.
-- `.gitignore` chặn toàn bộ binary trong `client/webapp/public/models/` nhưng cho phép `client/webapp/public/models/mediapipe/README.md`.
+  quản lý cả `face_landmarker.task` & `hand_landmarker.task` trong `MODELS`, siết `storage.googleapis.com`,
+  từ chối symlink, dùng tệp tạm `.tmp.<pid>.<rand>`, từ chối cờ URL lạ.
+- `.gitignore` chặn toàn bộ binary trong `client/webapp/public/models/` (gồm cả `hand_landmarker.task`) nhưng cho phép
+  `client/webapp/public/models/mediapipe/README.md`.
 - `.dockerignore` loại `client/webapp/public/models/`.
 - `Dockerfile` Stage 1 chạy `--pkg-dir /build/node_modules/@mediapipe/tasks-vision --out /build/public/models/mediapipe` trước `npm run build`.
 - Bất biến `def _dep_require_` trong `api/main.py` vẫn bằng `2`.
@@ -24,7 +27,7 @@ from starlette.applications import Starlette
 from starlette.routing import Mount
 
 import api.main as main_module
-from api.main import _CACHE_IMMUTABLE, _CachedStatic, app
+from api.main import _CACHE_IMMUTABLE, _CachedStatic, _SelectiveGZip, app
 
 ROOT = Path(__file__).resolve().parent.parent
 FETCH_SCRIPT = ROOT / "scripts" / "fetch-mediapipe-models.mjs"
@@ -34,6 +37,7 @@ DIST_ROOT = Path(main_module.__file__).resolve().parent.parent / "client" / "web
 def test_mediapipe_mimetypes_registered():
     assert mimetypes.guess_type("foo.wasm")[0] == "application/wasm"
     assert mimetypes.guess_type("face_landmarker.task")[0] == "application/octet-stream"
+    assert mimetypes.guess_type("hand_landmarker.task")[0] == "application/octet-stream"
     assert mimetypes.guess_type("vision_bundle.mjs")[0] == "text/javascript"
 
 
@@ -68,17 +72,19 @@ def test_cached_static_serves_mediapipe_layout_with_mime_and_immutable(tmp_path)
 
     bundle_bytes = b"export const FaceLandmarker = {};"
     wasm_bytes = b"\x00asm\x01\x00\x00\x00" + (b"\x00" * 16)
-    task_bytes = b"TFL3" + (b"\x00" * 32)
+    task_bytes = b"TFL3" + (b"\x00" * 2048)
+    hand_task_bytes = b"TFL3HAND" + (b"\x00" * 2048)
 
     (mp_dir / "vision_bundle.mjs").write_bytes(bundle_bytes)
     (wasm_dir / "vision_wasm_internal.wasm").write_bytes(wasm_bytes)
     (wasm_dir / "vision_wasm_internal.js").write_text("export default 1;", encoding="utf-8")
     (mp_dir / "face_landmarker.task").write_bytes(task_bytes)
+    (mp_dir / "hand_landmarker.task").write_bytes(hand_task_bytes)
 
-    test_app = Starlette(
+    inner = Starlette(
         routes=[Mount("/models", _CachedStatic(directory=str(tmp_path), cache_control=_CACHE_IMMUTABLE))]
     )
-    client = TestClient(test_app)
+    client = TestClient(_SelectiveGZip(inner))
 
     r_mjs = client.get("/models/mediapipe/vision_bundle.mjs")
     assert r_mjs.status_code == 200
@@ -92,11 +98,19 @@ def test_cached_static_serves_mediapipe_layout_with_mime_and_immutable(tmp_path)
     assert r_wasm.headers["cache-control"] == _CACHE_IMMUTABLE
     assert r_wasm.content == wasm_bytes
 
-    r_task = client.get("/models/mediapipe/face_landmarker.task")
-    assert r_task.status_code == 200
-    assert r_task.headers.get("content-type") == "application/octet-stream"
-    assert r_task.headers["cache-control"] == _CACHE_IMMUTABLE
-    assert r_task.content == task_bytes
+    for filename, expected_body in (
+        ("face_landmarker.task", task_bytes),
+        ("hand_landmarker.task", hand_task_bytes),
+    ):
+        r_task = client.get(
+            f"/models/mediapipe/{filename}",
+            headers={"Accept-Encoding": "gzip"},
+        )
+        assert r_task.status_code == 200
+        assert r_task.headers.get("content-type") == "application/octet-stream"
+        assert r_task.headers["cache-control"] == _CACHE_IMMUTABLE
+        assert "content-encoding" not in r_task.headers
+        assert r_task.content == expected_body
 
     assert client.get("/models/mediapipe/missing.task").status_code == 404
 
@@ -135,6 +149,7 @@ def test_gitignore_and_dockerignore_rules():
         for ignored_path in (
             "client/webapp/public/models/mediapipe/vision_bundle.mjs",
             "client/webapp/public/models/mediapipe/face_landmarker.task",
+            "client/webapp/public/models/mediapipe/hand_landmarker.task",
             "client/webapp/public/models/mediapipe/wasm/vision_wasm_internal.wasm",
             "client/webapp/public/models/other.bin",
         ):
@@ -173,8 +188,10 @@ import assert from "node:assert/strict";
 import {{ assertAllowedUrl }} from {json.dumps(script_url)};
 
 assertAllowedUrl("https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task");
+assertAllowedUrl("https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task");
 for (const bad of [
   "http://storage.googleapis.com/mediapipe-models/face_landmarker.task",
+  "http://storage.googleapis.com/mediapipe-models/hand_landmarker.task",
   "https://evil.googleapis.com/mediapipe-models/face_landmarker.task",
   "https://storage.googleapis.com:8443/mediapipe-models/face_landmarker.task",
   "https://user:pass@storage.googleapis.com/mediapipe-models/face_landmarker.task",
@@ -196,13 +213,41 @@ console.log("URL_POLICY_OK");
 
 def test_fetch_script_layout_filtering_and_validation(tmp_path):
     src = FETCH_SCRIPT.read_text(encoding="utf-8")
-    assert (
-        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
-        in src
-    )
-    assert re.search(r'EXPECTED_SHA256\s*=\s*"([0-9a-f]{64})"', src)
     assert "lstatSync" in src
     assert ".tmp.${process.pid}." in src
+
+    script_url = FETCH_SCRIPT.as_uri()
+    js_models = f"""
+import assert from "node:assert/strict";
+import {{ MODELS, assertAllowedUrl }} from {json.dumps(script_url)};
+
+assert.equal(MODELS.length, 2);
+const byName = Object.fromEntries(MODELS.map((m) => [m.filename, m]));
+assert.ok(byName["face_landmarker.task"], "Thiếu face_landmarker.task trong MODELS");
+assert.ok(byName["hand_landmarker.task"], "Thiếu hand_landmarker.task trong MODELS");
+for (const m of MODELS) {{
+  assertAllowedUrl(m.url);
+  assert.ok(Number.isInteger(m.expectedBytes) && m.expectedBytes > 0, `expectedBytes lỗi cho ${{m.filename}}`);
+  assert.match(m.expectedSha256, /^[0-9a-f]{{64}}$/, `expectedSha256 lỗi cho ${{m.filename}}`);
+}}
+assert.equal(
+  byName["face_landmarker.task"].url,
+  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+);
+assert.equal(
+  byName["hand_landmarker.task"].url,
+  "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+);
+console.log("MODELS_OK");
+"""
+    r_models = subprocess.run(
+        ["node", "--input-type=module", "-e", js_models],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r_models.returncode == 0, r_models.stderr
+    assert "MODELS_OK" in r_models.stdout
 
     out_dir = tmp_path / "out"
 
@@ -245,6 +290,8 @@ def test_fetch_script_layout_filtering_and_validation(tmp_path):
         "wasm/vision_wasm_internal.wasm",
         "wasm/vision_wasm_module_internal.js",
         "wasm/vision_wasm_module_internal.wasm",
+        "face_landmarker.task",
+        "hand_landmarker.task",
     ):
         assert kept in r_dry.stdout, f"Thiếu {kept} trong output dry-run"
     assert "mask_tracker_wasm_" not in r_dry.stdout
