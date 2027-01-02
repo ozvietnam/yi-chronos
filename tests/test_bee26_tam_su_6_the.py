@@ -590,3 +590,76 @@ def test_than_so_and_trach_nhat_fast_paths_match_engines_directly() -> None:
         assert fast_tn["best_day"]["date"] == best_direct["date"]
         seen_loai.add(exp_loai)
     assert seen_loai == {"binh_hoa", "luc_xung_chi", "thien_khac_dia_xung"}
+
+
+def test_trach_nhat_compat_uses_lap_xuan_birth_year_ca403() -> None:
+    # Ca 403: trước Lập Xuân 1940 (05/02/1940 06:07+07) phải là Kỷ Mão (1939), không phải Canh Thìn (1940).
+    # Ngày đẹp nhất quanh 2027-01-02 là 2027-01-07 (Bính Tuất): khắc xung Canh Thìn, bình hòa Kỷ Mão.
+    pre_lx_1940 = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        birth_datetime_local="1940-02-01T08:30:00",
+        as_of_iso="2027-01-02T09:00:00",
+        reference_year=2027,
+    )
+    post_lx_1940 = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        birth_datetime_local="1940-02-06T08:30:00",
+        as_of_iso="2027-01-02T09:00:00",
+        reference_year=2027,
+    )
+    ky_mao_1939 = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        birth_datetime_local="1939-06-15T08:30:00",
+        as_of_iso="2027-01-02T09:00:00",
+        reference_year=2027,
+    )
+    assert pre_lx_1940["signals"]["trach_nhat"]["best_day"]["date"] == "2027-01-07"
+    assert pre_lx_1940["signals"]["trach_nhat"]["best_day"]["can_chi_day"] == "Bính Tuất"
+    assert pre_lx_1940["signals"]["trach_nhat"]["best_day"]["compat_loai"] == "binh_hoa"
+    assert (
+        pre_lx_1940["signals"]["trach_nhat"]["best_day"]["compat_loai"]
+        == ky_mao_1939["signals"]["trach_nhat"]["best_day"]["compat_loai"]
+    )
+    assert post_lx_1940["signals"]["trach_nhat"]["best_day"]["compat_loai"] == "thien_khac_dia_xung"
+
+    # Đối chiếu các mốc sát Lập Xuân khác (đúng giây giao tiết 1940, 1988-02-01 Đinh Mão, 2027-01-02 Bính Ngọ).
+    boundary_cases = [
+        ("1940-02-05T06:07:31", 1939),
+        ("1940-02-05T06:07:32", 1940),
+        ("1988-02-01", 1987),
+        ("2027-01-02", 2026),
+    ]
+    # Kiểm chứng trên cửa sổ 2027-01-02 (Bính Tuất) và 2027-02-10 (Giáp Tý) để bao phủ khác biệt 1939/1940, 1987/1988, 2026/2027.
+    for bdt, expected_solar_year in boundary_cases:
+        for as_of in ("2027-01-02T09:00:00", "2027-02-10T09:30:00", "2027-03-01T09:00:00"):
+            got = resolve_tam_su_card(
+                "mo_rong_lam_an",
+                birth_datetime_local=bdt,
+                as_of_iso=as_of,
+                reference_year=2027,
+            )
+            exp = _extract_trach_nhat(as_of[:10], expected_solar_year, "Asia/Ho_Chi_Minh")
+            assert got["signals"]["trach_nhat"]["best_day"]["compat_loai"] == exp["best_day"]["compat_loai"], (
+                f"Lệch compat_loai cho {bdt} @ {as_of} (kỳ vọng năm Lập Xuân {expected_solar_year})"
+            )
+
+    # Đối chiếu trực tiếp 1988-02-01 (Đinh Mão = 1987) != Mậu Thìn (1988) trên ngày 2027-01-07 (Bính Tuất: xung Thìn, không xung Mão).
+    pre_lx_1988 = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        birth_datetime_local="1988-02-01",
+        as_of_iso="2027-01-02T09:00:00",
+        reference_year=2027,
+    )
+    assert pre_lx_1988["signals"]["trach_nhat"]["best_day"]["compat_loai"] == "binh_hoa"
+    assert _extract_trach_nhat("2027-01-02", 1988, "Asia/Ho_Chi_Minh")["best_day"]["compat_loai"] == "luc_xung_chi"
+
+    # Đối chiếu trực tiếp 2027-01-02 (Bính Ngọ = 2026) != Đinh Mùi (2027) trên ngày 2027-02-14 (Giáp Tý: xung Ngọ, không xung Mùi).
+    pre_lx_2027 = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        birth_datetime_local="2027-01-02",
+        as_of_iso="2027-02-10T09:30:00",
+        reference_year=2027,
+    )
+    assert pre_lx_2027["signals"]["trach_nhat"]["best_day"]["can_chi_day"] == "Giáp Tý"
+    assert pre_lx_2027["signals"]["trach_nhat"]["best_day"]["compat_loai"] == "luc_xung_chi"
+    assert _extract_trach_nhat("2027-02-10", 2027, "Asia/Ho_Chi_Minh")["best_day"]["compat_loai"] == "binh_hoa"
