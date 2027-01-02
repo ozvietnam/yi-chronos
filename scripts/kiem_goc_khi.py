@@ -37,8 +37,14 @@ def kiem_cau() -> int:
         sys.exit("Kho này chưa nạp bản Toàn Thư dịch từ chữ Hán (tu-vi-toan-thu-han).")
     cau = [(s, v["loi"], v["trang"]) for s, v in bang().items()] + [(s, d["loi"], d["trang"]) for s, v in bang().items() for d in v["dan"] if d["bac"] == "sach" and d.get("quyen", 1) == 1]
     hong = [x for x in cau if x[1] not in trang[x[2]]]
-    print(f"{len(cau)} câu trích, {len(hong)} câu không khớp kho", *hong, sep="\n")
-    return len(hong)
+    import json
+    from pathlib import Path
+    q3_rows = json.loads((Path(__file__).resolve().parents[1] / "data/tu_vi/toan_thu_q3.json").read_text(encoding="utf-8"))["y"]
+    q3_by_key = {(r["sao"], r["trang"], r["han"]) for r in q3_rows}
+    cau_q3 = [(s, d.get("han", ""), d["trang"]) for s, v in bang().items() for d in v["dan"] if d["bac"] == "sach" and d.get("quyen", 1) == 3]
+    hong_q3 = [x for x in cau_q3 if (x[0], x[2], x[1]) not in q3_by_key]
+    print(f"{len(cau)} câu Q1 ({len(hong)} lệch) · {len(cau_q3)} câu Q3 ({len(hong_q3)} lệch)", *(hong + hong_q3), sep="\n")
+    return len(hong) + len(hong_q3)
 
 
 def _doc(hat: int) -> set[tuple[str, str, str]]:

@@ -1,4 +1,4 @@
-"""Kiểm thử Định Lý Gốc Trung Đạo (63 quy luật: 24 Tử Vi + 39 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
+"""Kiểm thử Định Lý Gốc Trung Đạo (128 quy luật: 24 Tử Vi + 104 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
 from __future__ import annotations
 
 import re
