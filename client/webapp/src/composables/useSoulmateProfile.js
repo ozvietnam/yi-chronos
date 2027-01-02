@@ -10,7 +10,7 @@
  * - Tự lấy tóm tắt Thần Số Học từ `POST /api/than-so/cast` khi lưu họ tên khai sinh,
  *   xử lý êm lỗi `429` và mất mạng.
  */
-import { computed, reactive, toValue } from "vue";
+import { computed, reactive, toValue, watch } from "vue";
 
 export const STORAGE_PREFIX = "yi_soulmate_layers_v1:";
 export const POSTPONED_PREFIX = "yi_soulmate_postponed_v1:";
@@ -212,12 +212,26 @@ function resolveSafePersonId(raw) {
   return s;
 }
 
-function resolveScope(personId, isLoggedIn) {
+function resolveScopeInfo({ isLoggedIn = false, userId = "", personId = "" } = {}) {
   if (isLoggedIn) {
-    const safeId = resolveSafePersonId(personId);
-    if (safeId) return safeId;
+    const safeUserId = resolveSafePersonId(userId);
+    const safePersonId = resolveSafePersonId(personId);
+    if (safeUserId && safePersonId) {
+      return { scope: `user:${safeUserId}:${safePersonId}`, persistLocal: true };
+    }
+    return {
+      scope: `mem:${safeUserId || "anon"}:${safePersonId || "none"}`,
+      persistLocal: false,
+    };
   }
-  return "guest";
+  return { scope: "guest", persistLocal: true };
+}
+
+function utf8ByteLength(str) {
+  if (typeof TextEncoder !== "undefined") {
+    return new TextEncoder().encode(str).length;
+  }
+  return str.length;
 }
 
 function sanitizeText(raw, maxLen, { multiline = false } = {}) {
@@ -250,7 +264,8 @@ function sanitizeTimestamp(raw) {
   if (typeof raw !== "string") return "";
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > 40) return "";
-  return ISO_TS_RE.test(trimmed) ? trimmed : "";
+  if (!ISO_TS_RE.test(trimmed)) return "";
+  return Number.isFinite(Date.parse(trimmed)) ? trimmed : "";
 }
 
 function normalizeGenderInput(raw) {
@@ -260,16 +275,17 @@ function normalizeGenderInput(raw) {
   return "";
 }
 
-function hasForbiddenMediaValue(val) {
+function hasForbiddenMediaValue(val, seen = new WeakSet()) {
   if (typeof val === "string") return FORBIDDEN_MEDIA_RE.test(val);
-  if (Array.isArray(val)) return val.some(hasForbiddenMediaValue);
-  if (isPlainObject(val)) {
-    return Object.keys(val).some((k) => {
-      if (DANGEROUS_KEYS.has(k)) return false;
-      return hasForbiddenMediaValue(val[k]);
-    });
-  }
-  return false;
+  if (!val || typeof val !== "object") return false;
+  if (seen.has(val)) return false;
+  seen.add(val);
+  if (Array.isArray(val)) return val.some((item) => hasForbiddenMediaValue(item, seen));
+  return Object.keys(val).some((k) => {
+    if (DANGEROUS_KEYS.has(k)) return false;
+    if (FORBIDDEN_MEDIA_RE.test(k)) return true;
+    return hasForbiddenMediaValue(val[k], seen);
+  });
 }
 
 function hasEnoughContent(ringId, clean) {
@@ -315,9 +331,12 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
   if (ringId === "body_mirror") {
     for (const k of ownKeys) {
       if (DANGEROUS_KEYS.has(k)) continue;
-      if (hasForbiddenMediaValue(rawPayload[k])) {
+      if (FORBIDDEN_MEDIA_RE.test(k) || hasForbiddenMediaValue(rawPayload[k])) {
         return { ok: false, error: "forbidden_media", data: null };
       }
+    }
+    if (rawPayload.schema !== undefined && rawPayload.schema !== LAYER8_SCHEMA) {
+      return { ok: false, error: "invalid_layer8_schema", data: null };
     }
     const sleep = sanitizeText(String(rawPayload.sleep_band ?? ""), 16);
     const energy = sanitizeText(String(rawPayload.energy_level ?? ""), 16);
@@ -338,8 +357,17 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       battery_pct: pct,
       updated_at: updatedAt,
     };
-    if (rawPayload.schema !== undefined && rawPayload.schema !== LAYER8_SCHEMA) {
-      return { ok: false, error: "invalid_layer8_schema", data: null };
+    let layer8Bytes = 0;
+    try {
+      layer8Bytes = utf8ByteLength(JSON.stringify(clean));
+    } catch {
+      return { ok: false, error: "invalid_payload", data: null };
+    }
+    if (layer8Bytes > MAX_LAYER_JSON_BYTES) {
+      return { ok: false, error: "payload_too_large", data: null };
+    }
+    if (!hasEnoughContent("body_mirror", clean)) {
+      return { ok: false, error: "empty_payload", data: null };
     }
     return { ok: true, error: "", data: clean };
   }
@@ -365,7 +393,9 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
     } else if (ringId === "full_name") {
       if (key === "full_birth_name") {
         const name = sanitizeText(val, 120);
-        if (name) clean.full_birth_name = name;
+        if (name.length >= 2 && UNICODE_LETTER_RE.test(name)) {
+          clean.full_birth_name = name;
+        }
       } else if (key === "current_name") {
         const cur = sanitizeText(val, 120);
         if (cur) clean.current_name = cur;
@@ -430,7 +460,7 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
 
   let serializedLen = 0;
   try {
-    serializedLen = JSON.stringify(clean).length;
+    serializedLen = utf8ByteLength(JSON.stringify(clean));
   } catch {
     return { ok: false, error: "invalid_payload", data: null };
   }
@@ -493,13 +523,33 @@ function writePostponed(scope, ids) {
   }
 }
 
-function ensureScope(scope) {
+function hydrateScope({ scope, persistLocal }) {
   if (!layersByScope[scope]) {
-    layersByScope[scope] = readLocalLayers(scope);
+    layersByScope[scope] = persistLocal ? readLocalLayers(scope) : {};
   }
   if (!postponedByScope[scope]) {
-    postponedByScope[scope] = readPostponed(scope);
+    postponedByScope[scope] = persistLocal ? readPostponed(scope) : [];
   }
+}
+
+function mergeServerAndCacheLayers(serverLayers, cacheLayers) {
+  const merged = { ...serverLayers };
+  if (!isPlainObject(cacheLayers)) return merged;
+  for (const key of Object.keys(cacheLayers)) {
+    if (DANGEROUS_KEYS.has(key) || !RING_MAP.has(key)) continue;
+    const cached = cacheLayers[key];
+    if (!Object.prototype.hasOwnProperty.call(serverLayers, key)) {
+      merged[key] = cached;
+      continue;
+    }
+    const server = serverLayers[key];
+    const cacheTs = Date.parse(String(cached?.updated_at ?? ""));
+    const serverTs = Date.parse(String(server?.updated_at ?? ""));
+    if (Number.isFinite(cacheTs) && Number.isFinite(serverTs) && cacheTs > serverTs) {
+      merged[key] = cached;
+    }
+  }
+  return merged;
 }
 
 function extractLayersFromPerson(person) {
@@ -571,6 +621,7 @@ export async function fetchNumerologySnapshot({
   currentName = "",
   birthDate = "",
   targetYear = 2027,
+  timeoutMs = 8000,
   fetchFn = globalThis.fetch,
 } = {}) {
   const cleanName = sanitizeText(fullBirthName, 120);
@@ -588,7 +639,7 @@ export async function fetchNumerologySnapshot({
     return {
       ok: false,
       invalidInput: true,
-      message: "Tên đã được lưu. Hãy bổ sung ngày sinh (YYYY-MM-DD) để xem chỉ số Thần Số Học.",
+      message: "Tên đã được lưu. Hãy bổ sung ngày sinh (ví dụ: 20/06/1994) để xem chỉ số Thần Số Học.",
     };
   }
   if (typeof fetchFn !== "function") {
@@ -599,8 +650,14 @@ export async function fetchNumerologySnapshot({
     };
   }
 
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer =
+    controller && Number.isFinite(timeoutMs) && timeoutMs > 0
+      ? setTimeout(() => controller.abort(), timeoutMs)
+      : null;
+
   try {
-    const res = await fetchFn("/api/than-so/cast", {
+    const fetchOpts = {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
@@ -610,7 +667,9 @@ export async function fetchNumerologySnapshot({
         current_name: cleanCurrent || null,
         target_year: Number.isInteger(targetYear) ? targetYear : 2027,
       }),
-    });
+    };
+    if (controller) fetchOpts.signal = controller.signal;
+    const res = await fetchFn("/api/than-so/cast", fetchOpts);
     if (res?.status === 429) {
       return {
         ok: false,
@@ -655,6 +714,38 @@ export async function fetchNumerologySnapshot({
       networkError: true,
       message: "Chưa kết nối được máy chủ Thần Số Học. Tên của bạn vẫn được lưu an toàn.",
     };
+  } finally {
+    if (timer !== null) clearTimeout(timer);
+  }
+}
+
+function removeStorageByPrefix(storage, prefix) {
+  try {
+    const keys = [];
+    for (let i = 0; i < storage.length; i += 1) {
+      const k = storage.key(i);
+      if (k && k.startsWith(prefix)) keys.push(k);
+    }
+    for (const k of keys) storage.removeItem(k);
+  } catch {
+    /* bỏ qua khi môi trường không mở bộ nhớ trình duyệt */
+  }
+}
+
+export function clearSoulmateSessionState() {
+  for (const key of Object.keys(layersByScope)) {
+    if (key.startsWith("user:") || key.startsWith("mem:")) {
+      delete layersByScope[key];
+    }
+  }
+  for (const key of Object.keys(postponedByScope)) {
+    if (key.startsWith("user:") || key.startsWith("mem:")) {
+      delete postponedByScope[key];
+    }
+  }
+  if (typeof window !== "undefined") {
+    removeStorageByPrefix(window.localStorage, `${STORAGE_PREFIX}user:`);
+    removeStorageByPrefix(window.sessionStorage, `${POSTPONED_PREFIX}user:`);
   }
 }
 
@@ -666,30 +757,13 @@ export function resetSoulmateStateForTest() {
     delete postponedByScope[key];
   }
   if (typeof window !== "undefined") {
-    try {
-      const rmLocal = [];
-      for (let i = 0; i < window.localStorage.length; i += 1) {
-        const k = window.localStorage.key(i);
-        if (k && k.startsWith(STORAGE_PREFIX)) rmLocal.push(k);
-      }
-      for (const k of rmLocal) window.localStorage.removeItem(k);
-    } catch {
-      /* bỏ qua khi môi trường không mở localStorage */
-    }
-    try {
-      const rmSess = [];
-      for (let i = 0; i < window.sessionStorage.length; i += 1) {
-        const k = window.sessionStorage.key(i);
-        if (k && k.startsWith(POSTPONED_PREFIX)) rmSess.push(k);
-      }
-      for (const k of rmSess) window.sessionStorage.removeItem(k);
-    } catch {
-      /* bỏ qua khi môi trường không mở sessionStorage */
-    }
+    removeStorageByPrefix(window.localStorage, STORAGE_PREFIX);
+    removeStorageByPrefix(window.sessionStorage, POSTPONED_PREFIX);
   }
 }
 
 export function useSoulmateProfile(options = {}) {
+  const userIdRef = computed(() => toValue(options.userId) ?? "");
   const personIdRef = computed(
     () =>
       toValue(options.personId) ??
@@ -698,18 +772,25 @@ export function useSoulmateProfile(options = {}) {
       "",
   );
   const isLoggedInRef = computed(() => Boolean(toValue(options.isLoggedIn)));
-  const scopeRef = computed(() => resolveScope(personIdRef.value, isLoggedInRef.value));
+  const scopeInfoRef = computed(() =>
+    resolveScopeInfo({
+      isLoggedIn: isLoggedInRef.value,
+      userId: userIdRef.value,
+      personId: personIdRef.value,
+    }),
+  );
+
+  // Chỉ nạp cache ở watcher, giữ các computed() thuần đọc (không ghi reactive trong getter)
+  watch(scopeInfoRef, (info) => hydrateScope(info), { immediate: true });
 
   const layers = computed(() => {
-    const scope = scopeRef.value;
-    ensureScope(scope);
+    const { scope } = scopeInfoRef.value;
     const fromPerson = extractLayersFromPerson(toValue(options.activePerson));
-    return { ...fromPerson, ...(layersByScope[scope] || {}) };
+    return mergeServerAndCacheLayers(fromPerson, layersByScope[scope] || {});
   });
 
   const postponedIds = computed(() => {
-    const scope = scopeRef.value;
-    ensureScope(scope);
+    const { scope } = scopeInfoRef.value;
     return postponedByScope[scope] || [];
   });
 
@@ -743,33 +824,46 @@ export function useSoulmateProfile(options = {}) {
 
   function postponeRing(ringId) {
     if (!RING_MAP.has(ringId)) return false;
-    const scope = scopeRef.value;
-    ensureScope(scope);
-    const current = postponedByScope[scope];
+    const info = scopeInfoRef.value;
+    hydrateScope(info);
+    const current = postponedByScope[info.scope];
     if (!current.includes(ringId)) {
       const next = [...current, ringId];
-      postponedByScope[scope] = next;
-      writePostponed(scope, next);
+      postponedByScope[info.scope] = next;
+      if (info.persistLocal) writePostponed(info.scope, next);
+    }
+    return true;
+  }
+
+  function unpostponeRing(ringId) {
+    if (!RING_MAP.has(ringId)) return false;
+    const info = scopeInfoRef.value;
+    hydrateScope(info);
+    const current = postponedByScope[info.scope];
+    if (current.includes(ringId)) {
+      const next = current.filter((id) => id !== ringId);
+      postponedByScope[info.scope] = next;
+      if (info.persistLocal) writePostponed(info.scope, next);
     }
     return true;
   }
 
   function clearPostponed() {
-    const scope = scopeRef.value;
-    ensureScope(scope);
-    postponedByScope[scope] = [];
-    writePostponed(scope, []);
+    const info = scopeInfoRef.value;
+    hydrateScope(info);
+    postponedByScope[info.scope] = [];
+    if (info.persistLocal) writePostponed(info.scope, []);
   }
 
-  function commitLocal(scope, ringId, cleanPayload) {
-    ensureScope(scope);
-    const nextMap = { ...(layersByScope[scope] || {}), [ringId]: cleanPayload };
-    layersByScope[scope] = nextMap;
-    writeLocalLayers(scope, nextMap);
-    if (postponedByScope[scope].includes(ringId)) {
-      const nextPostponed = postponedByScope[scope].filter((id) => id !== ringId);
-      postponedByScope[scope] = nextPostponed;
-      writePostponed(scope, nextPostponed);
+  function commitLocal(info, ringId, cleanPayload) {
+    hydrateScope(info);
+    const nextMap = { ...(layersByScope[info.scope] || {}), [ringId]: cleanPayload };
+    layersByScope[info.scope] = nextMap;
+    if (info.persistLocal) writeLocalLayers(info.scope, nextMap);
+    if (postponedByScope[info.scope].includes(ringId)) {
+      const nextPostponed = postponedByScope[info.scope].filter((id) => id !== ringId);
+      postponedByScope[info.scope] = nextPostponed;
+      if (info.persistLocal) writePostponed(info.scope, nextPostponed);
     }
   }
 
@@ -781,9 +875,14 @@ export function useSoulmateProfile(options = {}) {
     const cleanPayload = sanitized.data;
     const useLoggedIn =
       callOptions.isLoggedIn !== undefined ? Boolean(callOptions.isLoggedIn) : isLoggedInRef.value;
+    const rawUserId = callOptions.userId !== undefined ? callOptions.userId : userIdRef.value;
     const rawPersonId = callOptions.personId !== undefined ? callOptions.personId : personIdRef.value;
     const safePersonId = resolveSafePersonId(rawPersonId);
-    const scope = resolveScope(safePersonId, useLoggedIn);
+    const info = resolveScopeInfo({
+      isLoggedIn: useLoggedIn,
+      userId: rawUserId,
+      personId: safePersonId,
+    });
     const fn = callOptions.fetchFn ?? globalThis.fetch;
 
     if (useLoggedIn && safePersonId && typeof fn === "function") {
@@ -799,14 +898,14 @@ export function useSoulmateProfile(options = {}) {
           body: JSON.stringify({ layer: ringId, data: cleanPayload }),
         });
         if (res?.ok) {
-          commitLocal(scope, ringId, cleanPayload);
+          commitLocal(info, ringId, cleanPayload);
           return { ok: true, persisted: "server", layer: ringId, data: cleanPayload };
         }
         if (res?.status === 404 || res?.status === 405) {
-          commitLocal(scope, ringId, cleanPayload);
+          commitLocal(info, ringId, cleanPayload);
           return {
             ok: true,
-            persisted: "local",
+            persisted: info.persistLocal ? "local" : "memory",
             fallbackStatus: res.status,
             layer: ringId,
             data: cleanPayload,
@@ -820,13 +919,24 @@ export function useSoulmateProfile(options = {}) {
           layer: ringId,
         };
       } catch {
-        commitLocal(scope, ringId, cleanPayload);
-        return { ok: true, persisted: "local", offline: true, layer: ringId, data: cleanPayload };
+        commitLocal(info, ringId, cleanPayload);
+        return {
+          ok: true,
+          persisted: info.persistLocal ? "local" : "memory",
+          offline: true,
+          layer: ringId,
+          data: cleanPayload,
+        };
       }
     }
 
-    commitLocal(scope, ringId, cleanPayload);
-    return { ok: true, persisted: "local", layer: ringId, data: cleanPayload };
+    commitLocal(info, ringId, cleanPayload);
+    return {
+      ok: true,
+      persisted: info.persistLocal ? "local" : "memory",
+      layer: ringId,
+      data: cleanPayload,
+    };
   }
 
   return {
@@ -843,6 +953,7 @@ export function useSoulmateProfile(options = {}) {
     effectiveBirthDate,
     saveLayer,
     postponeRing,
+    unpostponeRing,
     clearPostponed,
     fetchNumerologySnapshot,
     sanitizeLayerPayload,

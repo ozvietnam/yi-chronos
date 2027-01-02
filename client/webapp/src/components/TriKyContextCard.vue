@@ -38,7 +38,8 @@ const ENERGY_QUICK = Object.freeze([
 
 const props = defineProps({
   activePerson: { type: Object, default: null },
-  personId: { type: String, default: "" },
+  userId: { type: [String, Number], default: "" },
+  personId: { type: [String, Number], default: "" },
   isLoggedIn: { type: Boolean, default: false },
   sessionToken: { type: String, default: "" },
   yearlyOpen: { type: Boolean, default: false },
@@ -48,6 +49,7 @@ const emit = defineEmits(["layer-saved", "numerology-updated", "postponed", "ope
 
 const profile = useSoulmateProfile({
   activePerson: () => props.activePerson,
+  userId: () => props.userId,
   personId: () => props.personId,
   isLoggedIn: () => props.isLoggedIn,
 });
@@ -61,7 +63,7 @@ const {
   effectiveBirthDate,
   saveLayer,
   postponeRing,
-  clearPostponed,
+  unpostponeRing,
   fetchNumerologySnapshot,
 } = profile;
 
@@ -224,9 +226,13 @@ async function handleSave() {
   if (!ring || saving.value) return;
   saving.value = true;
   statusText.value = "";
+  if (ring.id === "full_name") {
+    editingRingId.value = "full_name";
+  }
 
   const payload = buildPayload(ring.id);
   const res = await saveLayer(ring.id, payload, {
+    userId: props.userId,
     personId: props.personId || props.activePerson?.id || props.activePerson?.person_key || "",
     isLoggedIn: props.isLoggedIn,
     sessionToken: props.sessionToken,
@@ -252,6 +258,7 @@ async function handleSave() {
       fullBirthName: res.data.full_birth_name,
       currentName: res.data.current_name || "",
       birthDate: effectiveBirthDate.value,
+      timeoutMs: 8000,
     });
     emit("numerology-updated", numRes);
     if (numRes.ok) {
@@ -259,7 +266,9 @@ async function handleSave() {
       statusText.value =
         res.persisted === "server"
           ? "Đã lưu họ tên và cập nhật tóm tắt Thần Số Học."
-          : "Đã lưu tạm trên thiết bị và cập nhật tóm tắt Thần Số Học.";
+          : res.persisted === "memory"
+            ? "Đã lưu tạm trong phiên này và cập nhật tóm tắt Thần Số Học."
+            : "Đã lưu tạm trên thiết bị và cập nhật tóm tắt Thần Số Học.";
     } else {
       statusTone.value = numRes.rateLimited ? "warn" : "info";
       statusText.value = numRes.message;
@@ -269,7 +278,9 @@ async function handleSave() {
     statusText.value =
       res.persisted === "server"
         ? "Đã lưu vào hồ sơ của bạn."
-        : "Đã lưu trên thiết bị này để dùng ngay.";
+        : res.persisted === "memory"
+          ? "Đã lưu tạm trong phiên này để bạn đọc ngay."
+          : "Đã lưu trên thiết bị này để dùng ngay.";
   }
 
   editingRingId.value = "";
@@ -277,7 +288,10 @@ async function handleSave() {
 }
 
 async function handleExternalLayer8(layer8Payload) {
+  // Giữ slot #layer8 không tự unmount ngay sau lần chạm đầu tiên
+  editingRingId.value = "body_mirror";
   const res = await saveLayer("body_mirror", layer8Payload, {
+    userId: props.userId,
     personId: props.personId || props.activePerson?.id || props.activePerson?.person_key || "",
     isLoggedIn: props.isLoggedIn,
     sessionToken: props.sessionToken,
@@ -287,14 +301,19 @@ async function handleExternalLayer8(layer8Payload) {
     statusText.value =
       res.persisted === "server"
         ? "Đã lưu nhịp năng lượng hôm nay."
-        : "Đã lưu nhịp năng lượng trên thiết bị này.";
+        : res.persisted === "memory"
+          ? "Đã lưu tạm nhịp năng lượng trong phiên này."
+          : "Đã lưu nhịp năng lượng trên thiết bị này.";
     emit("layer-saved", { layer: "body_mirror", data: res.data, persisted: res.persisted });
-    editingRingId.value = "";
   } else {
     statusTone.value = "warn";
     statusText.value = "Tầng này chỉ nhận tóm tắt phi định danh, không nhận ảnh hay âm thanh.";
   }
   return res;
+}
+
+function finishLayer8() {
+  editingRingId.value = "";
 }
 
 function handlePostpone() {
@@ -312,15 +331,11 @@ function handlePostpone() {
 }
 
 function handleReviewToggle() {
-  if (!showSummaryList.value) {
-    clearPostponed();
-    showSummaryList.value = true;
-  } else {
-    showSummaryList.value = false;
-  }
+  showSummaryList.value = !showSummaryList.value;
 }
 
 function openRingForEdit(ringId) {
+  unpostponeRing(ringId);
   editingRingId.value = ringId;
   showSummaryList.value = false;
   statusText.value = "";
@@ -589,6 +604,7 @@ function openRingForEdit(ringId) {
         <slot
           name="layer8"
           :save-layer="handleExternalLayer8"
+          :finish-layer="finishLayer8"
           :layer-data="layers.body_mirror || null"
           :yearly-open="yearlyOpen"
           :open-mirror="() => emit('open-mirror')"
@@ -665,6 +681,16 @@ function openRingForEdit(ringId) {
           {{ saving ? "Đang lưu…" : "Lưu & mở ngay" }}
         </button>
         <button
+          v-else
+          type="button"
+          class="tk-btn tk-btn-primary"
+          :disabled="saving"
+          data-test="tk-finish-layer8-btn"
+          @click="finishLayer8"
+        >
+          Xong Tầng 8
+        </button>
+        <button
           type="button"
           class="tk-btn tk-btn-ghost"
           :disabled="saving"
@@ -694,20 +720,34 @@ function openRingForEdit(ringId) {
       </button>
     </div>
 
-    <ul v-if="showSummaryList" class="tk-summary-list" data-test="tk-summary-list">
-      <li v-for="ring in SOULMATE_RINGS" :key="ring.id" class="tk-summary-item">
+    <div v-if="showSummaryList" class="tk-summary-panel" data-test="tk-summary-panel">
+      <div class="tk-summary-head">
+        <span class="tk-label">9 tầng hồ sơ</span>
         <button
           type="button"
-          class="tk-summary-btn"
-          @click="openRingForEdit(ring.id)"
+          class="tk-btn tk-btn-ghost"
+          data-test="tk-collapse-summary-btn"
+          @click="showSummaryList = false"
         >
-          <span>{{ ring.order }}. {{ ring.shortTitle }}</span>
-          <span class="tk-summary-tag" :class="{ 'is-done': completedRingIds.includes(ring.id) }">
-            {{ completedRingIds.includes(ring.id) ? "Đã lưu" : "Bổ sung" }}
-          </span>
+          Thu gọn danh sách
         </button>
-      </li>
-    </ul>
+      </div>
+      <ul class="tk-summary-list" data-test="tk-summary-list">
+        <li v-for="ring in SOULMATE_RINGS" :key="ring.id" class="tk-summary-item">
+          <button
+            type="button"
+            class="tk-summary-btn"
+            :data-test="`tk-summary-item-${ring.id}`"
+            @click="openRingForEdit(ring.id)"
+          >
+            <span>{{ ring.order }}. {{ ring.shortTitle }}</span>
+            <span class="tk-summary-tag" :class="{ 'is-done': completedRingIds.includes(ring.id) }">
+              {{ completedRingIds.includes(ring.id) ? "Đã lưu" : "Bổ sung" }}
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
 
     <p
       v-if="statusText"
@@ -1009,11 +1049,26 @@ function openRingForEdit(ringId) {
   line-height: 1.45;
 }
 
+.tk-summary-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--read-border);
+}
+
+.tk-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .tk-summary-list {
   list-style: none;
   margin: 0;
-  padding: 8px 0 0;
-  border-top: 1px solid var(--read-border);
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 8px;

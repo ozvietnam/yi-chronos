@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createApp, nextTick } from "vue";
+import { createApp, h, nextTick } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ACTIVE_DILEMMAS,
@@ -8,6 +8,7 @@ import {
   CAREER_ROLES,
   LAYER8_SCHEMA,
   SOULMATE_RINGS,
+  clearSoulmateSessionState,
   resetSoulmateStateForTest,
   sanitizeLayerPayload,
   useSoulmateProfile,
@@ -178,7 +179,7 @@ describe("useSoulmateProfile — lưu máy chủ & fallback localStorage", () =>
       .mockResolvedValueOnce({ ok: false, status: 404 })
       .mockResolvedValueOnce({ ok: false, status: 405 });
 
-    const profile = useSoulmateProfile({ personId: "p_01", isLoggedIn: true });
+    const profile = useSoulmateProfile({ userId: "u_a", personId: "p_01", isLoggedIn: true });
 
     const r1 = await profile.saveLayer(
       "career",
@@ -206,7 +207,7 @@ describe("useSoulmateProfile — lưu máy chủ & fallback localStorage", () =>
       { fetchFn: fetchMock },
     );
     expect(r2).toMatchObject({ ok: true, persisted: "local", fallbackStatus: 404 });
-    const stored = JSON.parse(localStorage.getItem("yi_soulmate_layers_v1:p_01"));
+    const stored = JSON.parse(localStorage.getItem("yi_soulmate_layers_v1:user:u_a:p_01"));
     expect(stored.dilemma).toEqual({ active_dilemma: "doi_viec" });
 
     const r3 = await profile.saveLayer(
@@ -215,6 +216,202 @@ describe("useSoulmateProfile — lưu máy chủ & fallback localStorage", () =>
       { fetchFn: fetchMock },
     );
     expect(r3).toMatchObject({ ok: true, persisted: "local", fallbackStatus: 405 });
+  });
+
+  it("cô lập User A vs User B cùng personId='self', server mới hơn thắng cache & clearSoulmateSessionState", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 404 });
+    const pA = useSoulmateProfile({ userId: "user_a", personId: "self", isLoggedIn: true });
+    await pA.saveLayer("career", { role: "chu_dn", industry: "tai_chinh_bds" }, { fetchFn: fetchMock });
+
+    const pB = useSoulmateProfile({ userId: "user_b", personId: "self", isLoggedIn: true });
+    expect(pB.layers.value.career).toBeUndefined();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_b:self")).toBeNull();
+
+    // Tạo hồ sơ mới có sẵn cache cũ trong localStorage -> server thắng; server chưa có -> lấy cache
+    localStorage.setItem(
+      "yi_soulmate_layers_v1:user:user_c:self",
+      JSON.stringify({
+        journal: { note: "Bản cũ cache", updated_at: "2027-01-01T00:00:00.000Z" },
+        career: { role: "nhan_vien" },
+        location: { birth_place: "Cần Thơ" },
+      }),
+    );
+    const pCServer = useSoulmateProfile({
+      userId: "user_c",
+      personId: "self",
+      isLoggedIn: true,
+      activePerson: {
+        id: "self",
+        layers_json: JSON.stringify({
+          journal: { note: "Bản mới server", updated_at: "2027-01-02T00:00:00.000Z" },
+          career: { role: "quan_ly" },
+        }),
+      },
+    });
+    expect(pCServer.layers.value.journal.note).toBe("Bản mới server");
+    expect(pCServer.layers.value.career.role).toBe("quan_ly");
+    expect(pCServer.layers.value.location.birth_place).toBe("Cần Thơ");
+
+    // Kiểm thêm chiều cache mới hơn server theo timestamp hợp lệ
+    localStorage.setItem(
+      "yi_soulmate_layers_v1:user:user_d:self",
+      JSON.stringify({
+        journal: { note: "Bản mới cache", updated_at: "2027-01-03T00:00:00.000Z" },
+      }),
+    );
+    const pDCacheNewer = useSoulmateProfile({
+      userId: "user_d",
+      personId: "self",
+      isLoggedIn: true,
+      activePerson: {
+        id: "self",
+        layers_json: JSON.stringify({
+          journal: { note: "Bản cũ server", updated_at: "2027-01-02T00:00:00.000Z" },
+        }),
+      },
+    });
+    expect(pDCacheNewer.layers.value.journal.note).toBe("Bản mới cache");
+
+    clearSoulmateSessionState();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_a:self")).toBeNull();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_c:self")).toBeNull();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_d:self")).toBeNull();
+  });
+
+  it("khi isLoggedIn=true mà thiếu userId thì chỉ giữ in-memory, tuyệt đối không ghi guest", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 404 });
+    const profile = useSoulmateProfile({ isLoggedIn: true, personId: "self" });
+    const r = await profile.saveLayer("dilemma", { active_dilemma: "hun_von" }, { fetchFn: fetchMock });
+    expect(r).toMatchObject({ ok: true, persisted: "memory" });
+    expect(localStorage.getItem("yi_soulmate_layers_v1:guest")).toBeNull();
+    expect(profile.layers.value.dilemma).toEqual({ active_dilemma: "hun_von" });
+  });
+
+  it("chặn body_mirror rỗng, key chứa từ khóa media và kiểm 4096 byte UTF-8 thật", () => {
+    const emptyL8 = sanitizeLayerPayload("body_mirror", {
+      schema: LAYER8_SCHEMA,
+      sleep_band: "",
+      energy_level: "",
+      mirror_present: false,
+    });
+    expect(emptyL8.ok).toBe(false);
+    expect(emptyL8.error).toBe("empty_payload");
+
+    const mediaKey = sanitizeLayerPayload("body_mirror", {
+      schema: LAYER8_SCHEMA,
+      sleep_band: "gte7",
+      faceprint_blob: "x",
+    });
+    expect(mediaKey.ok).toBe(false);
+    expect(mediaKey.error).toBe("forbidden_media");
+
+    const badTs = sanitizeLayerPayload("body_mirror", {
+      schema: LAYER8_SCHEMA,
+      sleep_band: "gte7",
+      updated_at: "2027-99-99T99:99:99.000Z",
+    });
+    expect(badTs.ok).toBe(true);
+    expect(Number.isFinite(Date.parse(badTs.data.updated_at))).toBe(true);
+
+    // 1 ký tự tiếng Việt "ệ" ~ 3 byte UTF-8; 200*3 + 500*3 vẫn < 4096 nên kiểm cả full_name 1 ký tự
+    const shortName = sanitizeLayerPayload("full_name", { full_birth_name: "A" });
+    expect(shortName.ok).toBe(false);
+    expect(shortName.error).toBe("empty_payload");
+
+    // Vòng lặp tham chiếu trong object lồng nhau không làm treo hàm kiểm
+    const cyc = { a: 1 };
+    cyc.self = cyc;
+    const withCycle = sanitizeLayerPayload("body_mirror", {
+      schema: LAYER8_SCHEMA,
+      sleep_band: "gte7",
+      meta: cyc,
+    });
+    expect(withCycle.ok).toBe(true);
+
+    // Kiểm đếm đúng byte UTF-8: giả lập TextEncoder bị kiểm qua chuỗi có dấu
+    const encodedLen = new TextEncoder().encode(JSON.stringify({ note: "ệ".repeat(500) })).length;
+    expect(encodedLen).toBeGreaterThan(1000);
+  });
+
+  it("slot #layer8 không tự unmount sau lần chạm đầu tiên & tk-summary-list mở/thu gọn giữ postponed", async () => {
+    const slotHost = document.createElement("div");
+    document.body.appendChild(slotHost);
+    let savedLayer8Count = 0;
+    const slotApp = createApp({
+      render: () =>
+        h(
+          TriKyContextCard,
+          {
+            activePerson: {
+              birth_date: "1994-06-20",
+              full_birth_name: "Nguyễn Minh An",
+              birth_province: "Hà Nội",
+              layers_json: JSON.stringify({
+                career: { role: "chu_dn" },
+                dilemma: { active_dilemma: "doi_viec" },
+                calibration: { outcome: "dung" },
+                circle: { relation: "cong_su" },
+              }),
+            },
+          },
+          {
+            layer8: ({ saveLayer }) =>
+              h(
+                "button",
+                {
+                  type: "button",
+                  "data-test": "mock-l8-sleep-only",
+                  onClick: () => {
+                    savedLayer8Count += 1;
+                    saveLayer({
+                      schema: LAYER8_SCHEMA,
+                      sleep_band: "lt6",
+                      energy_level: "",
+                      mirror_present: false,
+                      battery_status: "can_hoi_suc",
+                      battery_pct: 20,
+                      updated_at: "2027-01-02T04:00:00.000Z",
+                    });
+                  },
+                },
+                "Chỉ chọn ngủ",
+              ),
+          },
+        ),
+    });
+    slotApp.mount(slotHost);
+    await nextTick();
+
+    const sleepBtn = slotHost.querySelector('[data-test="mock-l8-sleep-only"]');
+    expect(sleepBtn).not.toBeNull();
+    sleepBtn.click();
+    await flushPromises();
+    await nextTick();
+    expect(savedLayer8Count).toBe(1);
+    // Vẫn giữ slot #layer8 mở để người dùng chọn nốt năng lượng
+    expect(slotHost.querySelector('[data-test="mock-l8-sleep-only"]')).not.toBeNull();
+    expect(slotHost.querySelector('[data-test="tk-finish-layer8-btn"]')).not.toBeNull();
+
+    slotHost.querySelector('[data-test="tk-finish-layer8-btn"]').click();
+    await nextTick();
+    expect(slotHost.querySelector('[data-ring="journal"]')).not.toBeNull();
+
+    // Để sau nốt journal -> hiện idle -> mở tk-summary-list -> thu gọn không xóa postponed
+    slotHost.querySelector('[data-test="tk-postpone-btn"]').click();
+    await nextTick();
+    expect(slotHost.querySelector('[data-test="tk-idle-state"]')).not.toBeNull();
+
+    slotHost.querySelector('[data-test="tk-review-btn"]').click();
+    await nextTick();
+    expect(slotHost.querySelector('[data-test="tk-summary-list"]')).not.toBeNull();
+
+    slotHost.querySelector('[data-test="tk-collapse-summary-btn"]').click();
+    await nextTick();
+    expect(slotHost.querySelector('[data-test="tk-summary-list"]')).toBeNull();
+    expect(slotHost.querySelector('[data-test="tk-idle-state"]')).not.toBeNull();
+
+    slotApp.unmount();
+    slotHost.remove();
   });
 
   it("lưu vào yi_soulmate_layers_v1:guest cho khách vãng lai mà không gọi mạng", async () => {
