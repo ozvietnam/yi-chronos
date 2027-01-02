@@ -143,15 +143,12 @@
       </div>
 
       <button class="gd-run" :disabled="tdLoading" @click="runTinhDuyen">
-        {{ tdLoading ? '⏳ Đang soi tình duyên...' : '💗 Xem tình duyên (30 xu)' }}
+        {{ tdLoading ? '⏳ Đang soi tình duyên...' : '💗 Xem tình duyên (hồ sơ nội bộ)' }}
       </button>
       <p v-if="tdErr" class="gd-err">{{ tdErr }}</p>
 
       <div v-if="tdRes" class="gd-result gd-td">
-        <p v-if="tdRes.cached" class="gd-note">♻️ Lượt hỏi gần đây — không trừ xu lại (một việc một lần).</p>
-        <p v-else-if="tdRes.charged_xu" class="gd-note">
-          Đã dùng {{ tdRes.charged_xu }} xu<span v-if="tdRes.xu_balance != null"> · số dư: {{ tdRes.xu_balance }} xu</span>.
-        </p>
+        <p v-if="tdRes.cached" class="gd-note">♻️ Bản đã lưu trong hồ sơ nội bộ (một việc một lần).</p>
 
         <!-- ── RENDERER v2: KẾT-QUẢ-TRƯỚC, CĂN-CỨ-ẨN (display.sections tom_tat/can_cu/mac_dinh_an) ──
              • Mặc định render sec.tom_tat (KẾT QUẢ, plain — đã strip Hán ở backend).
@@ -422,17 +419,14 @@
                 <input v-model.number="phDoTuoi" type="range" min="18" max="70" step="1" class="gd-ph-range" />
                 <div class="gd-ph-actions">
                   <button class="gd-run gd-ph-run" :disabled="phLoading" @click="runPhacHoa(sec.action)">
-                    {{ phLoading ? '⏳ Đang phác họa...' : '🎨 Phác họa (50 xu)' }}
+                    {{ phLoading ? '⏳ Đang phác họa...' : '🎨 Phác họa biểu tượng (hồ sơ nội bộ)' }}
                   </button>
                   <button class="gd-soft-btn" @click="phOpen = false">Đóng</button>
                 </div>
               </div>
               <p v-if="phErr" class="gd-err">{{ phErr }}</p>
               <div v-if="phRes" class="gd-ph-res">
-                <p v-if="phRes.cached" class="gd-note">♻️ Lượt gần đây — không trừ xu lại (một việc một lần).</p>
-                <p v-else-if="phRes.charged_xu" class="gd-note">
-                  Đã dùng {{ phRes.charged_xu }} xu<span v-if="phRes.xu_balance != null"> · số dư: {{ phRes.xu_balance }} xu</span>.
-                </p>
+                <p v-if="phRes.cached" class="gd-note">♻️ Bản đã lưu trong hồ sơ nội bộ (một việc một lần).</p>
                 <div class="gd-ph-img-wrap">
                   <img v-if="phRes.image_b64" :src="'data:image/png;base64,' + phRes.image_b64"
                        alt="Chân dung biểu tượng người phối ngẫu" class="gd-ph-img" />
@@ -599,7 +593,7 @@
       </div>
 
       <!-- #55 — Hôn nhân – Gia đình (song phái): Bát Tự THỂ × Tử Vi DỤNG, 12 khía cạnh.
-           Khung dựng sẵn (Anh duyệt 2026-06-19) — nối vào luận sâu (30 xu) của chính bạn. -->
+           Khung dựng sẵn (Anh duyệt 2026-06-19) — mở theo hồ sơ nội bộ của chính bạn. -->
       <details class="gd-songphai">
         <summary>🀄 Hôn nhân – Gia đình (song phái) · 12 khía cạnh — luận sâu</summary>
         <p class="gd-tool-sub">
@@ -628,10 +622,10 @@
           </div>
         </div>
         <button class="gd-run gd-sp-open" :disabled="spLoading" @click="openSongPhai">
-          {{ spLoading ? '⏳ Đang luận...' : '🔓 Mở luận sâu (30 xu)' }}
+          {{ spLoading ? '⏳ Đang luận...' : '🔓 Mở luận sâu (hồ sơ nội bộ)' }}
         </button>
         <p v-if="spErr" class="gd-err">{{ spErr }}</p>
-        <p v-if="spResult && spResult.cached" class="gd-note">♻️ Lượt hỏi gần đây — không trừ xu lại (một việc một lần).</p>
+        <p v-if="spResult && spResult.cached" class="gd-note">♻️ Bản đã lưu trong hồ sơ nội bộ (một việc một lần).</p>
         <p v-if="spResult" class="gd-para">⚖️ {{ spResult.paradigm }}</p>
       </details>
     </section>
@@ -796,10 +790,7 @@ async function runTinhDuyen() {
     try { d = await r.json(); } catch (_) { d = null; }
     if (r.status === 401) { tdErr.value = "Đăng nhập để xem tình duyên trên lá số của bạn."; return; }
     if (r.status === 402) {
-      const need = (d && (d.detail?.need_xu ?? d.need_xu ?? d.required_xu)) || 30;
-      const have = d && (d.detail?.xu_balance ?? d.xu_balance);
-      tdErr.value = `Không đủ xu — cần ${need} xu để xem tình duyên` +
-        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Mở ví để điểm danh nhận xu hoặc nhập mã quà.";
+      tdErr.value = "Mục này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể xem Duyên của tôi hoặc đọc trực tiếp từ cổ thư.";
       return;
     }
     if (r.status === 422) { tdErr.value = "Cần cập nhật giờ sinh của bạn trước khi xem."; return; }
@@ -880,10 +871,7 @@ async function runPhacHoa(action) {
     try { d = await r.json(); } catch (_) { d = null; }
     if (r.status === 401) { phErr.value = "Đăng nhập để phác họa trên lá số của bạn."; return; }
     if (r.status === 402) {
-      const need = (d && (d.detail?.need_xu ?? d.need_xu ?? d.required_xu)) || 50;
-      const have = d && (d.detail?.xu_balance ?? d.xu_balance);
-      phErr.value = `Không đủ xu — cần ${need} xu để phác họa` +
-        (have != null ? ` (bạn đang có ${have} xu).` : ".") + " Mở ví để điểm danh nhận xu hoặc nhập mã quà.";
+      phErr.value = "Chức năng phác họa đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể đọc trực tiếp từ cổ thư.";
       return;
     }
     if (r.status === 422) { phErr.value = "Cần cập nhật giờ sinh của bạn trước khi phác họa."; return; }
@@ -1168,7 +1156,7 @@ async function openSongPhai() {
       body: JSON.stringify({ person_key: "self" }),
     });
     if (r.status === 401) { spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn."; return; }
-    if (r.status === 402) { spErr.value = "Không đủ xu (cần 30 xu). Mở ví để điểm danh nhận xu hoặc nhập mã quà."; return; }
+    if (r.status === 402) { spErr.value = "Mục luận sâu song phái đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể xem tuổi đôi lứa phía trên hoặc đọc trực tiếp từ cổ thư."; return; }
     if (r.status === 422) { spErr.value = "Cần cập nhật giờ sinh của bạn trước khi luận."; return; }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { spErr.value = friendlyGdError(r.status, d, "Không mở được luận, thử lại."); return; }

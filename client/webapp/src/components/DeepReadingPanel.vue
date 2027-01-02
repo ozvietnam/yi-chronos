@@ -1,14 +1,13 @@
 <script setup>
 /**
- * DeepReadingPanel — "Luận Sâu Trọn Đời" (99 xu) cho người đang xem.
+ * DeepReadingPanel — "Luận Sâu Trọn Đời" (hồ sơ nội bộ, decisions/0062: 0 xu mặt tiền).
  * Bài đọc sâu chạy ngầm (mirror Hội Đồng nhưng KHÔNG câu hỏi/sage): bấm → chạy ngầm
- * 30-90s → poll → hiện bản văn xuôi đầy đủ. Login-gated; trừ 99 xu (hoàn nếu lỗi).
+ * 30-90s → poll → hiện bản văn xuôi đầy đủ. Login-gated; không lộ giá xu hay cổng nạp QR ở mặt tiền.
  */
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import BaiDocSau from "./BaiDocSau.vue";
-import NapXuQrModal from "./NapXuQrModal.vue";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { ghiBuoc } from "../lib/buoc.js";
 
@@ -16,7 +15,6 @@ const result = ref(null);
 const loading = ref(false);
 const err = ref("");
 const elapsed = ref(0);
-const showTopup = ref(false);
 const pdfBusy = ref(false);
 const pdfErr = ref("");
 ghiBuoc("mo_bai_xu");
@@ -77,7 +75,7 @@ function authHeaders() {
   return h;
 }
 
-// Nạp bản ĐÃ LƯU (miễn phí) khi mở panel / đổi người → không phải luận lại + trả xu lần nữa.
+// Nạp bản ĐÃ LƯU khi mở panel / đổi người → mở trực tiếp bản trong hồ sơ nội bộ.
 async function loadLatest() {
   const seq = ++loadSeq;
   if (!hasBirth.value) return;
@@ -153,7 +151,7 @@ async function pollJob(jobId, pSeq = pollSeq) {
       return;
     }
     if (d.state === "FAILURE") {
-      err.value = "Hệ thống gặp trục trặc khi soạn bài. Bạn thử lại sau ít phút nhé (nếu đã trừ xu sẽ được hoàn lại).";
+      err.value = "Hệ thống gặp trục trặc khi soạn bài. Bạn thử lại sau ít phút nhé.";
       loading.value = false; stopTimers(); clearSavedJob();
       return;
     }
@@ -218,11 +216,6 @@ async function taiPdf() {
   }
 }
 
-function onNapXong() {
-  showTopup.value = false;
-  runDeep(false);
-}
-
 onMounted(() => { loadLatest(); resumePending(); });
 // Đổi người đang xem → hủy mọi phiên đọc/poll cũ + nạp bản đã lưu của người mới (nếu có).
 watch(personKey, () => {
@@ -244,29 +237,25 @@ onUnmounted(() => { loadSeq += 1; pollSeq += 1; stopTimers(); });
       <h2>Bài đọc sâu cả lá số</h2>
       <p class="dr-sub">Một bài viết riêng cho lá số của <b>{{ personName }}</b>: bốn trụ ngày sinh, các thế sao,
         từng cung chính, tám chặng mười năm và năm năm tới. Bài có câu sách thật, ghi tên sách và số trang, kèm lời giải bằng lời thường.
-        Bài để soi mình, <b>không đoán trước</b>. Viết xong thì lưu lại, mở bao nhiêu lần cũng không mất thêm xu.</p>
+        Bài để soi mình, <b>không đoán trước</b>. Bản đã lưu trong hồ sơ nội bộ, mở lại bất cứ lúc nào.</p>
     </header>
     <ActivePersonBar />
 
     <div v-if="!(result && result.status === 'done')" class="dr-actions">
       <button class="dr-run" :disabled="loading || !hasBirth" @click="runDeep(false)">
-        {{ loading ? `Đang viết bài… (${elapsed} giây)` : "Viết bài cho tôi (99 xu)" }}
+        {{ loading ? `Đang viết bài… (${elapsed} giây)` : "Mở bài đọc (hồ sơ nội bộ)" }}
       </button>
       <span v-if="!hasBirth" class="dr-note">Hồ sơ đang chọn chưa có giờ sinh.</span>
     </div>
     <p v-if="loading" class="dr-progress">Đang mở sách và viết, thường mất <b>một đến hai phút</b>.
-      Bạn có thể xem mục khác rồi quay lại, bài sẽ <b>tự hiện</b>. Bài hỏng thì không trừ xu.</p>
+      Bạn có thể xem mục khác rồi quay lại, bài sẽ <b>tự hiện</b>.</p>
     <p v-if="err" class="dr-err" role="alert">⚠ {{ err }}</p>
 
     <div v-if="result" class="dr-result">
-      <div v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err">
-        <p style="margin: 0 0 .6rem">
-          Bài này cần <b>{{ result.need || 99 }} xu</b>, ví của bạn đang có {{ result.have ?? 0 }} xu
-          (thiếu <b>{{ Math.max(1, (result.need || 99) - (result.have ?? 0)) }} xu</b>).
+      <div v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err" data-test="dr-internal-notice">
+        <p style="margin: 0">
+          Mục soạn bài tự động đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể đọc trực tiếp từ cổ thư hoặc mở lại bản đã lưu.
         </p>
-        <button class="dr-run" type="button" @click="showTopup = true">
-          Nạp thêm {{ Math.max(1, (result.need || 99) - (result.have ?? 0)) }} xu qua mã QR để mở ngay
-        </button>
       </div>
       <p v-else-if="result.status === 'denied' || result.code === 403" class="dr-err">
         Chưa mở được bài đọc sâu.<span v-if="result.reason"> ({{ result.reason }})</span>
@@ -288,23 +277,17 @@ onUnmounted(() => { loadSeq += 1; pollSeq += 1; stopTimers(); });
         <p v-if="!sections.length" class="dr-note">Bài viết ra bị trống. Bạn thử lại giúp.</p>
         <p v-if="result.paradigm_note" class="dr-paradigm">{{ result.paradigm_note }}</p>
         <div v-if="sections.length" class="dr-actions">
-          <p class="dr-note">Bài đã lưu, mở lại <b>không mất xu</b>.</p>
+          <p class="dr-note">Bài đã lưu trong hồ sơ nội bộ.</p>
           <button class="dr-pdf" type="button" :disabled="pdfBusy" @click="taiPdf">
             {{ pdfBusy ? "Đang tạo PDF…" : "Tải bản sách PDF lưu giữ" }}
           </button>
           <button class="dr-rerun" :disabled="loading" @click="runDeep(true)">
-            Viết bài mới (99 xu)
+            Soạn lại bản mới (hồ sơ nội bộ)
           </button>
         </div>
         <p v-if="pdfErr" class="dr-err" role="alert">{{ pdfErr }}</p>
       </template>
     </div>
-    <NapXuQrModal
-      v-if="showTopup"
-      :thieu-xu="Math.max(1, ((result && result.need) || 99) - ((result && result.have) || 0))"
-      @close="showTopup = false"
-      @done="onNapXong"
-    />
   </div>
 </template>
 

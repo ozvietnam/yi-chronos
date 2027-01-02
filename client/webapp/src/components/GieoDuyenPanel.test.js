@@ -374,3 +374,110 @@ describe("GieoDuyenPanel — Ca 381: responsive .gd-other-row & tiêu đề Tìn
     }
   });
 });
+
+describe("GieoDuyenPanel — decisions/0062: 0 xu mặt tiền (Ca 400 Wave 54)", () => {
+  const XU_PRICE_LEAK_RE = /19\s*xu|30\s*xu|50\s*xu|99\s*xu|1\s*xu\s*=|không đủ xu|trừ xu|mở ví|điểm danh nhận xu|mã quà|số dư:/i;
+
+  it("source sạch 30/50/99 xu, charged_xu, xu_balance và hướng dẫn mở ví", () => {
+    const src = fs.readFileSync(path.resolve(process.cwd(), "src/components/GieoDuyenPanel.vue"), "utf8");
+    expect(src).not.toMatch(XU_PRICE_LEAK_RE);
+    expect(src).not.toMatch(/charged_xu|xu_balance|NapXuQrModal/);
+  });
+
+  it("hiển thị nhãn hồ sơ nội bộ ở Tình duyên, Phác họa và Song phái; xử lý 402 và 200 không lộ xu", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/auth/me")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", user: { id: 1, role: "user" }, person: null }) };
+      }
+      if (u.includes("/api/cross-paradigm/hon-nhan")) {
+        return { ok: false, status: 402, json: async () => ({ detail: { need_xu: 30, xu_balance: 0 } }) };
+      }
+      if (u.includes("/api/cross-paradigm/tinh-duyen/phac-hoa")) {
+        return { ok: false, status: 402, json: async () => ({ detail: { need_xu: 50, xu_balance: 5 } }) };
+      }
+      if (u.includes("/api/cross-paradigm/tinh-duyen")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            cached: false,
+            charged_xu: 30,
+            xu_balance: 120,
+            display: { sections: [{ id: "ph", kind: "cta", title: "Phác họa", action: "/api/cross-paradigm/tinh-duyen/phac-hoa" }] },
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "ok" }) };
+    }));
+
+    const auth = await import("../stores/authStore.js");
+    auth.authReady.value = true;
+    auth.currentUser.value = { id: 1, role: "user" };
+    auth.sessionToken.value = "tok-0062";
+
+    const { default: GieoDuyenPanel } = await import("./GieoDuyenPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(GieoDuyenPanel);
+    const vm = app.mount(host);
+    try {
+      // Tab Đã có đôi -> nút luận sâu song phái không chứa 30 xu; 402 không lộ xu
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Đã có đôi")).click();
+      await nextTick();
+      const spBtn = host.querySelector(".gd-sp-open");
+      expect(spBtn?.textContent).toContain("hồ sơ nội bộ");
+      expect(spBtn?.textContent).not.toMatch(XU_PRICE_LEAK_RE);
+      await vm.$.setupState.openSongPhai();
+      await nextTick();
+      expect(vm.$.setupState.spErr).toContain("hồ sơ nội bộ");
+      expect(vm.$.setupState.spErr).not.toMatch(XU_PRICE_LEAK_RE);
+
+      // Tab Tình duyên -> nút xem không chứa 30 xu; 200 có charged_xu/xu_balance cũng không lộ xu
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      const tdBtn = host.querySelector("button.gd-run");
+      expect(tdBtn?.textContent).toContain("hồ sơ nội bộ");
+      expect(tdBtn?.textContent).not.toMatch(XU_PRICE_LEAK_RE);
+      await vm.$.setupState.runTinhDuyen();
+      await nextTick();
+      expect(host.textContent).not.toMatch(XU_PRICE_LEAK_RE);
+      expect(host.textContent).not.toContain("120");
+
+      // Mở form Phác họa -> nút không chứa 50 xu; 402 không lộ xu
+      const openPh = [...host.querySelectorAll("button.gd-soft-btn")].find((b) => b.textContent.includes("Phác họa"));
+      expect(openPh).toBeTruthy();
+      openPh.click();
+      await nextTick();
+      const phBtn = host.querySelector(".gd-ph-run");
+      expect(phBtn?.textContent).toContain("hồ sơ nội bộ");
+      expect(phBtn?.textContent).not.toMatch(XU_PRICE_LEAK_RE);
+      await vm.$.setupState.runPhacHoa();
+      await nextTick();
+      expect(vm.$.setupState.phErr).toContain("hồ sơ nội bộ");
+      expect(vm.$.setupState.phErr).not.toMatch(XU_PRICE_LEAK_RE);
+
+      // Trường hợp cached=true -> thông báo bản đã lưu sạch chữ "trừ xu"
+      vm.$.setupState.tdRes = { cached: true, display: { sections: [] } };
+      await nextTick();
+      expect(host.textContent).toContain("Bản đã lưu trong hồ sơ nội bộ");
+      expect(host.textContent).not.toMatch(XU_PRICE_LEAK_RE);
+
+      // Trường hợp runTinhDuyen nhận HTTP 402 -> không lộ xu
+      vi.stubGlobal("fetch", vi.fn(async () => ({
+        ok: false,
+        status: 402,
+        json: async () => ({ detail: { need_xu: 30, xu_balance: 0 } }),
+      })));
+      await vm.$.setupState.runTinhDuyen();
+      await nextTick();
+      expect(vm.$.setupState.tdErr).toContain("hồ sơ nội bộ");
+      expect(vm.$.setupState.tdErr).not.toMatch(XU_PRICE_LEAK_RE);
+    } finally {
+      auth.currentUser.value = null;
+      auth.sessionToken.value = null;
+      app.unmount();
+      host.remove();
+    }
+  });
+});
