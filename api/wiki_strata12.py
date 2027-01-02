@@ -750,7 +750,7 @@ def get_wiki_12_tang_adr0002_polyphonic(
     only_divergent: bool = False,
     limit: int = 50,
 ) -> dict[str, Any]:
-    """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo nguyên tắc đọc đồng dạng (0-LLM)."""
+    """Danh sách khung Đối chiếu Đa Thanh và tỷ lệ nền theo nguyên tắc đọc đồng dạng (thuần quy tắc tự động)."""
     payload = list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     if not isinstance(payload, dict):
@@ -797,7 +797,7 @@ def search_wiki_12_tang_cjk(
     school: str = Query(default="", max_length=40),
     limit: int = 20,
 ) -> dict[str, Any]:
-    """Tìm Hán tự GĐ 2: khách chỉ nhận từ điển 4 cột PUBLIC-DOMAIN; `passages`/`tabular_verses` khóa cứng `owner-only`."""
+    """Tìm Hán tự: khách chỉ nhận từ điển 4 cột tư liệu công cộng; các trích đoạn sách chuyên khảo chỉ mở cho quản trị viên."""
     is_owner = _is_owner_safe(request)
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     response.headers["Cache-Control"] = _PRIVATE_VARY_HEADERS["Cache-Control"]
@@ -824,7 +824,7 @@ _PUBLIC_TIER_LABELS_VI: dict[str, str] = {
 
 @router.post("/simulate-route")
 def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request, response: Response) -> dict[str, Any]:
-    """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (0-LLM)."""
+    """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (thuần quy tắc tự động)."""
     if len(payload.facts) > 24:
         raise HTTPException(status_code=400, detail="Quá nhiều trường dữ kiện (tối đa 24).")
     if len(json.dumps(payload.facts, ensure_ascii=False, allow_nan=True)) > 4096:
@@ -929,7 +929,7 @@ def search_wiki_12_tang_lexicon(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
-    """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` + tự điển Lục Thư & hư từ cổ văn."""
+    """Tìm kiếm thuần quy tắc tự động trên toàn bộ từ điển 4 cột tư liệu công cộng cùng tự điển Lục Thư và hư từ cổ văn."""
     res = search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
     if isinstance(res.get("items"), list):
         res["items"] = [
@@ -951,7 +951,7 @@ def list_wiki_12_tang_kinh_truyen_160(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
-    """Tra cứu trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (10 quyển, PUBLIC-DOMAIN, 0-LLM)."""
+    """Tra cứu trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (10 quyển, tư liệu công cộng, thuần quy tắc tự động)."""
     payload = list_kinh_truyen_160_safe(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     return payload
@@ -966,7 +966,7 @@ def search_wiki_12_tang_thuyet_van_540(
     limit: int = Query(default=40, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
-    """Tra cứu trọn bộ 15 quyển, 540 bộ thủ & 9.823 mục chữ *Thuyết Văn Giải Tự* (PUBLIC-DOMAIN, 0-LLM)."""
+    """Tra cứu trọn bộ 15 quyển, 540 bộ thủ và 9.823 mục chữ *Thuyết Văn Giải Tự* (tư liệu công cộng, thuần quy tắc tự động)."""
     res = search_shuowen_safe(q=q, volume=volume, radical=radical, limit=limit, offset=offset)
     res["overview"] = get_shuowen_overview_safe()
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
@@ -988,7 +988,7 @@ def get_wiki_12_tang_debate_graph(slug: str, response: Response) -> dict[str, An
 
 @router.get("/monographs/{slug}/export-pdf")
 def export_wiki_12_tang_monograph_pdf(slug: str) -> Response:
-    """Xuất PDF kiểu sách nghiên cứu Sơn Mài / Giấy Dó cho 1 chuyên khảo `PUBLIC-DOMAIN`."""
+    """Xuất PDF kiểu sách nghiên cứu Sơn Mài / Giấy Dó cho một chuyên khảo tư liệu công cộng."""
     try:
         rendered = render_monograph_pdf(slug)
     except PermissionError as exc:

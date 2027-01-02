@@ -231,7 +231,7 @@ async def nhan_tuong_phan_tich(request: Request, response: Response) -> dict[str
 
 @router.post("/phan-tich-anh")
 async def nhan_tuong_phan_tich_anh() -> JSONResponse:
-    """Ngừng nhận ảnh lên máy chủ vĩnh viễn (ADR-0057): không đọc body, trả 410 Gone tức thì."""
+    """Kênh gửi ảnh lên máy chủ đã ngừng vĩnh viễn: không đọc nội dung yêu cầu, trả HTTP 410."""
     return JSONResponse(
         status_code=410,
         headers={

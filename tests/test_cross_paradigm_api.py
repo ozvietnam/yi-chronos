@@ -64,3 +64,43 @@ def test_trang_hoi_tu_openapi_docstring_clean():
     assert "0-llm" not in blob
     assert "zero-pii" not in blob
     assert "thuần tất định, không dùng mô hình ngôn ngữ, không lưu định danh cá nhân" in desc
+
+
+def test_public_openapi_docstrings_no_internal_labels():
+    """Khóa hồi quy /openapi.json: các route công khai và schema đã dọn không còn nhãn kỹ thuật nội bộ."""
+    import re
+    from api.main import app
+
+    forbidden = re.compile(
+        r"0-LLM|Zero-PII|ADR-\d+|decisions/\d+|PUBLIC-DOMAIN|owner-only|base_rate_pct",
+        re.IGNORECASE,
+    )
+    targets = [
+        ("post", "/api/cross-paradigm/tam-su-6-the"),
+        ("post", "/api/cross-paradigm/bu-khuyet-tang-7"),
+        ("post", "/api/nhan-tuong/phan-tich-anh"),
+        ("get", "/api/wiki-12-tang/adr0002/polyphonic"),
+        ("get", "/api/wiki-12-tang/cjk-search"),
+        ("post", "/api/wiki-12-tang/simulate-route"),
+        ("get", "/api/wiki-12-tang/lexicon/search"),
+        ("get", "/api/wiki-12-tang/kinh-truyen-160"),
+        ("get", "/api/wiki-12-tang/thuyet-van-540"),
+        ("get", "/api/wiki-12-tang/monographs/{slug}/export-pdf"),
+    ]
+    spec = app.openapi()
+    leaks = []
+    for method, path in targets:
+        op = spec["paths"][path][method]
+        desc = (op.get("description") or "").strip()
+        assert desc, f"Thiếu mô tả OpenAPI cho {method.upper()} {path}"
+        hits = forbidden.findall(f"{op.get('summary') or ''} {desc}")
+        if hits:
+            leaks.append((f"{method.upper()} {path}", hits))
+
+    schema_desc = (spec["components"]["schemas"]["BuKhuyetTang7Request"].get("description") or "").strip()
+    assert schema_desc, "Thiếu mô tả OpenAPI cho schema BuKhuyetTang7Request"
+    schema_hits = forbidden.findall(schema_desc)
+    if schema_hits:
+        leaks.append(("schema:BuKhuyetTang7Request", schema_hits))
+
+    assert not leaks, f"Còn nhãn kỹ thuật nội bộ trong OpenAPI: {leaks}"
