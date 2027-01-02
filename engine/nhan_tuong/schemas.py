@@ -2,14 +2,54 @@
 """Lược đồ dữ liệu chuẩn (Pydantic) cho Viện Nhân Tướng Thực Chứng (4 kênh + Zero-Storage)."""
 from __future__ import annotations
 
+import math
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 FingerprintPattern = Literal["arch", "loop", "whorl", "unknown", "chua_du_chat_luong"]
 HandType = Literal["elementary", "square", "spatulate", "philosophic", "conic", "psychic", "mixed", "chua_ro"]
 LineQuality = Literal["dai_ro", "trung_binh", "ngan", "dut_quang", "phan_nhanh", "chua_ro"]
 FingerKey = Literal["L1", "L2", "L3", "L4", "L5", "R1", "R2", "R3", "R4", "R5"]
+ScanAngleKey = Literal["front", "left", "right", "up"]
+
+
+class MultiAngleScanInput(BaseModel):
+    """Dữ liệu vô hướng từ bước quét xoay 4 góc cục bộ trên trình duyệt (0 ảnh, 0 sinh trắc)."""
+    angles_completed: int = Field(0, ge=0, le=4, validation_alias=AliasChoices("angles_completed", "anglesCompleted"))
+    skipped_angles: list[ScanAngleKey] = Field(
+        default_factory=list,
+        max_length=4,
+        validation_alias=AliasChoices("skipped_angles", "skippedAngles"),
+    )
+    yaw_left: float | None = Field(None, ge=-1.0, le=1.0, validation_alias=AliasChoices("yaw_left", "yawLeft"))
+    yaw_right: float | None = Field(None, ge=-1.0, le=1.0, validation_alias=AliasChoices("yaw_right", "yawRight"))
+    pitch_up: float | None = Field(None, ge=-1.0, le=1.0, validation_alias=AliasChoices("pitch_up", "pitchUp"))
+    symmetry_score: float | None = Field(None, ge=0.0, le=100.0, validation_alias=AliasChoices("symmetry_score", "symmetryScore"))
+    sharpness_avg: float | None = Field(None, ge=0.0, validation_alias=AliasChoices("sharpness_avg", "sharpnessAvg"))
+    brightness_avg: float | None = Field(None, ge=0.0, le=255.0, validation_alias=AliasChoices("brightness_avg", "brightnessAvg"))
+    zero_bytes_retained: bool = Field(True, validation_alias=AliasChoices("zero_bytes_retained", "zeroBytesRetained"))
+
+    @field_validator("yaw_left", "yaw_right", "pitch_up", "symmetry_score", "sharpness_avg", "brightness_avg")
+    @classmethod
+    def _ensure_finite(cls, v: float | None) -> float | None:
+        if v is not None and not math.isfinite(v):
+            raise ValueError("Giá trị đo đa góc phải là số hữu hạn.")
+        return v
+
+    @field_validator("symmetry_score")
+    @classmethod
+    def _normalize_symmetry_scale(cls, v: float | None) -> float | None:
+        if v is not None and v > 1.0:
+            return round(v / 100.0, 4)
+        return v
+
+    @field_validator("zero_bytes_retained")
+    @classmethod
+    def _require_zero_bytes(cls, v: bool) -> bool:
+        if not v:
+            raise ValueError("Bắt buộc xóa sạch byte ảnh tạm ngay tại máy khách.")
+        return True
 
 
 class FaceInput(BaseModel):
@@ -30,6 +70,11 @@ class FaceInput(BaseModel):
     anh_sang_kem: bool = False
     thieu_ngu: bool = False
     tu_the_vung: bool = True
+    # Quét xoay 4 góc Ngũ Nhạc 3D & Thần khí động cục bộ (tùy chọn)
+    multi_angle: MultiAngleScanInput | None = Field(
+        None,
+        validation_alias=AliasChoices("multi_angle", "multiAngle"),
+    )
 
 
 class PalmInput(BaseModel):
