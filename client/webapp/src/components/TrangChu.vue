@@ -41,7 +41,17 @@ const vuaDien = ref("");      // giờ vừa nhận về từ "Tìm lại giờ 
 const oKetQua = ref(null);
 const hopLaSoCo = ref(null);
 const tranhDangXem = ref(null);
+const van2027Tab = ref("tong-van");
+const tabTongVan = ref(null);
+const tabLuuNguyet = ref(null);
 let luot = 0;
+
+function chonTab2027(tab, moveFocus = false) {
+  van2027Tab.value = tab;
+  if (moveFocus) {
+    (tab === "tong-van" ? tabTongVan.value : tabLuuNguyet.value)?.focus?.();
+  }
+}
 
 const chuTinhMenh = computed(() => tranhChuTinhMenh(ketQua.value?.muoi_hai_cung));
 
@@ -283,6 +293,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :tom-tat="ketQua.tom_tat_doi_thuong"
           :ten="personLabel(activePerson)"
           :muoi-hai="ketQua.muoi_hai_cung"
+          :show-pricing="false"
         />
 
         <details ref="hopLaSoCo" class="tc-hoc-thuat" :open="!ketQua.tom_tat_doi_thuong">
@@ -298,28 +309,66 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       </template>
     </div>
 
-    <section class="tc-tet" data-test="tet-2027-banner" aria-label="Cẩm nang Tết Đinh Mùi 2027">
-      <div class="tc-tet-copy">
-        <strong>Tết Đinh Mùi 2027 (Mùng 1 · 06/02/2027)</strong>
-        <p>Tra nhanh hướng xuất hành, giờ Hoàng Đạo và tuổi xông đất theo tính toán thiên văn thực chứng.</p>
+    <section class="tc-tet" data-test="tet-2027-banner" aria-label="Vận năm Đinh Mùi 2027">
+      <div class="tc-tet-head">
+        <div class="tc-tet-copy">
+          <h2 class="tc-tet-title">Vận năm Đinh Mùi 2027</h2>
+          <p>Mùng 1 Tết · 06/02/2027 · Tra tổng vận 3 môn, nhịp 12 tháng âm lịch, hướng xuất hành (có lịch .ics) và xông đất đầu năm.</p>
+        </div>
+        <div class="tc-tet-actions">
+          <button type="button" data-test="tet-2027-open-phong-thuy" @click="sangMuc('phong-thuy')">Xem Xuất Hành &amp; Xông Đất</button>
+          <a
+            class="tc-tet-pdf"
+            data-test="tet-2027-pdf-link"
+            href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Tải cẩm nang Tết (PDF)</a>
+        </div>
       </div>
-      <div class="tc-tet-actions">
-        <button type="button" data-test="tet-2027-open-phong-thuy" @click="sangMuc('phong-thuy')">Xem Xuất Hành &amp; Xông Đất</button>
-        <a
-          class="tc-tet-pdf"
-          data-test="tet-2027-pdf-link"
-          href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Tải cẩm nang Tết 2027 (PDF)</a>
+
+      <div class="tc-tet-tabs" role="tablist" aria-label="Chọn góc xem Vận năm 2027">
+        <button
+          id="van-2027-tab-tong-van"
+          ref="tabTongVan"
+          type="button"
+          role="tab"
+          class="tc-tet-tab"
+          :class="{ on: van2027Tab === 'tong-van' }"
+          data-test="van-2027-tab-tong-van"
+          :aria-selected="String(van2027Tab === 'tong-van')"
+          aria-controls="van-2027-panel-tong-van"
+          :tabindex="van2027Tab === 'tong-van' ? 0 : -1"
+          @click="chonTab2027('tong-van')"
+          @keydown.right.prevent="chonTab2027('luu-nguyet', true)"
+          @keydown.left.prevent="chonTab2027('luu-nguyet', true)"
+        >Tổng vận 3 môn</button>
+        <button
+          id="van-2027-tab-luu-nguyet"
+          ref="tabLuuNguyet"
+          type="button"
+          role="tab"
+          class="tc-tet-tab"
+          :class="{ on: van2027Tab === 'luu-nguyet' }"
+          data-test="van-2027-tab-luu-nguyet"
+          :aria-selected="String(van2027Tab === 'luu-nguyet')"
+          aria-controls="van-2027-panel-luu-nguyet"
+          :tabindex="van2027Tab === 'luu-nguyet' ? 0 : -1"
+          @click="chonTab2027('luu-nguyet')"
+          @keydown.right.prevent="chonTab2027('tong-van', true)"
+          @keydown.left.prevent="chonTab2027('tong-van', true)"
+        >12 tháng âm lịch</button>
       </div>
-      <div class="tc-tet-luu-nguyet">
-        <LuuNguyet2027Card
-          :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
-          :gender="activePerson?.gender || 'nam'"
-        />
-      </div>
-      <div class="tc-tet-tong-van">
+
+      <div
+        id="van-2027-panel-tong-van"
+        v-show="van2027Tab === 'tong-van'"
+        role="tabpanel"
+        aria-labelledby="van-2027-tab-tong-van"
+        class="tc-tet-tong-van"
+        :aria-hidden="van2027Tab === 'tong-van' ? undefined : 'true'"
+        :inert="van2027Tab !== 'tong-van' || undefined"
+      >
         <TongVan2027Card
           :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
           :gender="activePerson?.gender || 'nam'"
@@ -327,6 +376,20 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :birth-province="activePerson?.birth_province || activePerson?.birth_place || ''"
           :birth-longitude="activePerson?.birth_longitude ?? null"
           :birth-mien="activePerson?.birth_mien || ''"
+        />
+      </div>
+      <div
+        id="van-2027-panel-luu-nguyet"
+        v-show="van2027Tab === 'luu-nguyet'"
+        role="tabpanel"
+        aria-labelledby="van-2027-tab-luu-nguyet"
+        class="tc-tet-luu-nguyet"
+        :aria-hidden="van2027Tab === 'luu-nguyet' ? undefined : 'true'"
+        :inert="van2027Tab !== 'luu-nguyet' || undefined"
+      >
+        <LuuNguyet2027Card
+          :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
+          :gender="activePerson?.gender || 'nam'"
         />
       </div>
     </section>
@@ -925,23 +988,32 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 }
 .tc-tet {
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--read-border-strong);
+  border-top: 2px solid var(--read-rule);
+  border-radius: 12px;
+  background: var(--read-surface);
+  box-shadow: var(--read-shadow-card);
+  color: var(--read-text);
+}
+.tc-tet-head {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 18px;
-  padding: 14px 18px;
-  border: 1px solid var(--read-border);
-  border-radius: 12px;
-  background: var(--read-surface);
-  color: var(--read-text);
+  gap: 12px 18px;
 }
 .tc-tet-copy {
   flex: 1 1 280px;
 }
-.tc-tet-copy strong {
-  display: block;
+.tc-tet-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
   color: var(--read-heading);
-  margin-bottom: 2px;
 }
 .tc-tet-copy p {
   margin: 0;
@@ -958,29 +1030,81 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-tet-pdf {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid var(--read-border);
+  border: 1px solid var(--read-border-strong);
   border-radius: 8px;
   background: var(--read-bg-soft);
   color: var(--read-text);
   font: inherit;
   font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   box-sizing: border-box;
+  transition: border-color 160ms var(--ease-out-quart), color 160ms var(--ease-out-quart);
 }
 .tc-tet-actions button:hover,
 .tc-tet-pdf:hover {
   border-color: var(--read-rule);
   color: var(--read-heading);
 }
+.tc-tet-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+  max-width: 420px;
+}
+.tc-tet-tab {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--read-text-dim);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out-quart),
+              border-color 160ms var(--ease-out-quart),
+              color 160ms var(--ease-out-quart);
+}
+.tc-tet-tab:hover {
+  color: var(--read-heading);
+}
+.tc-tet-tab.on {
+  background: var(--read-surface-elevated);
+  border-color: var(--read-rule);
+  color: var(--read-heading);
+  font-weight: 700;
+}
+.tc-tet-tab:focus-visible,
+.tc-tet-actions button:focus-visible,
+.tc-tet-pdf:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
+}
 .tc-tet-luu-nguyet,
 .tc-tet-tong-van {
-  flex: 1 1 100%;
   min-width: 0;
 }
+.tc-tet :deep(.tv27),
+.tc-tet :deep(.ln27) {
+  border-color: var(--read-border);
+}
 @media (max-width: 560px) {
+  .tc-tet {
+    padding: 16px;
+  }
+  .tc-tet-tabs {
+    max-width: none;
+    width: 100%;
+  }
   .tc-tet-actions {
     width: 100%;
   }
@@ -998,7 +1122,10 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   .tc-seg label,
   .tc-nut button,
   .tc-dau button,
-  .tc-portrait-btn {
+  .tc-portrait-btn,
+  .tc-tet-actions button,
+  .tc-tet-pdf,
+  .tc-tet-tab {
     transition: none;
   }
   .tc button.chinh:hover,
