@@ -55,6 +55,13 @@ describe("nhanTuongKhiSacAnalyzer (24 Tiết Khí · Ngũ Sắc · Khóa ảnh t
     expect(resNormal.pillars[3].measured).toBe(true);
     expect(resNormal.pillars[3].score).toBeGreaterThanOrEqual(70);
     expect(resNormal.matchedCards.some((c) => c.requiresDynamicMode && !c.isReversed)).toBe(true);
+    for (const c of resNormal.matchedCards) {
+      expect(c.whyRootVi.length).toBeGreaterThanOrEqual(200);
+    }
+    for (const p of resNormal.pillars) {
+      expect(p.whyRootVi.length).toBeGreaterThanOrEqual(200);
+      expect(p.sourceBookVi.length).toBeGreaterThan(0);
+    }
 
     // Biên > 85 cùng độ tin cậy thấp (< 0.45) kích hoạt thẻ đảo chiều cân chỉnh nhịp thở
     const resFastLowConf = analyzeKhiSac24Tiet({

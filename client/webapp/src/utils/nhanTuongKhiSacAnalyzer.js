@@ -215,6 +215,9 @@ export function analyzeKhiSac24Tiet(input = {}) {
       observationVi: primaryOrRev ? primaryOrRev.statementVi : String(p.honest_limit_vi || ""),
       honestLimitVi: String(p.honest_limit_vi || ""),
       careTipVi: primaryOrRev ? primaryOrRev.breathTip60sVi : "",
+      whyRootVi: primaryOrRev ? primaryOrRev.whyRootVi : "",
+      sourceBookVi: primaryOrRev ? primaryOrRev.sourceBookVi : "",
+      sourceQuoteZh: primaryOrRev ? primaryOrRev.sourceQuoteZh : "",
     };
   });
 

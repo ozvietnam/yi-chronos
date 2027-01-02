@@ -33,6 +33,9 @@ describe("KhiSac24TietMirrorCard", () => {
     await nextTick();
     expect(btnContrast.getAttribute("aria-expanded")).toBe("true");
     expect(host.querySelectorAll("li.ksc-contrast-item")).toHaveLength(5);
+    expect(host.textContent).toContain("Nhân quả đời sống:");
+    expect(host.textContent).toContain("Gốc nhân quả:");
+    expect(host.querySelector("#ksc-contrast-panel")?.textContent).toContain("Yếu tố gây nhiễu:");
 
     const btnGuide = host.querySelector("button.ksc-guide-btn");
     btnGuide.click();
