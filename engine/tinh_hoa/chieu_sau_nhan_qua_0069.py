@@ -186,13 +186,32 @@ def _upper_lead(s: str) -> str:
 _DAU_BA_CHAM_RE = re.compile(r"\s*(?:\[\s*(?:…|\.{3,})\s*\]|…|\.{3,})\s*")
 _VV_BA_CHAM_RE = re.compile(r"(?<!\w)(v\.v)\.?(?:\s*(?:…|\.{3,}))+[ \t]*", re.IGNORECASE)
 _NGUON_HIEN_DAI_RE = re.compile(
-    r"(?:tổng\s+hợp\s+thực\s+hành|tổng\s+hợp\s+cách\s+cục|"
-    r"bôn\s+ba|nguyệt\s+đồ|huy\s+tuấn|tư\s+liệu\s+tổng\s+hợp|"
-    r"tuvi[-_]bon[-_]ba|nguyet[-_]do|huy[-_]tuan|-tiktok|"
-    r"khung\s+12\s+cung\s+tử\s+vi)",
+    r"(?:tổng\s+hợp|thực\s+hành|cách\s+cục\s+cổ\s+truyền|tư\s+liệu|"
+    r"hiện\s+đại|bôn\s+ba|nguyệt\s+đồ|huy\s+tuấn|"
+    r"tu[-_]?vi[-_]?bon[-_]ba|nguyet[-_]?do|huy[-_]?tuan|"
+    r"(?<![a-zA-Z0-9])tiktok(?![a-zA-Z0-9])|youtube|facebook|wikipedia|"
+    r"tan[-_]?bien|tân\s+biên|lê\s+văn\s+sửu|vũ\s+tài\s+lục|"
+    r"chưa\s+soát\s+chữ\s+hán|khung\s+12\s+cung\s+tử\s+vi|"
+    r"hệ\s+phái|hệ\s+quy\s+chiếu|đối\s+chiếu)",
+    re.IGNORECASE,
+)
+_NGUON_CO_DIEN_ALLOW_RE = re.compile(
+    r"(?:tử\s+vi\s+đẩu\s+số\s+toàn\s+thư|đẩu\s+số\s+toàn\s+thư|"
+    r"\btoàn\s+thư\b|\btử\s+vi\s+phú\b|\bcốt\s+tủy\s+phú\b|"
+    r"\bthái\s+vi\s+phú\b|\bđẩu\s+số\s+chính\s+nghĩa\b)",
     re.IGNORECASE,
 )
 _PUNCT_SO_SANH_RE = re.compile(r"[^\w\s]+", re.UNICODE)
+
+
+def _don_dau_cau_sau_khu(s: str) -> str:
+    """Chặn tổ hợp dấu câu xấu sau khi khử dấu lửng ('; ;', '; .', ':.', ', .')."""
+    out = re.sub(r"[ \t]{2,}", " ", s)
+    out = re.sub(r";\s*;", ";", out)
+    out = re.sub(r";\s*\.", ".", out)
+    out = re.sub(r":\s*\.", ":", out)
+    out = re.sub(r",\s*\.", ".", out)
+    return out.strip()
 
 
 def co_dau_ba_cham(text: str) -> bool:
@@ -204,19 +223,24 @@ def lam_sach_dau_ba_cham(text: str) -> str:
     """Khử dấu lửng biên tập đầu/giữa/cuối câu mà vẫn giữ mạch ngữ pháp, tuyến tính O(n)."""
     s = (text or "").strip()
     if not s or not _DAU_BA_CHAM_RE.search(s):
-        return s
+        return _don_dau_cau_sau_khu(s) if s else s
 
     def _vv_repl(m: re.Match[str]) -> str:
         tail = m.string[m.end() :]
         if not tail:
             return f"{m.group(1)}."
-        if tail[0].isupper() or tail[0] in '"\'“‘(':
+        ch0 = tail[0]
+        if ch0 in "”’)" or (ch0 in '"\'' and (len(tail) == 1 or tail[1].isspace() or tail[1] in ",;:!?.)")):
+            return f"{m.group(1)}."
+        if ch0 in ",;:!?":
+            return f"{m.group(1)}."
+        if ch0.isupper() or ch0 in '"\'“‘(':
             return f"{m.group(1)}. "
-        return f"{m.group(1)}, "
+        return f"{m.group(1)}., "
 
     s = _VV_BA_CHAM_RE.sub(_vv_repl, s)
     if not _DAU_BA_CHAM_RE.search(s):
-        return re.sub(r"[ \t]{2,}", " ", s).strip()
+        return _don_dau_cau_sau_khu(s)
 
     parts = _DAU_BA_CHAM_RE.split(s)
     had_leading = not parts[0].strip()
@@ -236,7 +260,7 @@ def lam_sach_dau_ba_cham(text: str) -> str:
         else:
             lead = seg.lstrip('"\'“‘(')[:1]
             out = f"{out}. {seg}" if (lead and lead.isupper()) else f"{out}; {seg}"
-    return re.sub(r"[ \t]{2,}", " ", out).strip()
+    return _don_dau_cau_sau_khu(out)
 
 
 def _chuan_so_sanh(text: str) -> str:
@@ -266,18 +290,16 @@ def _trung_tom_tat(cand: str, tom_tat_da_hien: list[str] | None) -> bool:
 
 
 def _la_nguon_co_dien(nguon_raw: str, nguon_sach: str, item: dict) -> bool:
-    """Chỉ cho phép gắn `la_nguyen_van=True` khi thực sự là trích dẫn sách cổ (không phải tổng hợp hiện đại)."""
+    """ALLOWLIST mặc định False: chỉ gắn `la_nguyen_van=True` cho cổ thư đã xác thực."""
     if item.get("la_loi_sach") is False:
         return False
     raw_s = (nguon_raw or "").strip()
     sach_s = (nguon_sach or "").strip()
-    if not raw_s and not sach_s:
+    if not raw_s or not sach_s:
         return False
     if _NGUON_HIEN_DAI_RE.search(raw_s) or _NGUON_HIEN_DAI_RE.search(sach_s):
         return False
-    if sach_s in ("Tư liệu cổ truyền", "Tư liệu Tử Vi đối chiếu"):
-        return False
-    return True
+    return bool(_NGUON_CO_DIEN_ALLOW_RE.search(raw_s) and _NGUON_CO_DIEN_ALLOW_RE.search(sach_s))
 
 
 _HANH_TITLE: dict[str, str] = {
@@ -537,9 +559,13 @@ def _rut_trich_dan_goc(
                         item=tr,
                         fallback_nguon="Tư liệu cổ truyền",
                     )
+                if tier1 is not None:
+                    break
+            if tier1 is not None:
+                break
 
         # 2. Tiếp theo lấy từ `cau[]` (bỏ qua chính câu đã hiển thị ở `tom_tat`)
-        for c in o_cung.get("cau") or []:
+        for c in (o_cung.get("cau") or []) if tier1 is None else ():
             if c.get("benh_nang") or c.get("chua_chac"):
                 continue
             loi_raw = str(c.get("loi") or "").strip()

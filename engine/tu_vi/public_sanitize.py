@@ -162,22 +162,24 @@ def _replace_van_nien_ocr(m: re.Match[str]) -> str:
     return f"{van_fixed} {nien}"
 
 
-# Ca 409: sửa lỗi OCR rụng 'tĩ' trong ngoặc ("động" mà không nên "nh" / Liêm Trinh là "nh").
-_TINH_NH_OCR_RE = re.compile(r"([\"'“‘])(nh)([\"'”’])")
-_TINH_NH_PREFIX_RE = re.compile(r"(?<!\w)(?:không\s+nên|nên|là|chủ\s+về|thuộc)\s+$", re.IGNORECASE)
+# Ca 409: sửa lỗi OCR rụng 'tĩ' trong ngoặc kép ghép cặp ("động" mà không nên "nh" / Liêm Trinh là "nh").
+_TINH_NH_OCR_RE = re.compile(r'("nh"|\'nh\'|“nh”|‘nh’)')
+_TINH_NH_PREFIX_RE = re.compile(r"(?<!\w)(?:mà\s+)?không\s+nên\s+$", re.IGNORECASE)
+_DONG_QUOTED_RE = re.compile(r'(?:"động"|\'động\'|“động”|‘động’)', re.IGNORECASE)
 
 
 def _replace_tinh_nh_ocr(m: re.Match[str]) -> str:
-    open_q, close_q = m.group(1), m.group(3)
+    token = m.group(1)
+    open_q, close_q = token[0], token[-1]
     prefix = m.string[max(0, m.start() - 24) : m.start()]
-    window = m.string[max(0, m.start() - 60) : min(len(m.string), m.end() + 60)].lower()
-    if _TINH_NH_PREFIX_RE.search(prefix) or "động" in window:
+    window = m.string[max(0, m.start() - 60) : min(len(m.string), m.end() + 60)]
+    if _TINH_NH_PREFIX_RE.search(prefix) or _DONG_QUOTED_RE.search(window):
         return f"{open_q}tĩnh{close_q}"
-    return m.group(0)
+    return token
 
 
 def fix_tinh_ocr(text: str) -> str:
-    """Sửa lỗi OCR rụng 'tĩ' trong '"nh"' / '“nh”' -> '"tĩnh"' / '“tĩnh”', tuyến tính O(n)."""
+    """Sửa lỗi OCR rụng 'tĩ' trong '"nh"' / '“nh”' ghép cặp -> '"tĩnh"' / '“tĩnh”', tuyến tính O(n)."""
     return _TINH_NH_OCR_RE.sub(_replace_tinh_nh_ocr, text)
 
 

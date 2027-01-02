@@ -217,6 +217,37 @@ def test_ca409_khu_dau_ba_cham_sua_tinh_nh_va_cam_lap_tom_tat_nhan_gia():
     assert lam_sach_dau_ba_cham("… Được Văn Xương cùng chiếu tới.") == "Được Văn Xương cùng chiếu tới."
     assert lam_sach_dau_ba_cham("Nam mệnh: … đây là điểm tượng.") == "Nam mệnh: đây là điểm tượng."
     assert lam_sach_dau_ba_cham("như điêu khắc, v.v... Ở thời hiện đại.") == "như điêu khắc, v.v. Ở thời hiện đại."
+    assert lam_sach_dau_ba_cham("chào hàng, v.v … đều lấy trường hợp này.") == "chào hàng, v.v., đều lấy trường hợp này."
+    assert lam_sach_dau_ba_cham('Có từ "v.v..." rồi tiếp.') == 'Có từ "v.v." rồi tiếp.'
+    assert lam_sach_dau_ba_cham("Ý thứ nhất; … ; ý thứ hai.") == "Ý thứ nhất; ý thứ hai."
+    assert lam_sach_dau_ba_cham("Ý thứ nhất; … . Ý thứ hai.") == "Ý thứ nhất. Ý thứ hai."
+    assert lam_sach_cau("Ghi chú: … . Kết.") == "Ghi chú: Kết."
+    assert lam_sach_cau("Lưu ý: …") == "Lưu ý."
+
+    # Quét toàn bộ 62 dòng dấu lửng trong data/tu_vi/dong_dang.json: sạch '…', 'v.v,', '; ;', '; .', ':.'
+    import json
+    from pathlib import Path
+    dd_path = Path(__file__).resolve().parents[1] / "data" / "tu_vi" / "dong_dang.json"
+    dd_data = json.loads(dd_path.read_text(encoding="utf-8"))
+    dd_ellipsis: list[str] = []
+
+    def _walk_dd(node: object) -> None:
+        if isinstance(node, dict):
+            cau = node.get("cau")
+            if isinstance(cau, str) and ("…" in cau or "..." in cau or "[...]" in cau):
+                dd_ellipsis.append(cau)
+            for v in node.values():
+                _walk_dd(v)
+        elif isinstance(node, list):
+            for v in node:
+                _walk_dd(v)
+
+    _walk_dd(dd_data)
+    assert len(dd_ellipsis) >= 60
+    for raw_cau in dd_ellipsis:
+        out_cau = lam_sach_cau(raw_cau)
+        for bad in ("…", "v.v,", "; ;", "; .", ":."):
+            assert bad not in out_cau, f"Còn {bad!r} trong {out_cau!r}"
 
     # (b) Không cắt rụng chữ "tĩnh" -> "nh" ở cả lam_sach_cau lẫn clean_tu_vi_3layer_text
     raw_td = 'Thái Dương nên “động” mà không nên “nh”, nên “phát tán” mà không nên “hướng nội”.'
@@ -226,7 +257,7 @@ def test_ca409_khu_dau_ba_cham_sua_tinh_nh_va_cam_lap_tom_tat_nhan_gia():
     assert '"tĩnh"' in lam_sach_cau(raw_lt) and '"nh"' not in lam_sach_cau(raw_lt)
     assert 'mã viết tắt là "NH"' == clean_tu_vi_3layer_text('mã viết tắt là "NH"')
 
-    # (c) Không gắn la_nguyen_van=True cho nguồn tổng hợp hiện đại và không lặp tom_tat
+    # (c) ALLOWLIST mặc định False: chặn mọi nguồn hiện đại/tổng hợp/non-PD/chưa xác thực và không lặp tom_tat
     muoi_hai_hien_dai = [
         {
             "cung": "menh",
@@ -264,20 +295,31 @@ def test_ca409_khu_dau_ba_cham_sua_tinh_nh_va_cam_lap_tom_tat_nhan_gia():
     assert tdg_tc["la_nguyen_van"] is False
     assert tdg_tc["trich"] not in the_tinh_cam["tom_tat"]
 
-    # Ngay cả khi câu nguồn hiện đại KHÔNG trùng tom_tat, vẫn tuyệt đối cấm la_nguyen_van=True
-    o_bon_ba = {
-        "cung": "menh",
-        "chi": "ty",
-        "dong_dang": [],
-        "cau": [
-            {
-                "nguyen_van": "Bản đọc hiện đại nhấn mạnh cách lắng nghe chậm trước khi phản biện trong công việc nhóm.",
-                "nguon": ["Tử Vi Bôn Ba, video 12"],
-            },
-        ],
-    }
-    kq_bb = dung_luan_sau_0069(_la_so_mau(), "menh", None, o_bon_ba, None, tom_tat_da_hien=[])
-    assert kq_bb["trich_dan_goc"]["la_nguyen_van"] is False
+    # ALLOWLIST mặc định False: mọi nguồn hiện đại/tổng hợp/tiktok/chưa soát chữ Hán/lạ đều cấm la_nguyen_van=True
+    for bad_src in (
+        "tu_vi_bon_ba",
+        "kenh_tiktok_01",
+        "Tư liệu Tử Vi tổng hợp",
+        "Tử Vi Bôn Ba, video 12",
+        "Trần Đoàn (Vũ Tài Lục)",
+        "Toàn Thư (bản phiên âm, chưa soát chữ Hán)",
+        "Sách lạ không rõ nguồn",
+        "Tổng hợp thực hành hiện đại",
+    ):
+        o_bad = {
+            "cung": "menh",
+            "chi": "ty",
+            "dong_dang": [],
+            "cau": [
+                {
+                    "loi": "Phân tích diễn giải khác hẳn để kiểm chứng cờ nguyên văn theo allowlist.",
+                    "nguyen_van": "Bản đọc nhấn mạnh cách lắng nghe chậm trước khi phản biện trong công việc nhóm.",
+                    "nguon": [bad_src],
+                },
+            ],
+        }
+        kq_bad = dung_luan_sau_0069(_la_so_mau(), "menh", None, o_bad, None, tom_tat_da_hien=[])
+        assert kq_bad["trich_dan_goc"]["la_nguyen_van"] is False, f"Gắn sai la_nguyen_van=True cho nguồn {bad_src!r}"
 
     # Trích dẫn cổ thư có dấu "[...]" được khử dấu nhưng tuyệt đối không gắn la_nguyen_van=True
     o_ellipsis = {

@@ -95,6 +95,12 @@ def test_tinh_nh_ocr_typo_sanitized() -> None:
         ),
         ("mã vùng viết tắt là 'NH'", "mã vùng viết tắt là 'NH'"),
         ('ký hiệu "nh" trong bảng mã', 'ký hiệu "nh" trong bảng mã'),
+        ('loài động vật tên "nh"', 'loài động vật tên "nh"'),
+        ('hoạt động ghi mã "nh"', 'hoạt động ghi mã "nh"'),
+        ('lao động theo nhóm "nh"', 'lao động theo nhóm "nh"'),
+        ('bất động sản khu "nh"', 'bất động sản khu "nh"'),
+        ('Đây là "nh"', 'Đây là "nh"'),
+        ('mà không nên “nh"', 'mà không nên “nh"'),
     ]
     for raw, expected in cases:
         got = clean_tu_vi_3layer_text(raw, is_source_field=False)

@@ -132,7 +132,7 @@ def lam_sach_cau(cau: str) -> str:
     for cu, moi in _DOI_THUAT_NGU:
         s = re.sub(re.escape(cu), moi, s, flags=re.I)
     s = lam_sach_dau_ba_cham(s)
-    s = s.strip(" .;,")
+    s = s.strip(" .;,: ")
     if not s:
         return ""
     s = s[0].upper() + s[1:]
