@@ -99,6 +99,17 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
             overview["nhan_tuong_doi_chieu_15s"],
             ("tieu_de_15s", "nhan_trang_thai_vi", "hat_giong_luc_sinh_vi", "mot_cau_doi_chieu_15s", "mot_viec_hom_nay_vi"),
         )
+    if isinstance(overview.get("nhan_tuong_6d_synthesis"), dict):
+        s6 = _sanitize_mapping_strings(
+            overview["nhan_tuong_6d_synthesis"],
+            ("tieu_de_vi", "duong_than_7_ngay_vi", "tong_hop_6d_vi", "mien_tru_phi_y_te_vi"),
+        )
+        if isinstance(s6.get("dimensions"), list):
+            s6["dimensions"] = [
+                _sanitize_mapping_strings(d, ("label_vi", "badge_vi", "reading_vi", "cross_ref_vi"))
+                for d in s6["dimensions"]
+            ]
+        overview["nhan_tuong_6d_synthesis"] = s6
     result["overview"] = overview
 
     for top_key in ("adr0042_note", "paradigm_guard"):
