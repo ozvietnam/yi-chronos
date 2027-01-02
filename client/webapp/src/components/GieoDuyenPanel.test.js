@@ -198,11 +198,16 @@ describe("GieoDuyenPanel — Ca 381: responsive .gd-other-row & tiêu đề Tìn
       expect(styleBlock).toMatch(/\.gd-other-row\s*\{[^}]*flex-wrap:\s*wrap/);
       expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-name\s*\{[^}]*width:\s*auto/);
       expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-name\s*\{[^}]*min-width:\s*120px/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*flex:\s*0\s+0\s+128px/);
       expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*width:\s*auto/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*min-width:\s*128px/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*min-height:\s*44px/);
       expect(styleBlock).toMatch(/\.gd-other-row\s+:deep\(\.pp-sel\)\s*\{[^}]*width:\s*auto/);
       expect(styleBlock).toMatch(/\.gd-other-row\s+:deep\(\.pp-sel\)\s*\{[^}]*min-width:\s*0/);
       expect(styleBlock).toMatch(/@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*?\.gd-other-row\s*\{[^}]*display:\s*grid/);
+      expect(styleBlock).toMatch(/@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*?\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*width:\s*100%[^}]*min-width:\s*0[^}]*min-height:\s*44px/);
       expect(styleBlock).toMatch(/\.gd-other-gender:last-child\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+      expect(styleBlock).not.toMatch(/transition\s*:\s*all\b/i);
     } finally {
       app.unmount();
       host.remove();
