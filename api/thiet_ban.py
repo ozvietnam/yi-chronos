@@ -37,6 +37,34 @@ def _strip_internal_thiet_ban_keys(obj):
     return obj
 
 
+_MISSING_VERSE_VI = (
+    "Điều văn số này để trống trong bản gốc hoặc chưa có bản dịch công khai; chỉ hiển thị số gốc."
+)
+_MISSING_VI_WITH_ZH = (
+    "Điều văn số này chưa có bản dịch công khai; chỉ hiển thị nguyên văn và số gốc."
+)
+
+
+def _fill_missing_vi_dieu_van(obj):
+    """Điền nhãn fallback tiếng Việt ở biên HTTP cho mục điều văn `{so, dieu_van, vi}` thiếu bản dịch.
+
+    Giữ nguyên `None` ở tầng engine (ADR-0013, `trang_hoi_tu.py`) và tuyệt đối không bịa điều văn cổ.
+    """
+    if isinstance(obj, dict):
+        out = {k: _fill_missing_vi_dieu_van(v) for k, v in obj.items()}
+        if "so" in out and "dieu_van" in out and "vi" in out:
+            raw_vi = out.get("vi")
+            if not (isinstance(raw_vi, str) and raw_vi.strip()):
+                has_zh = bool(str(out.get("dieu_van") or "").strip())
+                out["vi"] = _MISSING_VI_WITH_ZH if has_zh else _MISSING_VERSE_VI
+        return out
+    if isinstance(obj, list):
+        return [_fill_missing_vi_dieu_van(v) for v in obj]
+    if isinstance(obj, tuple):
+        return tuple(_fill_missing_vi_dieu_van(v) for v in obj)
+    return obj
+
+
 def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
     try:
         return _strip_internal_thiet_ban_keys(fn())
@@ -135,7 +163,9 @@ def thiet_ban_bat_quai_gia_tac(req: BirthOnlyRequest) -> dict:
 def thiet_ban_dai_van(req: LapSoRequest) -> dict:
     """大运取数法: 基本数(月日时年干) + mỗi đại vận(干支) → 2 条文/vận (8 đại vận)."""
     from engine.thiet_ban.van_nien import dai_van_thu_so
-    r = _run_thiet_ban("Đại vận thủ số", lambda: dai_van_thu_so(req.birth_datetime_local, req.gender, req.timezone))
+    r = _fill_missing_vi_dieu_van(
+        _run_thiet_ban("Đại vận thủ số", lambda: dai_van_thu_so(req.birth_datetime_local, req.gender, req.timezone))
+    )
     return {"status": "ok", "method": "Đại vận thủ số", "source": SOURCE_REF, **r}
 
 
@@ -150,7 +180,9 @@ class LuuNienSoRequest(BaseModel):
 def thiet_ban_luu_nien_so(req: LuuNienSoRequest) -> dict:
     """流年取数法: 基本数 + mỗi năm(干支) → 2 条文/năm (theo tuổi mụ)."""
     from engine.thiet_ban.van_nien import luu_nien_thu_so
-    r = _run_thiet_ban("Lưu niên thủ số", lambda: luu_nien_thu_so(req.birth_datetime_local, req.from_age, req.to_age, req.timezone))
+    r = _fill_missing_vi_dieu_van(
+        _run_thiet_ban("Lưu niên thủ số", lambda: luu_nien_thu_so(req.birth_datetime_local, req.from_age, req.to_age, req.timezone))
+    )
     return {"status": "ok", "method": "Lưu niên thủ số", "source": SOURCE_REF, **r}
 
 
@@ -225,7 +257,9 @@ def thiet_ban_tien_hau_thu_so(req: LapSoRequest) -> dict:
 def thiet_ban_nhat_chu(req: BirthOnlyRequest) -> dict:
     """日主化卦取数法: chỉ 日柱 → 八卦加则 → base ±96×4 = 8 条文. Cặp kiểm 壬午→6471."""
     from engine.thiet_ban.bat_quai_gia_tac import nhat_chu_hoa_que
-    r = _run_thiet_ban("Nhật chủ hóa quái", lambda: nhat_chu_hoa_que(req.birth_datetime_local, req.timezone))
+    r = _fill_missing_vi_dieu_van(
+        _run_thiet_ban("Nhật chủ hóa quái", lambda: nhat_chu_hoa_que(req.birth_datetime_local, req.timezone))
+    )
     return {"status": "ok", "method": "Nhật chủ hóa quái thủ số", "source": SOURCE_REF, **r}
 
 
@@ -257,7 +291,9 @@ def thiet_ban_nguyen_hoi(req: NguyenHoiRequest) -> dict:
     Nối khung Nguyên-Hội-Vận-Thế của Thiệu Ung (Hoàng Cực). 基本数 là SƠ; chốt cuối
     qua 考刻 (±30 đối chiếu đời). Đọc cái ĐÃ ĐỊNH, KHÔNG bói."""
     from engine.thiet_ban.nguyen_hoi_van_the import nguyen_hoi_van_the
-    r = _run_thiet_ban("Nguyên hội vận thế", lambda: nguyen_hoi_van_the(req.birth_datetime_local, req.timezone))
+    r = _fill_missing_vi_dieu_van(
+        _run_thiet_ban("Nguyên hội vận thế", lambda: nguyen_hoi_van_the(req.birth_datetime_local, req.timezone))
+    )
     return {"status": "ok", "method": "Nguyên hội vận thế (một)", "source": SOURCE_REF, **r}
 
 
