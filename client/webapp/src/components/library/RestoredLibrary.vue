@@ -105,8 +105,13 @@ const shelfTotalCount = computed(() => Math.max(0, stats.value.total_books - hid
 
 const CJK_CHAR_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
 const NON_ASCII_LETTER_RE = /[\u00c0-\u024f\u1e00-\u1eff]/;
-const UNACCENTED_VI_META_RE =
-  /\b(tu kho|toan thu|quyen|tap thanh|do thu|tich thanh|chu so|thap tam kinh|that luoc|ban thao|duoc tinh|mach phap|tinh menh|ngu van luc khi|van khi|cong san|dich truong|co kim|nguyen ban|hieu dinh)\b/;
+// Chỉ bắt cụm định danh tùng thư tiếng Việt không dấu đặc trưng (không bắt 1 nhãn đơn như "(ban thao)").
+const UNACCENTED_VI_ARCHIVAL_RE =
+  /\b(tu kho toan thu|co kim do thu|thap tam kinh chu so|kham dinh tu kho|do thu bien|do thu tap thanh|do thu tich thanh)\b/;
+const TITLE_STOPWORDS = new Set([
+  "of", "the", "or", "and", "in", "on", "to", "for", "a", "an",
+  "de", "du", "la", "le", "vol", "book", "ch", "ii", "iii", "i",
+]);
 
 function foldViText(text) {
   return String(text || "")
@@ -116,25 +121,42 @@ function foldViText(text) {
     .toLowerCase();
 }
 
+function contentWords(text) {
+  return (foldViText(text).match(/[a-z0-9]+/g) || []).filter((w) => !TITLE_STOPWORDS.has(w));
+}
+
+function hasDiacriticCounterpart(origMain, title) {
+  const titleNorm = String(title || "").normalize("NFC");
+  const rawTokens = titleNorm.match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]+/g) || [];
+  const accentedFolded = new Set(
+    rawTokens.filter((tok) => NON_ASCII_LETTER_RE.test(tok)).map((tok) => foldViText(tok))
+  );
+  const origTokens = (foldViText(origMain).match(/[a-z]+/g) || []).filter((w) => !TITLE_STOPWORDS.has(w));
+  if (!origTokens.length) return false;
+  const allTitleWords = new Set(foldViText(titleNorm).match(/[a-z0-9]+/g) || []);
+  const diacriticHits = origTokens.filter((w) => accentedFolded.has(w)).length;
+  const titleHits = origTokens.filter((w) => allTitleWords.has(w)).length;
+  return diacriticHits >= 2 && titleHits / origTokens.length >= 0.7;
+}
+
 function displayTitleOrig(b) {
   const orig = String(b?.title_orig || "").trim();
   if (!orig) return "";
   // Giữ chữ Hán gốc (vd: 黃帝宅經) để đối chiếu cổ thư.
   if (CJK_CHAR_RE.test(orig)) return orig;
-  const titleFold = foldViText(b?.title);
+  const title = String(b?.title || "");
+  const titleFold = foldViText(title);
   const origFold = foldViText(orig);
   if (titleFold === origFold) return "";
-  const titleWords = new Set(titleFold.match(/[a-z0-9]+/g) || []);
-  const origMain = orig.split(/[(\[—–·:,;]/)[0];
-  const origMainWords = foldViText(origMain).match(/[a-z0-9]+/g) || [];
+  // Chỉ coi là trùng khi toàn bộ từ nội dung của orig (không cắt phụ đề) đều có trong tiêu đề.
+  const titleWords = new Set(contentWords(title));
+  const origWords = contentWords(orig);
+  if (origWords.length && origWords.every((w) => titleWords.has(w))) return "";
+  // Chỉ lọc tên tiếng Việt không dấu (không có ký tự Latin có dấu), tránh xóa nhầm phụ đề Anh–Pháp/Latin.
   if (!NON_ASCII_LETTER_RE.test(orig)) {
-    if (UNACCENTED_VI_META_RE.test(origFold)) return "";
-    if (origMainWords.length) {
-      const matched = origMainWords.filter((w) => titleWords.has(w)).length;
-      if (matched / origMainWords.length >= 0.6) return "";
-    }
-  } else if (origMainWords.length && origMainWords.every((w) => titleWords.has(w))) {
-    return "";
+    if (UNACCENTED_VI_ARCHIVAL_RE.test(origFold)) return "";
+    const origNoParen = orig.replace(/\([^)]*\)/g, "").trim();
+    if (hasDiacriticCounterpart(origNoParen, title)) return "";
   }
   return orig;
 }

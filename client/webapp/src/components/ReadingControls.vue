@@ -320,6 +320,9 @@ const LEADING_OPTS = [
   top: calc(100% + 8px);
   bottom: auto;
   width: min(268px, calc(100vw - 24px));
+  max-height: calc(100vh - 78px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   z-index: 1400;
 }
 @media (max-width: 640px) {

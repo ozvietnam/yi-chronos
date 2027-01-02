@@ -27,9 +27,12 @@ describe("ReadingControls — vùng chạm >= 44px & chống tràn ngang 360px [
     expect(ruleBody(css, ".rc-lead-btn")).toMatch(/min-height:\s*44px/);
     expect(ruleBody(css, ".rc-theme")).toMatch(/min-height:\s*44px/);
 
-    // Bảng điều khiển trên di động luôn bó gọn trong chiều rộng màn hình (360px).
+    // Bảng điều khiển trên di động luôn bó gọn trong chiều rộng màn hình (360px) và cuộn được nếu màn hình thấp.
     expect(css).toMatch(/width:\s*min\(280px,\s*calc\(100vw - 28px\)\)/);
     expect(css).toMatch(/width:\s*min\(268px,\s*calc\(100vw - 24px\)\)/);
+    const inlinePanelCss = ruleBody(css, ".rc-root.rc-inline .rc-panel");
+    expect(inlinePanelCss).toMatch(/max-height:\s*calc\(100vh - 78px\)/);
+    expect(inlinePanelCss).toMatch(/overflow-y:\s*auto/);
   });
 
   it("mở bảng điều khiển hiện đủ nút cỡ chữ, khoảng dòng và nền đọc", async () => {

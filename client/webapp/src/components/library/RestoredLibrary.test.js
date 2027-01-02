@@ -456,5 +456,109 @@ it("bộ đếm kệ chính không lệch giả do sách tham khảo bị ẩn v
   el.remove();
 });
 
+it("bảo toàn nguyên vẹn 5 tên gốc/phụ đề Anh–Pháp và sách ngoại ngữ có chú thích ngắn trong ngoặc [Ca 394 V2]", async () => {
+  const preservedCases = [
+    {
+      book_id: "nhan-tuong-montaigne-1877-pd",
+      title: "Montaigne · Diện Mạo — Of Physiognomy (Cotton dịch, 1877 · Internet Archive)",
+      title_orig: "Essays of Montaigne, Book III, Ch. XII: Of Physiognomy (1580 / 1877)",
+    },
+    {
+      book_id: "nhan-tuong-rousseau-1892-pd",
+      title: "Jean-Jacques Rousseau · Émile (©1892 / in lại 1918 · New York & London)",
+      title_orig: "Émile, or Treatise on Education (©1892 / reprint 1918)",
+    },
+    {
+      book_id: "nhan-tuong-lavater-pocket-1817-pd",
+      title: "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
+      title_orig: "The Pocket Lavater; or, The Science of Physiognomy (1817)",
+    },
+    {
+      book_id: "nhan-tuong-spectator-1894-pd",
+      title: "The Spectator · Niềm Vui & Chân Thành (1894 · London)",
+      title_orig: "The Spectator: Selected Essays (1894)",
+    },
+    {
+      book_id: "nhan-tuong-coleridge-1907-pd",
+      title: "S. T. Coleridge · Biographia Literaria (gốc 1817 / Oxford 1907)",
+      title_orig: "Biographia Literaria, Vol. I (1817 / ed. 1907)",
+    },
+    {
+      book_id: "de-materia-medica-latin-pd",
+      title: "Dược liệu cổ — De Materia Medica",
+      title_orig: "De Materia Medica (ban thao)",
+    },
+  ].map((item) => ({
+    ...item,
+    author: "Tác giả kiểm chứng",
+    category: "Nhân Tướng Học",
+    subject_id: "nhan_tuong",
+    subject_label: "Nhân Tướng Học",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 10,
+    chars: 5000,
+    is_reference_stub: false,
+  }));
+
+  const unaccentedBook = {
+    book_id: "lich-trung-tay-kinh-tinh-dong-di-khao-pd",
+    title: "Trung Tây Kinh Tinh Đồng Dị Khảo (Tứ Khố Toàn Thư — 2Q & Phát Phàm 9 Tắc)",
+    title_orig: "Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)",
+    author: "Mai Văn Mịch",
+    category: "Lịch Pháp & Phong Thủy",
+    subject_id: "lich_phong_thuy",
+    subject_label: "Lịch Pháp & Phong Thủy",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 42,
+    chars: 50000,
+    is_reference_stub: false,
+  };
+
+  const list = [...preservedCases, unaccentedBook];
+  global.fetch = vi.fn(async (url) => {
+    if (String(url).includes("/list")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          total_books: list.length,
+          total_pages: 102,
+          total_chars: 80000,
+          books: list,
+          categories: {},
+        }),
+      };
+    }
+    return { ok: true, json: async () => BOOK_CONTENT };
+  });
+
+  const el = document.createElement("div");
+  document.body.appendChild(el);
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+
+  const text = el.textContent || "";
+  for (const item of preservedCases) {
+    expect(text, item.book_id).toContain(item.title_orig);
+  }
+  expect(text).not.toContain("Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)");
+  expect(text).toContain("Mai Văn Mịch");
+
+  el.remove();
+});
+
 
 
