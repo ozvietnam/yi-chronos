@@ -680,6 +680,175 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     }
   });
 
+  it("đăng nhập thiếu id số (persisted === 'memory') → không bật bkt7-saved-badge (Bee 47, P3 #1)", async () => {
+    currentUser.value = { user_id: "u_bee47_mem" };
+    sessionToken.value = "tok_bee47_mem";
+    apiPersons.value = [
+      { id: "", person_key: "self", relationship: "self", layers: {} },
+    ];
+    apiActivePersonKey.value = "self";
+
+    const patchCalls = [];
+    const tang7Calls = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts = {}) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/")) {
+        patchCalls.push({ url: s, opts });
+        return makeResponse({ ok: true, status: 200 });
+      }
+      if (s.includes("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Calls.push({ url: s, opts });
+        return makeResponse({ jsonImpl: async () => SAMPLE_SUMMARY });
+      }
+      return makeResponse({ ok: false, status: 500 });
+    });
+
+    const { host } = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(patchCalls).toHaveLength(0);
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')).toBeNull();
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([]);
+  });
+
+  it("đổi selfProfile/companions từ bộ A sang bộ B (đang fetch pending) → xóa sạch dữ liệu cũ ngay (Bee 47, P3 #2)", async () => {
+    let resolveB;
+    const pendingB = new Promise((resolve) => {
+      resolveB = resolve;
+    });
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((_url, opts) => {
+      const body = JSON.parse(opts.body);
+      if (body.self_profile?.birth_datetime_local === "1988-03-12T06:15:00") {
+        return Promise.resolve(
+          makeResponse({
+            jsonImpl: async () => ({
+              ...SAMPLE_SUMMARY,
+              reference_year: 2027,
+              reference_year_can_chi: "Đinh Mùi",
+              overall_note: "Bản hồ sơ A cần bị xóa khi đổi sang B.",
+            }),
+          }),
+        );
+      }
+      return pendingB;
+    });
+
+    const { defineComponent, h, reactive } = await import("vue");
+    const reactiveProps = reactive({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(
+      defineComponent({
+        render() {
+          return h(BuKhuyetTang7Card, { ...reactiveProps });
+        },
+      }),
+    );
+    app.mount(host);
+    mountedApps.push({ app, host });
+
+    await flush();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]').textContent).toContain("Đinh Mùi 2027");
+    expect(host.querySelector('[data-test="bkt7-overall-note"]').textContent).toContain("Bản hồ sơ A");
+
+    // Đổi sang bộ B đang pending → xóa sạch item, yearBadge và overallNote cũ ngay lập tức
+    reactiveProps.selfProfile = { birth_datetime_local: "1991-09-20T08:00:00", gender: "nữ" };
+    reactiveProps.companions = [{ relation: "partner", birth_datetime_local: "1989-11-05T10:30:00", gender: "nam" }];
+    await flush(2);
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('[data-test="bkt7-loading"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-overall-note"]')).toBeNull();
+    expect(host.textContent).not.toContain("Bản hồ sơ A");
+
+    resolveB(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_SUMMARY,
+          reference_year: 2028,
+          reference_year_can_chi: "Mậu Thân",
+          overall_note: "Bản hồ sơ B mới nạp xong.",
+        }),
+      }),
+    );
+    await flush();
+    expect(host.querySelector('[data-test="bkt7-loading"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]').textContent).toContain("Mậu Thân 2028");
+    expect(host.querySelector('[data-test="bkt7-overall-note"]').textContent).toContain("Bản hồ sơ B mới nạp xong.");
+    expect(host.textContent).not.toContain("Bản hồ sơ A");
+  });
+
+  it("đổi activePerson.id từ '' sang số 88 (normalizedItems.length không đổi) → tự gọi PATCH circle (Bee 47, P3 #3)", async () => {
+    currentUser.value = { user_id: "u_bee47_pid" };
+    sessionToken.value = "tok_bee47_pid";
+    apiPersons.value = [
+      { id: "", person_key: "self", relationship: "self", layers: {} },
+    ];
+    apiActivePersonKey.value = "self";
+
+    const patchCalls = [];
+    const tang7Calls = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts = {}) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/88/layer")) {
+        patchCalls.push({ url: s, opts });
+        return makeResponse({
+          ok: true,
+          status: 200,
+          jsonImpl: async () => ({ layers: { circle: { count: 3 } } }),
+        });
+      }
+      if (s.includes("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Calls.push({ url: s, opts });
+        return makeResponse({ jsonImpl: async () => SAMPLE_SUMMARY });
+      }
+      return makeResponse({ ok: false, status: 500 });
+    });
+
+    const { host } = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(host.querySelectorAll('[data-test^="bkt7-item-"]')).toHaveLength(3);
+    expect(patchCalls).toHaveLength(0);
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')).toBeNull();
+
+    // Khi id số mới nạp xong từ "" sang 88 (normalizedItems.length vẫn là 3)
+    apiPersons.value = [
+      { id: 88, person_key: "self", relationship: "self", layers: {} },
+    ];
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(patchCalls).toHaveLength(1);
+    expect(patchCalls[0].url).toBe("/api/auth/my/persons/88/layer");
+    expect(patchCalls[0].opts.method).toBe("PATCH");
+    expect(patchCalls[0].opts.headers["X-Session-Token"]).toBe("tok_bee47_pid");
+    expect(JSON.parse(patchCalls[0].opts.body)).toEqual({
+      layer: "circle",
+      data: { count: 3 },
+    });
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+  });
+
   it("tuân thủ tuyệt đối chuẩn 0062/0063: token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 new RegExp, 0 v-html, 0 mã thô/CJK", () => {
     const src = fs.readFileSync(path.join(__dirname, "BuKhuyetTang7Card.vue"), "utf8");
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/);
