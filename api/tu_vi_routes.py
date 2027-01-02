@@ -225,6 +225,7 @@ def _build_ln12_year_note_vi(
     target_year: int,
     can_chi_nam: str,
     solar_year: int,
+    year_param_name: str = "year",
 ) -> str:
     if explicit_year or target_year == solar_year:
         return ""
@@ -241,11 +242,11 @@ def _build_ln12_year_note_vi(
             tet_dmy = date.fromisoformat(next_tet_iso).strftime("%d/%m/%Y")
             return (
                 f"Hiện là năm âm lịch {can_chi_nam} {target_year} (trước Tết {next_cc} {tet_dmy}); "
-                f"truyền year={next_year} để xem trước năm {next_cc} {next_year}."
+                f"truyền {year_param_name}={next_year} để xem trước năm {next_cc} {next_year}."
             )
         return (
             f"Hiện là năm âm lịch {can_chi_nam} {target_year} (khác năm dương lịch {solar_year}); "
-            f"truyền year={next_year} để xem trước năm {next_cc} {next_year}."
+            f"truyền {year_param_name}={next_year} để xem trước năm {next_cc} {next_year}."
         )
     return f"Đang xem năm âm lịch {can_chi_nam} {target_year} (khác năm dương lịch {solar_year})."
 
@@ -2000,10 +2001,11 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state, gio_lap_la
 
-    from engine.tu_vi.from_birth import nam_am_lich_hien_tai, thang_an_sao
+    from engine.tu_vi import from_birth
 
     # Validate year before expensive chart computation
-    year = nam_am_lich_hien_tai() if req.luu_nguyet_year is None else req.luu_nguyet_year
+    explicit_year = req.luu_nguyet_year is not None
+    year = from_birth.nam_am_lich_hien_tai() if req.luu_nguyet_year is None else req.luu_nguyet_year
     if not (1850 <= year <= 2149):
         raise HTTPException(
             status_code=422,
@@ -2017,7 +2019,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     # Need lunar_month + hour_branch from birth
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
-    lunar_month = thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month)
+    lunar_month = from_birth.thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month)
 
     hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
@@ -2025,7 +2027,15 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     # Get year branch via Ganzhi
     from core.chronos import calculate_chronos_state as ccs
     year_chronos = ccs(f"{year}-06-15T12:00:00", "Asia/Ho_Chi_Minh")
-    year_branch = year_chronos.ganzhi.year.split()[1]
+    can_chi_nam = year_chronos.ganzhi.year
+    year_branch = can_chi_nam.split()[1]
+    year_note_vi = _build_ln12_year_note_vi(
+        explicit_year=explicit_year,
+        target_year=year,
+        can_chi_nam=can_chi_nam,
+        solar_year=from_birth._bay_gio_vn().year,
+        year_param_name="luu_nguyet_year",
+    )
 
     dq_year = compute_dau_quan(year_branch, lunar_month, hour_branch)
     dq_months = compute_dau_quan_for_months(year_branch, lunar_month, hour_branch)
@@ -2050,6 +2060,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
         "status": "ok",
         "year": year,
         "year_branch": year_branch,
+        "year_note_vi": year_note_vi,
         "lunar_month_birth": lunar_month,
         "hour_branch_birth": hour_branch,
         "dau_quan_year": {
