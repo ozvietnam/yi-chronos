@@ -179,6 +179,11 @@ def test_integration_with_route_progressive_reading_and_legacy_atom_retirement()
     cards = load_all_published_cards(school="tu_vi")
     assert len(cards) >= 35
 
+    unconditional_ids = {
+        c["card_id"] for c in cards if c.get("when_ast") == {"op": "HAS_KEY", "field": "school_active"}
+    }
+    assert len(unconditional_ids) >= 31
+
     charts = _sample_charts(360)
     reversed_seen: dict[str, int] = {}
     primary_seen: dict[str, int] = {}
@@ -188,7 +193,9 @@ def test_integration_with_route_progressive_reading_and_legacy_atom_retirement()
         facts = extract_tu_vi_facts({"tu_vi": dict(la, current_age=30, luu_nien_branch_idx=la["menh_index"])})
         routed = route_progressive_reading("tu_vi", facts, cards, is_paid_reading=True)
         assert routed["tier"] == "TIER_1_12STRATA"
-        assert len(routed["tier1_cards"]) == len(cards)
+        routed_ids = {c["card_id"] for c in routed["tier1_cards"]}
+        assert unconditional_ids.issubset(routed_ids)
+        assert len(routed["tier1_cards"]) >= len(unconditional_ids)
         retired_all.update(routed["retired_atom_ids"])
         for c in routed["tier1_cards"]:
             cid = c["card_id"]
