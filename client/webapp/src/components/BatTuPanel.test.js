@@ -2473,6 +2473,153 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("gắn ngăn Tầng 7 gọn đóng mặc định ngay dưới TamSuSauTheCard: khách chưa có người đồng hành hiện lời mời ấm áp, 0 gọi mạng thừa, 0 ô chat/xu/PII (decisions/0063)", async () => {
+    const caiToi = host.querySelector('[data-test="battu-cai-toi-2027"]');
+    const tsCard = caiToi?.querySelector('[data-test="tam-su-6-the"]');
+    const tang7Details = caiToi?.querySelector('[data-test="battu-tang7-details"]');
+    const traceDrawer = caiToi?.querySelector('[data-test="battu-trace-drawer"]');
+    const drawer1 = host.querySelector('[data-test="battu-academic-drawer-1"]');
+
+    expect(tang7Details).not.toBeNull();
+    expect(tang7Details.tagName).toBe("DETAILS");
+    expect(tang7Details.classList.contains("bt-tang7-details")).toBe(true);
+    expect(tang7Details.hasAttribute("open")).toBe(false);
+    expect(tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+    expect(tang7Details.querySelector("summary")?.textContent).toContain("Người thương, Con cái & Cộng sự (Tầng 7)");
+    expect(tsCard.compareDocumentPosition(tang7Details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    if (traceDrawer) {
+      expect(tang7Details.compareDocumentPosition(traceDrawer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(tang7Details.compareDocumentPosition(drawer1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    tang7Details.open = true;
+    tang7Details.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    const card = tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]');
+    expect(card).not.toBeNull();
+    expect(card.querySelector('[data-test="bkt7-empty"]')).not.toBeNull();
+    expect(card.textContent).toContain("Mời bạn thêm một người thương hoặc cộng sự");
+    expect(goi.some((g) => g.url.includes("/api/cross-paradigm/bu-khuyet-tang-7"))).toBe(false);
+    expect(card.querySelector("input, textarea")).toBeNull();
+    expect(card.textContent.toLowerCase()).not.toMatch(/\bxu\b|bảng giá|thanh toán/);
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.length).toBe(0);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("khi đã đăng nhập và có user_persons hợp lệ, BuKhuyetTang7Card nhận đúng selfProfile/timezone/companions đã chuẩn hóa Zero-PII (decisions/0063)", async () => {
+    const prevFetch = globalThis.fetch;
+    const tang7Payloads = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Payloads.push(JSON.parse(opt.body || "{}"));
+        const body = {
+          method_id: "bu_khuyet_tang_7_v1",
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          self_year_cross: {
+            reference_year: 2027,
+            reference_year_can_chi: "Đinh Mùi",
+            personal_year: 1,
+            personal_year_element: "thủy",
+            luu_nien_verdict: "thuận",
+            dung_than_element: "hỏa",
+            summary_10s: "Nhịp 2027 thuận mở hướng mới khi giữ nền chắc chắn.",
+          },
+          items: [
+            {
+              relation: "spouse",
+              relation_label_vi: "Bạn đời / Người thương",
+              slot_index: 1,
+              slot_label: "Người thương #1",
+              ba_dong_bu_tru: ["Bù đắp ngũ hành nhẹ nhàng.", "Thần số đồng điệu ở nhịp trò chuyện.", "Năm nay cùng giữ nhịp chậm rãi."],
+              harmony_score: { harmony_label: "Hòa hợp tốt", harmony_pct: 76, listen_points_count: 1 },
+            },
+          ],
+          sources: [],
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { apiPersons } = await import("../stores/userDataStore.js");
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: "u_tang7_test" };
+      apiPersons.value = [
+        { person_key: "self", name: "Tên riêng tự thân", relationship: "self", gender: "nữ", birth_datetime_local: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh" },
+        { person_key: "spouse_1", name: "Tên riêng người thương", relationship: "spouse", gender: "nam", birth_datetime_local: "1988-09-20T10:15", timezone: "Asia/Ho_Chi_Minh" },
+        { person_key: "child_a", name: "Tên riêng con", relationship: "child", gender: "nữ", birth_datetime_local: "2018-04-02", timezone: "Asia/Ho_Chi_Minh" },
+        { person_key: "parent_1", name: "Tên riêng cha", relationship: "parent", gender: "nam", birth_datetime_local: "1962-01-05" },
+        { person_key: "colleague_no_birth", name: "Đồng nghiệp thiếu ngày", relationship: "colleague", gender: "nam", birth_datetime_local: "" },
+        { person_key: "colleague_1", name: "Tên riêng cộng sự", relationship: "colleague", gender: "male", birth_datetime_local: "1991-11-11T09:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      a.mount(h);
+      await cho();
+      await cho();
+
+      const tang7Details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(tang7Details).not.toBeNull();
+      expect(tang7Details.hasAttribute("open")).toBe(false);
+      expect(tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+      expect(tang7Payloads).toHaveLength(0);
+
+      tang7Details.open = true;
+      tang7Details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+
+      expect(tang7Payloads).toHaveLength(1);
+      expect(tang7Payloads[0]).toEqual({
+        self_profile: {
+          birth_datetime_local: "1990-03-15T08:20",
+          gender: "nữ",
+          timezone: "Asia/Ho_Chi_Minh",
+        },
+        companions: [
+          { relation: "spouse", birth_datetime_local: "1988-09-20T10:15", timezone: "Asia/Ho_Chi_Minh", gender: "nam" },
+          { relation: "child", birth_datetime_local: "2018-04-02", timezone: "Asia/Ho_Chi_Minh", gender: "nữ" },
+          { relation: "partner", birth_datetime_local: "1991-11-11T09:00", timezone: "Asia/Ho_Chi_Minh", gender: "nam" },
+        ],
+        timezone: "Asia/Ho_Chi_Minh",
+      });
+      const serialized = JSON.stringify(tang7Payloads[0]);
+      expect(serialized).not.toContain("Tên riêng");
+
+      const card = tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]');
+      expect(card.querySelector('[data-test="bkt7-year-cross"]')?.textContent).toContain("Giao thoa Năm Cá Nhân × Lưu Niên");
+      expect(card.querySelector('[data-test="bkt7-item-0"]')?.textContent).toContain("Người thương #1");
+      expect(card.querySelector("input, textarea")).toBeNull();
+      expect(card.textContent.toLowerCase()).not.toMatch(/\bxu\b|bảng giá|thanh toán/);
+      expect(localStorage.length).toBe(0);
+      expect(sessionStorage.length).toBe(0);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      apiPersons.value = [];
+      currentUser.value = null;
+      await cho();
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);

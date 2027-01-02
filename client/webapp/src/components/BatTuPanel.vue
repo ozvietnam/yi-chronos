@@ -3,7 +3,7 @@ import { computed, h, ref, watch } from "vue";
 import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
-import { saveCasting, activePerson } from "../stores/userDataStore.js";
+import { saveCasting, activePerson, apiPersons } from "../stores/userDataStore.js";
 import { isAuthenticated } from "../stores/authStore.js";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
@@ -18,6 +18,7 @@ import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 import KhayMotCham from "./KhayMotCham.vue";
 import TongVan2027Card from "./TongVan2027Card.vue";
 import TamSuSauTheCard from "./TamSuSauTheCard.vue";
+import BuKhuyetTang7Card from "./BuKhuyetTang7Card.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
@@ -171,6 +172,75 @@ function onKhaySavePerson(patch) {
   if (typeof patch.concern === "string") selectedConcern.value = patch.concern;
   if (typeof patch.birth_province === "string") selectedBirthProvince.value = patch.birth_province;
 }
+
+const TANG7_MAX_COMPANIONS = 12;
+const TANG7_DATE_RE = /^\d{4}-\d{2}-\d{2}/;
+const TANG7_RELATION_MAP = Object.freeze({
+  spouse: "spouse",
+  wife: "spouse",
+  husband: "spouse",
+  crush: "spouse",
+  vo_chong: "spouse",
+  nguoi_thuong: "spouse",
+  ban_doi: "spouse",
+  child: "child",
+  child_1: "child",
+  child_2: "child",
+  con: "child",
+  con_cai: "child",
+  partner: "partner",
+  colleague: "partner",
+  cong_su: "partner",
+  doi_tac: "partner",
+});
+const TANG7_GENDER_MAP = Object.freeze({
+  nam: "nam",
+  male: "nam",
+  m: "nam",
+  "nữ": "nữ",
+  nu: "nữ",
+  female: "nữ",
+  f: "nữ",
+});
+const tang7Open = ref(false);
+
+const tang7SelfProfile = computed(() => {
+  const birth = String(inputBirth.value || "").trim();
+  if (!birth) return null;
+  const rawGender = String(inputGender.value || "").normalize("NFC").trim().toLowerCase();
+  const gender = TANG7_GENDER_MAP[rawGender];
+  return gender
+    ? { birth_datetime_local: birth, gender, timezone: inputTimezone.value }
+    : { birth_datetime_local: birth, timezone: inputTimezone.value };
+});
+
+const tang7Companions = computed(() => {
+  if (!isAuthenticated.value || !Array.isArray(apiPersons.value)) return [];
+  const activeKey = activePerson.value?.person_key || "";
+  const out = [];
+  for (const person of apiPersons.value) {
+    if (!person || typeof person !== "object") continue;
+    if (activeKey && person.person_key === activeKey) continue;
+    const rawRel = String(person.relationship || person.role || "").normalize("NFC").trim().toLowerCase();
+    if (!rawRel || rawRel === "self") continue;
+    const relation = TANG7_RELATION_MAP[rawRel];
+    if (!relation) continue;
+    const rawBirth = String(person.birth_datetime_local || person.birth_date || "").trim();
+    if (!rawBirth || rawBirth.length > 40 || !TANG7_DATE_RE.test(rawBirth)) continue;
+    const tz = String(person.timezone || "").trim();
+    const item = {
+      relation,
+      birth_datetime_local: rawBirth,
+      timezone: tz && tz.length <= 64 ? tz : (muiCua(rawBirth) || inputTimezone.value),
+    };
+    const rawGender = String(person.gender || "").normalize("NFC").trim().toLowerCase();
+    const gender = TANG7_GENDER_MAP[rawGender];
+    if (gender) item.gender = gender;
+    out.push(item);
+    if (out.length >= TANG7_MAX_COMPANIONS) break;
+  }
+  return out;
+});
 
 const SAMPLE_SPACE_LABELS = Object.freeze({
   SP_BAT_TU_STRATIFIED_720: "720 lá số mẫu phân tầng",
@@ -1516,6 +1586,24 @@ const doiGio1943Note = computed(() => {
           :gender="inputGender"
           :timezone="inputTimezone"
         />
+
+        <details
+          class="bt-tang7-details"
+          data-test="battu-tang7-details"
+          @toggle="tang7Open = Boolean($event.currentTarget?.open)"
+        >
+          <summary class="bt-tang7-summary">
+            Người thương, Con cái &amp; Cộng sự (Tầng 7)
+          </summary>
+          <div class="bt-tang7-body">
+            <BuKhuyetTang7Card
+              v-if="tang7Open"
+              :self-profile="tang7SelfProfile"
+              :companions="tang7Companions"
+              :timezone="inputTimezone"
+            />
+          </div>
+        </details>
 
         <TruyXuat3LopDrawer
           v-if="caiToiSources.length"
@@ -5753,6 +5841,47 @@ const doiGio1943Note = computed(() => {
   outline: 2px solid var(--read-link);
   outline-offset: 2px;
 }
+.bt-tang7-details {
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
+  background: var(--read-bg-soft);
+  overflow: hidden;
+}
+.bt-tang7-summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: calc(14px * var(--reading-scale, 1));
+  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+  list-style: none;
+  user-select: none;
+  transition: background-color 160ms var(--ease-out-quart, ease-out);
+}
+.bt-tang7-summary::-webkit-details-marker {
+  display: none;
+}
+.bt-tang7-summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.15rem;
+  color: var(--read-accent);
+}
+.bt-tang7-details[open] > .bt-tang7-summary::after {
+  content: "−";
+}
+.bt-tang7-summary:hover,
+.bt-tang7-summary:focus-visible {
+  background: var(--read-overlay-hover);
+  outline: 2px solid var(--read-link);
+  outline-offset: -2px;
+}
+.bt-tang7-body {
+  padding: 12px;
+}
 .bt-academic-drawer {
   border: 1px solid var(--read-border-strong);
   border-radius: 12px;
@@ -5801,6 +5930,7 @@ const doiGio1943Note = computed(() => {
   .bt-cai-toi {
     padding: 12px;
   }
+  .bt-tang7-body,
   .bt-academic-body {
     padding: 10px 12px;
   }
@@ -5811,6 +5941,7 @@ const doiGio1943Note = computed(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .bt-priority-btn,
+  .bt-tang7-summary,
   .bt-academic-summary {
     transition: none;
   }
