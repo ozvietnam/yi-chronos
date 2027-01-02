@@ -209,6 +209,7 @@ function moNguonTruc(truc) {
 
     <TuViBookSourceModal
       :open="modalSach.open"
+      :comfort="comfort"
       :title="modalSach.title"
       :citation="modalSach.citation"
       quote-label="Diễn giải liên hệ cặp trục (không phải nguyên văn cổ thư)"

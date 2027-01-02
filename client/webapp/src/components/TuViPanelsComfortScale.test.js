@@ -62,10 +62,13 @@ describe('decisions/0060 comfort scale (56+) trên CapTrucPanel, HolisticTuViPan
     }
   })
 
-  it('TuVi3LayerPanel nối autoLargeFont của resolveLifeStage xuống cả 3 panel phụ', () => {
+  it('TuVi3LayerPanel nối autoLargeFont của resolveLifeStage xuống cả 3 panel phụ và MuoiHaiCung; 3 panel truyền :comfort vào modal', () => {
     const sfc = readSfc('TuVi3LayerPanel.vue')
     expect(sfc).toContain('resolveLifeStage({ birthDatetimeLocal: props.birthDatetimeLocal })?.autoLargeFont')
-    expect((sfc.match(/:comfort="tuDongPhongChu"/g) || []).length).toBe(3)
+    expect((sfc.match(/:comfort="tuDongPhongChu"/g) || []).length).toBe(4)
+    for (const file of ['MuoiHaiCung.vue', 'CapTrucPanel.vue', 'HolisticTuViPanel.vue']) {
+      expect(readSfc(file)).toContain(':comfort="comfort"')
+    }
     expect(resolveLifeStage({ birthDatetimeLocal: '1960-04-18T08:30', referenceYear: 2027 }).autoLargeFont).toBe(true)
     expect(resolveLifeStage({ birthDatetimeLocal: '1993-04-18T08:30', referenceYear: 2027 }).autoLargeFont).toBe(false)
   })
