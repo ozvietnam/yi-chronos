@@ -133,8 +133,8 @@ def loi_hao_for_stage(quai_name: str, hao: int) -> dict | None:
         "quai": rec["quai"],
         "hao": rec["hao"],
         "loi_kinh": rec.get("loi_kinh"),
-        "nhl_giang": rec.get("nhl_giang"),
-        "toan_ha_lac_giai": rec.get("toan_ha_lac_giai"),
+        "nhl_giang": None,
+        "toan_ha_lac_giai": None,
         "van_nam": {
             "quan": rec.get("van_nam_quan"),
             "si": rec.get("van_nam_si"),
