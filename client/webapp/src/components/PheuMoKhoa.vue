@@ -3,7 +3,7 @@
  * Phễu chuyển đổi 3 nấc (Đợt 3) — biên tập phẳng theo gemini-frontend-design
  * kèm dải SVG 12 tháng Vận năm nay trừ giản theo research-visuals.
  */
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { BookOpen, CalendarRange, CheckCircle2, Lock, MessageCircle, Sparkles } from "lucide-vue-next";
 import { isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
@@ -16,9 +16,12 @@ const props = defineProps({
   tomTat: { type: Object, default: null },
   ten: { type: String, default: "Bạn" },
   muoiHai: { type: Array, default: () => [] },
+  showPricing: { type: Boolean, default: false },
 });
 
 const moDocThu = ref(false);
+const moBangGia = ref(props.showPricing);
+watch(() => props.showPricing, (v) => { moBangGia.value = v; });
 const vanNam = ref(null);
 const dangMoVan = ref(false);
 const loiVan = ref("");
@@ -183,38 +186,60 @@ function onNapXong() {
       </div>
     </div>
 
-    <div class="pmk-tiers" :class="{ 'pmk-tiers-2': isAuthenticated }">
-      <article v-if="!isAuthenticated" class="pmk-tier">
-        <div class="pmk-price"><span>Miễn phí</span><strong>0đ</strong></div>
-        <h4>Lưu lá số và hỏi thử</h4>
-        <p>Lưu hồ sơ lâu dài, nhận <b>10 lượt hỏi nhanh/ngày</b> và quà điểm danh chào mừng.</p>
-        <button type="button" class="pmk-btn-outline" @click="hoiChuyenGia">
-          <MessageCircle :size="16" />
-          Đăng ký miễn phí
-        </button>
-      </article>
-
-      <article class="pmk-tier">
-        <div class="pmk-price"><span>Mở nhanh</span><strong>19 xu</strong></div>
-        <h4>Vận năm nay 12 tháng</h4>
-        <p>Bản đồ từng tháng âm lịch kèm điểm cần chú ý và câu sách đối chiếu. Mở một lần xem mãi.</p>
-        <button type="button" class="pmk-btn-outline" :disabled="dangMoVan" @click="moVanNam">
-          <CalendarRange :size="16" />
-          {{ dangMoVan ? "Đang mở…" : (vanNam ? "Xem lại Vận năm nay" : "Mở ngay (19 xu)") }}
-        </button>
-      </article>
-
-      <article class="pmk-tier pmk-tier-hot yi-corners">
-        <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
-        <h4>Sổ tay đời người và PDF</h4>
-        <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng mười năm, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
-        <button type="button" class="pmk-btn-gold" @click="moSoTay99">
-          <Sparkles :size="16" />
-          Mở Sổ Tay + PDF (99 xu)
-        </button>
-      </article>
+    <div class="pmk-upgrade-bar">
+      <button
+        type="button"
+        class="pmk-btn-outline pmk-upgrade-toggle"
+        data-test="pmk-upgrade-toggle"
+        :aria-expanded="String(moBangGia)"
+        aria-controls="pmk-pricing-panel"
+        @click="moBangGia = !moBangGia"
+      >
+        {{ moBangGia ? "Ẩn tùy chọn nâng cấp" : "Xem tùy chọn nâng cấp" }}
+      </button>
     </div>
-    <p class="pmk-rate-note">Quy đổi: 1 xu = 1.000đ · Mở một lần, lưu lâu dài trong tài khoản.</p>
+
+    <div
+      id="pmk-pricing-panel"
+      v-show="moBangGia"
+      class="pmk-pricing-panel"
+      data-test="pmk-pricing-panel"
+      :aria-hidden="moBangGia ? undefined : 'true'"
+      :inert="!moBangGia || undefined"
+    >
+      <div class="pmk-tiers" :class="{ 'pmk-tiers-2': isAuthenticated }">
+        <article v-if="!isAuthenticated" class="pmk-tier">
+          <div class="pmk-price"><span>Miễn phí</span><strong>0đ</strong></div>
+          <h4>Lưu lá số và hỏi thử</h4>
+          <p>Lưu hồ sơ lâu dài, nhận <b>10 lượt hỏi nhanh/ngày</b> và quà điểm danh chào mừng.</p>
+          <button type="button" class="pmk-btn-outline" @click="hoiChuyenGia">
+            <MessageCircle :size="16" />
+            Đăng ký miễn phí
+          </button>
+        </article>
+
+        <article class="pmk-tier">
+          <div class="pmk-price"><span>Mở nhanh</span><strong>19 xu</strong></div>
+          <h4>Vận năm nay 12 tháng</h4>
+          <p>Bản đồ từng tháng âm lịch kèm điểm cần chú ý và câu sách đối chiếu. Mở một lần xem mãi.</p>
+          <button type="button" class="pmk-btn-outline" :disabled="dangMoVan" @click="moVanNam">
+            <CalendarRange :size="16" />
+            {{ dangMoVan ? "Đang mở…" : (vanNam ? "Xem lại Vận năm nay" : "Mở ngay (19 xu)") }}
+          </button>
+        </article>
+
+        <article class="pmk-tier pmk-tier-hot yi-corners">
+          <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
+          <h4>Sổ tay đời người và PDF</h4>
+          <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng mười năm, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
+          <button type="button" class="pmk-btn-gold" @click="moSoTay99">
+            <Sparkles :size="16" />
+            Mở Sổ Tay + PDF (99 xu)
+          </button>
+        </article>
+      </div>
+      <p class="pmk-rate-note">Quy đổi: 1 xu = 1.000đ · Mở một lần, lưu lâu dài trong tài khoản.</p>
+    </div>
 
     <p v-if="loiVan" class="pmk-err" role="alert">{{ loiVan }}</p>
 
@@ -421,13 +446,61 @@ function onNapXong() {
   color: var(--read-han);
 }
 
+.pmk-upgrade-bar {
+  display: flex;
+  justify-content: center;
+}
+.pmk-upgrade-toggle {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-color: var(--read-border);
+  background: transparent;
+  color: var(--read-text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pmk-upgrade-toggle:hover {
+  border-color: var(--read-han);
+  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+}
+.pmk-pricing-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .pmk-tiers {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
 }
 @media (min-width: 720px) {
-  .pmk-tiers {
+  .pmk-upgrade-bar {
+  display: flex;
+  justify-content: center;
+}
+.pmk-upgrade-toggle {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-color: var(--read-border);
+  background: transparent;
+  color: var(--read-text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pmk-upgrade-toggle:hover {
+  border-color: var(--read-han);
+  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+}
+.pmk-pricing-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pmk-tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .pmk-tiers.pmk-tiers-2 {
