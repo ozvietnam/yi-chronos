@@ -216,7 +216,7 @@ def _noi_ve_sao(loi: str, sao: str, cung: str) -> bool:
 
 def _gom_cau(cac: list, cung: str, *, gender: str | None = None) -> tuple[list[dict], list[dict], list[dict]]:
     """(câu chính, câu để riêng, câu phiên âm chỉ dùng làm chứng cho ý nhiều sách cùng nói)."""
-    from engine.tinh_hoa.lens_0060 import khop_gioi_va_tuoi_0060
+    from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
 
     ra, thay, lam_chung = [], [], []
     khac: list[dict] = []
@@ -241,8 +241,8 @@ def _gom_cau(cac: list, cung: str, *, gender: str | None = None) -> tuple[list[d
         if phien_am or ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
             khac.append({"vi": "phu_co" if phien_am or ve != "nghe" else "cach_xem", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
-        loi = de_doc(a.get("source_quote") or "")
-        if gender and not khop_gioi_va_tuoi_0060(loi, gender, None):
+        loi = loc_cau_theo_gioi_tuoi_0060(de_doc(a.get("source_quote") or ""), gender, None)
+        if not loi:
             continue
         tu = _tu(loi)
         trung = next((c for c, t in thay if _gan_trung(t, tu)), None)
