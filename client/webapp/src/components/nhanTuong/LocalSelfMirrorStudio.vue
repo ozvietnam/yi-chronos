@@ -1538,6 +1538,7 @@ onBeforeUnmount(() => {
 .lsm-loupe { width: 140px; height: 140px; border-radius: 50%; border: 2px solid var(--read-accent, #8a5a2b); background: var(--read-bg-soft, #f4efe6); }
 .lsm-controls { display: flex; flex-direction: column; gap: 8px; }
 .lsm-slider, .lsm-select, .lsm-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.84rem; color: var(--read-text, #1f1b16); }
+.lsm-slider input[type="range"] { width: 100%; accent-color: var(--read-btn-bg, #e5b74c); }
 .lsm-select select, .lsm-field input {
   padding: 6px 8px;
   border-radius: 6px;
