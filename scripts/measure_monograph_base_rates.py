@@ -415,6 +415,18 @@ def _build_tu_vi_space(births: list[dict[str, Any]]) -> tuple[dict[str, dict[str
         "tu-vi-dt-dao-tang-luan-thu-tu-muoi-buoc": (sp600, cnt_f("tam_phuong_hoi_cat"), n, "Tam phương tứ chính Mệnh hội đủ từ 3 cát phụ+Lộc Tồn trở lên hoặc từ 1 cát Hóa và 2 cát phụ"),
         "tu-vi-dt-chieu-dom-thap-bat-phi-tinh": (sp600, cnt_f("co_cat_hoa_nang_do"), n, "Tam phương tứ chính Mệnh có từ 1 cát Hóa trở lên hoặc từ 3 cát phụ kể cả Lộc Tồn"),
         "tu-vi-dt-dao-tang-that-cuong-cuu-duong-am": (sp600, cnt_f("co_phuc_am_lam_chieu"), n, "Có Thiên Lương/Thiên Đồng trong tam phương hoặc sao Đức/Quan/Phúc đồng cung tại điểm xét"),
+        "tu-vi-tv-cd-01": (sp600, cnt_f("van_han_bap_benh"), n, "Tầng vận hạn ở pha bấp bênh (liên hệ nhịp Trì–Lưu–Thuận–Nghịch của Gia Luật Chân Kinh)"),
+        "tu-vi-tv-cd-02": (sp600, cnt_f("nhat_nguyet_phan_boi"), n, "Thái Dương hoặc Thái Âm nằm ở mức sáng hãm hoặc lạc (đối chiếu Bích Áo 120 Cách)"),
+        "tu-vi-tv-cd-03": (sp600, cnt_f("dao_han_sat"), n, "Lưu niên/đại vận hiện tại gặp sát tinh đảo hạn (đối chiếu Cầm Đường Bộ Thiên Cảnh Cú)"),
+        "tu-vi-tv-cd-04": (sp600, cnt_f("khong_vong_hien_dien"), n, "Cung Mệnh chạm Tuần Trung, Triệt Lộ hoặc Địa Không/Địa Kiếp (Cầm Đường Chỉ Kim Ca)"),
+        "tu-vi-tv-sk-01-ngu-cung-tu-vi-bac-dau": (sp600, cnt_f("noi_luc_chinh_tinh_manh"), n, "Chính tinh cung Mệnh đạt độ sáng miếu hoặc vượng (đối chiếu Ngũ Cung Tử Vi – Bắc Đẩu)"),
+        "tu-vi-tv-sk-02-ngu-tinh-tap-tinh-van-khi": (sp600, cnt_f("sat_ky_chong_lan"), n, "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (khi có vận hạn xét kết hợp Mệnh–vận)"),
+        "tu-vi-tv-sk-03-tam-gia-tran-trac-phan-da": (sp600, cnt_f("bat_dong_mau_canh_nham"), n, "Năm sinh thuộc ba can Mậu/Canh/Nhâm có dị bản (liên hệ đối chiếu Tam Gia thiên văn)"),
+        "tu-vi-tv-sk-04-that-dieu-thap-huy-ky-thuc": (sp600, cnt_f("chu_yeu_khach_manh"), n, "Thế Chủ yếu – Khách mạnh tại cung Mệnh theo độ sáng, phụ tinh và Lộc Tồn so với sát tinh/Kỵ"),
+        "tu-vi-tv-tc-01-tu-vi-cung-bac-dau": (sp600, cnt_f("thieu_ta_huu"), n, "Tam phương tứ chính Mệnh thiếu cả Tả Phù lẫn Hữu Bật (đối chiếu hệ phụ tá Tử Vi Cung – Bắc Đẩu)"),
+        "tu-vi-tv-tc-02-dong-phuong-that-tu-thien-thi": (sp600, cnt_f("sat_ky_chong_lan"), n, "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (đối chiếu Đông Phương Thất Tú – Thiên Thị)"),
+        "tu-vi-tv-tc-03-bac-phuong-that-tu-chu-hau": (sp600, cnt_f("bai_dia_hu_hoa"), n, "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chú Hậu)"),
+        "tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so": (sp600, cnt_f("vo_chinh_dieu"), n, "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn vị)"),
     }
     _ = (m_cuc_keys, no_sat_no_ky)
     meta = {
