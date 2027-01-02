@@ -48,8 +48,8 @@ def test_cau_noi_suc_khoe_reads_kieu_and_loi_sach():
 
 def test_hoang_cuc_2043_2044_cross_check_and_flat_jump():
     assert SUSPECT_YEARS == {2043, 2044}
-    assert nam_que(2043)["han"] == "大过" and year_que_method(2043)["han"] == "颐"
-    assert nam_que(2044)["han"] == "大过" and year_que_method(2044)["han"] == "大过"
+    assert nam_que(2043)["han"] == "大過" and year_que_method(2043)["han"] == "頤"
+    assert nam_que(2044)["han"] == "大過" and year_que_method(2044)["han"] == "大過"
     agree_years = [y for y in range(2020, 2104) if nam_que(y)["han"] == year_que_method(y)["han"]]
     assert agree_years == list(range(2044, 2074))
 
