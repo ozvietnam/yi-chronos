@@ -1201,7 +1201,7 @@ h3 { margin-top: 0; }
 .mc-det-card h5 { margin: 0 0 8px; font-size: 14px; color: var(--read-heading); }
 .mc-det-card ul { margin: 0; padding-left: 18px; }
 .mc-det-card li { margin: 5px 0; color: var(--read-text); font-size: 13.5px; line-height: 1.5; }
-.mc-det-card small { color: var(--read-text-dim); }
+.mc-det-card small { color: var(--read-text-dim); font-size: 0.75rem; }
 .mc-det-caveat { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--read-border);
   font-size: 12.5px; font-style: italic; color: var(--read-text-dim); }
 .mc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }

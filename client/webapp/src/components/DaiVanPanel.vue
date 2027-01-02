@@ -252,7 +252,7 @@ onMounted(loadOverview);
 .dv-thedung { margin: 0 0 0.5rem; font-size: calc(0.9rem * var(--btk-scale, 1)); line-height: 1.6; color: var(--read-text); }
 .dv-hoa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-bottom: 0.7rem; }
 .dv-hoa { border: 1px solid var(--read-border); border-left-width: 3px; border-radius: 6px; padding: 5px 9px; font-size: calc(0.78rem * var(--btk-scale, 1)); color: var(--read-text-soft); background: var(--read-surface); }
-.dv-hoa small { display: block; color: var(--read-text-dim); margin-top: 2px; }
+.dv-hoa small { display: block; color: var(--read-text-dim); margin-top: 2px; font-size: calc(0.75rem * var(--btk-scale, 1)); }
 .dv-hoa[data-hoa="loc"] { border-left-color: var(--read-jade); }
 .dv-hoa[data-hoa="quyen"] { border-left-color: var(--read-rule); }
 .dv-hoa[data-hoa="khoa"] { border-left-color: var(--hanh-thuy); }
