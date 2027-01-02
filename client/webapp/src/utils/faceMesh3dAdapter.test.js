@@ -177,6 +177,18 @@ describe("faceMesh3dAdapter", () => {
       "/models/mediapipe/bad%E0%A4%A.mjs",
       "/models/mediapipe/a%5Cb.mjs",
       "/models/mediapipe/a%00b.mjs",
+      "/models/mediapipe/%25252e%25252e/secret.mjs",
+      "/models/mediapipe/%2525252e%2525252e/secret.mjs",
+      "/models/mediapipe/%25252e%25252e%25252fsecret.mjs",
+      "/models/mediapipe/.%25252e/secret.mjs",
+      "/models/mediapipe/%25255csecret.mjs",
+      "/models/mediapipe/%252500secret.mjs",
+      "/models/mediapipe/x.mjs%3fa=1",
+      "/models/mediapipe/x.mjs%23h",
+      "/models/mediapipe/x.mjs%25253fa=1",
+      "/models/mediapipe/x.mjs%252523h",
+      "/models/mediapipe//evil.mjs",
+      `/models/mediapipe/%${"25".repeat(8)}61.mjs`,
     ];
 
     for (const vector of blockedVectors) {
@@ -190,6 +202,19 @@ describe("faceMesh3dAdapter", () => {
       visionLoader: mocks.visionLoader,
     });
     expect(rootBlocked).toEqual({
+      ok: false,
+      mode: "fallback_2d",
+      reason: "model_unavailable",
+      adapter: null,
+    });
+    expect(mocks.visionLoader).not.toHaveBeenCalled();
+
+    const multiEncodedBlocked = await createFaceMesh3dAdapter({
+      detectWebGL: () => true,
+      visionBundlePath: "/models/mediapipe/%25252e%25252e/secret.mjs",
+      visionLoader: mocks.visionLoader,
+    });
+    expect(multiEncodedBlocked).toEqual({
       ok: false,
       mode: "fallback_2d",
       reason: "model_unavailable",
