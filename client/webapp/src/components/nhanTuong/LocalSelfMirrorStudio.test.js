@@ -2,6 +2,8 @@ import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as voiceMeter from "../../utils/nhanTuongVoiceMeter.js";
 import * as astEval from "../../utils/nhanTuongAstEval.js";
+import * as khiSacAnalyzer from "../../utils/nhanTuongKhiSacAnalyzer.js";
+import * as localAnalyzer from "../../utils/nhanTuongLocalAnalyzer.js";
 import LocalSelfMirrorStudio from "./LocalSelfMirrorStudio.vue";
 import { buildNhanTuong6dPayload, clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 
@@ -1202,8 +1204,10 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("gắn lazy KhiSac24TietMirrorCard (Trạm 1) & BanTay3dMirrorCard (Trạm 2) với trần 65% và cảnh báo tự đo ~46%", async () => {
+  it("gắn lazy KhiSac24TietMirrorCard (Trạm 1) & BanTay3dMirrorCard (Trạm 2) với fail-closed thật khi thiếu ảnh và giữ trần 65%", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const khiSacSpy = vi.spyOn(khiSacAnalyzer, "analyzeKhiSac24Tiet");
+    const palmSpy = vi.spyOn(localAnalyzer, "analyzePalmCanvasPixels");
     host = document.createElement("div");
     document.body.appendChild(host);
     app = createApp(LocalSelfMirrorStudio);
@@ -1221,12 +1225,30 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
 
     const khiSacComp = findChildByName(app._instance.subTree, "KhiSac24TietMirrorCard");
     expect(khiSacComp).not.toBeNull();
+    expect(khiSacSpy).not.toHaveBeenCalled();
+    expect(khiSacComp.props.analysis.mode).toBe("awaiting_image");
     expect(khiSacComp.props.analysis.dynamicQualified).toBe(false);
     expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
-    expect(khiSacComp.props.analysis.confidencePct).toBeLessThanOrEqual(65);
+    expect(khiSacComp.props.analysis.confidencePct).toBe(0);
+    expect(khiSacComp.props.analysis.overallScore).toBeNull();
+    expect(khiSacComp.props.analysis.matchedCards).toEqual([]);
+    expect(khiSacComp.props.analysis.pillars).toHaveLength(4);
+    for (const pillar of khiSacComp.props.analysis.pillars) {
+      expect(pillar.measured).toBe(false);
+      expect(pillar.score).toBeNull();
+      expect(pillar.status).toBe("pending");
+      expect(pillar.statusLabelVi).toBe("Chưa đủ dữ kiện");
+    }
     const khiSacText = khiSacDrawer.textContent || "";
     expect(khiSacText).toContain("Ảnh tĩnh · trần 65%");
-    expect(khiSacText).toMatch(/\d+% \/ 65%/);
+    expect(khiSacText).toContain("0% / 65%");
+    expect(khiSacText).toContain("Chưa đủ dữ kiện");
+    expect(khiSacText).not.toContain("81/100");
+    expect(khiSacText).not.toContain("73/100");
+    expect(khiSacText).not.toContain("94/100");
+    expect(khiSacText).not.toContain("75/100");
+    expect(khiSacText).not.toContain("Chỉ số điều dưỡng");
+    expect(khiSacText).not.toContain("sáng đều");
     expect(khiSacText).not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
 
     const tabs = host.querySelectorAll('button[role="tab"]');
@@ -1244,27 +1266,129 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
 
     const banTayComp = findChildByName(app._instance.subTree, "BanTay3dMirrorCard");
     expect(banTayComp).not.toBeNull();
+    expect(palmSpy).not.toHaveBeenCalled();
     expect(banTayComp.props.analysis.calibrated3d).toBe(false);
     expect(banTayComp.props.analysis.confidenceCapPct).toBe(65);
     expect(banTayComp.props.analysis.confidencePct).toBe(0);
+    expect(banTayComp.props.analysis.matchedCards).toEqual([]);
     expect(banTayDrawer.textContent || "").toContain("0% / 65%");
     expect(banTayDrawer.textContent || "").toContain("Chờ khung hình");
+    expect(banTayDrawer.textContent || "").toContain("Cần ảnh hoặc quét bàn tay để đo");
 
+    // Chỉ nhập 2D:4D khi 0 ảnh tay / 0 khớp -> tuyệt đối không vọt 65%, không gọi analyzePalmCanvasPixels và không bắn thẻ tả gò/nếp tay
     const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
     ratioInput.value = "0.96";
     ratioInput.dispatchEvent(new Event("input"));
     await nextTick();
 
+    expect(palmSpy).not.toHaveBeenCalled();
     expect(banTayComp.props.analysis.calibrated3d).toBe(false);
-    expect(banTayComp.props.analysis.confidencePct).toBe(65);
+    expect(banTayComp.props.analysis.confidenceCapPct).toBe(65);
+    expect(banTayComp.props.analysis.confidencePct).toBe(0);
+    expect(banTayComp.props.analysis.matchedCards).toEqual([]);
     const banTayText = banTayDrawer.textContent || "";
-    expect(banTayText).toContain("65% / 65%");
+    expect(banTayText).toContain("0% / 65%");
+    expect(banTayText).not.toContain("65% / 65%");
     expect(banTayText).toContain("Khóa phối cảnh · trần 65%");
+    expect(banTayText).toContain("Cần ảnh hoặc quét bàn tay để đo");
     expect(banTayText).toContain("Tự đo ~46%");
     expect(banTayText).toContain("khoảng 46%");
+    expect(banTayText).not.toContain("mô cái");
+    expect(banTayText).not.toContain("mô út");
+    expect(banTayText).not.toContain("nếp gập sắc nét");
     expect(banTayText).not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
 
+    // Kéo thanh palmBox khi vẫn 0 ảnh tay -> BanTay vẫn fail-closed 0% / 65% và matchedCards rỗng
+    const palmSliders = banTayDrawer.closest(".lsm-station").querySelectorAll("input[type='range']");
+    palmSliders[0].value = "0.52";
+    palmSliders[0].dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(banTayComp.props.analysis.confidencePct).toBe(0);
+    expect(banTayComp.props.analysis.matchedCards).toEqual([]);
+    expect(banTayDrawer.textContent || "").toContain("0% / 65%");
+
+    // Khi m18.khi_sac_dong.available === false (kể cả đã có ảnh mặt thủ công) -> không rơi về bịa điểm
+    tabs[0].click();
+    await nextTick();
     const scannerComp = findChildByName(app._instance.subTree, "FaceIdGuidedScanner");
+    const origMedia = navigator.mediaDevices;
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    const fakeTrack = { stop: vi.fn(), getCapabilities: () => ({}), applyConstraints: vi.fn() };
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakeTrack],
+          getVideoTracks: () => [fakeTrack],
+        }),
+      },
+    });
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      clearRect: vi.fn(),
+      getImageData: () => ({ data: new Uint8ClampedArray(64 * 64 * 4).fill(150), width: 64, height: 64 }),
+    }));
+    try {
+      const camBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera trước"),
+      );
+      camBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      const capBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+        b.textContent.includes("Chụp vào khung tại máy"),
+      );
+      capBtn.click();
+      await nextTick();
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetCtx;
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
+    }
+
+    khiSacSpy.mockClear();
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "thap",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 80 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+        khi_sac_dong: { available: false, brightness: 0, contrast: 0, evennessScore: 0 },
+        co_bieu_cam_52: { available: false, tensionScore: 0 },
+      },
+    });
+    await nextTick();
+    expect(khiSacSpy).not.toHaveBeenCalled();
+    expect(khiSacComp.props.analysis.mode).toBe("awaiting_image");
+    expect(khiSacComp.props.analysis.confidencePct).toBe(0);
+    expect(khiSacComp.props.analysis.overallScore).toBeNull();
+    expect(khiSacComp.props.analysis.matchedCards).toEqual([]);
+    expect(khiSacDrawer.textContent || "").toContain("0% / 65%");
+    expect(khiSacDrawer.textContent || "").toContain("Chưa đủ dữ kiện");
+    expect(khiSacDrawer.textContent || "").not.toContain("81/100");
+    expect(khiSacDrawer.textContent || "").not.toContain("sáng đều");
+
+    // Khi available === true nhưng không có số liệu hữu hạn -> vẫn fail-closed
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "thap",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 80 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+        khi_sac_dong: { available: true, brightness: null, contrast: Infinity, evennessScore: NaN },
+        co_bieu_cam_52: { available: true, tensionScore: 10 },
+      },
+    });
+    await nextTick();
+    expect(khiSacSpy).not.toHaveBeenCalled();
+    expect(khiSacComp.props.analysis.confidencePct).toBe(0);
+    expect(khiSacComp.props.analysis.matchedCards).toEqual([]);
+
+    // Khi có dữ liệu ánh sáng hợp lệ kèm lóa sáng -> không gán lightingFlicker=true, không lấy rawKs.contrast (độ nét) làm clarityScore, vẫn giữ trần 65%
     scannerComp.emit("scan-complete", {
       mode: "3d_478",
       frameCount: 1,
@@ -1278,8 +1402,14 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       },
     });
     await nextTick();
+    expect(khiSacSpy).toHaveBeenCalledTimes(1);
+    const passedKsInput = khiSacSpy.mock.calls[0][0];
+    expect(passedKsInput.lightingFlicker).toBe(false);
+    expect(passedKsInput.clarityScore).toBeUndefined();
+    expect(passedKsInput.lightingEvenness).toBe(0.4);
     expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
     expect(khiSacComp.props.analysis.confidencePct).toBe(55);
+    expect(khiSacComp.props.analysis.limitationNoteVi).toContain("lóa sắc da thật");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
