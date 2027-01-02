@@ -835,6 +835,109 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
   });
 
+  it("gửi birth_province/birth_longitude hợp lệ (kể cả 0°), bỏ qua giá trị rác và reset refetch khi đổi tỉnh/kinh độ (Bee 59)", async () => {
+    const sentBodies = [];
+    const layerCalls = [];
+    let resolveSlow;
+    const slowPromise = new Promise((resolve) => {
+      resolveSlow = resolve;
+    });
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer")) {
+        layerCalls.push(opts?.body);
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", layers: {} }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        const body = JSON.parse(opts.body || "{}");
+        sentBodies.push(body);
+        if (body.birth_province === "Hà Nội") return slowPromise;
+        return makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            tom_tat_10s: `Kết quả cho ${body.birth_province || "mặc định"} (${body.birth_longitude ?? "không-kinh-độ"}).`,
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    const { defineComponent, h, reactive } = await import("vue");
+    const longProv = `  ${"Đ".repeat(90)}  `;
+    const state = reactive({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+      birthProvince: "  Điện Biên  ",
+      birthLongitude: 103.02,
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(defineComponent({ render: () => h(TamSuSauTheCard, { ...state }) }));
+    app.mount(host);
+    mountedApps.push({ app, host });
+    await flush();
+
+    // 1. Điện Biên + 103.02
+    host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+    await flush();
+    expect(sentBodies[0].birth_province).toBe("Điện Biên");
+    expect(sentBodies[0].birth_longitude).toBe(103.02);
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("Điện Biên (103.02)");
+
+    // 2. Chấp nhận 0 độ hợp lệ (và "0") — đổi kinh độ xóa kết quả cũ & refetch không lưu lại layer
+    state.birthLongitude = 0;
+    await flush();
+    expect(sentBodies[1].birth_longitude).toBe(0);
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("Điện Biên (0)");
+
+    state.birthProvince = longProv;
+    state.birthLongitude = "0";
+    await flush();
+    expect(sentBodies[2].birth_province).toHaveLength(80);
+    expect(sentBodies[2].birth_longitude).toBe(0);
+
+    // 3. Bỏ qua null / "" / "   " / NaN / Infinity / 999 / true
+    app.config.warnHandler = () => {};
+    for (const bad of [null, "", "   ", Number.NaN, Number.POSITIVE_INFINITY, 999, -181, true, false]) {
+      state.birthProvince = "";
+      state.birthLongitude = bad;
+      await flush();
+      const last = sentBodies.at(-1);
+      expect(last).not.toHaveProperty("birth_province");
+      expect(last).not.toHaveProperty("birth_longitude");
+    }
+    app.config.warnHandler = undefined;
+
+    // 4. Đổi tỉnh đang bay (Hà Nội pending -> Đà Nẵng xong) → xóa sạch cũ & bỏ qua phản hồi trễ
+    state.birthProvince = "Hà Nội";
+    state.birthLongitude = 105.85;
+    await flush(2);
+    expect(host.querySelector('[data-test="ts6-loading"]')).not.toBeNull();
+    expect(host.textContent).not.toContain("Điện Biên");
+
+    state.birthProvince = "Đà Nẵng";
+    state.birthLongitude = 108.2;
+    await flush();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("Đà Nẵng (108.2)");
+
+    resolveSlow(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_RESULT,
+          tom_tat_10s: "Phản hồi Hà Nội cũ không được ghi đè.",
+        }),
+      }),
+    );
+    await flush();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("Đà Nẵng (108.2)");
+    expect(host.textContent).not.toContain("Phản hồi Hà Nội cũ");
+    expect(layerCalls).toEqual([]);
+  });
+
   it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 new RegExp(, 0 mã thô/CJK", () => {
     const src = fs.readFileSync(path.join(__dirname, "TamSuSauTheCard.vue"), "utf8");
     const srcWithoutSanitizer = src.replace("const RAW_URN_RE = /urn:yi:\\S+/gi;", "");

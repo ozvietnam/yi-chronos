@@ -4198,6 +4198,241 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("nối birth_province/birth_longitude (kể cả 0°) từ activePerson & apiPersons sang TamSuSauTheCard + BuKhuyetTang7Card, chặn stale khi đổi tỉnh/ngày sinh (Bee 59)", async () => {
+    const prevFetch = globalThis.fetch;
+    const tamSuPayloads = [];
+    const tang7Payloads = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the")) {
+        tamSuPayloads.push(JSON.parse(opt.body || "{}"));
+        const body = {
+          card: { id: "mo_rong_lam_an", title: "Mở rộng làm ăn" },
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          tom_tat_10s: "Nhịp tuần này êm.",
+          hanh_dong_tuan_nay: ["Bước chắc tay."],
+          sources: [],
+          zero_llm: true,
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      if (s.endsWith("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Payloads.push(JSON.parse(opt.body || "{}"));
+        const body = {
+          method_id: "bu_khuyet_tang_7_v1",
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          self_year_cross: null,
+          items: [],
+          sources: [],
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { activePerson, apiPersons } = await import("../stores/userDataStore.js");
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const origPerson = activePerson.value;
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: "u_bee59_solar" };
+      apiPersons.value = [
+        {
+          person_key: "self_db",
+          relationship: "self",
+          gender: "nữ",
+          birth_datetime_local: "1990-03-15T08:20",
+          timezone: "Asia/Ho_Chi_Minh",
+          birth_province: "Điện Biên",
+          birth_longitude: 103.02,
+        },
+        {
+          person_key: "spouse_zero",
+          relationship: "spouse",
+          gender: "nam",
+          birth_datetime_local: "1988-09-20T10:15",
+          timezone: "Asia/Ho_Chi_Minh",
+          birth_province: "London",
+          birth_longitude: 0,
+        },
+        {
+          person_key: "partner_bad",
+          relationship: "partner",
+          gender: "nam",
+          birth_datetime_local: "1991-11-11T09:00",
+          timezone: "Asia/Ho_Chi_Minh",
+          birth_longitude: "   ",
+        },
+        {
+          person_key: "child_oob",
+          relationship: "child",
+          gender: "nữ",
+          birth_datetime_local: "2018-04-02",
+          timezone: "Asia/Ho_Chi_Minh",
+          birth_longitude: 999,
+        },
+      ];
+      activePerson.value = apiPersons.value[0];
+      a.mount(h);
+      await cho();
+      await cho();
+
+      // 1. BuKhuyetTang7Card nhận đúng Điện Biên + 103.02 và companion 0° (chặn rác)
+      const details = h.querySelector('[data-test="battu-tang7-details"]');
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(tang7Payloads.at(-1).self_profile).toEqual({
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        timezone: "Asia/Ho_Chi_Minh",
+        birth_province: "Điện Biên",
+        birth_longitude: 103.02,
+      });
+      expect(tang7Payloads.at(-1).companions).toEqual([
+        {
+          relation: "spouse",
+          birth_datetime_local: "1988-09-20T10:15",
+          timezone: "Asia/Ho_Chi_Minh",
+          gender: "nam",
+          birth_province: "London",
+          birth_longitude: 0,
+        },
+        {
+          relation: "partner",
+          birth_datetime_local: "1991-11-11T09:00",
+          timezone: "Asia/Ho_Chi_Minh",
+          gender: "nam",
+        },
+        {
+          relation: "child",
+          birth_datetime_local: "2018-04-02",
+          timezone: "Asia/Ho_Chi_Minh",
+          gender: "nữ",
+        },
+      ]);
+
+      // 1b. TamSuSauTheCard nhận đúng Điện Biên + 103.02 trước khi đổi tỉnh trên KhayMotCham
+      //     (dùng instance fresh của cùng BatTuPanelFresh sau khi reset store của module)
+      const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+      h.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+      await cho();
+      expect(tamSuPayloads.at(-1)).toMatchObject({
+        card_id: "mo_rong_lam_an",
+        birth_province: "Điện Biên",
+        birth_longitude: 103.02,
+      });
+
+      // 2. Xóa dilemma của module fresh để KhayMotCham hiện lại, đổi tỉnh sang Đà Nẵng (cùng ngày sinh)
+      //    -> KHÔNG gắn nhầm kinh độ 103.02 của Điện Biên
+      resetFreshSoulmate();
+      localStorage.clear();
+      activePerson.value = {
+        ...apiPersons.value[0],
+        person_key: "self_db_override",
+        layers_json: {},
+      };
+      await cho();
+      await cho();
+      const sel = h.querySelector('[data-test="kmc-province-select"]');
+      expect(sel).not.toBeNull();
+      sel.value = "Đà Nẵng";
+      sel.dispatchEvent(new Event("change"));
+      await cho();
+      const detailsOverride = h.querySelector('[data-test="battu-tang7-details"]');
+      detailsOverride.open = true;
+      detailsOverride.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(tang7Payloads.at(-1).self_profile.birth_province).toBe("Đà Nẵng");
+      expect(tang7Payloads.at(-1).self_profile).not.toHaveProperty("birth_longitude");
+      h.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+      await cho();
+      expect(tamSuPayloads.at(-1).birth_province).toBe("Đà Nẵng");
+      expect(tamSuPayloads.at(-1)).not.toHaveProperty("birth_longitude");
+
+      // 3. Chuyển sang hồ sơ khác (khác ngày sinh, không tỉnh/kinh độ) sau khi đã chọn Đà Nẵng ở KhayMotCham
+      //    -> KHÔNG rò selectedBirthProvince hay birth_longitude của hồ sơ cũ
+      activePerson.value = {
+        person_key: "self_other_birth",
+        relationship: "self",
+        gender: "nam",
+        birth_datetime_local: "1995-07-04T10:15",
+        timezone: "Asia/Ho_Chi_Minh",
+      };
+      await cho();
+      await cho();
+      expect(tamSuPayloads.at(-1).birth_datetime_local).toBe("1995-07-04T10:15");
+      expect(tamSuPayloads.at(-1)).not.toHaveProperty("birth_province");
+      expect(tamSuPayloads.at(-1)).not.toHaveProperty("birth_longitude");
+      const detailsOther = h.querySelector('[data-test="battu-tang7-details"]');
+      detailsOther.open = true;
+      detailsOther.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(tang7Payloads.at(-1).self_profile.birth_datetime_local).toBe("1995-07-04T10:15");
+      expect(tang7Payloads.at(-1).self_profile).not.toHaveProperty("birth_province");
+      expect(tang7Payloads.at(-1).self_profile).not.toHaveProperty("birth_longitude");
+
+      // 4. activePerson có birth_longitude = 0 → truyền đúng số 0 vào cả TamSuSauTheCard và tang7SelfProfile
+      activePerson.value = {
+        person_key: "self_zero",
+        relationship: "self",
+        gender: "nam",
+        birth_datetime_local: "1992-05-10T06:00",
+        timezone: "Asia/Ho_Chi_Minh",
+        birth_longitude: 0,
+      };
+      await cho();
+      await cho();
+      expect(tamSuPayloads.at(-1).birth_longitude).toBe(0);
+      expect(tamSuPayloads.at(-1)).not.toHaveProperty("birth_province");
+      const details2 = h.querySelector('[data-test="battu-tang7-details"]');
+      details2.open = true;
+      details2.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(tang7Payloads.at(-1).self_profile).toEqual({
+        birth_datetime_local: "1992-05-10T06:00",
+        gender: "nam",
+        timezone: "Asia/Ho_Chi_Minh",
+        birth_longitude: 0,
+      });
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      activePerson.value = origPerson;
+      apiPersons.value = [];
+      currentUser.value = null;
+      resetSoulmateStateForTest();
+      localStorage.clear();
+      await cho();
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
