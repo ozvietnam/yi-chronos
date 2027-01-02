@@ -337,4 +337,60 @@ describe("BonTheKetQua", () => {
     await nextTick();
     expect(emitted).toHaveLength(countBefore);
   });
+
+  it("0063: hiện Giao thoa Mệnh × Khát Tâm/Nhân Cách 0-LLM (<20ms), ẩn khi thiếu context & nối live với chip 6×6", async () => {
+    const tomTat = {
+      ...baseTomTat(),
+      chu_tinh_menh_0063: {
+        key: "thai_duong",
+        label: "Thái Dương",
+        axis: "dan_dat",
+        nhip: "rạng rõ khi truyền nhiệt cho việc chung",
+        diem_cang: "dễ hụt năng lượng khi cho đi quá sớm",
+      },
+      cau_noi_nghe_6x6: {
+        roles: [{ id: "chu_dn", label: "Chủ DN" }],
+        industries: [{ id: "thuong_mai_xnk", label: "Thương mại" }],
+        theo_cap: {
+          chu_dn__thuong_mai_xnk: {
+            wealth_role_label: "Người mở đường",
+            element_pair: "Thủy · Kim",
+            loi_dich_lop_1: "Mở đầu mối mới nhanh.",
+            tin_hieu_qua_tai: "Ôm nhiều việc.",
+            nuoc_di_nghe_tuan_nay: "Chốt 2 đầu mối.",
+          },
+        },
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    // Không truyền numerologyContext -> 0 DOM thừa
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "14/03/1990 · 08:00" });
+    app.mount(host);
+    await nextTick();
+    expect(host.querySelector("[data-menh-numerology]")).toBeNull();
+    app.unmount();
+
+    // Có numerologyContext -> hiện ngay & nối vai nghề khi bấm chip 6×6
+    host.innerHTML = "";
+    app = createApp(BonTheKetQua, {
+      tomTat,
+      ten: "Minh Lan",
+      sinh: "14/03/1990 · 08:00",
+      numerologyContext: { soul_urge: 11, personality: 8, full_birth_name: "LEAK" },
+    });
+    app.mount(host);
+    await nextTick();
+    const box = host.querySelector("[data-menh-numerology]");
+    expect(box).not.toBeNull();
+    expect(box.textContent).toContain("Thái Dương");
+    expect(box.textContent).toContain("Hai cực đối trọng");
+    expect(box.textContent).not.toContain("LEAK");
+
+    host.querySelectorAll('[aria-label="Chọn vị thế công việc"] .btk-cb-chip')[0].click();
+    host.querySelectorAll('[aria-label="Chọn nhóm ngành"] .btk-cb-chip')[0].click();
+    await nextTick();
+    expect(box.textContent).toContain("Người mở đường");
+    expect(box.textContent).toContain("dễ hụt năng lượng");
+  });
 });

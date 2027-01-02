@@ -18,6 +18,7 @@ const props = defineProps({
   sinh: { type: String, default: "" },
   muoiHai: { type: Array, default: () => [] },
   initialCareer: { type: Object, default: null },
+  numerologyContext: { type: Object, default: null },
 });
 const emit = defineEmits(["xem-cung", "xem-tranh", "update-career"]);
 
@@ -219,6 +220,92 @@ const loiDichNghe = computed(() => {
   return cauNoiNghe.value.theo_cap[`${roleChon.value}__${nganhChon.value}`] || null;
 });
 
+const SO_HOP_LE_0063 = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]);
+const RUT_GON_MASTER_0063 = Object.freeze({ 11: 2, 22: 4, 33: 6 });
+const KHAT_TAM_VI_0063 = Object.freeze({
+  1: "muốn tự chủ hướng đi và để lại dấu ấn riêng",
+  2: "khát một nhịp đồng hành êm, hiểu nhau không cần ồn ào",
+  3: "muốn diễn đạt ý tưởng sống động và mang lại niềm vui thật",
+  4: "cần nền nếp rõ ràng, cảm giác an toàn và kết quả chắc tay",
+  5: "khao khát khoảng thở tự do, trải nghiệm mới và không bị đóng khung",
+  6: "mong chăm lo chu toàn cho người thân và giữ hòa khí quanh mình",
+  7: "cần khoảng lặng riêng để đào sâu bản chất và hiểu mọi chuyện tận gốc",
+  8: "muốn xây dựng thực lực vững, làm chủ nguồn lực và tạo thành quả lớn",
+  9: "mong đóng góp điều có ích rộng hơn phạm vi lợi ích cá nhân",
+  11: "nhạy cảm trực giác, luôn tìm ý nghĩa tinh thần sâu sau từng biến động",
+  22: "ấp ủ dựng một công trình hoặc hệ thống dài hơi có sức lan rộng",
+  33: "mang nhu cầu nâng đỡ, lắng nghe và chữa lành rất mạnh từ bên trong",
+});
+const NHAN_CACH_VI_0063 = Object.freeze({
+  1: "chủ động, thẳng thắn và tự tin đứng đầu",
+  2: "dịu dàng, biết lắng nghe và dễ tạo cảm giác an tâm",
+  3: "hoạt bát, có duyên kể chuyện và dễ khuấy sáng không khí",
+  4: "chắc chắn, đáng tin và làm việc theo trình tự",
+  5: "nhanh nhạy, hiện đại và thích nghi rất lẹ với thay đổi",
+  6: "ấm áp, chu đáo và khiến người khác muốn gửi gắm niềm tin",
+  7: "kín đáo, điềm tĩnh và có nét khó đoán khiến người đối diện nể",
+  8: "bản lĩnh, quyết đoán và mang dáng dấp người cầm lái",
+  9: "khoáng đạt, nhân hậu và dễ nhìn ra bức tranh rộng",
+  11: "tinh tế, giàu cảm xúc và dễ khơi cảm hứng cho người gặp lần đầu",
+  22: "đĩnh đạc, có tầm vóc và khiến người khác kỳ vọng năng lực tổ chức",
+  33: "bao dung, nhẹ nhàng và tạo cảm giác được thấu hiểu ngay khi trò chuyện",
+});
+const HANH_DONG_TRUC_0063 = Object.freeze({
+  dan_dat: "viết ra 1 mục tiêu vừa sức trước khi nhận thêm trách nhiệm mới",
+  giu_nen: "nói rõ 1 nhu cầu thật của bản thân thay vì nén lại chờ người khác đoán",
+  chieu_sau: "chốt 1 bước hành động nhỏ ngay trong 24 giờ sau khi suy nghĩ đủ sâu",
+});
+
+function chuanSo0063(raw) {
+  return typeof raw === "number" && Number.isInteger(raw) && SO_HOP_LE_0063.has(raw) ? raw : null;
+}
+
+const giaoThoaMenhTen = computed(() => {
+  const star = props.tomTat?.chu_tinh_menh_0063;
+  const nc = props.numerologyContext;
+  if (!star || typeof star !== "object" || !star.label || !nc || typeof nc !== "object") return null;
+  const su = chuanSo0063(nc.soul_urge ?? nc.khat_tam);
+  const pe = chuanSo0063(nc.personality ?? nc.nhan_cach);
+  if (su === null && pe === null) return null;
+
+  let nhan = "Điểm tựa Khát Tâm";
+  let than = "";
+  if (su !== null && pe !== null) {
+    const rSu = Object.hasOwn(RUT_GON_MASTER_0063, su) ? RUT_GON_MASTER_0063[su] : su;
+    const rPe = Object.hasOwn(RUT_GON_MASTER_0063, pe) ? RUT_GON_MASTER_0063[pe] : pe;
+    const gap = Math.abs(rSu - rPe);
+    let giai = "điều bạn thật sự mong và ấn tượng người ngoài nhận ra đi khá sát nhau.";
+    nhan = "Trong ngoài một nhịp";
+    if (gap >= 6) {
+      nhan = "Hai cực đối trọng";
+      giai = "bên trong và bên ngoài kéo về hai nhịp khá khác nhau, dễ mỏi nếu cố giữ vai lâu.";
+    } else if (gap >= 3) {
+      nhan = "Vênh rõ trong–ngoài";
+      giai = "người ngoài dễ hiểu nhầm động lực thật nếu bạn chỉ để vỏ ngoài tự lên tiếng.";
+    } else if (gap >= 1) {
+      nhan = "Lệch nhẹ tự nhiên";
+      giai = "có khoảng chuyển mềm giữa lòng riêng và cách xuất hiện; giữ ranh giới nghỉ ngơi là cân.";
+    }
+    than = `Với cung Mệnh ${star.label} (${star.nhip || ""}), bên trong (Khát Tâm ${su}) bạn ${KHAT_TAM_VI_0063[su]}, còn bên ngoài (Nhân Cách ${pe}) toát vẻ ${NHAN_CACH_VI_0063[pe]}. ${nhan}: ${giai}`;
+  } else if (su !== null) {
+    than = `Với cung Mệnh ${star.label} (${star.nhip || ""}), bên trong (Khát Tâm ${su}) bạn ${KHAT_TAM_VI_0063[su]}.`;
+  } else {
+    nhan = "Ấn tượng Nhân Cách";
+    than = `Với cung Mệnh ${star.label} (${star.nhip || ""}), vỏ ngoài (Nhân Cách ${pe}) dễ tạo ấn tượng ${NHAN_CACH_VI_0063[pe]}.`;
+  }
+
+  let ngheThem = "";
+  if (loiDichNghe.value && !laTreEm.value && star.diem_cang) {
+    ngheThem = ` Khi đang ở vai ${loiDichNghe.value.wealth_role_label}, lưu ý điểm căng: ${star.diem_cang}.`;
+  }
+  const hanhDong = Object.hasOwn(HANH_DONG_TRUC_0063, star.axis) ? HANH_DONG_TRUC_0063[star.axis] : HANH_DONG_TRUC_0063.chieu_sau;
+  return {
+    nhan,
+    than: hienTenCung(than + ngheThem),
+    buoc: `Giữ 1 khoảnh khắc nói thẳng ý thật với người đáng tin và ${hanhDong}.`,
+  };
+});
+
 watch(() => props.tomTat, () => {
   Object.keys(moNguyenLy).forEach((k) => delete moNguyenLy[k]);
   Object.keys(moNguon).forEach((k) => delete moNguon[k]);
@@ -343,6 +430,18 @@ function moNguonThe(the) {
         </ul>
 
         <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
+
+        <div
+          v-if="the.ma === 'cot_cach' && giaoThoaMenhTen"
+          class="btk-cb-out btk-mn-out"
+          data-menh-numerology
+          role="status"
+          aria-live="polite"
+        >
+          <p class="btk-cb-badge"><strong>{{ giaoThoaMenhTen.nhan }}</strong> · Giao thoa Mệnh × Tên</p>
+          <p class="btk-cb-text">{{ giaoThoaMenhTen.than }}</p>
+          <p class="btk-cb-move"><b>Điểm cân bằng:</b> {{ giaoThoaMenhTen.buoc }}</p>
+        </div>
 
         <div
           v-if="the.ma === 'viec_tien' && cauNoiNghe"

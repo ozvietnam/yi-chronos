@@ -127,3 +127,5 @@ def test_all_12_use_soulmate_profile_layer_ids_accepted():
         assert chuan_hoa_vi_the(raw) == exp, f"{raw} -> {exp}"
     for raw, exp in ind_map.items():
         assert chuan_hoa_nganh(raw) == exp, f"{raw} -> {exp}"
+    assert chuan_hoa_vi_the("Quản lý / Điều hành") == "quan_ly"
+    assert chuan_hoa_nganh("Thương mại – XNK") == "thuong_mai_xnk"
