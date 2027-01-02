@@ -617,7 +617,7 @@ function downloadMarkdown() {
         <h3>Tầng sâu Kinh Phòng</h3>
         <p class="jf-intro">
           Đây là tầng <b>Kinh Phòng Dịch</b> — phân loại quẻ theo <b>8 cung</b>, gán <b>Nạp Giáp</b> (Thiên Can + Địa Chi)
-          cho từng hào, từ đó tính <b>Lục thân theo cung</b> (TA = nguyên tố cung). <b>Phục thần</b> là các lục thân
+          cho từng hào, từ đó tính <b>Lục thân theo cung</b> (tính theo hành bản cung quẻ Chánh). <b>Phục thần</b> là các lục thân
           vắng mặt trong quẻ Chánh, tra ngược về <em>thuần quẻ</em> của cung — đây là yếu tố quyết định nhiều
           phán đoán sâu trong Văn Vương dòng Kinh Phòng.
         </p>

@@ -1,0 +1,231 @@
+{
+  "version": "2027.1",
+  "quyet_dinh": "decisions/0062",
+  "nguyen_tac_ba_khong": "Không khung hội thoại, không phụ thuộc mô hình ngôn ngữ ngoài, không nhãn tiền ảo ngoài mặt tiền: mọi cầu nối đều tất định, trao lợi ích đọc trước và chỉ gợi mở một chạm nhẹ nhàng.",
+  "max_hien_thi": 2,
+  "nhip_4": {
+    "beat_1_name": {
+      "id": "beat_1_name",
+      "thu_tu": 1,
+      "tang_tu_den": "Tầng 1 → Tầng 2",
+      "tang_lien_quan": [2],
+      "vi_tri_dat": "doan_ban_sac_cot_khi",
+      "nhan_nho": "Bản sắc cốt khí",
+      "tieu_de": "Thêm tên gọi để mở tầng Khát Tâm và Nhân Cách",
+      "cau_mo_bai": "Ngày sinh phác họa khung gốc bên trong, còn họ tên đầy đủ và tên thường gọi hằng ngày cho thấy cách bạn bước ra ngoài đời và điều tâm trí vẫn âm thầm mong mỏi.",
+      "loi_lac_mo_ngay": "Mở ngay độ vênh giữa Khát Tâm và Nhân Cách, chữ tên bù khuyết cho ngày sinh và nhịp Năm Cá Nhân 2027.",
+      "nut_chinh": "Lưu tên gọi",
+      "nut_bo_qua": "Để lúc khác",
+      "fields": ["full_birth_name", "current_name"]
+    },
+    "beat_2_career_place": {
+      "id": "beat_2_career_place",
+      "thu_tu": 2,
+      "tang_tu_den": "Tầng 2 → Tầng 3 & Tầng 4 (6×6)",
+      "tang_lien_quan": [3, 4],
+      "vi_tri_dat": "doan_cong_viec_2027",
+      "nhan_nho": "Công việc & nơi ở 2027",
+      "tieu_de": "Bạn đang đứng ở vai nào trong công việc hiện tại?",
+      "cau_mo_bai": "Cùng một lá số nhưng người tự cầm lái doanh nghiệp sẽ gặp kiểu áp lực khác hẳn người làm chuyên môn kỹ thuật hay quản lý đội nhóm.",
+      "loi_lac_mo_ngay": "Đổi ngay lời luận sang đúng bối cảnh nghề nghiệp 2027 và chuẩn hóa Giờ Mặt Trời thật theo tỉnh thành đang sống.",
+      "nut_chinh": "Giữ góc nhìn này",
+      "nut_bo_qua": "Để lúc khác",
+      "fields": ["role", "industry", "province"]
+    },
+    "beat_3_dilemma_check": {
+      "id": "beat_3_dilemma_check",
+      "thu_tu": 3,
+      "tang_tu_den": "Tầng 5 & Tầng 6",
+      "tang_lien_quan": [5, 6],
+      "vi_tri_dat": "cuoi_muc_va_van_2027",
+      "nhan_nho": "Đối chiếu đời thực",
+      "tieu_de": "Đoạn này có gần với điều bạn đang trải qua?",
+      "cau_mo_bai": "Một cái gật đầu thật lòng giúp phần đọc bớt lan man và chạm thẳng vào chuyện bạn đang cần cân nhắc rõ ràng nhất trong tuần này.",
+      "loi_lac_mo_ngay": "Ghi lại mạch ứng nghiệm riêng của bạn và mở góc soi cụ thể theo 6 tâm sự đời thực.",
+      "nut_dong_y": "Đúng với mình",
+      "nut_khac": "Chuyện mình hơi khác",
+      "nut_chinh": "Ghi nhận cảm nhận",
+      "nut_bo_qua": "Để lúc khác",
+      "fields": ["nod", "concern"]
+    },
+    "beat_4_season_return": {
+      "id": "beat_4_season_return",
+      "tang_tu_den": "Tầng 7, 8 & 9",
+      "thu_tu": 4,
+      "tang_lien_quan": [7, 8, 9],
+      "vi_tri_dat": "quay_lai_va_tiet_khi",
+      "nhan_nho": "Nhịp 24 Tiết Khí & Khe Tỉnh Thức",
+      "tieu_de": "Giữ một nhịp hỏi thăm nhẹ vào đầu tháng Âm lịch và khi giao tiết",
+      "cau_mo_bai": "Khi ghé lại lần sau, bạn có thể ghép thêm hồ sơ người thương ở mục Gia Đạo hoặc ghé Phòng Tự Soi không lưu ảnh để quan sát thần khí hiện tại.",
+      "loi_lac_mo_ngay": "Nhớ mạch chuyện bạn đã đánh dấu để đối chiếu chuyển biến sức lực theo từng mùa tiết khí, không phải nhập lại từ đầu.",
+      "nut_chinh": "Nhắc dịp giao tiết",
+      "nut_bo_qua": "Để lúc khác",
+      "fields": ["season_opt_in"]
+    }
+  },
+  "thau_kinh_do_tuoi_gioi_tinh_8": {
+    "duoi_25": {
+      "nam": {
+        "nhom_tuoi": "<= 25",
+        "giong_mo_dau": "Ở tuổi mở cánh cửa nghề nghiệp, năng lượng còn nhiều chỗ thử sai nên điều quý nhất là biết đâu là nhịp phù hợp thật với bản thân.",
+        "cau_khuyen_nhe": "Chọn một việc nhỏ làm cho trọn trong hai tuần này để tự kiểm chứng sức bền của mình."
+      },
+      "nu": {
+        "nhom_tuoi": "<= 25",
+        "giong_mo_dau": "Ở chặng đầu tự lập, việc vừa giữ sự nhạy bén vừa đặt ranh giới cho sức khỏe tinh thần sẽ giúp bạn đi đường dài vững hơn.",
+        "cau_khuyen_nhe": "Không cần vội so sánh tốc độ với người đi trước; cứ tích lũy từng bước chắc tay."
+      }
+    },
+    "26_35": {
+      "nam": {
+        "nhom_tuoi": "26–35",
+        "giong_mo_dau": "Giai đoạn dồn lực gây dựng chỗ đứng thường dễ kéo theo áp lực phải chứng minh nhanh ở cả công việc lẫn thu nhập.",
+        "cau_khuyen_nhe": "Giữ rạch ròi giữa phần việc tạo giá trị lõi và phần việc làm theo cảm hứng ngắn hạn."
+      },
+      "nu": {
+        "nhom_tuoi": "26–35",
+        "giong_mo_dau": "Khi cùng lúc xoay xở sự nghiệp, kỳ vọng gia đình và đời sống riêng, sự tỉnh táo nằm ở việc chọn đúng thứ cần ưu tiên trước.",
+        "cau_khuyen_nhe": "Chừa lại cho mình một khoảng lặng cố định mỗi tuần để không bị cuốn trôi theo việc đột xuất."
+      }
+    },
+    "36_50": {
+      "nam": {
+        "nhom_tuoi": "36–50",
+        "giong_mo_dau": "Ở độ chín trách nhiệm trên vai, bài toán không còn là làm nhiều thêm mà là giữ sự bền bỉ và tránh gánh thay phần việc của cả hệ thống.",
+        "cau_khuyen_nhe": "Rà lại một điểm nghẽn lặp đi lặp lại trong lịch tuần để tháo tận gốc thay vì tự gồng."
+      },
+      "nu": {
+        "nhom_tuoi": "36–50",
+        "giong_mo_dau": "Khi vừa giữ nhịp công việc vững vừa làm điểm tựa cho người thân quanh mình, việc chăm lại bình năng lượng gốc là điều thiết thực nhất.",
+        "cau_khuyen_nhe": "Đặt nhẹ một kỳ vọng không quá gấp xuống để đầu óc đủ sáng cho những quyết định trọng tâm."
+      }
+    },
+    "tren_50": {
+      "nam": {
+        "nhom_tuoi": ">= 51",
+        "giong_mo_dau": "Khi đã đi qua nhiều chu kỳ va vấp, giá trị lớn nhất lúc này là giữ độ tĩnh, truyền kinh nghiệm và bảo vệ nhịp sinh học an ổn.",
+        "cau_khuyen_nhe": "Ưu tiên sự gọn ghẽ, minh bạch và giữ khoảng cách lành mạnh với những việc gây căng kéo dài."
+      },
+      "nu": {
+        "nhom_tuoi": ">= 51",
+        "giong_mo_dau": "Ở độ sâu trải nghiệm, sự an nhiên đến từ việc lắng nghe cơ thể kịp lúc và chỉ đồng hành sâu với những điều thật sự xứng đáng.",
+        "cau_khuyen_nhe": "Giữ giấc ngủ và nhịp sinh hoạt điều độ theo tiết khí làm nền cho mọi dự định tiếp theo."
+      }
+    }
+  },
+  "tam_su_doi_thuc_6": {
+    "mo_rong_lam_an": {
+      "id": "mo_rong_lam_an",
+      "nhan": "Mở rộng làm ăn",
+      "cau_dong_cam": "Muốn tiến thêm một bước quy mô nhưng vẫn còn lấn cấn giữa cơ hội trước mắt và sức chịu tải thật của dòng tiền.",
+      "goi_y_quan_sat": "Viết xuống hai ngưỡng dừng an toàn về vốn và nhân lực trước khi ký cam kết mới; phần thuận lợi sẽ đi cùng sự rõ ràng này.",
+      "loi_ich_mo": "Đối chiếu nhịp mở vận tháng, góc nhìn Bát Tự – Kỳ Môn – Trạch Nhật và rà rủi ro quá tải."
+    },
+    "doi_viec": {
+      "id": "doi_viec",
+      "nhan": "Đổi việc",
+      "cau_dong_cam": "Cảm giác guồng cũ không còn hợp nhịp nhưng vẫn cân nhắc thời điểm chuyển hướng sao cho không đứt gãy nền ổn định.",
+      "goi_y_quan_sat": "Tách bạch điều khiến bạn mỏi ở nơi hiện tại (vai trò, ngành hay cách làm) để không mang đúng áp lực đó sang môi trường mới.",
+      "loi_ich_mo": "Soi thế mạnh vai trò sinh lộc và độ khớp Ngũ hành ngành nghề hiện đại 2027."
+    },
+    "giu_an_toan_tien": {
+      "id": "giu_an_toan_tien",
+      "nhan": "Giữ an toàn tiền",
+      "cau_dong_cam": "Ưu tiên giữ phần gốc chắc chắn trước biến động chi phí và hạn chế những khoản chi cảm tính khó thu hồi.",
+      "goi_y_quan_sat": "Khóa lại một khoản chi lặp không cần thiết ngay tuần này và giữ vùng đệm thanh khoản trước khi cân nhắc bước tiếp theo.",
+      "loi_ich_mo": "Rà điểm rò năng lượng giữ kho và mốc thời gian cần thận trọng trong lưu nguyệt."
+    },
+    "go_khuc_mac_tinh_cam": {
+      "id": "go_khuc_mac_tinh_cam",
+      "nhan": "Gỡ khúc mắc tình cảm",
+      "cau_dong_cam": "Hai người cùng có thiện ý nhưng nhịp phản hồi lệch pha khiến câu chuyện nhỏ dễ tích thành khoảng cách lặng lẽ.",
+      "goi_y_quan_sat": "Chọn một buổi tâm trí không vội việc gấp để nghe trọn vẹn điều người kia đang lo thay vì cố phân định đúng sai ngay.",
+      "loi_ich_mo": "Mở góc soi tương tác hai lá số ở những điểm dễ lệch nhịp giao tiếp hằng ngày."
+    },
+    "huong_di_con_cai": {
+      "id": "huong_di_con_cai",
+      "nhan": "Hướng đi con cái",
+      "cau_dong_cam": "Thương con nên lo xa, nhưng càng ép vào một khuôn cố định càng dễ làm hai thế hệ căng thẳng trong sinh hoạt.",
+      "goi_y_quan_sat": "Quan sát điểm sáng tự nhiên trong cách con tiếp nhận việc mới để nâng đỡ đúng sở trường thay vì so với khuôn mẫu bên ngoài.",
+      "loi_ich_mo": "Gợi mở cách đồng hành theo độ tuổi và khí chất riêng của gia đạo."
+    },
+    "hoi_phuc_nang_luong": {
+      "id": "hoi_phuc_nang_luong",
+      "nhan": "Hồi phục năng lượng",
+      "cau_dong_cam": "Người thấy uể oải kéo dài dù công việc bề ngoài vẫn chạy đều, dễ cáu ngầm hoặc khó vào giấc sâu.",
+      "goi_y_quan_sat": "Bỏ bớt một đầu việc chưa gấp trong 48 giờ tới và giữ nhịp ngủ – vận động nhẹ thuận theo tiết khí đang chuyển.",
+      "loi_ich_mo": "Ghép tiết khí hiện tại với thói quen hồi phục thân – tâm và góc tự soi không lưu ảnh."
+    }
+  },
+  "doi_chieu_ung_nghiem_3": {
+    "lech_gio_sinh": {
+      "id": "lech_gio_sinh",
+      "nhan": "Giờ sinh chưa thật chắc",
+      "cau_noi": "Nếu giờ sinh chỉ nhớ ước chừng giữa hai khung, chỉ lệch một canh giờ là bức tranh cung chức và nhịp hành động đã khác nhiều.",
+      "hanh_dong": "Mở Tìm Giờ Sinh đối chiếu theo dấu mốc quá khứ",
+      "nut": "tim_gio_sinh"
+    },
+    "boi_canh_nghe_thay_doi": {
+      "id": "boi_canh_nghe_thay_doi",
+      "nhan": "Bối cảnh công việc vừa đổi",
+      "cau_noi": "Vai trò hoặc mảng ngành gần đây khác trước nên cách diễn giải theo khung cũ chưa phản ánh hết điều bạn đang xoay xở.",
+      "hanh_dong": "Chỉnh lại vị thế × ngành 2027 trong một chạm",
+      "nut": "beat_2_career_place"
+    },
+    "can_doc_ky_hon": {
+      "id": "can_doc_ky_hon",
+      "nhan": "Muốn đối chiếu góc khác",
+      "cau_noi": "Đôi khi biểu hiện ngoài đời nghiêng sang một góc phái khác hoặc cần đọc thêm lớp nguyên văn để thấy rõ lý do.",
+      "hanh_dong": "Ghi chú điểm hơi khác để lần sau lọc sát hơn",
+      "nut": "ghi_chu_khac"
+    }
+  },
+  "cau_noi_theo_mua_4": {
+    "Xuan": {
+      "mua": "Xuân",
+      "hanh": "Mộc",
+      "cau_hoi_tham": "Khí xuân đang vươn, việc mới nhiều hứng khởi nhưng dễ vội rải sức quá rộng từ đầu vụ.",
+      "goi_y_nhe": "Chọn một hạt giống chính để chăm đều tay thay vì mở quá nhiều đầu mối cùng lúc."
+    },
+    "Ha": {
+      "mua": "Hạ",
+      "hanh": "Hỏa",
+      "cau_hoi_tham": "Tiết hạ nhiệt cao nên nhịp việc dễ nóng vội, dễ chốt lời hay đổi hướng ngay lúc tâm trí đang mệt.",
+      "goi_y_nhe": "Hạ nhịp quyết định lớn xuống nửa ngày và giữ đủ nước, giấc ngủ trưa ngắn."
+    },
+    "Thu": {
+      "mua": "Thu",
+      "hanh": "Kim",
+      "cau_hoi_tham": "Khí thu thiên về thu gọn và gạn lọc; giữ biên an toàn và dọn bớt việc thừa sẽ thấy nhẹ hẳn.",
+      "goi_y_nhe": "Rà lại các cam kết dang dở để chốt gọn từng việc trước khi bước vào cuối năm."
+    },
+    "Dong": {
+      "mua": "Đông",
+      "hanh": "Thủy",
+      "cau_hoi_tham": "Tiết đông thích hợp thu liễm, nuôi lại sức nền và chuẩn bị âm thầm cho chu kỳ tiếp theo.",
+      "goi_y_nhe": "Giữ ấm sinh hoạt, ngủ đủ giấc và dành một khoảng yên tĩnh ghi lại điều đáng giữ."
+    }
+  },
+  "khe_tinh_thuc_dau_thang": [
+    {
+      "id": "mung_1_binh_tam",
+      "tieu_de": "Mở tháng bình tâm — Tâm chuyển Mệnh",
+      "cau_nhac": "Đầu tháng mới không cần ép mình đổi hết mọi thứ ngay; chỉ cần bớt một phản ứng vội là đường đi đã sáng hơn một phần."
+    },
+    {
+      "id": "mung_1_giu_suc",
+      "tieu_de": "Soi lại sức bền trước việc lớn",
+      "cau_nhac": "Lá số chỉ ra khí hậu thuận nghịch từng chặng, còn người cầm lái vẫn là sự tỉnh táo và điều độ trong mỗi ngày của bạn."
+    },
+    {
+      "id": "mung_1_bu_khuyet",
+      "tieu_de": "Một bước nhỏ giữ nhịp Trung Đạo",
+      "cau_nhac": "Thấy chỗ nào đang thừa thì biết tự tiết chế lại một nhịp, thấy chỗ nào đang thiếu thì kiên nhẫn bồi đắp từng chút."
+    }
+  ],
+  "tang_7_gia_dao": {
+    "nhan": "Mạch Gia Đạo & Cộng Sự",
+    "cau_mo": "Nếu muốn hiểu vì sao hai người thương nhau hoặc cùng làm việc lại dễ lệch nhịp ở những chi tiết nhỏ hằng ngày, bạn có thể thêm hồ sơ người ấy ngay trong mục Gia Đạo.",
+    "loi_lac_mo_ngay": "Đối chiếu điểm nâng đỡ tự nhiên và vùng dễ va chạm giữa hai người theo cùng nhịp Bát Tự – Thần Số."
+  }
+}

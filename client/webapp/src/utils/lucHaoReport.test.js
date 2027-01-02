@@ -117,6 +117,8 @@ describe("buildIntegratedAdvice", () => {
     expect(items.some((s) => s.includes("D+7"))).toBe(true);
     expect(items.some((s) => s.includes("Tài"))).toBe(true);
     expect(items.some((s) => s.includes("tín hiệu ẩn"))).toBe(true);
+    expect(items.some((s) => s.includes("tự chiêm nghiệm"))).toBe(true);
+    expect(items.some((s) => /placeholder|Human Design/i.test(s))).toBe(false);
   });
 });
 

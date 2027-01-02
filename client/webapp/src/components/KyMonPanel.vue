@@ -6,6 +6,7 @@ import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongMon } from "../lib/kyMonHinhTuong.js";
 import GioDongHo from "./GioDongHo.vue";
+import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 
 const now = new Date();
 const form = ref({
@@ -237,8 +238,8 @@ const hourlyLayer1 = computed(() => {
   return hasContent ? out : null;
 });
 
-const hourlyLayer2 = computed(() => {
-  const l2 = asPlainObj(personalHourly3Layer.value?.layer_2_cau_truc);
+function normalizeHourlyLayer2(l2Raw) {
+  const l2 = asPlainObj(l2Raw);
   if (!l2) return null;
 
   const ppObj = asPlainObj(l2.phuong_phap);
@@ -286,7 +287,9 @@ const hourlyLayer2 = computed(() => {
   const ghi_chu_ky_thuat = cleanText(l2.ghi_chu_ky_thuat);
   if (!phuong_phap && !bai_cuc && !tri_phu_tri_su && !ghi_chu_ky_thuat) return null;
   return { phuong_phap, bai_cuc, tri_phu_tri_su, ghi_chu_ky_thuat };
-});
+}
+
+const hourlyLayer2 = computed(() => normalizeHourlyLayer2(personalHourly3Layer.value?.layer_2_cau_truc));
 
 const hourlyLayer3 = computed(() => {
   const l3 = asPlainObj(personalHourly3Layer.value?.layer_3_co_truyen);
@@ -605,6 +608,274 @@ function formatTinhCung(pair) {
   return parts.join(" → ");
 }
 
+const KY_MON_METHOD_LABELS = {
+  chabu: "Phép Sách Bổ (bàn giờ phổ thông)",
+  zhirun: "Phép Trí Nhuận (bàn giờ lịch nhuận)",
+  minute: "Khắc gia (mười phút một bàn, tham khảo)",
+  gpan: "Kim Hàm Ngọc Kính (bàn ngày tham chiếu)",
+};
+
+const NGU_HANH_SINH = {
+  "Thủy": "Mộc",
+  "Mộc": "Hỏa",
+  "Hỏa": "Thổ",
+  "Thổ": "Kim",
+  "Kim": "Thủy",
+};
+
+const NGU_HANH_KHAC = {
+  "Thủy": "Hỏa",
+  "Hỏa": "Kim",
+  "Kim": "Mộc",
+  "Mộc": "Thổ",
+  "Thổ": "Thủy",
+};
+
+const KY_MON_PD_SOURCES = [
+  {
+    kind: "book",
+    id: "ky-mon-don-giap-thong-tong-yen-ba-pd",
+    title: "Kỳ Môn Độn Giáp Thống Tông & Yên Ba Điếu Tẩu Ca",
+    era: "Đời Tống – Minh – Thanh",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Trực Phù là ngôi sao nằm trên Tuần Thủ Lục Giáp gia lên Can Giờ; Trực Sử là cửa nằm trên Tuần Thủ dời thuận hay nghịch theo Chi Giờ. Cung khắc Môn không Bách, Môn khắc Cung mới thành Môn Bách hung.",
+  },
+  {
+    kind: "book",
+    id: "ky-mon-don-giap-dien-nghia-pd",
+    title: "Độn Giáp Diễn Nghĩa Toàn Tập (Trình Đạo Sinh)",
+    era: "Đời Minh · Khâm Định Tứ Khố Toàn Thư",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Việc khẩn cấp không kịp đợi Cửa Tốt thì theo hướng Thiên Ất Trực Phù; việc từ tốn rộng ngày thì chọn Khai – Hưu – Sinh hợp Tam Kỳ.",
+  },
+  {
+    kind: "book",
+    id: "ky-mon-yen-ba-dieu-tau-ca-cu-giai-q703-704-pd",
+    title: "Kỳ Môn Độn Giáp · Yên Ba Điếu Tẩu Ca Cú Giải Thượng Hạ",
+    era: "Đời Minh – Thanh (Ung Chính 4 · 1726)",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Đông Chí nhất dương cư Khảm 1, Hạ Chí nhất âm cư Ly 9. Mỗi tuần 10 giờ lấy sao và cửa cung Tuần Thủ làm Trực Phù – Trực Sử.",
+  },
+];
+
+function stripHanChars(text) {
+  return cleanText(text)
+    .replace(/\s*\([\u4e00-\u9fff]+\)/g, "")
+    .replace(/[\u4e00-\u9fff]+/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function formatTuTruNoHan(st) {
+  const tt = asPlainObj(st?.tu_tru);
+  if (!tt) return "";
+  return ["year", "month", "day", "hour"]
+    .map((k) => {
+      const p = asPlainObj(tt[k]);
+      const can = cleanText(p?.can?.vn);
+      const chi = cleanText(p?.chi?.vn);
+      return can && chi ? `${can} ${chi}` : "";
+    })
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function formatCucLabel(st) {
+  const bc = asPlainObj(st?.bai_cuc);
+  if (!bc) return "";
+  const duongAm = cleanText(bc.duong_am);
+  const cucSo = scalarText(bc.cuc_so);
+  const nguyen = cleanText(bc.nguyen);
+  const cucPart = cucSo
+    ? (duongAm.toLowerCase().includes("cục") ? `số ${cucSo}` : `cục ${cucSo}`)
+    : "";
+  const head = [duongAm, cucPart].filter(Boolean).join(" ");
+  return [head, nguyen].filter(Boolean).join(" — ");
+}
+
+function glossCanChiNoHan(token) {
+  const s = cleanText(token);
+  if (!s) return "";
+  if (s.length === 2 && CAN_HAN_VIET[s[0]] && CHI_HAN_VIET[s[1]]) {
+    return `${CAN_HAN_VIET[s[0]]} ${CHI_HAN_VIET[s[1]]}`;
+  }
+  if (s.length === 1 && CAN_HAN_VIET[s]) return CAN_HAN_VIET[s];
+  if (s.length === 1 && CHI_HAN_VIET[s]) return CHI_HAN_VIET[s];
+  return stripHanChars(s);
+}
+
+function formatTriPhuSummaryNoHan(st) {
+  const tp = asPlainObj(st?.tri_phu_tri_su);
+  if (!tp) return "";
+  const parts = [];
+  const cans = Array.isArray(tp.tri_phu_can) ? tp.tri_phu_can.map(glossCanChiNoHan).filter(Boolean) : [];
+  if (cans.length) parts.push(`Can Trị Phù: ${cans.join(", ")}`);
+  const [tinhRaw, tpCungRaw] = Array.isArray(tp.tri_phu_tinh_cung) ? tp.tri_phu_tinh_cung : [];
+  const tinh = TINH_HAN_VIET[tinhRaw] || stripHanChars(tinhRaw);
+  const tpCung = CUNG_HAN_VIET[tpCungRaw] || stripHanChars(tpCungRaw);
+  if (tinh || tpCung) parts.push(`Trị Phù: ${[tinh, tpCung].filter(Boolean).join(" → ")}`);
+  const [monRaw, tsCungRaw] = Array.isArray(tp.tri_su_mon_cung) ? tp.tri_su_mon_cung : [];
+  const mon = MON_HAN_VIET[monRaw] || stripHanChars(monRaw);
+  const tsCung = CUNG_HAN_VIET[tsCungRaw] || stripHanChars(tsCungRaw);
+  if (mon || tsCung) parts.push(`Trực Sử: ${[mon, tsCung].filter(Boolean).join(" → ")}`);
+  return parts.join(" · ");
+}
+
+function deriveQuanHeCuaCung(st, explicitText = "") {
+  const fromApi = stripHanChars(maskPublicDomain(explicitText));
+  if (fromApi) return fromApi;
+  const tp = asPlainObj(st?.tri_phu_tri_su);
+  const [monRaw, cungRaw] = Array.isArray(tp?.tri_su_mon_cung) ? tp.tri_su_mon_cung : [];
+  if (!cungRaw || !Array.isArray(st?.mon)) return "";
+  const cungVn = CUNG_HAN_VIET[cungRaw] || cleanText(cungRaw);
+  const monEntry = st.mon.map(asPlainObj).find(
+    (m) => m && (m.cung_zh === cungRaw || m.cung_vn === cungVn),
+  );
+  if (!monEntry) return "";
+  const monNh = cleanText(monEntry.ngu_hanh);
+  const cungNh = cleanText(monEntry.cung_ngu_hanh);
+  if (!monNh || !cungNh) return "";
+  const monLabel = cleanText(monEntry.mon_vn) || MON_HAN_VIET[monRaw] || "";
+  const prefix = monLabel ? `Cửa ${monLabel} (${monNh}) tại cung ${cungVn} (${cungNh}): ` : "";
+  if (monNh === cungNh) return `${prefix}cửa và cung đồng hành (tỷ hòa), nhịp hành động khớp tự nhiên với bối cảnh.`;
+  if (NGU_HANH_SINH[monNh] === cungNh) return `${prefix}cửa sinh cung (tương sinh), sức hành động nuôi dưỡng bối cảnh.`;
+  if (NGU_HANH_SINH[cungNh] === monNh) return `${prefix}cung sinh cửa (được trợ lực), bối cảnh nâng đỡ nhịp hành động.`;
+  if (NGU_HANH_KHAC[monNh] === cungNh) return `${prefix}cửa khắc cung (môn bách), nên đi chậm và kiểm lại điều kiện trước khi quyết.`;
+  if (NGU_HANH_KHAC[cungNh] === monNh) return `${prefix}cung khắc cửa (chịu lực hoàn cảnh), giữ nhịp vừa sức và tránh dàn trải.`;
+  return "";
+}
+
+function extractInline3Layer(obj) {
+  const h3 = asPlainObj(obj?.hourly_3layer);
+  if (!h3) return { l1: null, l2: null, l3: null };
+  return {
+    l1: asPlainObj(h3.layer_1_doi_thuong),
+    l2: normalizeHourlyLayer2(h3.layer_2_cau_truc),
+    l3: asPlainObj(h3.layer_3_co_truyen),
+  };
+}
+
+function buildKyMonDrawerPayload(st, opts = {}) {
+  const { isPersonal = false, layer1 = null, layer2 = null, layer3 = null } = opts;
+  const tietKhi = cleanText(st?.tiet_khi_vn);
+  const cuc = formatCucLabel(st) || cleanText(layer2?.bai_cuc);
+  const tuTru = formatTuTruNoHan(st);
+  const methodKey = cleanText(st?.method);
+  const methodLabel = cleanText(layer2?.phuong_phap) || KY_MON_METHOD_LABELS[methodKey] || (methodKey ? stripHanChars(methodKey) : "");
+  const triPhu = cleanText(layer2?.tri_phu_tri_su) || formatTriPhuSummaryNoHan(st);
+  const quanHe = deriveQuanHeCuaCung(st, layer1?.quan_he_cua_cung || st?.quan_he_cua_cung);
+  const cachCucNames = Array.isArray(st?.cach_cuc_detected)
+    ? st.cach_cuc_detected.map((cc) => stripHanChars(asPlainObj(cc)?.name)).filter(Boolean)
+    : [];
+
+  if (isPersonal) {
+    const scopeParts = [tietKhi ? `tiết ${tietKhi}` : "", cuc].filter(Boolean);
+    const chiTiet = [];
+    if (tuTru) chiTiet.push(`Tứ trụ bàn sinh: ${tuTru}.`);
+    if (cuc) chiTiet.push(`Bài cục: ${cuc}.`);
+    if (triPhu) chiTiet.push(`Trục điều hành: ${stripHanChars(triPhu)}.`);
+    if (quanHe) chiTiet.push(`Độ khớp cửa và cung: ${quanHe}`);
+    if (layer2?.ghi_chu_ky_thuat) chiTiet.push(stripHanChars(maskPublicDomain(layer2.ghi_chu_ky_thuat)));
+    if (layer3?.he_quy_chieu) chiTiet.push(`Hệ quy chiếu: ${stripHanChars(maskPublicDomain(layer3.he_quy_chieu))}.`);
+    if (layer3?.tom_tat_tu_tuong_goc) chiTiet.push(stripHanChars(maskPublicDomain(layer3.tom_tat_tu_tuong_goc)));
+    if (!chiTiet.length) {
+      chiTiet.push("Dữ liệu bàn sinh hiện thiếu một số tầng chi tiết; dùng phần cổ thư để tự đối chiếu khung Kỳ Môn.");
+    }
+    return {
+      tieuDe: "Đối chiếu cổ thư & nguyên lý bàn sinh",
+      tomTat10s: scopeParts.length
+        ? `Bàn sinh theo ${scopeParts.join(" · ")} — mở hai ngăn dưới để xem cấu trúc và mở đọc 3 cổ thư phạm vi công cộng tại chỗ.`
+        : "Mở hai ngăn dưới để kiểm chứng cấu trúc bàn sinh và đọc 3 cổ thư Kỳ Môn phạm vi công cộng tại chỗ.",
+      goiYHanhDong: "",
+      nguyenLy: "Kỳ Môn Độn Giáp quy chiếu thời–không qua Cửu Cung, Bát Môn, Cửu Tinh và Bát Thần để soi bối cảnh chứ không ấn định vận mệnh.",
+      chiTietNguyenLy: chiTiet,
+      nguonList: KY_MON_PD_SOURCES,
+    };
+  }
+
+  const l1Title = stripHanChars(maskPublicDomain(layer1?.tieu_de));
+  const l1Summary = stripHanChars(maskPublicDomain(layer1?.tom_tat_gio));
+  const l1Hint = stripHanChars(maskPublicDomain(layer1?.cau_goi_y_mot_cau));
+  const headMeta = [tietKhi ? `Tiết ${tietKhi}` : "", cuc].filter(Boolean).join(" · ");
+  const tieuDe = l1Title || (headMeta ? `Đọc nhanh bàn ${headMeta}` : "Đối chiếu cổ thư bàn Kỳ Môn");
+
+  const summaryBits = [];
+  if (l1Summary) {
+    summaryBits.push(l1Summary);
+  } else {
+    if (quanHe) {
+      summaryBits.push(quanHe);
+    } else if (methodKey === "gpan") {
+      summaryBits.push("Bàn ngày tham chiếu cho góc nhìn đại hướng trong ngày, không đi sâu từng khung hai giờ.");
+    } else {
+      summaryBits.push("Bàn giờ phản chiếu tương quan giữa thời điểm đang xét và cách bố trí bước hành động thực tế.");
+    }
+    if (cachCucNames.length) {
+      summaryBits.push(`Ghi nhận ${cachCucNames.length} tổ hợp Thiên – Địa bàn đáng lưu ý khi cân nhắc nhịp tiến lui.`);
+    }
+  }
+
+  const taskLabel = stripHanChars(st?.task_analysis?.task_label);
+  const goiYHanhDong =
+    l1Hint ||
+    (taskLabel
+      ? `Đối chiếu việc "${taskLabel}" với điều kiện thực tế trước khi chốt; ghi rõ phái lập bàn nếu so sánh nhiều nguồn.`
+      : "Ghi rõ phái lập bàn khi đối chiếu, quan sát nhịp hiện tại rồi kiểm lại hoàn cảnh thực tế trước khi quyết.");
+
+  const chiTiet = [];
+  if (methodLabel) chiTiet.push(`Phương pháp: ${methodLabel}.`);
+  if (tuTru) chiTiet.push(`Tứ trụ bàn: ${tuTru}.`);
+  if (cuc) chiTiet.push(`Bài cục: ${cuc}.`);
+  if (triPhu) chiTiet.push(`Trục điều hành: ${stripHanChars(triPhu)}.`);
+  if (quanHe) chiTiet.push(`Độ khớp cửa và cung: ${quanHe}`);
+  if (cachCucNames.length) chiTiet.push(`Cách cục phát hiện: ${cachCucNames.join(", ")}.`);
+  if (layer2?.ghi_chu_ky_thuat) chiTiet.push(stripHanChars(maskPublicDomain(layer2.ghi_chu_ky_thuat)));
+  if (Array.isArray(layer3?.thu_tu_doc_co_dien) && layer3.thu_tu_doc_co_dien.length) {
+    chiTiet.push(`Thứ tự đọc cổ điển: ${layer3.thu_tu_doc_co_dien.map(stripHanChars).filter(Boolean).join(" → ")}.`);
+  }
+  if (layer3?.tom_tat_tu_tuong_goc) {
+    chiTiet.push(stripHanChars(maskPublicDomain(layer3.tom_tat_tu_tuong_goc)));
+  }
+  if (!chiTiet.length) {
+    chiTiet.push("Dữ liệu bàn đang thiếu một số tầng chi tiết (tứ trụ hoặc trục điều hành); đọc theo khung cổ truyền để tham khảo.");
+  }
+
+  const l3Ref = stripHanChars(maskPublicDomain(layer3?.he_quy_chieu));
+  const nguyenLy = l3Ref
+    ? `Hệ quy chiếu: ${l3Ref}. Đọc theo trục Khí của bàn → Tính của hoàn cảnh → Đối ứng thực tế, không đoán vận tuyệt đối.`
+    : "Đọc theo trục Cửu Cung Lạc Thư, Tam Kỳ Lục Nghi, Bát Môn, Cửu Tinh và Bát Thần; giữ rõ phép lập bàn (Sách Bổ hay Trí Nhuận có thể khác cục).";
+
+  return {
+    tieuDe,
+    tomTat10s: summaryBits.join(" "),
+    goiYHanhDong,
+    nguyenLy,
+    chiTietNguyenLy: chiTiet,
+    nguonList: KY_MON_PD_SOURCES,
+  };
+}
+
+const personal3LayerDrawer = computed(() => {
+  if (!personalInsights.value) return null;
+  return buildKyMonDrawerPayload(personalInsights.value.state, {
+    isPersonal: true,
+    layer1: hourlyLayer1.value,
+    layer2: hourlyLayer2.value,
+    layer3: hourlyLayer3.value,
+  });
+});
+
+const cast3LayerDrawer = computed(() => {
+  if (!state.value) return null;
+  const inline = extractInline3Layer(state.value);
+  return buildKyMonDrawerPayload(state.value, {
+    isPersonal: false,
+    layer1: inline.l1,
+    layer2: inline.l2,
+    layer3: inline.l3,
+  });
+});
+
 const triSuHinhTuong = computed(() => {
   const pair = state.value?.tri_phu_tri_su?.tri_su_mon_cung;
   return Array.isArray(pair) && pair.length ? layHinhTuongMon(pair[0]) : null;
@@ -837,6 +1108,17 @@ const catHungClass = (label) => {
           <em>Đây là cách <strong>quan sát hoàn cảnh hiện tại</strong> — không đoán trước tương lai
           cát hung. Phần này dùng quy thức cổ truyền làm nguồn chính; các trường phái khác có thể luận khác.</em>
         </p>
+
+        <div v-if="personal3LayerDrawer" class="km-personal-3layer" data-test="km-personal-3layer-drawer">
+          <TruyXuat3LopDrawer
+            :tieu-de="personal3LayerDrawer.tieuDe"
+            :tom-tat10s="personal3LayerDrawer.tomTat10s"
+            :goi-y-hanh-dong="personal3LayerDrawer.goiYHanhDong"
+            :nguyen-ly="personal3LayerDrawer.nguyenLy"
+            :chi-tiet-nguyen-ly="personal3LayerDrawer.chiTietNguyenLy"
+            :nguon-list="personal3LayerDrawer.nguonList"
+          />
+        </div>
       </div>
     </section>
 
@@ -999,6 +1281,17 @@ const catHungClass = (label) => {
           <div><span class="lbl">Trị Phù tinh-cung:</span> <span class="mono">{{ formatTinhCung(state.tri_phu_tri_su.tri_phu_tinh_cung) }}</span></div>
           <div><span class="lbl">Trị Sử môn-cung:</span> <span class="mono">{{ formatMonCung(state.tri_phu_tri_su.tri_su_mon_cung) }}</span></div>
         </div>
+      </div>
+
+      <div v-if="cast3LayerDrawer" class="km-cast-3layer" data-test="km-cast-3layer-drawer">
+        <TruyXuat3LopDrawer
+          :tieu-de="cast3LayerDrawer.tieuDe"
+          :tom-tat10s="cast3LayerDrawer.tomTat10s"
+          :goi-y-hanh-dong="cast3LayerDrawer.goiYHanhDong"
+          :nguyen-ly="cast3LayerDrawer.nguyenLy"
+          :chi-tiet-nguyen-ly="cast3LayerDrawer.chiTietNguyenLy"
+          :nguon-list="cast3LayerDrawer.nguonList"
+        />
       </div>
 
       <details class="km-grid-details" :open="showDetailBan">
@@ -1766,5 +2059,9 @@ const catHungClass = (label) => {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.km-cast-3layer,
+.km-personal-3layer {
+  margin-top: 14px;
 }
 </style>
