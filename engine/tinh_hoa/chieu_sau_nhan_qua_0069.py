@@ -117,6 +117,25 @@ _CUNG_CHU_DE: dict[str, str] = {
     "huynh_de": "anh chị em và người ngang vai",
 }
 
+_CUNG_CHU_DE_TRE_EM: dict[str, str] = {
+    "quan_loc": "việc học, khám phá và nếp tự lập",
+    "no_boc": "bạn bè cùng lớp và nhóm chơi chung",
+    "tai_bach": "thói quen giữ gìn đồ dùng và tiết kiệm nhỏ",
+    "tu_tuc": "đam mê sáng tạo và dự án học tập",
+    "phu_the": "tình bạn và cách hòa hợp với người xung quanh",
+}
+
+_CHI_ORDER: dict[str, int] = {
+    "ty": 0, "suu": 1, "dan": 2, "mao": 3, "thin": 4, "ti": 5,
+    "ngo": 6, "mui": 7, "than": 8, "dau": 9, "tuat": 10, "hoi": 11,
+}
+
+
+def _chu_de_cung(ma_cung: str, la_tre_em: bool) -> str:
+    if la_tre_em and ma_cung in _CUNG_CHU_DE_TRE_EM:
+        return _CUNG_CHU_DE_TRE_EM[ma_cung]
+    return _CUNG_CHU_DE.get(ma_cung, _ten_cung_sach(ma_cung))
+
 _TEN_CUNG_AN_TOAN: dict[str, str] = {
     "no_boc": "Cộng sự",
 }
@@ -433,7 +452,7 @@ def _diem_roi_dinh_mui_2027(
         if star_vi in ten_sao_cung:
             cham.append(f"{star_vi} gặp Lưu Hóa {hoa_k} 2027 ({_DINH_MUI_HOA_Y[hoa_k]})")
 
-    chu_de = _CUNG_CHU_DE.get(cung_chinh, _ten_cung_sach(cung_chinh))
+    chu_de = _chu_de_cung(cung_chinh, la_tre_em)
     dv_txt = ""
     if dai_van_info and dai_van_info.get("khoang_tuoi") and dai_van_info.get("cung_ten"):
         dv_txt = f"đại vận {dai_van_info['khoang_tuoi']} ({dai_van_info['cung_ten']})"
@@ -446,7 +465,8 @@ def _diem_roi_dinh_mui_2027(
             f"{'; '.join(cham)}."
         )
 
-    # Nếu không chạm trực tiếp chính tinh của thẻ, kiểm tra xem Tứ Hóa Đinh rơi vào cung nào trên lá số
+    # Nếu không chạm trực tiếp chính tinh của thẻ, kiểm tra cung phụ đi kèm trước,
+    # rồi mới kiểm trục tam phương tứ chính để tránh mâu thuẫn giữa hai thẻ cùng cung.
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chi_to_fn = {str(v).strip().lower(): k for k, v in fn_to_chi.items()}
     chinh_map = la_so.get("chinh_tinh_per_palace") or {}
@@ -464,12 +484,58 @@ def _diem_roi_dinh_mui_2027(
     if vi_tri_dinh:
         return (
             f"Đặt trong {dv_txt}, năm Đinh Mùi 2027 có {', '.join(vi_tri_dinh[:2])}, "
-            f"tạo bước rẽ rõ ở mảng {chu_de}."
+            f"kéo theo bước rẽ rõ ở mảng {chu_de}."
         )
+    chi_cung = str(fn_to_chi.get(cung_chinh) or "").strip().lower()
+    if chi_cung in _CHI_ORDER:
+        idx = _CHI_ORDER[chi_cung]
+        tam_phuong_idxs = {(idx + 4) % 12, (idx + 6) % 12, (idx + 8) % 12}
+        chieu_hits: list[str] = []
+        for chi_k, stars in chinh_map.items():
+            ck = str(chi_k).strip().lower()
+            if ck not in _CHI_ORDER or _CHI_ORDER[ck] not in tam_phuong_idxs:
+                continue
+            fn_k = chi_to_fn.get(ck)
+            if not fn_k:
+                continue
+            for ma_sao in stars or []:
+                sv = vi_star(ma_sao)
+                for hoa_k, target_s in dinh_hoa.items():
+                    if sv == target_s:
+                        chieu_hits.append(f"Lưu Hóa {hoa_k} ({sv}) tại {_ten_cung_sach(fn_k)}")
+        if chieu_hits:
+            if la_tre_em:
+                return (
+                    f"Trong {dv_txt}, năm Đinh Mùi 2027 tác động nhẹ từ trục chiếu "
+                    f"({', '.join(chieu_hits[:2])}) sang mảng {chu_de}: "
+                    "ưu tiên nếp sinh hoạt đều và học hỏi qua trải nghiệm vừa sức."
+                )
+            return (
+                f"Trong {dv_txt}, năm Đinh Mùi 2027 không đóng trực tiếp tại chính tinh mảng {chu_de} "
+                f"nhưng chiếu lực qua {', '.join(chieu_hits[:2])} — nên giữ nền vững và rà kỹ đầu việc liên quan."
+            )
     if la_tre_em:
         return (
             f"Trong {dv_txt}, năm Đinh Mùi 2027 giữ nhịp nhẹ nhàng ở mảng {chu_de}: "
             "ưu tiên nếp sinh hoạt đều và học hỏi thông qua trải nghiệm vừa sức."
+        )
+    # Tìm đúng các cung trên lá số này đang đón Lưu Hóa Lộc / Lưu Hóa Kỵ Đinh Mùi 2027 (không nói chung chung)
+    diem_nong_2027: list[str] = []
+    for hoa_k in ("Lộc", "Kỵ"):
+        target_s = dinh_hoa[hoa_k]
+        for chi_k, stars in chinh_map.items():
+            ck = str(chi_k).strip().lower()
+            fn_k = chi_to_fn.get(ck)
+            if not fn_k:
+                continue
+            if any(vi_star(ma_sao) == target_s for ma_sao in (stars or [])):
+                diem_nong_2027.append(f"{_ten_cung_sach(fn_k)} (Lưu Hóa {hoa_k} — {target_s})")
+                break
+    if diem_nong_2027:
+        luong_goc = "đúng hai góc đó" if len(diem_nong_2027) == 2 else "đúng góc đó"
+        return (
+            f"Trong {dv_txt}, năm Đinh Mùi 2027 không kích nổ trực tiếp chính tinh của mảng {chu_de} "
+            f"— điểm nhấn của năm nay nằm ở {' và '.join(diem_nong_2027)}, nên giữ nền vững và dồn lực xử lý gọn {luong_goc}."
         )
     return (
         f"Trong {dv_txt}, năm Đinh Mùi 2027 không kích nổ trực tiếp chính tinh của mảng {chu_de} "
@@ -516,7 +582,7 @@ def dung_luan_sau_0069(
     hinh_tuong = _hinh_tuong_cho_sao(ds_sao, muon)
 
     # 3. Mạch nhân quả 3 mắt xích (KHÔNG nước đôi)
-    chu_de = _CUNG_CHU_DE.get(cung_chinh, _ten_cung_sach(cung_chinh))
+    chu_de = _chu_de_cung(cung_chinh, la_tre_em)
     if ds_sao:
         s0 = ds_sao[0]
         cum_sao = " đi cùng ".join(s["ten"] for s in ds_sao)
