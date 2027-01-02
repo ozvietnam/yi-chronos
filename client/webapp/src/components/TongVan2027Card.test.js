@@ -1,8 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick, ref } from "vue";
 import { nhoMui } from "../lib/dongHo.js";
 import * as cardPng from "../utils/tongVan2027CardPng.js";
 import TongVan2027Card from "./TongVan2027Card.vue";
+
+const COMPONENT_SOURCE = fs.readFileSync(path.resolve(__dirname, "TongVan2027Card.vue"), "utf8");
 
 describe("TongVan2027Card", () => {
   let app, host, fetchMock;
@@ -268,5 +272,106 @@ describe("TongVan2027Card", () => {
     await cho();
     expect(host.querySelector('[data-test="tv27-export-status"]').textContent).toContain("chưa hỗ trợ xuất ảnh PNG");
     spy.mockRestore();
+  });
+
+  it("gắn TruyXuat3LopDrawer với dữ liệu động và mở được sách phạm vi công cộng thật (ADR-0059)", async () => {
+    fetchMock.mockImplementation(async (url) => {
+      const s = String(url);
+      if (s.includes("/api/library/restored-books/bat-tu-trich-thien-tuy-nguyen-ban-pd/content")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            title: "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+            public_domain: true,
+            source_license_spdx: "PUBLIC-DOMAIN",
+            content_md: "## Nguyên văn\nKhí thế lưu chuyển theo mùa.",
+          }),
+        };
+      }
+      return okResp("Tổng vận năm Đinh Mùi 2027 cân đối theo mùa.");
+    });
+
+    app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nam" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    const drawer = host.querySelector('[data-test="tv27-trace-drawer"]');
+    expect(drawer).not.toBeNull();
+    const tier3 = drawer.querySelector('details[data-tier="3"]');
+    expect(tier3).not.toBeNull();
+    expect(tier3.hasAttribute("open")).toBe(false);
+    expect(drawer.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+    expect(drawer.textContent).not.toMatch(/SP_[A-Z0-9_]+|urn:yi:|rule-/i);
+
+    tier3.open = true;
+    tier3.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(tier3.textContent).toContain("Trích Thiên Tủy");
+    expect(tier3.textContent).toContain("Uyên Hải Tử Bình");
+    expect(tier3.textContent).toContain("Tam Mệnh Thông Hội");
+    expect(tier3.textContent).toContain("Hoàng Cực Kinh Thế");
+
+    const openBtn = tier3.querySelector(".tx3l-open-btn");
+    expect(openBtn).not.toBeNull();
+    openBtn.click();
+    await cho();
+
+    expect(
+      fetchMock.mock.calls.some(([u]) =>
+        String(u).includes("/api/library/restored-books/bat-tu-trich-thien-tuy-nguyen-ban-pd/content"),
+      ),
+    ).toBe(true);
+    expect(document.body.textContent).toContain("Khí thế lưu chuyển theo mùa.");
+    expect(document.body.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+  });
+
+  it("ưu tiên nổi bật mục liên quan tới concern và lifeStage (ADR-0060)", async () => {
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nữ",
+      concern: "quyet_dinh",
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Quyết định");
+    const cards = [...host.querySelectorAll(".tv27-card")];
+    expect(cards.map((c) => c.dataset.cardKey)).toEqual(["mai_hoa", "bat_tu", "ha_lac"]);
+    expect(cards[0].dataset.focused).toBe("true");
+    expect(cards[0].textContent).toContain("Ưu tiên");
+
+    app.unmount();
+    host.innerHTML = "";
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1965-05-17T08:30",
+      gender: "nam",
+      lifeStage: "an_hoa",
+    });
+    app.mount(host);
+    const det2 = host.querySelector('[data-test="tong-van-2027"]');
+    det2.open = true;
+    det2.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Sức khỏe");
+    const cards2 = [...host.querySelectorAll(".tv27-card")];
+    expect(cards2.map((c) => c.dataset.cardKey)).toEqual(["bat_tu", "mai_hoa", "ha_lac"]);
+    expect(cards2[0].dataset.focused).toBe("true");
+  });
+
+  it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
+    expect(COMPONENT_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(COMPONENT_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
+    expect(COMPONENT_SOURCE).not.toMatch(/\bv-html\b/i);
+    expect(COMPONENT_SOURCE).not.toMatch(/bat-tu-ha-lac-va-quy-dao-doi-nguoi/i);
+    expect(COMPONENT_SOURCE).not.toMatch(/purple|violet|indigo/i);
+    expect(COMPONENT_SOURCE).toContain("var(--read-");
   });
 });

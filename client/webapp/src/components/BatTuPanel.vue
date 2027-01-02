@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, h, ref, watch } from "vue";
 import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
@@ -14,8 +14,17 @@ import AuspiciousDayPanel from "./wiki/AuspiciousDayPanel.vue";
 import TimGioSinh from "./TimGioSinh.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
+import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
+import KhayMotCham from "./KhayMotCham.vue";
+import TongVan2027Card from "./TongVan2027Card.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
+import { useReadingPrefs } from "../composables/useReadingPrefs.js";
+import {
+  CONCERN_CHIPS,
+  matchesGenderLens,
+  useLifeStageGenderLens,
+} from "../composables/useLifeStageGenderLens.js";
 import { muiCua } from "../lib/dongHo.js";
 import { buildPlainBatTuSummary, cachCucDualMetaphor, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
 
@@ -86,6 +95,81 @@ const batTuData = ref(null);
 const batTuPolyphonic = ref(null);
 const haLacData = ref(null);
 const copyTuTruStatus = ref("");
+const selectedConcern = ref("");
+const selectedBirthProvince = ref("");
+
+const READING_PREFS_KEY = "yi.reading.prefs.v1";
+const { scale: readingScale } = useReadingPrefs();
+
+function hasSavedManualFontScale() {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem(READING_PREFS_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(
+      parsed &&
+      typeof parsed === "object" &&
+      typeof parsed.scale === "number" &&
+      Number.isFinite(parsed.scale),
+    );
+  } catch {
+    return false;
+  }
+}
+
+const manualScaleLocked = ref(hasSavedManualFontScale() || Math.abs(readingScale.value - 1) > 0.001);
+watch(readingScale, (val) => {
+  if (typeof val === "number" && Number.isFinite(val)) {
+    manualScaleLocked.value = true;
+  }
+});
+
+const lensActivePerson = computed(() => {
+  const base = activePerson.value && typeof activePerson.value === "object" ? activePerson.value : {};
+  const merged = { ...base };
+  if (inputBirth.value) merged.birth_datetime_local = inputBirth.value;
+  if (inputGender.value) merged.gender = inputGender.value;
+  if (selectedBirthProvince.value) merged.birth_province = selectedBirthProvince.value;
+  return merged;
+});
+
+const {
+  stage: lifeStage,
+  gender: lensGender,
+  lens: lifeLens,
+  autoLargeFont,
+  fontScale: lensFontScale,
+  concernOrder,
+} = useLifeStageGenderLens(lensActivePerson);
+
+watch(
+  () => activePerson.value?.person_key || "",
+  () => {
+    selectedBirthProvince.value = "";
+    selectedConcern.value = "";
+  },
+);
+
+const effectiveFontScale = computed(() => {
+  if (manualScaleLocked.value) return null;
+  if (autoLargeFont.value && Number(lensFontScale.value) > 1) return Number(lensFontScale.value);
+  return null;
+});
+
+const panelScaleStyle = computed(() =>
+  effectiveFontScale.value ? { "--reading-scale": String(effectiveFontScale.value) } : undefined,
+);
+
+const activeTrayProvince = computed(
+  () => selectedBirthProvince.value || activeBirthLocation().birthProvince || "",
+);
+
+function onKhaySavePerson(patch) {
+  if (!patch || typeof patch !== "object") return;
+  if (typeof patch.concern === "string") selectedConcern.value = patch.concern;
+  if (typeof patch.birth_province === "string") selectedBirthProvince.value = patch.birth_province;
+}
 
 const SAMPLE_SPACE_LABELS = Object.freeze({
   SP_BAT_TU_STRATIFIED_720: "720 lá số mẫu phân tầng",
@@ -805,36 +889,405 @@ function openConcept(name) {
 
 // Format Mệnh Hợp Cách tiêu chuẩn key → label tiếng Việt
 
-// Minimal Markdown renderer — supports **bold**, ## headings, ### subheadings,
-// bullet lists "- ", and double-newline paragraphs. Engine outputs short
-// snippets — no full MD parser needed.
-function renderMd(s) {
-  if (!s) return "";
-  // Escape HTML first
-  let html = String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-  // Headings
-  html = html.replace(/^### (.+)$/gm, "<h6 class='md-h6'>$1</h6>");
-  html = html.replace(/^## (.+)$/gm, "<h5 class='md-h5'>$1</h5>");
-  // Bullet lists
-  html = html.replace(/(?:^|\n)- (.+)/g, "\n<li>$1</li>");
-  html = html.replace(/(<li>.*?<\/li>)(\n<li>.*?<\/li>)+/gs, m => "<ul class='md-ul'>" + m + "</ul>");
-  html = html.replace(/(<li>.*?<\/li>)(?!<\/ul>|<li>)/g, "<ul class='md-ul'>$1</ul>");
-  // Italic _x_ → <em>
-  html = html.replace(/_([^_\n]+)_/g, "<em>$1</em>");
-  // **bold** → <b>
-  html = html.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  // Paragraphs from double newlines
-  html = html
-    .split(/\n\n+/)
-    .map(p => p.trim())
-    .filter(Boolean)
-    .map(p => (p.startsWith("<h") || p.startsWith("<ul") ? p : `<p>${p.replace(/\n/g, "<br>")}</p>`))
-    .join("\n");
-  return html;
+// Bộ dựng Markdown an toàn bằng VNode (`h`), không chèn chuỗi HTML thô.
+function renderInlineNodes(text) {
+  const src = String(text || "");
+  const out = [];
+  const tokenRe = /(\*\*([^*]+)\*\*|_([^_\n]+)_)/g;
+  let last = 0;
+  let m;
+  while ((m = tokenRe.exec(src)) !== null) {
+    if (m.index > last) out.push(src.slice(last, m.index));
+    if (m[2] !== undefined) out.push(h("b", m[2]));
+    else if (m[3] !== undefined) out.push(h("em", m[3]));
+    last = m.index + m[0].length;
+  }
+  if (last < src.length) out.push(src.slice(last));
+  return out;
 }
+
+function renderLineNodes(blockText) {
+  const lines = String(blockText || "").split("\n");
+  const out = [];
+  lines.forEach((line, idx) => {
+    if (idx > 0) out.push(h("br"));
+    out.push(...renderInlineNodes(line));
+  });
+  return out;
+}
+
+const SafeMd = {
+  name: "SafeMd",
+  props: {
+    source: { type: String, default: "" },
+    tag: { type: String, default: "div" },
+  },
+  setup(p) {
+    return () => {
+      const raw = String(p.source || "").replace(/\r\n?/g, "\n").trim();
+      if (!raw) return h(p.tag);
+      const chunks = raw.split(/\n{2,}/).map((c) => c.trim()).filter(Boolean);
+      const children = [];
+      for (const chunk of chunks) {
+        const lines = chunk.split("\n");
+        let i = 0;
+        while (i < lines.length) {
+          const line = lines[i].trim();
+          if (!line) {
+            i += 1;
+            continue;
+          }
+          if (line.startsWith("### ")) {
+            children.push(h("h6", { class: "md-h6" }, renderInlineNodes(line.slice(4))));
+            i += 1;
+            continue;
+          }
+          if (line.startsWith("## ")) {
+            children.push(h("h5", { class: "md-h5" }, renderInlineNodes(line.slice(3))));
+            i += 1;
+            continue;
+          }
+          if (line.startsWith("- ")) {
+            const items = [];
+            while (i < lines.length && lines[i].trim().startsWith("- ")) {
+              items.push(h("li", renderInlineNodes(lines[i].trim().slice(2))));
+              i += 1;
+            }
+            children.push(h("ul", { class: "md-ul" }, items));
+            continue;
+          }
+          const para = [];
+          while (i < lines.length) {
+            const cur = lines[i].trim();
+            if (!cur || cur.startsWith("### ") || cur.startsWith("## ") || cur.startsWith("- ")) break;
+            para.push(lines[i]);
+            i += 1;
+          }
+          if (para.length) children.push(h("p", renderLineNodes(para.join("\n"))));
+        }
+      }
+      return h(p.tag, children);
+    };
+  },
+};
+
+function sanitizeReaderQuote(raw) {
+  return String(raw || "")
+    .replace(/PUBLIC[-_\s]+DOMAIN/gi, "cổ thư phạm vi công cộng")
+    .replace(MODERN_SOURCE_RE, "hệ quy chiếu cổ truyền")
+    .replace(/Thiệu\s+Vĩ\s+Hoa|Nguyễn\s+Văn\s+Mậu|NXB\s+Văn\s+h[óaà]|Trần\s+Viên|Học\s+Năng/gi, "tư liệu cổ truyền")
+    .replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng")
+    .replace(/urn:yi:[a-z0-9:_/.-]+/gi, "cổ thư phạm vi công cộng")
+    .replace(/`?rule-[a-z0-9-]+`?/gi, "")
+    .replace(/\b[a-z0-9]+(?:_[a-z0-9]+)+\b/g, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .trim();
+}
+
+function filterGenderOk(text) {
+  return matchesGenderLens(String(text || ""), lensGender.value);
+}
+
+const filteredDongDangSach = computed(() => {
+  const list = batTuData.value?.dong_dang_sach;
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((d) => {
+      if (!d || !filterGenderOk(d.y)) return null;
+      const cacCau = (d.cac_cau || []).filter((c) => filterGenderOk(c?.cau));
+      const noiKhac = (d.noi_khac || []).filter((c) => filterGenderOk(c?.cau));
+      if (!cacCau.length && !noiKhac.length) return null;
+      return { ...d, cac_cau: cacCau, noi_khac: noiKhac };
+    })
+    .filter(Boolean);
+});
+
+const filteredDiBietSach = computed(() => {
+  const list = batTuData.value?.di_biet_sach;
+  if (!Array.isArray(list)) return [];
+  return list.filter((d) => {
+    if (!d) return false;
+    const text = [
+      d.tieu_de,
+      d.loi_tac_gia?.cau,
+      d.sach_chuan?.cau,
+      d.sach_chuan?.ket_qua,
+      d.sach_khac?.cau,
+      d.sach_khac?.ket_qua,
+      d.ghi_chu,
+    ].filter(Boolean).join(" ");
+    return filterGenderOk(text);
+  });
+});
+
+function filterLoiSachGoi(goi) {
+  if (!goi || typeof goi !== "object") return goi;
+  if (!lensGender.value) return goi;
+  const keep = (item) => filterGenderOk(`${item?.cau || ""} ${item?.vi_sao || ""} ${item?.narrative || ""}`);
+  return {
+    ...goi,
+    loi_sach: Array.isArray(goi.loi_sach) ? goi.loi_sach.filter(keep) : goi.loi_sach,
+    loi_sach_rong: Array.isArray(goi.loi_sach_rong) ? goi.loi_sach_rong.filter(keep) : goi.loi_sach_rong,
+  };
+}
+
+const filteredHonNhanLoiSach = computed(() => {
+  const hn = honNhanData.value;
+  if (!hn) return null;
+  return filterLoiSachGoi({
+    loi_sach: hn.loi_sach,
+    loi_sach_rong: hn.loi_sach_rong,
+    tom_dem: hn.overall,
+  });
+});
+
+const filteredHonNhanSpecialStars = computed(() => {
+  const raw = honNhanData.value?.special_stars;
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter(([name, info]) =>
+      filterGenderOk(`${name} ${info?.description || ""}`),
+    ),
+  );
+});
+
+const filteredNamHan = computed(() => {
+  const list = luuNienData.value?.nam_han;
+  if (!Array.isArray(list)) return [];
+  return list.filter((h) => filterGenderOk(`${h?.cau || ""} ${h?.vi_sao || ""}`));
+});
+
+const CONCERN_LABEL_BY_ID = Object.freeze(
+  Object.fromEntries(CONCERN_CHIPS.map((c) => [c.id, c.label])),
+);
+
+function findClassicalQuote(bookPattern) {
+  const candidates = [];
+  for (const d of filteredDongDangSach.value) {
+    for (const c of [...(d.cac_cau || []), ...(d.noi_khac || [])]) {
+      if (bookPattern.test(String(c?.sach || "")) && c?.cau) {
+        candidates.push(c.cau);
+      }
+    }
+  }
+  for (const d of filteredDiBietSach.value) {
+    for (const k of ["sach_chuan", "sach_khac"]) {
+      if (bookPattern.test(String(d[k]?.sach || "")) && d[k]?.cau) {
+        candidates.push(d[k].cau);
+      }
+    }
+  }
+  const clean = candidates
+    .map((q) => sanitizeReaderQuote(q))
+    .find((q) => q && filterGenderOk(q));
+  return clean || "";
+}
+
+const caiToiDrawerTitle = computed(() => {
+  const dm = batTuData.value?.tu_tru?.day_master;
+  const cc = batTuData.value?.cach_cuc?.cach_name
+    ? String(batTuData.value.cach_cuc.cach_name).replace(/\s*\([^)]*\)\s*$/, "")
+    : "";
+  const concernLabel = CONCERN_LABEL_BY_ID[selectedConcern.value] || "";
+  if (concernLabel) return `Cái Tôi (${dm?.stem || "Nhật Chủ"}) · ưu tiên ${concernLabel}`;
+  if (dm?.stem) return `Cái Tôi: ${dm.stem} (${dm.element || ""})${cc ? ` · ${cc}` : ""}`.trim();
+  return "Truy xuất 3 lớp cho lá số Bát Tự";
+});
+
+const caiToiDrawerSummary = computed(() => {
+  if (!batTuData.value) return "";
+  const parts = [];
+  if (plainSummary.value?.headline) parts.push(plainSummary.value.headline);
+  if (plainSummary.value?.balanceLine) parts.push(plainSummary.value.balanceLine);
+  return sanitizeReaderQuote(parts.filter(filterGenderOk).join(" "));
+});
+
+const caiToiDrawerHint = computed(() => {
+  const dt = batTuData.value?.dung_than;
+  const concernLabel = CONCERN_LABEL_BY_ID[selectedConcern.value] || "";
+  const dungText = dt?.dung_than_element ? `Hành giữ nhịp cân bằng chính là ${dt.dung_than_element}` : "";
+  const hyText = dt?.hy_than_element ? `hỗ trợ bởi ${dt.hy_than_element}` : "";
+  const base = [dungText, hyText].filter(Boolean).join(", ");
+  const focus = concernLabel ? `Khi ưu tiên mục ${concernLabel}, giữ nhịp vừa sức trước khi mở rộng.` : "Đọc đồng dạng để tự cân bằng sinh hoạt, không đoán vận.";
+  return sanitizeReaderQuote([base ? `${base}.` : "", focus].filter((s) => s && filterGenderOk(s)).join(" "));
+});
+
+const caiToiDrawerPrinciple = computed(() => {
+  const vs = vuongSuy.value;
+  if (!vs?.strength_label) return "Đối chiếu thế cân bằng giữa bốn trụ, mùa sinh và hành hỗ trợ theo hệ quy chiếu cổ truyền.";
+  return sanitizeReaderQuote(
+    filterGenderOk(vs.loi_ket) ? vs.loi_ket : `Nhật chủ hiện ở mức ${vs.strength_label}.`,
+  );
+});
+
+const caiToiDrawerDetails = computed(() => {
+  const out = [];
+  const dm = batTuData.value?.tu_tru?.day_master;
+  if (dm?.stem) {
+    out.push(sanitizeReaderQuote(`Nhật Chủ: ${dm.stem} (${dm.element || ""} ${dm.polarity || ""}).`.replace(/\s+\)/g, ")")));
+  }
+  const dt = batTuData.value?.dung_than;
+  if (dt?.dung_than_reason && filterGenderOk(dt.dung_than_reason)) {
+    out.push(sanitizeReaderQuote(dt.dung_than_reason));
+  }
+  if (seasonalPair.value?.tuong_doi_song_hien_dai && filterGenderOk(seasonalPair.value.tuong_doi_song_hien_dai)) {
+    out.push(sanitizeReaderQuote(`Hình tượng theo mùa: ${seasonalPair.value.tuong_doi_song_hien_dai}.`));
+  }
+  if (luanGiaiData.value?.overview && filterGenderOk(luanGiaiData.value.overview)) {
+    out.push(sanitizeReaderQuote(luanGiaiData.value.overview.replace(/[#*_]/g, "").slice(0, 220)));
+  }
+  return out.filter(Boolean);
+});
+
+const caiToiSources = computed(() => {
+  if (!batTuData.value) return [];
+  const dm = batTuData.value.tu_tru?.day_master;
+  const dt = batTuData.value.dung_than;
+  const cc = batTuData.value.cach_cuc;
+  const list = [];
+
+  const tttQuote =
+    findClassicalQuote(/Trích Thiên Tủy/i) ||
+    sanitizeReaderQuote(dt?.dung_than_reason || vuongSuy.value?.loi_ket || "");
+  if (tttQuote && filterGenderOk(tttQuote)) {
+    list.push({
+      kind: "book",
+      id: "bat-tu-trich-thien-tuy-nguyen-ban-pd",
+      title: "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+      era: "Minh–Thanh",
+      license: "Phạm vi công cộng",
+      quote: tttQuote,
+    });
+  }
+
+  const uhtbQuote = sanitizeReaderQuote(
+    cc?.essence ||
+      (dm?.stem ? `Cơ sở xét khí chất theo Nhật Chủ ${dm.stem} (${dm.element || ""}) và lệnh tháng.` : ""),
+  );
+  if (uhtbQuote && filterGenderOk(uhtbQuote)) {
+    list.push({
+      kind: "book",
+      id: "bat-tu-uyen-hai-tu-binh-tuyen-tap-pd",
+      title: "Uyên Hải Tử Bình — Tuyển Tập Cốt Lõi Mệnh Lý",
+      era: "Tống–Minh",
+      license: "Phạm vi công cộng",
+      quote: uhtbQuote,
+    });
+  }
+
+  const tmthQuote = sanitizeReaderQuote(
+    batTuData.value.than_sat_loi_dan ||
+      (batTuData.value.lay_cung?.menh_nam?.ten
+        ? `Nạp âm năm ${batTuData.value.lay_cung.menh_nam.ten} đặt cạnh cân bằng dụng thần ${dt?.dung_than_element || ""}.`
+        : dt?.dung_than_role_vi || ""),
+  );
+  if (tmthQuote && filterGenderOk(tmthQuote)) {
+    list.push({
+      kind: "book",
+      id: "bat-tu-tam-menh-thong-hoi-quyen-1-2-pd",
+      title: "Tam Mệnh Thông Hội — Quyển 1 & 2",
+      era: "Minh",
+      license: "Phạm vi công cộng",
+      quote: tmthQuote,
+    });
+  }
+
+  if (haLacData.value?.tien_thien_quai?.name_vi || haLacData.value?.hau_thien_quai?.name_vi) {
+    const tt = haLacData.value.tien_thien_quai;
+    const ht = haLacData.value.hau_thien_quai;
+    const hlQuote = sanitizeReaderQuote(
+      `Tiên thiên ${tt?.name_vi || "—"} (hào ${tt?.nguyen_duong_line || "—"}) → Hậu thiên ${ht?.name_vi || "—"} (hào ${ht?.nguyen_duong_line || "—"}). ${haLacData.value.interpretation_hint || ""}`,
+    );
+    if (hlQuote && filterGenderOk(hlQuote)) {
+      list.push({
+        kind: "book",
+        id: "ha-lac-hoang-cuc-kinh-the-quan-vat-pd",
+        title: "Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên Tinh Hoa",
+        era: "Bắc Tống",
+        license: "Phạm vi công cộng",
+        quote: hlQuote,
+      });
+    }
+  }
+  return list;
+});
+
+const priorityTopicOrder = computed(() => {
+  const base = Array.isArray(concernOrder.value) && concernOrder.value.length
+    ? concernOrder.value
+    : ["su_nghiep", "tien_bac", "tinh_cam", "suc_khoe", "quyet_dinh"];
+  const picked = selectedConcern.value;
+  if (picked && base.includes(picked)) {
+    return [picked, ...base.filter((id) => id !== picked)];
+  }
+  return [...base];
+});
+
+const priorityCards = computed(() => {
+  const bt = batTuData.value;
+  if (!bt) return [];
+  const dm = bt.tu_tru?.day_master;
+  const dt = bt.dung_than;
+  const map = {
+    su_nghiep: {
+      id: "su_nghiep",
+      title: "Sự nghiệp & Vai trò",
+      summary: sanitizeReaderQuote(
+        bt.cach_cuc?.cach_name
+          ? `Nhịp làm việc theo ${String(bt.cach_cuc.cach_name).replace(/\s*\([^)]*\)\s*$/, "")}; hành giữ cân bằng ${dt?.dung_than_element || "—"}.`
+          : `Nhật Chủ ${dm?.stem || ""} (${dm?.element || ""}) ưu tiên hướng phù hợp hành ${dt?.dung_than_element || "—"}.`,
+      ),
+      actionLabel: suNghiepData.value ? "Đã tải Sự nghiệp" : "Xem mục Sự nghiệp",
+      onAction: () => { if (!suNghiepData.value) loadSuNghiep(); },
+    },
+    tien_bac: {
+      id: "tien_bac",
+      title: "Tiền bạc & Nguồn lực",
+      summary: sanitizeReaderQuote(
+        `Giữ cân bằng giữa hành hỗ trợ (${dt?.hy_than_element || "—"}) và hành dễ quá tải (${dt?.ky_than_element || "—"}) khi phân bổ nguồn lực.`,
+      ),
+      actionLabel: taiVanData.value ? "Đã tải Tài vận" : "Xem mục Tài vận",
+      onAction: () => { if (!taiVanData.value) loadTaiVan(); },
+    },
+    tinh_cam: {
+      id: "tinh_cam",
+      title: "Tình cảm & Gia đạo",
+      summary: sanitizeReaderQuote(
+        bt.tu_tru?.pillars?.day?.branch
+          ? `Chi ngày ${bt.tu_tru.pillars.day.branch} làm nền cung phối hợp; đối chiếu nhịp giao tiếp thực tế trước khi kết luận.`
+          : "Đối chiếu sự đồng điệu và ranh giới giao tiếp trong các mối quan hệ gần.",
+      ),
+      actionLabel: honNhanData.value ? "Đã tải Hôn nhân" : "Xem mục Hôn nhân",
+      onAction: () => { if (!honNhanData.value) loadHonNhan(); },
+    },
+    suc_khoe: {
+      id: "suc_khoe",
+      title: "Sức khỏe & Nhịp sinh hoạt",
+      summary: sanitizeReaderQuote(
+        threeBridge.value?.dong_y_nhip_song?.routine_vi
+          ? `${threeBridge.value.dong_y_nhip_song.routine_vi} (không thay thế y khoa)`
+          : `Cân bằng nhiệt ẩm và giấc ngủ theo hành ${dt?.dung_than_element || "—"} (không thay thế y khoa).`,
+      ),
+      actionLabel: sucKhoeData.value ? "Đã tải Sức khỏe" : "Xem mục Sức khỏe",
+      onAction: () => { if (!sucKhoeData.value) loadSucKhoe(); },
+    },
+    quyet_dinh: {
+      id: "quyet_dinh",
+      title: "Quyết định & Thời điểm 2027",
+      summary: sanitizeReaderQuote(
+        haLacData.value?.tien_thien_quai?.name_vi
+          ? `Quẻ nền ${haLacData.value.tien_thien_quai.name_vi} chuyển sang ${haLacData.value.hau_thien_quai?.name_vi || "—"} — rà kỹ nhịp năm Đinh Mùi 2027.`
+          : "Đặt năm Đinh Mùi 2027 cạnh thế lá số để chọn thời điểm hành động vững.",
+      ),
+      actionLabel: luuNienData.value ? "Đã tải Lưu niên" : "Xem Lưu niên 2027",
+      onAction: () => { if (!luuNienData.value) loadLuuNien(); },
+    },
+  };
+  return priorityTopicOrder.value
+    .map((id, idx) => (map[id] ? { ...map[id], isTop: idx === 0 } : null))
+    .filter((card) => card && filterGenderOk(card.summary));
+});
 
 function formatSolarDateTime(iso) {
   if (!iso) return "";
@@ -875,7 +1328,11 @@ const doiGio1943Note = computed(() => {
 </script>
 
 <template>
-  <section class="panel bt-panel">
+  <section
+    class="panel bt-panel"
+    :style="panelScaleStyle"
+    :data-font-scale="effectiveFontScale ? String(effectiveFontScale) : undefined"
+  >
     <div class="panel-title">
       <span>Bát Tự &amp; Hà Lạc Lý Số</span>
       <small>Hệ quy chiếu Tứ Trụ &amp; Hà Lạc cổ truyền</small>
@@ -997,6 +1454,74 @@ const doiGio1943Note = computed(() => {
         nên chọn đúng nơi sinh nếu giờ sinh sát ranh canh giờ lẻ.
       </p>
 
+      <!-- ── Cái Tôi & nước đi 2027 (ADR-0059 / ADR-0060) ─────────── -->
+      <section class="bt-cai-toi" data-test="battu-cai-toi-2027" aria-label="Cái Tôi và nước đi 2027">
+        <header class="bt-cai-toi-head">
+          <div>
+            <span class="bt-cai-toi-eyebrow">{{ lifeLens.label }}<template v-if="lifeLens.ageRange !== 'chung'"> · {{ lifeLens.ageRange }} tuổi</template></span>
+            <h3 class="bt-cai-toi-title">Cái Tôi &amp; nước đi 2027</h3>
+          </div>
+          <p v-if="effectiveFontScale" class="bt-font-scale-note" data-test="battu-font-scale-note">
+            Tự gợi ý cỡ chữ +15% cho nhóm 56+ (giữ nguyên nếu bạn tự chỉnh)
+          </p>
+        </header>
+
+        <ul class="bt-stage-priorities" data-test="battu-stage-priorities">
+          <li v-for="item in lifeLens.priorities" :key="item">{{ item }}</li>
+        </ul>
+
+        <div class="bt-priority-grid" data-test="battu-priority-cards">
+          <article
+            v-for="card in priorityCards"
+            :key="card.id"
+            class="bt-priority-card"
+            :class="{ 'is-top': card.isTop }"
+            :data-concern="card.id"
+            :data-priority="card.isTop ? 'top' : undefined"
+          >
+            <div class="bt-priority-card-head">
+              <strong>{{ card.title }}</strong>
+              <span v-if="card.isTop" class="bt-priority-badge">Ưu tiên trước</span>
+            </div>
+            <p class="bt-priority-text">{{ card.summary }}</p>
+            <button type="button" class="bt-priority-btn" @click="card.onAction">
+              {{ card.actionLabel }}
+            </button>
+          </article>
+        </div>
+
+        <TongVan2027Card
+          :birth-datetime-local="inputBirth"
+          :gender="inputGender"
+          :timezone="inputTimezone"
+          :birth-province="activeTrayProvince"
+          :birth-longitude="activeBirthLocation().birthLongitude"
+          :concern="selectedConcern"
+          :life-stage="lifeStage"
+        />
+
+        <KhayMotCham
+          :active-person="lensActivePerson"
+          :concern="selectedConcern"
+          :birth-province="activeTrayProvince"
+          domain="tong_quan"
+          :on-save-person="onKhaySavePerson"
+          @update:concern="selectedConcern = $event"
+          @update:birth-province="selectedBirthProvince = $event"
+        />
+
+        <TruyXuat3LopDrawer
+          v-if="caiToiSources.length"
+          data-test="battu-trace-drawer"
+          :tieu-de="caiToiDrawerTitle"
+          :tom-tat-10s="caiToiDrawerSummary"
+          :goi-y-hanh-dong="caiToiDrawerHint"
+          :nguyen-ly="caiToiDrawerPrinciple"
+          :chi-tiet-nguyen-ly="caiToiDrawerDetails"
+          :nguon-list="caiToiSources"
+        />
+      </section>
+
       <!-- ── Tầng 1 đời thường (ADR-0052) ────────────────────────── -->
       <section v-if="plainSummary" class="bt-plain-card" data-test="battu-plain-vi-card" aria-label="Tóm tắt đời thường">
         <header class="bt-plain-head">
@@ -1095,6 +1620,12 @@ const doiGio1943Note = computed(() => {
         </details>
       </section>
 
+      <!-- ── Ngăn học thuật 1 (mặc định đóng — ADR-0060) ──────────── -->
+      <details class="bt-academic-drawer" data-test="battu-academic-drawer-1">
+        <summary class="bt-academic-summary">
+          📐 Học thuật 1 · Bảng Tứ Trụ, Ngũ Hành, Cách Cục &amp; Dụng Thần
+        </summary>
+        <div class="bt-academic-body">
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
         Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»<template v-if="batTuData.nguon_bon_tru.trang"> (tr. {{ batTuData.nguon_bon_tru.trang }})</template>. Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
@@ -1408,7 +1939,15 @@ const doiGio1943Note = computed(() => {
         </p>
         </details>
       </div>
+        </div>
+      </details>
 
+      <!-- ── Ngăn học thuật 2 (mặc định đóng — ADR-0060) ──────────── -->
+      <details class="bt-academic-drawer" data-test="battu-academic-drawer-2">
+        <summary class="bt-academic-summary">
+          🧭 Học thuật 2 · Vòng Trường Sinh, Thần Sát, Đại Vận &amp; Hà Lạc
+        </summary>
+        <div class="bt-academic-body">
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->
       <h4 class="section-h">
         <span class="wiki-link" @click="openConcept('Vòng Trường Sinh')">Vòng Trường Sinh</span>: can ngày ở giai đoạn nào tại mỗi chi
@@ -1524,21 +2063,21 @@ const doiGio1943Note = computed(() => {
       </p>
 
       <!-- ── Các sách gặp nhau ở đâu, nói khác nhau ở đâu, xét trên lá này ───── -->
-      <div v-if="(batTuData.di_biet_sach || []).length" class="db-khoi" data-test="cac-sach">
+      <div v-if="filteredDiBietSach.length" class="db-khoi" data-test="cac-sach">
         <h5 class="lg-section-title">📚 Các sách gặp nhau và nói khác nhau ở đâu</h5>
         <p class="tn-narr">
           Trang này tính theo một sách làm chuẩn. Dưới đây là chỗ các sách khác trong thư viện nói giống và nói khác,
           kèm kết quả trên chính lá này nếu theo sách kia. Máy không phân xử bên nào đúng.
         </p>
         <details class="lc-cung">
-          <summary>Chỗ các sách cùng nói ({{ batTuData.dong_dang_sach.length }})</summary>
-          <p v-for="d in batTuData.dong_dang_sach" :key="d.y" class="tn-narr">
+          <summary>Chỗ các sách cùng nói ({{ filteredDongDangSach.length }})</summary>
+          <p v-for="d in filteredDongDangSach" :key="d.y" class="tn-narr">
             <b>{{ d.y }}.</b>
             <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
             <span v-for="(c, ci) in d.noi_khac" :key="c.sach + (c.trang || ci)" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
           </p>
         </details>
-        <details v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
+        <details v-for="d in filteredDiBietSach" :key="d.ma" class="lc-cung">
           <summary>Nói khác: {{ d.tieu_de }}</summary>
           <p v-if="d.loi_tac_gia" class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small v-if="d.loi_tac_gia.trang">(tr. {{ d.loi_tac_gia.trang }})</small></p>
           <p v-for="k in ['sach_chuan', 'sach_khac']" :key="k" class="tn-narr">
@@ -1591,7 +2130,6 @@ const doiGio1943Note = computed(() => {
       <p class="dv-note" data-test="khoi-van-mcnemar-note">
         <em>Thực chứng hai lối đếm: trên 55 lá sách, đếm trọn giờ khớp 37/55 (67,27%) còn đếm cả hai đầu khớp 48/55 (87,27%, kiểm định đối xứng p = 0,019). Quét năm 2027 (8.760 lượt) có 31,28% chênh đúng 1 tuổi; riêng lối cả hai đầu có 0,94% ca mùa Hạ chạm mốc 11 tuổi.</em>
       </p>
-    </template>
 
     <!-- ── Hà Lạc results ──────────────────────────────────────────── -->
     <template v-if="haLacData">
@@ -1712,6 +2250,9 @@ const doiGio1943Note = computed(() => {
 
       <RefBlock kind="cite">{{ haLacData.source_ref }}</RefBlock>
     </template>
+        </div>
+      </details>
+    </template>
 
     <!-- ── Luận Giải Tổng Hợp ──────────────────────────────────────────────
          Synthesizer engine — Thiệu Vĩ Hoa Q1 Chương 1-3 paradigm-tone narrative.
@@ -1729,7 +2270,7 @@ const doiGio1943Note = computed(() => {
       <p class="lg-paradigm">{{ luanGiaiData.paradigm_guard }}</p>
 
       <!-- Overview -->
-      <div class="lg-block lg-overview" v-html="renderMd(luanGiaiData.overview)"></div>
+      <SafeMd tag="div" class="lg-block lg-overview" :source="luanGiaiData.overview" />
 
       <!-- Cường độ Nhật Chủ -->
       <div class="lg-block">
@@ -1738,19 +2279,19 @@ const doiGio1943Note = computed(() => {
           <span class="lg-tag">{{ luanGiaiData.cuong_do_nhat_chu.label }}</span>
           <small>Phe mình {{ luanGiaiData.cuong_do_nhat_chu.ty_le_phe_minh }}% · mốc của sách 40%</small>
         </div>
-        <p v-html="renderMd(luanGiaiData.cuong_do_nhat_chu.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.cuong_do_nhat_chu.narrative" />
       </div>
 
       <!-- Ngũ Hành Balance -->
       <div class="lg-block">
         <h5 class="lg-section-title">🌳🔥🌍⚒️💧 Ngũ hành theo số độ</h5>
-        <p v-html="renderMd(luanGiaiData.ngu_hanh_balance.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.ngu_hanh_balance.narrative" />
       </div>
 
       <!-- Cách Cục -->
       <div v-if="luanGiaiData.cach_cuc_luan.present" class="lg-block lg-cach-cuc">
         <h5 class="lg-section-title">🎴 Cách cục</h5>
-        <p v-html="renderMd(luanGiaiData.cach_cuc_luan.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.cach_cuc_luan.narrative" />
       </div>
 
       <!-- Extreme Pattern (Tòng / Hóa Khí / Five Special) — EDGE CASE -->
@@ -1759,7 +2300,7 @@ const doiGio1943Note = computed(() => {
         <h5 class="lg-section-title">
           {{ luanGiaiData.extreme_pattern_luan.type_label }}
         </h5>
-        <p v-html="renderMd(luanGiaiData.extreme_pattern_luan.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.extreme_pattern_luan.narrative" />
         <div class="lg-extreme-trio">
           <span class="lg-ext-cell lg-ext-dung">★ Dụng: <b>{{ luanGiaiData.extreme_pattern_luan.dung_than_element.toUpperCase() }}</b></span>
           <span class="lg-ext-cell lg-ext-hy">Hỉ: <b>{{ luanGiaiData.extreme_pattern_luan.hy_than_element.toUpperCase() }}</b></span>
@@ -1771,7 +2312,7 @@ const doiGio1943Note = computed(() => {
       <!-- Dụng Thần -->
       <div class="lg-block lg-dung-than">
         <h5 class="lg-section-title">★ Dụng thần, hỉ thần, kỵ thần</h5>
-        <p v-html="renderMd(luanGiaiData.dung_than_luan.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.dung_than_luan.narrative" />
       </div>
 
       <!-- Thập Thần dominant -->
@@ -1785,7 +2326,7 @@ const doiGio1943Note = computed(() => {
           </header>
           <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}»<template v-if="p.trang"> (tr. {{ p.trang }})</template></p>
           <p><b>Tâm tính sách ghi</b>: «{{ p.tich_cuc }}»<template v-if="p.tieu_cuc">; mặt dễ lệch: «{{ p.tieu_cuc }}»</template><template v-if="p.trang"> (tr. {{ p.trang }})</template></p>
-          <p class="lg-tt-cong-nang" v-html="renderMd(p.cong_nang)"></p>
+          <SafeMd tag="div" class="lg-tt-cong-nang" :source="p.cong_nang" />
           <p v-if="p.pha_thi_lap" class="lg-tt-cong-nang">{{ p.pha_thi_lap }}</p>
         </article>
       </div>
@@ -1811,13 +2352,13 @@ const doiGio1943Note = computed(() => {
       <!-- Trường Sinh -->
       <div class="lg-block">
         <h5 class="lg-section-title">⏳ Vòng trường sinh của can ngày</h5>
-        <p v-html="renderMd(luanGiaiData.truong_sinh_luan.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.truong_sinh_luan.narrative" />
       </div>
 
       <!-- Thần Sát Highlights -->
       <div v-if="luanGiaiData.than_sat_highlights.present" class="lg-block">
         <h5 class="lg-section-title">✨ Thần sát</h5>
-        <p v-html="renderMd(luanGiaiData.than_sat_highlights.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.than_sat_highlights.narrative" />
         <ul class="lg-stars">
           <li v-for="s in luanGiaiData.than_sat_highlights.highlights" :key="s.name"
             :data-polarity="s.polarity">
@@ -1831,13 +2372,13 @@ const doiGio1943Note = computed(() => {
       <!-- Đại Vận hiện tại -->
       <div class="lg-block lg-dv-current">
         <h5 class="lg-section-title">🌀 Đại vận đang đi</h5>
-        <p v-html="renderMd(luanGiaiData.dai_van_current.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.dai_van_current.narrative" />
       </div>
 
       <!-- Bổ hướng (actionable) -->
       <div class="lg-block lg-bo-huong">
         <h5 class="lg-section-title">🎯 Bổ theo dụng thần</h5>
-        <p v-html="renderMd(luanGiaiData.bo_huong.narrative)"></p>
+        <SafeMd tag="div" :source="luanGiaiData.bo_huong.narrative" />
         <div class="lg-bo-grid">
           <article v-for="(rec, key) in luanGiaiData.bo_huong.recommend" :key="key" class="lg-bo-cell"
             :data-role="key">
@@ -1870,13 +2411,13 @@ const doiGio1943Note = computed(() => {
       </div>
 
       <template v-if="luanGiaiData.muoi_than_tru">
-        <LoiSachList :goi="luanGiaiData.muoi_than_tru" tieu-de="Mười thần ở từng trụ của lá này" />
+        <LoiSachList :goi="filterLoiSachGoi(luanGiaiData.muoi_than_tru)" tieu-de="Mười thần ở từng trụ của lá này" />
         <p class="ts-nguon">{{ luanGiaiData.muoi_than_tru.cach_xet }} {{ luanGiaiData.muoi_than_tru.chua_chep }}</p>
       </template>
 
       <!-- Closing -->
       <template v-if="luanGiaiData.tinh_cach">
-        <LoiSachList :goi="luanGiaiData.tinh_cach" tieu-de="Câu của chương «Tính cách» khớp với lá này" />
+        <LoiSachList :goi="filterLoiSachGoi(luanGiaiData.tinh_cach)" tieu-de="Câu của chương «Tính cách» khớp với lá này" />
         <p class="ts-nguon">
           Tác giả mở chương: «{{ luanGiaiData.tinh_cach.loi_mo.cau }}»<template v-if="luanGiaiData.tinh_cach.loi_mo.trang"> (tr. {{ luanGiaiData.tinh_cach.loi_mo.trang }})</template>,
           và dặn ở cuối chương: «{{ luanGiaiData.tinh_cach.loi_dan.cau }}»<template v-if="luanGiaiData.tinh_cach.loi_dan.trang"> (tr. {{ luanGiaiData.tinh_cach.loi_dan.trang }})</template>.
@@ -1884,7 +2425,7 @@ const doiGio1943Note = computed(() => {
         </p>
       </template>
 
-      <div class="lg-block lg-closing" v-html="renderMd(luanGiaiData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="luanGiaiData.closing" />
     </template>
 
     <!-- ── Lưu Niên — Năm hiện tại ──────────────────────────────────────────
@@ -1918,7 +2459,7 @@ const doiGio1943Note = computed(() => {
             của nhật chủ · can {{ luuNienData.luu_nien.stem_element }}, chi {{ luuNienData.luu_nien.branch_element }}
           </small>
         </div>
-        <p v-html="renderMd(luuNienData.overall_verdict.narrative)"></p>
+        <SafeMd tag="div" :source="luuNienData.overall_verdict.narrative" />
         <p class="ts-hai-cach" v-if="luuNienData.nam_cach_doc_thu_hai" data-test="luu-nien-doc-hai">
           <strong>Theo cách đọc thứ hai</strong> ({{ luuNienData.nam_cach_doc_thu_hai.ten }}):
           {{ luuNienData.nam_cach_doc_thu_hai.narrative }}
@@ -1937,7 +2478,7 @@ const doiGio1943Note = computed(() => {
       <div class="lg-block">
         <h5 class="lg-section-title">📖 Dấu hiệu «năm hạn» sách kê</h5>
         <p>{{ luuNienData.nam_han_ghi_chu }}</p>
-        <article v-for="h in luuNienData.nam_han" :key="h.ma" class="lg-warn">
+        <article v-for="h in filteredNamHan" :key="h.ma" class="lg-warn">
           <strong v-if="h.trang">tr. {{ h.trang }}</strong>
           <strong v-else>Dấu hiệu lưu niên</strong>
           <p>«{{ h.cau }}»</p>
@@ -1977,7 +2518,7 @@ const doiGio1943Note = computed(() => {
       <!-- Vs Đại Vận hiện tại -->
       <div v-if="luuNienData.vs_dai_van.current_dai_van" class="lg-block ln-vs-dv">
         <h5 class="lg-section-title">🌊 Năm này trong đại vận đang đi</h5>
-        <p v-html="renderMd(luuNienData.vs_dai_van.narrative)"></p>
+        <SafeMd tag="div" :source="luuNienData.vs_dai_van.narrative" />
         <p v-if="luuNienData.vs_dai_van.tue_van_plain?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-tuevan-plain">
           <strong>Nhịp đời thường ({{ luuNienData.vs_dai_van.tue_van_plain.plain_label }}):</strong>
           {{ luuNienData.vs_dai_van.tue_van_plain.tuong_thien_nhien }} · Đời sống 2027: {{ luuNienData.vs_dai_van.tue_van_plain.tuong_doi_song_hien_dai }}.
@@ -2015,11 +2556,11 @@ const doiGio1943Note = computed(() => {
       <!-- Bổ Hướng năm -->
       <div class="lg-block lg-bo-huong ln-bo">
         <h5 class="lg-section-title">🎯 Tháng nào mang hành dụng thần, kỵ thần</h5>
-        <p v-html="renderMd(luuNienData.bo_huong_nam.narrative)"></p>
+        <SafeMd tag="div" :source="luuNienData.bo_huong_nam.narrative" />
       </div>
 
       <!-- Closing -->
-      <div class="lg-block lg-closing" v-html="renderMd(luuNienData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="luuNienData.closing" />
     </template>
 
     <!-- ── Hôn Nhân ─────────────────────────────────────────────────────────
@@ -2083,13 +2624,13 @@ const doiGio1943Note = computed(() => {
       </div>
 
       <LoiSachList
-        :goi="{ loi_sach: honNhanData.loi_sach, loi_sach_rong: honNhanData.loi_sach_rong, tom_dem: honNhanData.overall }"
+        :goi="filteredHonNhanLoiSach"
         tieu-de="Câu của chương «Hôn nhân» khớp với lá này" />
 
-      <div v-if="Object.keys(honNhanData.special_stars).length" class="lg-block">
+      <div v-if="Object.keys(filteredHonNhanSpecialStars).length" class="lg-block">
         <h5 class="lg-section-title">✨ Thần sát liên quan hôn nhân có trong lá</h5>
         <ul class="hn-stars">
-          <li v-for="(info, name) in honNhanData.special_stars" :key="name">
+          <li v-for="(info, name) in filteredHonNhanSpecialStars" :key="name">
             <strong class="wiki-link" @click="openConcept(name)">{{ name }}</strong>
             <span> ở trụ {{ info.pillar_vi }}. {{ info.description }} <small>({{ info.nguon }})</small></span>
             <div v-if="info?.plain_dual?.plain_label && info?.plain_dual?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-honnhan-special-plain">
@@ -2122,7 +2663,7 @@ const doiGio1943Note = computed(() => {
         </p>
       </details>
 
-      <div class="lg-block lg-closing" v-html="renderMd(honNhanData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="honNhanData.closing" />
     </template>
 
     <!-- ── Sự Nghiệp ──────────────────────────────────────────────────────
@@ -2181,8 +2722,8 @@ const doiGio1943Note = computed(() => {
         </ul>
       </div>
 
-      <LoiSachList :goi="suNghiepData" tieu-de="Câu của chương «Quan vận» khớp với lá này" />
-      <LoiSachList v-if="suNghiepData.cong_danh" :goi="suNghiepData.cong_danh"
+      <LoiSachList :goi="filterLoiSachGoi(suNghiepData)" tieu-de="Câu của chương «Quan vận» khớp với lá này" />
+      <LoiSachList v-if="suNghiepData.cong_danh" :goi="filterLoiSachGoi(suNghiepData.cong_danh)"
         tieu-de="Câu của chương «Công danh» (học tập, thi cử, danh tiếng) khớp với lá này" data-test="cong-danh" />
 
       <div v-if="suNghiepData.timing_by_dai_van?.length" class="lg-block sn-timing">
@@ -2202,7 +2743,7 @@ const doiGio1943Note = computed(() => {
         </div>
       </div>
 
-      <div class="lg-block lg-closing" v-html="renderMd(suNghiepData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="suNghiepData.closing" />
     </template>
 
     <!-- ── Tài Vận ──────────────────────────────────────────────────────────
@@ -2237,7 +2778,7 @@ const doiGio1943Note = computed(() => {
         <p>{{ taiVanData.dm_tai_balance.narrative }}</p>
       </div>
 
-      <LoiSachList :goi="taiVanData" tieu-de="Câu của chương «Tài vận» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(taiVanData)" tieu-de="Câu của chương «Tài vận» khớp với lá này" />
 
       <div v-if="taiVanData.dai_van_tai_timing?.length" class="lg-block tv-timing">
         <h5 class="lg-section-title">⏳ Đại vận mang hành gì</h5>
@@ -2256,7 +2797,7 @@ const doiGio1943Note = computed(() => {
         </div>
       </div>
 
-      <div class="lg-block lg-closing" v-html="renderMd(taiVanData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="taiVanData.closing" />
     </template>
 
     <!-- ── Sức Khỏe (Trung y cross-ref) ─────────────────────────────────────
@@ -2305,9 +2846,9 @@ const doiGio1943Note = computed(() => {
         </p>
       </div>
 
-      <LoiSachList :goi="sucKhoeData" tieu-de="Câu của chương «Bệnh tật» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(sucKhoeData)" tieu-de="Câu của chương «Bệnh tật» khớp với lá này" />
 
-      <div class="lg-block lg-closing" v-html="renderMd(sucKhoeData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="sucKhoeData.closing" />
     </template>
 
     <!-- ── Lục thân: cha mẹ, anh chị em, con cái (chương 12, 14, 16) ───────────────── -->
@@ -2338,7 +2879,7 @@ const doiGio1943Note = computed(() => {
       <div class="lg-block">
         <h5 class="lg-section-title">⭐ Sao của từng người thân đứng ở đâu trong lá</h5>
         <template v-for="r in lucThanData.relations" :key="r.name">
-          <p v-html="renderMd(r.narrative)"></p>
+          <SafeMd tag="div" :source="r.narrative" />
           <p v-if="r.plain_dual?.plain_label && r.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-lucthan-plain">
             <strong>{{ r.plain_dual.plain_label }}{{ r.plain_dual.classical_name ? ` (${r.plain_dual.classical_name})` : "" }}:</strong>
             {{ r.plain_dual.tuong_thien_nhien ? `${r.plain_dual.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ String(r.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ r.plain_dual.dieu_tiet ? ` ${r.plain_dual.dieu_tiet}` : "" }}
@@ -2346,17 +2887,17 @@ const doiGio1943Note = computed(() => {
         </template>
       </div>
 
-      <LoiSachList :goi="lucThanData.cha_me" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
-      <LoiSachList :goi="lucThanData.to_nghiep" tieu-de="Câu của chương «Tổ nghiệp của ông cha» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(lucThanData.cha_me)" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(lucThanData.to_nghiep)" tieu-de="Câu của chương «Tổ nghiệp của ông cha» khớp với lá này" />
       <p class="ts-nguon">
         Tác giả mở chương ấy bằng câu: «{{ lucThanData.loi_mo_to_nghiep.cau }}»<template v-if="lucThanData.loi_mo_to_nghiep.trang"> (tr. {{ lucThanData.loi_mo_to_nghiep.trang }})</template>.
         Các câu trên nói về đời ông cha và chuyện ở hay rời quê, không nói về người xem.
       </p>
-      <LoiSachList :goi="lucThanData.anh_em" tieu-de="Câu của chương «Anh chị em» khớp với lá này" />
-      <LoiSachList :goi="lucThanData.con_cai" tieu-de="Câu của chương «Con cái» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(lucThanData.anh_em)" tieu-de="Câu của chương «Anh chị em» khớp với lá này" />
+      <LoiSachList :goi="filterLoiSachGoi(lucThanData.con_cai)" tieu-de="Câu của chương «Con cái» khớp với lá này" />
 
       <p class="ts-nguon">{{ lucThanData.chua_doi_chieu }}</p>
-      <div class="lg-block lg-closing" v-html="renderMd(lucThanData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="lucThanData.closing" />
     </template>
 
     <!-- ── Bát Tự Hà Lạc Luận Giải ─────────────────────────────────────────
@@ -2375,7 +2916,7 @@ const doiGio1943Note = computed(() => {
       <p class="lg-paradigm">{{ haLacLuanData.paradigm_guard }}</p>
 
       <!-- Overview -->
-      <div class="lg-block lg-overview" v-html="renderMd(haLacLuanData.overview)"></div>
+      <SafeMd tag="div" class="lg-block lg-overview" :source="haLacLuanData.overview" />
 
       <!-- Tiên thiên + Hậu thiên — 2 cột -->
       <div class="hl-quai-grid">
@@ -2430,8 +2971,12 @@ const doiGio1943Note = computed(() => {
       <div class="lg-block hl-trajectory">
         <h5 class="lg-section-title">🌀 Mười hai đại vận ({{ haLacLuanData.lifespan.total_years }} năm)</h5>
         <p>{{ haLacLuanData.trajectory_luan.summary_narrative }}</p>
-        <p class="hl-current-line" v-if="haLacLuanData.trajectory_luan.current"
-          v-html="renderMd(haLacLuanData.trajectory_luan.current_narrative)"></p>
+        <SafeMd
+          v-if="haLacLuanData.trajectory_luan.current"
+          tag="div"
+          class="hl-current-line"
+          :source="haLacLuanData.trajectory_luan.current_narrative"
+        />
         <ol class="hl-stages">
           <li v-for="s in haLacLuanData.trajectory_luan.stages" :key="s.stage_index"
             :data-hexagram="s.hexagram"
@@ -2450,7 +2995,7 @@ const doiGio1943Note = computed(() => {
       <!-- Bổ hướng giai đoạn -->
       <div class="lg-block lg-bo-huong hl-bo">
         <h5 class="lg-section-title">🎯 Đại vận đang đi</h5>
-        <p v-html="renderMd(haLacLuanData.bo_huong_stage)"></p>
+        <SafeMd tag="div" :source="haLacLuanData.bo_huong_stage" />
         <template v-if="haLacLuanData.trajectory_luan.van_nam">
           <p class="tn-narr">
             Các quẻ năm của đại vận này. Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.cau }}»
@@ -2475,7 +3020,7 @@ const doiGio1943Note = computed(() => {
       </div>
 
       <!-- Closing -->
-      <div class="lg-block lg-closing" v-html="renderMd(haLacLuanData.closing)"></div>
+      <SafeMd tag="div" class="lg-block lg-closing" :source="haLacLuanData.closing" />
     </template>
 
     <!-- Citation + paradigm footer -->
@@ -5068,5 +5613,199 @@ const doiGio1943Note = computed(() => {
   color: var(--read-text-dim);
   font-size: 0.74rem;
   font-weight: 400;
+}
+
+/* ── Cái Tôi & nước đi 2027 + 2 ngăn học thuật (ADR-0059 / ADR-0060) ── */
+.bt-cai-toi {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-text);
+  box-shadow: var(--read-shadow-card);
+  min-width: 0;
+}
+.bt-cai-toi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.bt-cai-toi-eyebrow {
+  display: block;
+  font-size: calc(12px * var(--reading-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.bt-cai-toi-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: calc(20px * var(--reading-scale, 1));
+  line-height: 1.3;
+  color: var(--read-heading);
+}
+.bt-font-scale-note {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-note-bg);
+  color: var(--read-note-accent);
+  font-size: calc(12px * var(--reading-scale, 1));
+  line-height: 1.35;
+}
+.bt-stage-priorities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bt-stage-priorities li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+  font-size: calc(13px * var(--reading-scale, 1));
+  line-height: 1.35;
+}
+.bt-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.bt-priority-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  min-width: 0;
+}
+.bt-priority-card.is-top {
+  border-color: var(--read-note-accent);
+  background: var(--read-note-bg);
+}
+.bt-priority-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bt-priority-card-head strong {
+  color: var(--read-heading);
+  font-size: calc(14px * var(--reading-scale, 1));
+}
+.bt-priority-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-note-accent);
+  font-size: calc(11.5px * var(--reading-scale, 1));
+  font-weight: 700;
+}
+.bt-priority-text {
+  margin: 0;
+  font-size: calc(13px * var(--reading-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text-soft);
+  flex: 1;
+}
+.bt-priority-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-link);
+  font: inherit;
+  font-size: calc(13px * var(--reading-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out-quart, ease-out);
+}
+.bt-priority-btn:hover,
+.bt-priority-btn:focus-visible {
+  background: var(--read-overlay-hover);
+  outline: 2px solid var(--read-link);
+  outline-offset: 2px;
+}
+.bt-academic-drawer {
+  border: 1px solid var(--read-border-strong);
+  border-radius: 12px;
+  background: var(--read-surface);
+  overflow: hidden;
+}
+.bt-academic-summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: calc(15px * var(--reading-scale, 1));
+  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+  list-style: none;
+  user-select: none;
+  transition: background-color 160ms var(--ease-out-quart, ease-out);
+}
+.bt-academic-summary::-webkit-details-marker {
+  display: none;
+}
+.bt-academic-summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.15rem;
+  color: var(--read-accent);
+}
+.bt-academic-drawer[open] > .bt-academic-summary::after {
+  content: "−";
+}
+.bt-academic-summary:hover,
+.bt-academic-summary:focus-visible {
+  background: var(--read-overlay-hover);
+  outline: 2px solid var(--read-link);
+  outline-offset: -2px;
+}
+.bt-academic-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 420px) {
+  .bt-cai-toi {
+    padding: 12px;
+  }
+  .bt-academic-body {
+    padding: 10px 12px;
+  }
+  .bt-priority-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-priority-btn,
+  .bt-academic-summary {
+    transition: none;
+  }
 }
 </style>
