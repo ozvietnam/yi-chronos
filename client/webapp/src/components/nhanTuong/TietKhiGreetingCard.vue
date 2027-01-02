@@ -65,10 +65,12 @@ function removeKey(key) {
 const dismissedTerm = ref("");
 const localMissingElement = ref("");
 const localCareerRole = ref("");
+const clearedCareerRole = ref("");
 
 function hydrateFromScope() {
   if (!canPersist.value) {
     dismissedTerm.value = "";
+    clearedCareerRole.value = "";
     localMissingElement.value = props.missingElement;
     localCareerRole.value = props.careerRole;
     return;
@@ -79,8 +81,13 @@ function hydrateFromScope() {
   const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
   const savedEl = VALID_ELEMENT_SET.has(savedPrefs?.missingElement) ? savedPrefs.missingElement : "";
   const savedRole = VALID_ROLE_SET.has(savedPrefs?.careerRole) ? savedPrefs.careerRole : "";
+  const savedCleared = VALID_ROLE_SET.has(savedPrefs?.clearedRole) ? savedPrefs.clearedRole : "";
+  clearedCareerRole.value = savedCleared;
   localMissingElement.value = props.missingElement || savedEl;
-  localCareerRole.value = props.careerRole || savedRole;
+  localCareerRole.value =
+    props.careerRole && props.careerRole === savedCleared && !savedRole
+      ? ""
+      : props.careerRole || savedRole;
 }
 
 watch(safeScope, hydrateFromScope, { immediate: true });
@@ -104,7 +111,13 @@ watch(
   () => props.careerRole,
   (v) => {
     if (v) {
+      if (v === clearedCareerRole.value) {
+        localCareerRole.value = "";
+        return;
+      }
+      clearedCareerRole.value = "";
       localCareerRole.value = v;
+      persistPrefs();
     } else if (canPersist.value) {
       const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
       localCareerRole.value = VALID_ROLE_SET.has(savedPrefs?.careerRole)
@@ -137,6 +150,7 @@ function persistPrefs() {
   writeJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`, {
     missingElement: localMissingElement.value,
     careerRole: localCareerRole.value,
+    clearedRole: clearedCareerRole.value,
   });
 }
 
@@ -150,7 +164,13 @@ function toggleMissingElement(el) {
 }
 
 function toggleCareerRole(roleId) {
-  localCareerRole.value = localCareerRole.value === roleId ? "" : roleId;
+  if (localCareerRole.value === roleId) {
+    clearedCareerRole.value = roleId;
+    localCareerRole.value = "";
+  } else {
+    clearedCareerRole.value = "";
+    localCareerRole.value = roleId;
+  }
   persistPrefs();
   emit("update-prefs", {
     missingElement: localMissingElement.value,

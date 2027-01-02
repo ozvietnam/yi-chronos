@@ -177,6 +177,27 @@ describe("TietKhiGreetingCard (decisions/0062)", () => {
     await nextTick();
     expect(window.localStorage.length).toBe(anonKeyCountBefore);
     unscoped.unmount();
+
+    // P2-1 regression: bỏ chọn vai trò nghề đến từ prop không bị hồi sinh sau reload,
+    // nhưng nếu prop đổi sang vai trò khác thì vẫn đồng bộ bình thường.
+    const c1 = mountCard({ termVi: "Đông Chí", storageScope: "u_303_9", careerRole: "quan_ly" });
+    await nextTick();
+    expect(c1.host.textContent).toContain("buổi họp dài");
+    const c1Chips = [...c1.host.querySelectorAll("button.tkg-chip")];
+    c1Chips[6].click(); // bỏ chọn Quản lý
+    await nextTick();
+    expect(c1.host.textContent).not.toContain("buổi họp dài");
+    c1.unmount();
+
+    const c2 = mountCard({ termVi: "Đông Chí", storageScope: "u_303_9", careerRole: "quan_ly" });
+    await nextTick();
+    expect(c2.host.textContent).not.toContain("buổi họp dài");
+    c2.unmount();
+
+    const c3 = mountCard({ termVi: "Đông Chí", storageScope: "u_303_9", careerRole: "chu_dn" });
+    await nextTick();
+    expect(c3.host.textContent).toContain("Trước khi ký hay mở rộng");
+    c3.unmount();
     window.localStorage.clear();
   });
 });

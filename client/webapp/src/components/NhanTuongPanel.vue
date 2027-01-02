@@ -111,7 +111,7 @@ const tietKhiStorageScope = computed(() => {
   const safePersonKey = sanitizeScopePart(activePerson.value?.person_key || activePerson.value?.id, "self");
   if (isAuthenticated.value) {
     const hasUid = soulmateUserId.value !== "" && String(soulmateUserId.value).trim() !== "";
-    return hasUid ? `u_${sanitizeScopePart(soulmateUserId.value, "0")}_${safePersonKey}` : "anon";
+    return hasUid ? `u_${sanitizeScopePart(soulmateUserId.value, "0")}--${safePersonKey}` : "anon";
   }
   return `guest_${safePersonKey}`;
 });
