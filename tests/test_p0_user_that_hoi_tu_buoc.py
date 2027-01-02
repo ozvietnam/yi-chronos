@@ -235,19 +235,54 @@ def test_p0_tb_verse_12450_reframed_keeps_zh(monkeypatch, tmp_path) -> None:
         "verse_id INTEGER PRIMARY KEY, book_corpus_id TEXT, volume TEXT, seq_no INT, "
         "zh TEXT, vi TEXT, seq_confidence TEXT, age_marks_raw TEXT, page_pdf INT)"
     )
-    con.execute(
+    con.executemany(
         "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (
-            1,
-            "thiet-ban-than-so",
-            "亥集",
-            12450,
-            "母死之年女之不幸",
-            "là năm mẫu thân qua đời, nữ mệnh bất hạnh.",
-            "vi-tri-2",
-            "39",
-            564,
-        ),
+        [
+            (
+                1,
+                "thiet-ban-than-so",
+                "亥集",
+                12450,
+                "母死之年女之不幸",
+                "là năm mẫu thân qua đời, nữ mệnh bất hạnh.",
+                "vi-tri-2",
+                "39",
+                564,
+            ),
+            (
+                2,
+                "thiet-ban-than-so",
+                "酉集",
+                10349,
+                "母死生子一忧一喜",
+                "mẫu tử sinh tử một ưu một hỉ.",
+                "vi-tri-2",
+                None,
+                480,
+            ),
+            (
+                3,
+                "thiet-ban-than-so",
+                "戌集",
+                11118,
+                "父死妻亡不幸之甚",
+                "Cha chết vợ mất, thật là bất hạnh quá chừng.",
+                "vi-tri-2",
+                None,
+                511,
+            ),
+            (
+                4,
+                "thiet-ban-than-so",
+                "酉集",
+                10351,
+                "双亲仝亡一年二孝",
+                "hai bên cha mẹ cùng mất; trong một năm thể hiện hai lần hiếu thảo.",
+                "vi-tri-2",
+                "38",
+                480,
+            ),
+        ],
     )
     con.commit()
     con.close()
@@ -265,10 +300,29 @@ def test_p0_tb_verse_12450_reframed_keeps_zh(monkeypatch, tmp_path) -> None:
     assert "sức khỏe và sự gắn kết với mẹ" in vi_low
     assert "tham chiếu" in vi_low
 
+    # Các bản dịch đã biên tập & gắn khung sẵn từ ban_dich_bo_sung.json (Ca 396) phải giữ nguyên đủ nghĩa gốc
+    curated_expectations = {
+        10349: ("母死生子一忧一喜", "đón con chào đời"),
+        11118: ("父死妻亡不幸之甚", "cha và vợ qua đời"),
+        10351: ("双亲仝亡一年二孝", "để tang hai lần"),
+    }
+    for seq_no, (expected_zh, expected_phrase) in curated_expectations.items():
+        cr = c.get(f"/api/thiet-ban/verse/{seq_no}")
+        assert cr.status_code == 200, (seq_no, cr.text)
+        cv = cr.json()["verse"]
+        assert cv["zh"] == expected_zh
+        cvi = (cv["vi"] or "").lower()
+        assert expected_phrase in cvi, (seq_no, cv["vi"])
+        assert "(chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)." in cvi
+        assert "nữ mệnh bất hạnh" not in cvi
+        assert "nam mệnh bất hạnh" not in cvi
+
     # Thiếu vi vẫn phải điền nhãn thiếu bản dịch công khai
     empty_clean = _clean_public_tb({"seq_no": 12450, "zh": "母死之年女之不幸", "vi": None})
     assert empty_clean["vi"] == _MISSING_VI_WITH_ZH
 
-    # Không còn cụm "ví chưa bị trừ xu" trong api/main.py
+    # Không còn cụm "ví chưa bị trừ xu" trong api/main.py và câu 503 gọn gàng
     main_src = (_REPO_ROOT / "api" / "main.py").read_text(encoding="utf-8")
     assert "ví chưa bị trừ xu" not in main_src
+    assert "Bạn thử lại sau ít phút, bạn có thể quay lại sau." not in main_src
+    assert "Bạn vui lòng thử lại sau ít phút." in main_src
