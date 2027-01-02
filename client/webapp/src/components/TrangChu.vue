@@ -9,6 +9,12 @@ import { isAuthenticated, setupProfile } from "../stores/authStore.js";
 import { activePerson, loadMyPersons, personLabel, persons, setActivePerson } from "../stores/userDataStore.js";
 import { addPerson, updatePerson } from "../stores/profileStore.js";
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
+import {
+  concernToDomain,
+  matchesGenderLens,
+  useLifeStageGenderLens,
+} from "../composables/useLifeStageGenderLens.js";
+import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 import { ghiBuoc } from "../lib/buoc.js";
 import { gioSinhCho } from "../lib/gioSinhChon.js";
 import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
@@ -20,6 +26,7 @@ import BonTheKetQua from "./BonTheKetQua.vue";
 import GioDongHo from "./GioDongHo.vue";
 import GopY from "./GopY.vue";
 import HopTranhSao from "./HopTranhSao.vue";
+import KhayMotCham from "./KhayMotCham.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
 import LuuNguyet2027Card from "./LuuNguyet2027Card.vue";
 import TongVan2027Card from "./TongVan2027Card.vue";
@@ -54,6 +61,119 @@ function chonTab2027(tab, moveFocus = false) {
 }
 
 const chuTinhMenh = computed(() => tranhChuTinhMenh(ketQua.value?.muoi_hai_cung));
+
+const {
+  stage: lifeStage,
+  gender: lensGender,
+  lens: lifeLens,
+  autoLargeFont,
+} = useLifeStageGenderLens(activePerson);
+const { scale: readingScale } = useReadingPrefs();
+const effectiveLargeFont = computed(() => autoLargeFont.value && readingScale.value < 1.15);
+const largeFontStyle = computed(() => (effectiveLargeFont.value ? { "--reading-scale": "1.15" } : undefined));
+
+const concernChon = ref("");
+const tinhChon = ref("");
+const tinhDaChon = ref(false);
+const tinhHienTai = computed(() => (
+  tinhDaChon.value
+    ? tinhChon.value
+    : (activePerson.value?.birth_province || activePerson.value?.birth_place || "")
+));
+const khayDomain = computed(() => concernToDomain(concernChon.value, "tong_quan"));
+
+watch(
+  () => activePerson.value?.person_key || activePerson.value?.id || "",
+  () => {
+    concernChon.value = "";
+    tinhChon.value = "";
+    tinhDaChon.value = false;
+  },
+);
+
+function onKhayConcern(val) {
+  concernChon.value = String(val || "");
+}
+
+function onKhayProvince(val) {
+  const next = String(val || "").trim();
+  tinhChon.value = next;
+  tinhDaChon.value = true;
+  if (!isAuthenticated.value && activePerson.value?.id) {
+    updatePerson(activePerson.value.id, { birth_province: next });
+  }
+}
+
+function lamSachVanBan(s) {
+  return String(s ?? "")
+    .replace(/\*\*([^\n]+?)\*\*/g, "$1")
+    .replaceAll("Nô Bộc", "Cộng sự")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function layYChinhDau(the, gender) {
+  const ds = Array.isArray(the?.tom_tat) ? the.tom_tat : [];
+  for (const item of ds) {
+    const clean = lamSachVanBan(item);
+    if (clean && matchesGenderLens(clean, gender)) return clean;
+  }
+  return "";
+}
+
+const guongBanNgaPoints = computed(() => {
+  const kq = ketQua.value;
+  if (!kq) return [];
+  const gender = lensGender.value;
+  const diem = [];
+
+  if (Array.isArray(kq.ban_nga) && kq.ban_nga.length) {
+    for (const raw of kq.ban_nga) {
+      const text = typeof raw === "string"
+        ? lamSachVanBan(raw)
+        : lamSachVanBan(raw?.noi_dung || raw?.mo_ta || raw?.text || "");
+      const label = typeof raw === "object" && raw?.nhan ? lamSachVanBan(raw.nhan) : "Điểm cốt lõi";
+      if (text && matchesGenderLens(text, gender)) diem.push({ label, text });
+      if (diem.length >= 3) return diem;
+    }
+  }
+
+  const bonThe = Array.isArray(kq.tom_tat_doi_thuong?.bon_the) ? kq.tom_tat_doi_thuong.bon_the : [];
+  const theCotCach = bonThe.find((t) => t?.ma === "cot_cach") || bonThe[0];
+  const theViecTien = bonThe.find((t) => t?.ma === "viec_tien");
+  const theKhac = bonThe.find((t) => t?.ma && t.ma !== theCotCach?.ma && t.ma !== "viec_tien");
+
+  const y1 = layYChinhDau(theCotCach, gender) || lamSachVanBan(chuTinhMenh.value?.danhHieu);
+  if (y1 && matchesGenderLens(y1, gender)) {
+    diem.push({ label: "Tính cách gốc", text: y1 });
+  }
+
+  const lensLabel = lamSachVanBan(lifeLens.value?.label);
+  const priorities = (lifeLens.value?.priorities || [])
+    .map((p) => lamSachVanBan(p))
+    .filter((p) => p && matchesGenderLens(p, gender))
+    .slice(0, 2);
+  if (lensLabel && priorities.length) {
+    diem.push({ label: `Trọng tâm (${lensLabel})`, text: priorities.join(" · ") });
+  } else if (kq.tom_tat_doi_thuong?.dai_van?.chu_de_doi_song) {
+    const chuDe = lamSachVanBan(kq.tom_tat_doi_thuong.dai_van.chu_de_doi_song);
+    if (chuDe && matchesGenderLens(chuDe, gender)) {
+      diem.push({ label: "Nhịp đang đi", text: `Xoay quanh ${chuDe}.` });
+    }
+  }
+
+  const y3 =
+    layYChinhDau(theViecTien, gender) ||
+    layYChinhDau(theKhac, gender) ||
+    (chuTinhMenh.value?.phuTinh || chuTinhMenh.value?.ten
+      ? `Nền tính gắn với chủ tinh ${lamSachVanBan(chuTinhMenh.value.phuTinh || chuTinhMenh.value.ten)}.`
+      : "");
+  if (y3 && matchesGenderLens(y3, gender) && !diem.some((d) => d.text === y3)) {
+    diem.push({ label: theViecTien ? "Công việc & nguồn lực" : "Nét nhận diện", text: y3 });
+  }
+
+  return diem.slice(0, 3);
+});
 
 const duHoSo = computed(() => !!activePerson.value?.birth_datetime_local && ["nam", "nữ"].includes(activePerson.value?.gender));
 const hienO = computed(() => nhapLai.value || !duHoSo.value);
@@ -171,7 +291,12 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 </script>
 
 <template>
-  <div class="tc reading-surface">
+  <div
+    class="tc reading-surface"
+    :class="{ 'tc-large-font': effectiveLargeFont }"
+    :style="largeFontStyle"
+    :data-life-stage="lifeStage"
+  >
     <section v-if="hienO" class="tc-o yi-corners">
       <div class="tc-o-main">
         <div class="tc-intro">
@@ -289,6 +414,24 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
       <p v-else-if="hong" role="alert" class="tc-loi">{{ hong }} <button type="button" @click="tai">Thử lại</button></p>
       <template v-else-if="ketQua">
+        <section
+          v-if="guongBanNgaPoints.length"
+          class="tc-guong yi-corners"
+          data-test="guong-ban-nga"
+          aria-label="Gương Bản Ngã — 3 điểm cốt lõi"
+        >
+          <div class="tc-guong-head">
+            <span class="tc-guong-eyebrow">Gương Bản Ngã</span>
+            <h3 class="tc-guong-title">3 điểm cốt lõi về {{ personLabel(activePerson) }}</h3>
+          </div>
+          <ol class="tc-guong-list">
+            <li v-for="(item, idx) in guongBanNgaPoints" :key="idx">
+              <strong class="tc-guong-label">{{ item.label }}:</strong>
+              <span>{{ item.text }}</span>
+            </li>
+          </ol>
+        </section>
+
         <BonTheKetQua
           v-if="ketQua.tom_tat_doi_thuong"
           :tom-tat="ketQua.tom_tat_doi_thuong"
@@ -302,6 +445,16 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           Đã mở sẵn cung <b>{{ cungVuaMo.ten }}</b> ở phần chi tiết bên dưới (không tự cuộn mất chỗ đang đọc).
           <button type="button" class="tc-cung-jump" @click="toiCungVuaMo">Đi tới cung {{ cungVuaMo.ten }} ↓</button>
         </p>
+
+        <KhayMotCham
+          :active-person="activePerson"
+          :person-key="activePerson?.person_key || activePerson?.id || ''"
+          :concern="concernChon"
+          :birth-province="tinhHienTai"
+          :domain="khayDomain"
+          @update:concern="onKhayConcern"
+          @update:birth-province="onKhayProvince"
+        />
 
         <PheuMoKhoa
           :tom-tat="ketQua.tom_tat_doi_thuong"
@@ -387,7 +540,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
           :gender="activePerson?.gender || 'nam'"
           :timezone="activePerson?.timezone || ''"
-          :birth-province="activePerson?.birth_province || activePerson?.birth_place || ''"
+          :birth-province="tinhHienTai"
           :birth-longitude="activePerson?.birth_longitude ?? null"
           :birth-mien="activePerson?.birth_mien || ''"
         />
@@ -1023,6 +1176,65 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   .tc-hoc-thuat {
     padding: 0 16px;
   }
+}
+.tc-large-font .tc-lead {
+  font-size: calc(0.96rem * var(--reading-scale, 1.15));
+}
+.tc-large-font .tc-star-line {
+  font-size: calc(0.94rem * var(--reading-scale, 1.15));
+}
+.tc-large-font .tc-tet-copy p {
+  font-size: calc(0.92rem * var(--reading-scale, 1.15));
+}
+.tc-guong {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  border-left: 3px solid var(--read-han);
+  background: var(--read-surface);
+  box-shadow: var(--read-shadow-card);
+  color: var(--read-text);
+}
+.tc-guong-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tc-guong-eyebrow {
+  font-size: calc(12px * var(--reading-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.tc-guong-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(1.18rem * var(--reading-scale, 1));
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--read-heading);
+}
+.tc-guong-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: calc(0.96rem * var(--reading-scale, 1));
+  line-height: 1.55;
+  color: var(--read-text-soft);
+}
+.tc-guong-list li::marker {
+  color: var(--read-han);
+  font-weight: 700;
+}
+.tc-guong-label {
+  color: var(--read-heading);
+  margin-right: 4px;
 }
 .tc-tet {
   display: flex;

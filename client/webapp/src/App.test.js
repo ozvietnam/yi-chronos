@@ -104,7 +104,7 @@ describe("App.vue — dữ liệu vũ trụ và dòng báo lỗi dùng chung", (
     expect(banner()).toBeNull();
   });
 
-  it.each(["tu-vi", "bat-tu", "chan-dung", "hoi-hermes", "my-publications", "settings", "deep-reading"])(
+  it.each(["tu-vi", "bat-tu", "chan-dung", "my-publications", "settings", "deep-reading"])(
     "khách bấm mục cần tài khoản (%s): thấy lời mời, bấm vào thì mở ô đăng ký", async (muc) => {
       await mountApp();
       await sangMuc(muc);
@@ -113,6 +113,13 @@ describe("App.vue — dữ liệu vũ trụ và dòng báo lỗi dùng chung", (
       await settle();
       expect(document.body.textContent).toContain("Xác nhận mật khẩu");
     });
+
+  it("tuyến cũ hoi-hermes (0062) chuyển hướng mềm về trang đầu, không crash", async () => {
+    await mountApp();
+    await sangMuc("hoi-hermes");
+    expect(host.textContent).toContain("Xem lá số của bạn");
+    expect(host.textContent).not.toContain("Hỏi chuyên gia");
+  });
 
   it("đang đọc giữa trang: sang mục khác hay bấm Trang đầu đều quay lên đầu", async () => {
     await mountApp();
