@@ -1,14 +1,14 @@
-"""考时定刻 / 乾坤流度数法 — 考刻 LỤC THÂN (Thiết Bản, 图解 tr.118 + tr.2172-2197).
+"""考時定刻 / 乾坤流度數法 — 考刻 LỤC THÂN (Thiết Bản, 圖解 tr.118 + tr.2172-2197).
 
 考刻 = đỉnh cao chính xác Thiết Bản: dùng LỤC THÂN ĐÃ BIẾT (sinh tiêu cha/mẹ...) để
 neo đúng KHẮC sinh (8 khắc × 15 phân). Đặt ở GIA ĐẠO (cần bát tự / sinh tiêu cha mẹ).
 
-乾坤流度数法 (sách tr.2184-2197), VALIDATE cặp kiểm 图解:
-  年柱 起卦 (河洛数, KHÁC 太玄) → 六爻纳甲 → 父母爻 → tra 乾宫/坤宫甲流度 → sinh tiêu cha/mẹ.
-  Ví dụ sách: 年柱 甲子 → 水地比 → 父母爻 乙巳 → 乾宫[巳]=9253 "父命蛇年生方合" (蛇=巳). ✓
+乾坤流度數法 (sách tr.2184-2197), VALIDATE cặp kiểm 圖解:
+  年柱 起卦 (河洛數, KHÁC 太玄) → 六爻納甲 → 父母爻 → tra 乾宮/坤宮甲流度 → sinh tiêu cha/mẹ.
+  Ví dụ sách: 年柱 甲子 → 水地比 → 父母爻 乙巳 → 乾宮[巳]=9253 "父命蛇年生方合" (蛇=巳). ✓
 
-KHÁC các phép khác: 起卦 ở đây dùng 河洛配数 (戊1乙癸2庚3辛4 壬甲6 丁7丙8己9 · 5寄中;
-địa chi 河图 sinh-thành), KHÔNG phải 太玄数. Tái dùng 六爻纳甲 từ engine.luc_hao.jingfang.
+KHÁC các phép khác: 起卦 ở đây dùng 河洛配數 (戊1乙癸2庚3辛4 壬甲6 丁7丙8己9 · 5寄中;
+địa chi 河圖 sinh-thành), KHÔNG phải 太玄數. Tái dùng 六爻納甲 từ engine.luc_hao.jingfang.
 """
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from core.hexagram import get_hexagram_by_binary
 from engine.luc_hao import jingfang as jf
 from engine.thiet_ban.bat_quai_lan import HAU_THIEN_TO_BITS
 
-# ── 河洛 起卦 (考刻) — 天干配数: 戊1, 乙癸2, 庚3, 辛4, 壬甲6, 丁7, 丙8, 己9 (5寄中) ──
+# ── 河洛 起卦 (考刻) — 天干配數: 戊1, 乙癸2, 庚3, 辛4, 壬甲6, 丁7, 丙8, 己9 (5寄中) ──
 HALOC_CAN = {"Giáp": 6, "Ất": 2, "Bính": 8, "Đinh": 7, "Mậu": 1,
              "Kỷ": 9, "Canh": 3, "Tân": 4, "Nhâm": 6, "Quý": 2}
-# 地支 河图 sinh-thành (mỗi chi 2 số): 亥子1,6 · 寅卯3,8 · 巳午2,7 · 申酉4,9 · 辰戌丑未5,10
+# 地支 河圖 sinh-thành (mỗi chi 2 số): 亥子1,6 · 寅卯3,8 · 巳午2,7 · 申酉4,9 · 辰戌丑未5,10
 HALOC_CHI = {"Tý": (1, 6), "Hợi": (1, 6), "Dần": (3, 8), "Mão": (3, 8),
              "Tỵ": (2, 7), "Ngọ": (2, 7), "Thân": (4, 9), "Dậu": (4, 9),
              "Thìn": (5, 10), "Tuất": (5, 10), "Sửu": (5, 10), "Mùi": (5, 10)}
@@ -31,19 +31,19 @@ ZODIAC = {"Tý": "Chuột", "Sửu": "Trâu", "Dần": "Hổ", "Mão": "Mèo",
           "Thân": "Khỉ", "Dậu": "Gà", "Tuất": "Chó", "Hợi": "Lợn"}
 ZODIAC_ZH = {"Tý": "鼠", "Sửu": "牛", "Dần": "虎", "Mão": "兔", "Thìn": "龙", "Tỵ": "蛇",
              "Ngọ": "马", "Mùi": "羊", "Thân": "猴", "Dậu": "鸡", "Tuất": "狗", "Hợi": "猪"}
-# Vùng 条文 流度 (9003-10155) rơi vào trang 下篇 THIẾU trong scan → corpus dính code 流度
+# Vùng 條文 流度 (9003-10155) rơi vào trang 下篇 THIẾU trong scan → corpus dính code 流度
 # (vd "辛丙壬戊") thay vì câu thật. Câu CHUẨN tái dựng theo pattern sách đã xác nhận:
 #   乾宫[chi]="父命〔zodiac〕年生方合" (KIỂM 9003鼠/9303午/9253蛇); 坤宫[chi]="母命〔zodiac〕年生方合".
 _CAN_CHARS = set("甲乙丙丁戊己庚辛壬癸月支")
 
-# ── 流度 密数 (图解 tr.4607-4661) — quy luật số học SẠCH, KIỂM khớp cặp kiểm ──
-#  乾宫甲流度 (cha): 9003 + chi_index×50 ;  坤宫甲流度 (mẹ): 9605 + chi_index×50
+# ── 流度 密數 (圖解 tr.4607-4661) — quy luật số học SẠCH, KIỂM khớp cặp kiểm ──
+#  乾宮甲流度 (cha): 9003 + chi_index×50 ;  坤宮甲流度 (mẹ): 9605 + chi_index×50
 LUU_DO_CAN = {c: 9003 + i * 50 for i, c in enumerate(CHI12)}    # cha
 LUU_DO_KHON = {c: 9605 + i * 50 for i, c in enumerate(CHI12)}   # mẹ
 
 
 def cast_que_kao_khac(can: str, chi: str) -> tuple[str, int, int]:
-    """起卦 考刻 (河洛): tổng số LẺ → quái trên (后天), tổng CHẴN → quái dưới.
+    """起卦 考刻 (河洛): tổng số LẺ → quái trên (後天), tổng CHẴN → quái dưới.
     KIỂM: 甲子 → 甲6,子(1,6): lẻ {1}=1→坎(上), chẵn {6,6}=12→2→坤(dưới) = 水地比 (010000)."""
     nums = [HALOC_CAN[can], *HALOC_CHI[chi]]
     odd = sum(n for n in nums if n % 2)
@@ -81,7 +81,7 @@ def phu_mau_hao(binary: str) -> str | None:
 
 
 def _flu(mat_so: int) -> str | None:
-    """条文 流度 thật từ corpus (nếu SẠCH); None nếu OCR dính prose/code 流度."""
+    """條文 流度 thật từ corpus (nếu SẠCH); None nếu OCR dính prose/code 流度."""
     from engine.thiet_ban.lap_so import tra_dieu_van
     v = tra_dieu_van(mat_so, prefer_tujie=True) or {}
     zh = v.get("zh")
@@ -120,11 +120,11 @@ def kao_khac_cha_me(year_can: str, year_chi: str) -> dict:
     return {
         "que": que, "binary": binary, "tong_le": odd, "tong_chan": even,
         "phu_mau_chi": pm, "nguon_phu_mau": nguon_pm, "sinh_tieu_du_doan": ZODIAC[pm],
-        "cha": {"cung": "乾宫甲流度", "mat_so": cs, "sinh_tieu": ZODIAC[pm],
+        "cha": {"cung": "乾宮甲流度", "mat_so": cs, "sinh_tieu": ZODIAC[pm],
                 "dieu_van_chuan": f"父命{z}年生方合。",
                 "vi": f"Cha sinh năm {ZODIAC[pm]} mới hợp.",
                 "dieu_van_corpus": _flu(cs)},
-        "me": {"cung": "坤宫甲流度", "mat_so": ms, "sinh_tieu": ZODIAC[pm],
+        "me": {"cung": "坤宮甲流度", "mat_so": ms, "sinh_tieu": ZODIAC[pm],
                "dieu_van_chuan": f"母命{z}年生方合。",
                "vi": f"Mẹ sinh năm {ZODIAC[pm]} mới hợp.",
                "dieu_van_corpus": _flu(ms)},
@@ -146,9 +146,9 @@ def doi_chieu_luc_than(year_can: str, year_chi: str,
         return {**r, "ket_qua": "không lập được 父母爻"}
     khop = []
     if cha_chi and cha_chi == pm:
-        khop.append(f"CHA sinh năm {ZODIAC[pm]} — KHỚP 乾宫流度 (sơ khắc xác nhận)")
+        khop.append(f"CHA sinh năm {ZODIAC[pm]} — KHỚP 乾宮流度 (sơ khắc xác nhận)")
     if me_chi and me_chi == pm:
-        khop.append(f"MẸ sinh năm {ZODIAC[pm]} — KHỚP 坤宫流度 (sơ khắc xác nhận)")
+        khop.append(f"MẸ sinh năm {ZODIAC[pm]} — KHỚP 坤宮流度 (sơ khắc xác nhận)")
     if not khop and (cha_chi or me_chi):
         msg = (f"父母爻 sơ-khắc dự đoán {ZODIAC[pm]}, KHÁC sinh tiêu cha"
                f"({ZODIAC.get(cha_chi, cha_chi)})/mẹ({ZODIAC.get(me_chi, me_chi)}) đã biết "
@@ -168,7 +168,7 @@ def kao_khac_from_birth(birth_dt: str, cha_chi: str | None = None,
     p = extract_tu_tru(birth_dt, timezone)["pillars"]
     yc, yz = p["year"]["stem"], p["year"]["branch"]
     out = {"nam_tru": f"{yc} {yz}", **doi_chieu_luc_than(yc, yz, cha_chi, me_chi)}
-    # 父母生肖化卦取数 (lục thân bổ sung) khi có cả sinh tiêu cha + mẹ
+    # 父母生肖化卦取數 (lục thân bổ sung) khi có cả sinh tiêu cha + mẹ
     if cha_chi and me_chi:
         from engine.thiet_ban.bat_quai_gia_tac import phu_mau_sinh_tieu
         from engine.thiet_ban.lap_so import tra_dieu_van
