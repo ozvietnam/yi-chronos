@@ -256,9 +256,9 @@ def planes_of_expression(name: str, system: str = "pythagorean") -> dict:
     groups = {
         k: {
             "name_vi": {
-                "grounded": "Grounded",
-                "vacillating": "Vacillating",
-                "creative": "Creative",
+                "grounded": "Vững chắc",
+                "vacillating": "Dao động",
+                "creative": "Sáng tạo",
             }[k],
             "raw": raw,
             "value": reduce_number(raw),
@@ -300,13 +300,13 @@ def compute_extended(
         out["minor"] = {
             "name_raw": current_name,
             "expression": _name_number_per_parts(
-                current_name, system, "all", "Minor Expression", name_order
+                current_name, system, "all", "Sứ Mệnh phụ", name_order
             ),
             "soul_urge": _name_number_per_parts(
-                current_name, system, "vowels", "Minor Soul Urge", name_order
+                current_name, system, "vowels", "Khát Tâm phụ", name_order
             ),
             "personality": _name_number_per_parts(
-                current_name, system, "consonants", "Minor Personality", name_order
+                current_name, system, "consonants", "Nhân Cách phụ", name_order
             ),
         }
     else:
