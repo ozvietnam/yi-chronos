@@ -93,6 +93,10 @@ def test_no_boc_label_sanitized_at_public_boundary() -> None:
         ("Nô = Nô Bộc (bạn bè người dưới)", "Nô = Cộng sự (bạn bè người dưới)"),
         (unicodedata.normalize("NFD", "Mão=Nô Bộc"), "Mão=Cộng sự"),
         ("xnô bộc và nô bộcy", "xnô bộc và nô bộcy"),
+        (
+            "Nô bộc trong từ ngữ phong kiến là đầy tớ, người làm, người hầu; ngày nay không còn khái niệm đó.",
+            "Nô bộc trong từ ngữ phong kiến là đầy tớ, người làm, người hầu; ngày nay không còn khái niệm đó.",
+        ),
     ]
     for raw, expected in cases:
         got = clean_tu_vi_3layer_text(raw, is_source_field=False)
