@@ -92,13 +92,49 @@ describe("nhanTuongBanTay3dAnalyzer (21 khớp 3D · Khóa sai số ~46%)", () =
     });
     expect(flat.every((v) => v === 0)).toBe(true);
 
-    // Phòng null gốc, chuỗi trắng, và ưu tiên thẻ đảo chiều lên đầu nếu truyền handbook
+    // Xóa trắng cả mảng JS Object { x, y, z } khi bật zeroizeInput
+    const arrWorld = makeCanonicalHand21();
+    const arrImg = makeCanonicalHand21();
+    analyzeBanTay3d({
+      worldLandmarks: arrWorld,
+      landmarks: arrImg,
+      zeroizeInput: true,
+    });
+    expect(arrWorld.every((p) => p.x === 0 && p.y === 0 && p.z === 0)).toBe(true);
+    expect(arrImg.every((p) => p.x === 0 && p.y === 0 && p.z === 0)).toBe(true);
+
+    // Góc nghiêng âm > 25° (VD -30°) vẫn phải khóa 65%; ép ảnh phẳng 2D phải khóa Trụ 1 & Trụ 4
+    const negTilted = analyzeBanTay3d({
+      worldLandmarks: lm,
+      fingerTiltDeg: -30,
+    });
+    expect(negTilted.calibrated3d).toBe(false);
+    expect(negTilted.tiltDeg).toBe(30);
+    expect(negTilted.confidenceCapPct).toBe(65);
+
+    const forcedFlat = analyzeBanTay3d({
+      worldLandmarks: lm,
+      mode: HAND_3D_CAPTURE_MODES.FLAT_2D,
+    });
+    expect(forcedFlat.calibrated3d).toBe(false);
+    expect(forcedFlat.pillars[0].statusLabelVi).toBe("Ảnh phẳng");
+    expect(forcedFlat.pillars[3].measured).toBe(false);
+    expect(forcedFlat.pillars[3].status).toBe("rest");
+
+    // Phòng null gốc, thiếu tọa độ 21 điểm, chuỗi trắng, tọa độ null/chuỗi rỗng, và ưu tiên thẻ đảo chiều
     const nullRes = analyzeBanTay3d(null);
     expect(nullRes.calibrated3d).toBe(false);
     expect(nullRes.confidenceCapPct).toBe(65);
-    expect(nullRes.pillars).toHaveLength(4);
+    expect(nullRes.confidencePct).toBe(0);
+    expect(nullRes.metricsSummary[0].valueText).toBe("—");
+    expect(nullRes.pillars[1].statusLabelVi).toBe("Chưa đủ 21 khớp");
+
+    const badPt = makeCanonicalHand21();
+    badPt[5] = { x: null, y: "   ", z: 0 };
+    expect(projectHandWireframeSvg(badPt).nodes).toHaveLength(0);
 
     const withHb = analyzeBanTay3d({
+      worldLandmarks: lm,
       sleepHours: "   ",
       fingerTiltDeg: 5,
       handbook: {

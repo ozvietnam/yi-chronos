@@ -5,8 +5,9 @@ import { computed, ref } from "vue";
 // Không gửi ảnh ra ngoài, giữ trần 65% khi nghiêng > 25° hoặc tự đo thước (~46%).
 const props = defineProps({
   analysis: {
-    type: Object,
-    required: true,
+    validator: (v) => v === null || (typeof v === "object" && !Array.isArray(v)),
+    required: false,
+    default: null,
   },
 });
 
@@ -68,14 +69,14 @@ function toggleContrast() {
         </span>
       </div>
 
-      <p v-if="analysis.summaryVi" class="bt3d-summary">
-        {{ analysis.summaryVi }}
+      <p v-if="analysis?.summaryVi" class="bt3d-summary">
+        {{ analysis?.summaryVi }}
       </p>
 
       <div class="bt3d-confidence-box">
         <div class="bt3d-confidence-meta">
           <span class="bt3d-confidence-label">
-            Độ chuẩn khung hình bàn tay · Góc nghiêng {{ analysis.tiltDeg ?? 0 }}°
+            Độ chuẩn khung hình bàn tay · Góc nghiêng {{ analysis?.tiltDeg ?? 0 }}°
           </span>
           <strong class="bt3d-confidence-val">
             {{ confidencePct }}% / {{ confidenceCap }}%
@@ -95,8 +96,8 @@ function toggleContrast() {
             :style="{ width: `${Math.round((confidencePct / confidenceCap) * 100)}%` }"
           />
         </div>
-        <p v-if="analysis.limitationNoteVi" class="bt3d-limit-note">
-          {{ analysis.limitationNoteVi }}
+        <p v-if="analysis?.limitationNoteVi" class="bt3d-limit-note">
+          {{ analysis?.limitationNoteVi }}
         </p>
       </div>
     </header>
@@ -199,7 +200,7 @@ function toggleContrast() {
     </div>
 
     <footer class="bt3d-foot">
-      <p v-if="analysis.disclaimerVi" class="bt3d-disclaimer">{{ analysis.disclaimerVi }}</p>
+      <p v-if="analysis?.disclaimerVi" class="bt3d-disclaimer">{{ analysis?.disclaimerVi }}</p>
     </footer>
   </section>
 </template>

@@ -81,6 +81,13 @@ describe("BanTay3dMirrorCard", () => {
     expect(host.querySelector("[data-mode-badge]")?.textContent?.trim()).toBe("Khóa phối cảnh · trần 65%");
     expect(host.textContent).toContain("Đã khóa sai số");
 
+    // Đảm bảo không sập khi analysis nhận null ở lúc chưa có khung hình
+    const nullHost = document.createElement("div");
+    const nullApp = createApp(BanTay3dMirrorCard, { analysis: null });
+    expect(() => nullApp.mount(nullHost)).not.toThrow();
+    nullApp.unmount();
+    nullHost.remove();
+
     app.unmount();
     host.remove();
   });

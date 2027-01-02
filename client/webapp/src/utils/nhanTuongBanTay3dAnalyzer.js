@@ -22,7 +22,7 @@ export const HAND_3D_CAPTURE_MODES = Object.freeze({
   FLAT_2D: "single_image_2d_flat",
 });
 
-/** 21 đoạn nối chuẩn của bàn tay 21 khớp cho khung minh họa SVG tại máy. */
+/** 23 đoạn nối chuẩn của bàn tay 21 khớp cho khung minh họa SVG tại máy. */
 export const HAND_BONE_SEGMENTS = Object.freeze([
   [HAND_IDX.WRIST, HAND_IDX.THUMB_CMC],
   [HAND_IDX.THUMB_CMC, HAND_IDX.THUMB_MCP],
@@ -78,9 +78,9 @@ function extractPoints2d(landmarks) {
   if (landmarks instanceof Float32Array || (ArrayBuffer.isView(landmarks) && !(landmarks instanceof DataView))) {
     if (landmarks.length < HAND_COORD_COUNT) return [];
     for (let i = 0; i < HAND_LANDMARK_COUNT; i += 1) {
-      const x = Number(landmarks[i * 3]);
-      const y = Number(landmarks[i * 3 + 1]);
-      if (!Number.isFinite(x) || !Number.isFinite(y)) return [];
+      const x = toFinite(landmarks[i * 3], null);
+      const y = toFinite(landmarks[i * 3 + 1], null);
+      if (x === null || y === null) return [];
       pts.push({ x, y });
     }
     return pts;
@@ -89,14 +89,35 @@ function extractPoints2d(landmarks) {
     for (let i = 0; i < HAND_LANDMARK_COUNT; i += 1) {
       const p = landmarks[i];
       if (!p || typeof p !== "object") return [];
-      const x = Number(p.x);
-      const y = Number(p.y);
-      if (!Number.isFinite(x) || !Number.isFinite(y)) return [];
+      const x = toFinite(p.x, null);
+      const y = toFinite(p.y, null);
+      if (x === null || y === null) return [];
       pts.push({ x, y });
     }
     return pts;
   }
   return [];
+}
+
+function zeroizeAnyBuffer(buf, seen) {
+  if (!buf || typeof buf !== "object" || seen.has(buf)) return;
+  seen.add(buf);
+  if (ArrayBuffer.isView(buf) && !(buf instanceof DataView)) {
+    buf.fill(0);
+    return;
+  }
+  if (Array.isArray(buf)) {
+    for (let i = 0; i < buf.length; i += 1) {
+      const item = buf[i];
+      if (item && typeof item === "object") {
+        for (const k of Object.keys(item)) {
+          if (typeof item[k] === "number") item[k] = 0;
+        }
+      } else if (typeof item === "number") {
+        buf[i] = 0;
+      }
+    }
+  }
 }
 
 /** Chiếu 21 khớp sang khung SVG 220×220 cân giữa, không chạm gốc tọa độ camera. */
@@ -142,46 +163,49 @@ export function projectHandWireframeSvg(landmarks, size = 220, pad = 22) {
   return { nodes, bones, viewBox: `0 0 ${size} ${size}` };
 }
 
-function defaultPillars({ hasWorld3d, tiltedOver, manualRuler }) {
-  const worldTone = hasWorld3d && !tiltedOver ? "clear" : "rest";
-  const ratioTone = hasWorld3d && !tiltedOver && !manualRuler ? "clear" : "rest";
+function defaultPillars({ hasWorld3d, hasHand21, tiltedOver, manualRuler }) {
+  const readyWorld = hasHand21 && hasWorld3d;
+  const worldTone = !hasHand21 ? "pending" : readyWorld && !tiltedOver ? "clear" : "rest";
+  const ratioReady = hasHand21 && readyWorld && !tiltedOver && !manualRuler;
   return [
     {
       key: "ban_tay_bat_quai_va_long_ban_tay",
       titleVi: "Tam Phong Bát Quái & Tỉ Lệ Lòng Bàn Tay",
       subtitleVi: "Ma Y Thần Tướng · Bát Thủ Túc",
-      measured: true,
-      status: hasWorld3d ? "clear" : "balanced",
-      statusLabelVi: hasWorld3d ? "Cân đối 3D" : "Ảnh phẳng",
+      measured: hasHand21,
+      status: !hasHand21 ? "pending" : readyWorld ? "clear" : "balanced",
+      statusLabelVi: !hasHand21 ? "Chưa có khung tay" : readyWorld ? "Cân đối 3D" : "Ảnh phẳng",
       observationVi: "Cấu trúc dài–rộng lòng bàn tay chỉ phản ánh thói quen vận động, luôn xếp dưới khí sắc và tâm hành.",
     },
     {
       key: "ngon_tay_va_khop_21_diem_3d",
       titleVi: "Hai Mươi Mốt Khớp & Độ Mở Bất Biến Xoay",
       subtitleVi: "Ma Y · Tương Chưởng Quyết",
-      measured: true,
+      measured: hasHand21,
       status: worldTone,
-      statusLabelVi: tiltedOver ? "Nghiêng > 25°" : "Đủ 21 khớp",
-      observationVi: tiltedOver
-        ? "Bàn tay đang nghiêng quá hai mươi lăm độ nên cần mở phẳng lại song song ống kính."
-        : "Độ mở năm đầu ngón bất biến góc xoay khi khớp ngón thả lỏng tự nhiên.",
+      statusLabelVi: !hasHand21 ? "Chưa đủ 21 khớp" : tiltedOver ? "Nghiêng > 25°" : "Đủ 21 khớp",
+      observationVi: !hasHand21
+        ? "Chưa nhận được đủ hai mươi mốt khớp bàn tay để đo độ mở và khớp ngón."
+        : tiltedOver
+          ? "Bàn tay đang nghiêng quá hai mươi lăm độ nên cần mở phẳng lại song song ống kính."
+          : "Độ mở năm đầu ngón bất biến góc xoay khi khớp ngón thả lỏng tự nhiên.",
     },
     {
       key: "on_hoa_khong_gian_va_toan_cuc",
       titleVi: "Độ Ấm Mềm Ôn Hòa & Phối Hợp Toàn Cục",
       subtitleVi: "Băng Giám & Ma Y Phối Quán",
-      measured: true,
-      status: "balanced",
-      statusLabelVi: "Phối hợp trước–sau",
+      measured: hasHand21,
+      status: hasHand21 ? "balanced" : "pending",
+      statusLabelVi: hasHand21 ? "Phối hợp trước–sau" : "Chờ khung hình",
       observationVi: "Luôn xét tay chung với sắc diện, ánh mắt, giọng nói và nếp nghỉ ngơi.",
     },
     {
       key: "ranh_gioi_do_3d_va_ty_le_ngon",
       titleVi: "Ranh Giới Tự Đo & Chống Co Ngắn Phối Cảnh",
       subtitleVi: "Galton (1892) · Hönekopp & Watson (2010)",
-      measured: hasWorld3d && !tiltedOver && !manualRuler,
-      status: ratioTone,
-      statusLabelVi: manualRuler ? "Tự đo ~46%" : hasWorld3d && !tiltedOver ? "Chuẩn không gian" : "Khóa tỉ lệ",
+      measured: ratioReady,
+      status: ratioReady ? "clear" : "rest",
+      statusLabelVi: manualRuler ? "Tự đo ~46%" : ratioReady ? "Chuẩn không gian" : "Khóa tỉ lệ",
       observationVi: manualRuler
         ? `Tự đo bằng thước tay chỉ lặp lại khoảng ${SELF_MEASURE_REPEATABILITY_PCT}%, không đủ cơ sở suy đoán.`
         : "Chiều dài ngón chỉ đáng tin khi dùng đủ hai mươi mốt khớp không gian thẳng góc.",
@@ -195,14 +219,16 @@ export function analyzeBanTay3d(input = {}) {
   const worldLandmarks = raw.worldLandmarks ?? null;
   const imageLandmarks = raw.landmarks ?? null;
   const activeLandmarks = worldLandmarks || imageLandmarks;
-  const computed = activeLandmarks ? computeHand3dMetrics(activeLandmarks) : null;
+  const validActivePts = extractPoints2d(activeLandmarks).length === HAND_LANDMARK_COUNT;
+  const computed = validActivePts ? computeHand3dMetrics(activeLandmarks) : null;
   const wireframe = projectHandWireframeSvg(imageLandmarks || worldLandmarks);
+  const hasHand21 = Boolean(computed) || wireframe.nodes.length === HAND_LANDMARK_COUNT;
 
   const hasWorldLandmarks =
     typeof raw.hasWorldLandmarks === "boolean"
       ? raw.hasWorldLandmarks
       : Boolean(worldLandmarks && computed);
-  const tiltDeg = Math.max(0, toFinite(raw.fingerTiltDeg, 6));
+  const tiltDeg = Math.abs(toFinite(raw.fingerTiltDeg, 6));
   const tiltedOver = tiltDeg > MAX_TILT_DEG;
   const manualRulerUsed = Boolean(raw.manualRulerUsed);
   const captureMode =
@@ -213,19 +239,22 @@ export function analyzeBanTay3d(input = {}) {
   const sleepHours = clamp(toFinite(raw.sleepHours, 7.5), 0, 24);
   const stressLevel = Math.round(clamp(toFinite(raw.stressLevel, 2), 1, 5));
 
-  const rawPalmRatio = computed?.palmAspectRatio ?? toFinite(raw.palmAspectRatio, 1.18);
-  const rawSpreadRatio = computed?.fingerSpreadRatio ?? toFinite(raw.fingerSpreadRatio, 1.32);
-  const rawIndexRing = computed?.ratio2d4d ?? toFinite(raw.ratio2d4d, 0.96);
+  const rawPalmRatio = computed?.palmAspectRatio ?? toFinite(raw.palmAspectRatio, null);
+  const rawSpreadRatio = computed?.fingerSpreadRatio ?? toFinite(raw.fingerSpreadRatio, null);
+  const rawIndexRing = computed?.ratio2d4d ?? toFinite(raw.ratio2d4d, null);
   const rawThumbIndex =
     computed?.fingerLengths3d && computed.fingerLengths3d.index > 1e-6
       ? computed.fingerLengths3d.thumb / computed.fingerLengths3d.index
-      : toFinite(raw.thumbToIndexRatio, 0.72);
+      : toFinite(raw.thumbToIndexRatio, null);
+  const hasAnyMetric =
+    rawPalmRatio !== null || rawSpreadRatio !== null || rawIndexRing !== null || rawThumbIndex !== null;
+  const hasHandData = hasHand21 || hasAnyMetric;
 
   const facts = {
     sleepHours,
     stressLevel,
     ban_tay_3d: {
-      available: Boolean(computed) || raw.available !== false,
+      available: typeof raw.available === "boolean" ? raw.available : hasHandData,
       capture_mode: captureMode,
       has_world_landmarks: hasWorldLandmarks,
       palm_aspect_ratio: roundNum(rawPalmRatio, 3),
@@ -250,13 +279,18 @@ export function analyzeBanTay3d(input = {}) {
     },
   };
 
-  if (raw.zeroizeInput === true && activeLandmarks) {
+  if (raw.zeroizeInput === true && (imageLandmarks || worldLandmarks)) {
     zeroizeHandFrame({ landmarks: imageLandmarks, worldLandmarks });
+    const seen = new Set();
+    zeroizeAnyBuffer(imageLandmarks, seen);
+    zeroizeAnyBuffer(worldLandmarks, seen);
   }
 
-  const hb = raw.handbook && typeof raw.handbook === "object" ? raw.handbook : null;
+  const hb = raw.handbook && typeof raw.handbook === "object" && !Array.isArray(raw.handbook) ? raw.handbook : null;
+  const ruleCards = Array.isArray(hb?.rule_cards) ? hb.rule_cards : [];
   const matchedCards = [];
-  for (const rule of hb?.rule_cards || []) {
+  for (const rule of ruleCards) {
+    if (!rule || typeof rule !== "object") continue;
     if (!evaluateRuleAst(rule.when_ast, facts)) continue;
     const isReversed = rule.unless_reversal_ast
       ? evaluateRuleAst(rule.unless_reversal_ast, facts)
@@ -266,41 +300,50 @@ export function analyzeBanTay3d(input = {}) {
       sourceBookVi: String(rule.source_book_vi || ""),
       sourceQuoteZh: String(rule.source_quote_zh || ""),
       isReversed,
-      statementVi: String(isReversed ? rule.reversed_statement_vi : rule.primary_statement_vi),
+      statementVi: String((isReversed ? rule.reversed_statement_vi : rule.primary_statement_vi) || ""),
       breathTip60sVi: String(rule.bai_duong_ban_tay_60s_vi || ""),
     });
   }
   matchedCards.sort((a, b) => Number(b.isReversed) - Number(a.isReversed));
 
   const calibrated3d =
-    captureMode === HAND_3D_CAPTURE_MODES.WORLD_3D && !tiltedOver && !manualRulerUsed;
+    captureMode === HAND_3D_CAPTURE_MODES.WORLD_3D && !tiltedOver && !manualRulerUsed && hasHandData;
   const confidenceCapPct = calibrated3d ? 100 : 65;
-  const confidencePct = Math.round(
-    clamp(
-      (calibrated3d ? 92 : 65) - (facts.ban_tay_3d.lighting_even ? 0 : 10) - (tiltedOver ? 12 : 0),
-      20,
-      confidenceCapPct,
-    ),
-  );
+  const confidencePct = !hasHandData
+    ? 0
+    : Math.round(
+        clamp(
+          (calibrated3d ? 92 : 65) - (facts.ban_tay_3d.lighting_even ? 0 : 10) - (tiltedOver ? 12 : 0),
+          20,
+          confidenceCapPct,
+        ),
+      );
 
   const pillars = Array.isArray(hb?.pillars)
-    ? hb.pillars.map((p) => {
-        const pid = p.pillar_id;
-        const hits = matchedCards.filter((c) => c.pillarId === pid);
-        const revCount = hits.filter((c) => c.isReversed).length;
-        const first = hits[0] || null;
-        const lockedP4 = pid === "ranh_gioi_do_3d_va_ty_le_ngon" && !calibrated3d;
-        return {
-          key: pid,
-          titleVi: String(p.title_vi || ""),
-          subtitleVi: String(p.classic_axis_vi || ""),
-          measured: !lockedP4,
-          status: lockedP4 || revCount > 0 ? "rest" : "clear",
-          statusLabelVi: lockedP4 ? "Khóa biên đo" : revCount > 0 ? "Lưu ý bối cảnh" : "Ổn định 3D",
-          observationVi: first ? first.statementVi : String(p.honest_limit_vi || ""),
-        };
-      })
-    : defaultPillars({ hasWorld3d: hasWorldLandmarks, tiltedOver, manualRuler: manualRulerUsed });
+    ? hb.pillars
+        .filter((p) => p && typeof p === "object")
+        .map((p) => {
+          const pid = String(p.pillar_id || "");
+          const hits = matchedCards.filter((c) => c.pillarId === pid);
+          const revCount = hits.filter((c) => c.isReversed).length;
+          const first = hits[0] || null;
+          const lockedP4 = pid === "ranh_gioi_do_3d_va_ty_le_ngon" && !calibrated3d;
+          return {
+            key: pid,
+            titleVi: String(p.title_vi || ""),
+            subtitleVi: String(p.classic_axis_vi || ""),
+            measured: hasHandData && !lockedP4,
+            status: !hasHandData ? "pending" : lockedP4 || revCount > 0 ? "rest" : "clear",
+            statusLabelVi: !hasHandData ? "Chờ khung hình" : lockedP4 ? "Khóa biên đo" : revCount > 0 ? "Lưu ý bối cảnh" : "Ổn định 3D",
+            observationVi: first ? first.statementVi : String(p.honest_limit_vi || ""),
+          };
+        })
+    : defaultPillars({
+        hasWorld3d: captureMode === HAND_3D_CAPTURE_MODES.WORLD_3D,
+        hasHand21,
+        tiltedOver,
+        manualRuler: manualRulerUsed,
+      });
 
   const metricsSummary = [
     {
