@@ -855,4 +855,84 @@ describe("NhanTuongPanel", () => {
     expect(block).toMatch(/text-align:\s*center/);
     expect(block).toMatch(/min-height:\s*44px/);
   });
+
+  it("gắn liên kết mở sách gốc PDF cho điển tịch chọn lọc và thẻ đối chiếu trong báo cáo", async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      if (s.includes("/api/nhan-tuong/meta")) {
+        return { ok: true, json: async () => ({ cheiro_hand_types: {}, facs_catalog: {}, tiet_khi_24: [] }) };
+      }
+      if (s.includes("/api/nhan-tuong/phan-tich")) {
+        return {
+          ok: true,
+          json: async () => ({
+            hierarchy_order: "Hình < Khí < Thần < Tâm",
+            channels: {
+              face: { tam_dinh: { source: "chua_nhap" }, facs_observation: { note_vi: "" }, selfie_distortion_warning: { action_vi: "" } },
+              palm: { hand_type: { ten: "Vuông" }, ratio_2d4d: { available: false }, principal_lines: {}, empirical_disclaimer_vi: "" },
+              fingerprint: { distribution_pct: { arch: 0, loop: 0, whorl: 0 }, empirical_disclaimer_vi: "" },
+              demeanor: { derived_flags: {}, thanh_am: { note_vi: "" }, tinh_thai: { note_vi: "" }, practice_prompt_vi: "" },
+            },
+            portrait_synthesis: {
+              headline_vi: "Giữ nhịp sống đều.",
+              four_layers: [],
+              featured_classics: [
+                { title_vi: "Băng Giám · Chương 6: Thanh âm", insight_vi: "Nghe hơi thở." },
+                { title_vi: "Francis Galton (1892) · Phân loại vân tay", insight_vi: "5.000 ngón." },
+                { title_vi: "Nhân Luân Đại Thống Phú · Bàn tay", insight_vi: "Hành vi thực." },
+              ],
+              seven_day_plan: [],
+            },
+            strata12_cards_matched: [
+              { card_id: "card-nt-bg-c1-than-cot-01", title_vi: "Băng Giám · Chương 1", active_statement_vi: "Thần cốt." },
+              { card_id: "card-nt-mayi-thap-quan-01", title_vi: "Ma Y Thần Tướng", active_statement_vi: "Thập quan." },
+              { card_id: "card-nt-cheiro-chi-tay-01", title_vi: "Cheiro · Bàn tay", active_statement_vi: "Biểu trưng." },
+              { card_id: "card-nt-nldt-tay-am-01", title_vi: "Nhân Luân", active_statement_vi: "Tay âm." },
+            ],
+            ethics_and_limits: [],
+            practice_suggestions_vi: [],
+            cross_ref_t0_tnow: { bridges: [] },
+            zero_storage_receipt: { bytes_zeroized: true, storage_persisted: false },
+          }),
+        };
+      }
+      return { ok: true, json: async () => ({}) };
+    };
+    try {
+      const { createApp, nextTick } = await import("vue");
+      const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(NhanTuongPanel);
+      app.mount(host);
+      await nextTick();
+      const submitBtn = host.querySelector("button.nt-btn-primary");
+      submitBtn.click();
+      await new Promise((r) => setTimeout(r, 20));
+      await nextTick();
+
+      const classicLinks = [...host.querySelectorAll(".nt-classic-item a.nt-report-pdf-link")];
+      expect(classicLinks.map((a) => a.getAttribute("href"))).toEqual([
+        "/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf",
+        "/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf",
+        "/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf",
+      ]);
+      const cardLinks = [...host.querySelectorAll(".nt-card-list a.nt-report-pdf-link")];
+      expect(cardLinks.map((a) => a.getAttribute("href"))).toEqual([
+        "/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf",
+        "/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf",
+        "/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf",
+        "/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf",
+      ]);
+      for (const a of [...classicLinks, ...cardLinks]) {
+        expect(a.getAttribute("target")).toBe("_blank");
+        expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+      }
+      app.unmount();
+      host.remove();
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });
