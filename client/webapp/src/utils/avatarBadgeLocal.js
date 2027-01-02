@@ -175,12 +175,11 @@ export function saveLocalAvatarBadge(userId, personId, badge) {
   if (utf8ByteLength(serialized) > MAX_BADGE_JSON_BYTES) return null;
 
   const storage = getLocalStorageSafe();
-  if (storage) {
-    try {
-      storage.setItem(key, serialized);
-    } catch {
-      return null;
-    }
+  if (!storage) return null;
+  try {
+    storage.setItem(key, serialized);
+  } catch {
+    return null;
   }
   dispatchBadgeEvent({ key, userId: String(userId).trim(), personId: String(personId).trim(), badge: clean });
   return clean;
@@ -194,7 +193,13 @@ export function loadLocalAvatarBadge(userId, personId) {
   try {
     const rawStr = storage.getItem(key);
     if (!rawStr) return null;
-    if (FORBIDDEN_MEDIA_RE.test(rawStr) || utf8ByteLength(rawStr) > MAX_BADGE_JSON_BYTES) return null;
+    if (
+      rawStr.length > MAX_BADGE_JSON_BYTES ||
+      FORBIDDEN_MEDIA_RE.test(rawStr) ||
+      utf8ByteLength(rawStr) > MAX_BADGE_JSON_BYTES
+    ) {
+      return null;
+    }
     return sanitizeBadgePayload(JSON.parse(rawStr));
   } catch {
     return null;
@@ -205,12 +210,11 @@ export function clearLocalAvatarBadge(userId, personId) {
   const key = buildAvatarBadgeStorageKey(userId, personId);
   if (!key) return false;
   const storage = getLocalStorageSafe();
-  if (storage) {
-    try {
-      storage.removeItem(key);
-    } catch {
-      return false;
-    }
+  if (!storage) return false;
+  try {
+    storage.removeItem(key);
+  } catch {
+    return false;
   }
   dispatchBadgeEvent({ key, userId: String(userId).trim(), personId: String(personId).trim(), badge: null });
   return true;

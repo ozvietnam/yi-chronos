@@ -132,4 +132,48 @@ describe("UserBadge.vue — Huy hiệu mini Avatar 3D Ngũ Hành cục bộ", ()
     expect(removedEvents).toContain(AVATAR_BADGE_EVENT);
     expect(removedEvents).toContain("storage");
   });
+
+  it("chịu lỗi SecurityError từ localStorage, không bắn event giả khi lưu thất bại", async () => {
+    const originalDescriptor = Object.getOwnPropertyDescriptor(window, "localStorage");
+    const events = [];
+    const onEvt = (e) => events.push(e.detail);
+    window.addEventListener(AVATAR_BADGE_EVENT, onEvt);
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new DOMException("blocked", "SecurityError");
+      },
+    });
+    try {
+      expect(saveLocalAvatarBadge(7, "self", { element: "kim" })).toBeNull();
+      expect(events).toEqual([]);
+      mountBadge();
+      await nextTick();
+      expect(host.querySelector('[data-test="ub-avatar-badge"]')).toBeNull();
+    } finally {
+      window.removeEventListener(AVATAR_BADGE_EVENT, onEvt);
+      if (originalDescriptor) {
+        Object.defineProperty(window, "localStorage", originalDescriptor);
+      }
+    }
+  });
+
+  it("bỏ qua JSON hỏng trong localStorage và render escape an toàn khi titleVi chứa HTML", async () => {
+    const keySelf = buildAvatarBadgeStorageKey(7, "self");
+    window.localStorage.setItem(keySelf, "{corrupt-json");
+    mountBadge();
+    await nextTick();
+    expect(host.querySelector('[data-test="ub-avatar-badge"]')).toBeNull();
+
+    const htmlTitle = "<img src=x onerror=alert(1)>";
+    saveLocalAvatarBadge(7, "self", { element: "tho", titleVi: htmlTitle });
+    await nextTick();
+    const badge = host.querySelector('[data-test="ub-avatar-badge"]');
+    expect(badge).not.toBeNull();
+    expect(badge.dataset.element).toBe("tho");
+    expect(badge.getAttribute("title")).toContain(htmlTitle);
+    expect(badge.getAttribute("aria-label")).toContain(htmlTitle);
+    expect(host.querySelector("img")).toBeNull();
+    expect(badge.children.length).toBe(0);
+  });
 });

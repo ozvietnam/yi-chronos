@@ -609,6 +609,10 @@ def test_layer8_body_mirror_history_rejects_invalid_and_oversized(users_db):
         [_make_history_entry(1, date="2027-02-30")],
         [_make_history_entry(1, date="2027-01-01T10:00:00Z")],
         [_make_history_entry(1, date="2027-1-1")],
+        [_make_history_entry(1, date="2027-01-01\n")],
+        [_make_history_entry(1, date=" 2027-01-01")],
+        [_make_history_entry(1, date="\t2027-01-01\r\n")],
+        [_make_history_entry(1, date="\u00a02027-01-01")],
         [_make_history_entry(1, date="data:image/png;base64,abc")],
         [_make_history_entry(1, solar_term="a" * 41)],
         [_make_history_entry(1, solar_term="data:image/png;base64,abc")],
@@ -643,6 +647,21 @@ def test_layer8_body_mirror_history_rejects_invalid_and_oversized(users_db):
         )
         assert resp.status_code == 400, (bad_h, resp.text)
         assert resp.headers["cache-control"] == "private, no-store"
+
+    # Kiểm int cực lớn (9*400) không gây OverflowError / HTTP 500 ở cả history lẫn battery_pct cấp ngoài
+    huge_int = int("9" * 400)
+    r_huge_hist = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": {"history": [_make_history_entry(1, battery_pct=huge_int)]}},
+        headers=user["headers"],
+    )
+    assert r_huge_hist.status_code == 400, r_huge_hist.text
+    r_huge_top = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": {"battery_pct": huge_int}},
+        headers=user["headers"],
+    )
+    assert r_huge_top.status_code == 400, r_huge_top.text
 
     # Kiểm trực tiếp NaN / inf từ hàm Python
     for bad_num in (float("nan"), float("inf"), float("-inf")):

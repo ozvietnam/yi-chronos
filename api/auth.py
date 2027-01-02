@@ -1454,7 +1454,7 @@ _LAYER8_HISTORY_ALLOWED_KEYS = frozenset({
 }) | _LAYER8_HISTORY_PCT_KEYS
 _LAYER8_AVATAR_ELEMENT_VALUES = frozenset({"", "kim", "moc", "thuy", "hoa", "tho"})
 _LAYER8_INPUT_MODE_VALUES = frozenset({"", "single_image_static", "multi_frame_dynamic"})
-_LAYER8_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_LAYER8_DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 _DANGEROUS_LAYER_KEYS = frozenset({"__proto__", "constructor", "prototype"})
 _MAX_LAYER_JSON_BYTES = 4096
 _MAX_LAYER_STR_LEN = 240
@@ -1590,7 +1590,7 @@ def _validate_layer8_history_item(item: object) -> dict:
         val = normalized["date"]
         if not isinstance(val, str):
             raise _layer_error(400, "history.date không hợp lệ")
-        val_norm = unicodedata.normalize("NFC", val).strip()
+        val_norm = unicodedata.normalize("NFC", val)
         if len(val_norm) != 10 or not _LAYER8_DATE_RE.fullmatch(val_norm):
             raise _layer_error(400, "history.date phải theo định dạng YYYY-MM-DD")
         try:
@@ -1613,7 +1613,11 @@ def _validate_layer8_history_item(item: object) -> dict:
             val = normalized[pct_key]
             if val is None:
                 clean_item[pct_key] = None
-            elif isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            elif (
+                isinstance(val, bool)
+                or not isinstance(val, (int, float))
+                or (isinstance(val, float) and not math.isfinite(val))
+            ):
                 raise _layer_error(400, f"history.{pct_key} không hợp lệ")
             elif val < 0 or val > 100:
                 raise _layer_error(400, f"history.{pct_key} phải nằm trong khoảng 0..100")
@@ -1703,7 +1707,11 @@ def _validate_layer8_body_mirror(data: dict) -> dict:
         val = normalized["battery_pct"]
         if val is None:
             clean["battery_pct"] = None
-        elif isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+        elif (
+            isinstance(val, bool)
+            or not isinstance(val, (int, float))
+            or (isinstance(val, float) and not math.isfinite(val))
+        ):
             raise _layer_error(400, "battery_pct không hợp lệ")
         elif val < 0 or val > 100:
             raise _layer_error(400, "battery_pct phải nằm trong khoảng 0..100")
