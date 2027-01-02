@@ -17,6 +17,7 @@ const props = defineProps({
   ten: { type: String, default: "Bạn" },
   sinh: { type: String, default: "" },
   muoiHai: { type: Array, default: () => [] },
+  initialCareer: { type: Object, default: null },
 });
 const emit = defineEmits(["xem-cung", "xem-tranh"]);
 
@@ -91,6 +92,53 @@ const lechLyDo = reactive({});
 const roleChon = ref("");
 const nganhChon = ref("");
 const anCauNoiNghe = ref(false);
+const daChonNgheTay = ref(false);
+
+const ROLE_LAYER_TO_BTK = Object.freeze({
+  nhan_vien: "nhan_vien_vp",
+  sinh_vien: "sinh_vien_chuyen_nghe",
+  tu_do: "tu_do_noi_tro",
+});
+const IND_LAYER_TO_BTK = Object.freeze({
+  cong_nghe_sx: "cong_nghe_san_xuat",
+  y_duoc_giao_duc: "y_duoc_giao_duc_tu_van",
+  nghe_thuat_tt: "nghe_thuat_truyen_thong",
+});
+
+function chuanMaNghe(raw, aliasMap, list) {
+  if (typeof raw !== "string" || !Array.isArray(list)) return "";
+  const s = raw.normalize("NFC").trim().toLowerCase();
+  if (!s) return "";
+  const mapped = aliasMap[s] || s;
+  return list.some((x) => x?.id === mapped) ? mapped : "";
+}
+
+function hydrateCareer() {
+  const cn = cauNoiNghe.value;
+  const src = props.initialCareer;
+  if (!cn || !src || typeof src !== "object") {
+    roleChon.value = "";
+    nganhChon.value = "";
+    return;
+  }
+  roleChon.value = chuanMaNghe(src.role, ROLE_LAYER_TO_BTK, cn.roles);
+  nganhChon.value = chuanMaNghe(src.industry, IND_LAYER_TO_BTK, cn.industries);
+}
+
+function chonRole(id) {
+  daChonNgheTay.value = true;
+  roleChon.value = roleChon.value === id ? "" : id;
+}
+
+function chonNganh(id) {
+  daChonNgheTay.value = true;
+  nganhChon.value = nganhChon.value === id ? "" : id;
+}
+
+function boQuaCauNoiNghe() {
+  daChonNgheTay.value = true;
+  anCauNoiNghe.value = true;
+}
 const modalSach = ref({
   open: false,
   title: "",
@@ -152,11 +200,18 @@ watch(() => props.tomTat, () => {
   Object.keys(moNguon).forEach((k) => delete moNguon[k]);
   Object.keys(ungNghiem).forEach((k) => delete ungNghiem[k]);
   Object.keys(lechLyDo).forEach((k) => delete lechLyDo[k]);
-  roleChon.value = "";
-  nganhChon.value = "";
+  daChonNgheTay.value = false;
   anCauNoiNghe.value = false;
   modalSach.value.open = false;
-});
+  hydrateCareer();
+}, { immediate: true });
+
+watch(
+  () => [props.initialCareer?.role || "", props.initialCareer?.industry || ""],
+  () => {
+    if (!daChonNgheTay.value) hydrateCareer();
+  },
+);
 
 function khiBatTatNguyenLy(ma, ev) {
   moNguyenLy[ma] = Boolean(ev?.target?.open);
@@ -273,7 +328,7 @@ function moNguonThe(the) {
           <template v-if="!anCauNoiNghe">
             <div class="btk-cb-head">
               <span class="btk-cb-title">Đổi giọng theo đúng việc đang làm</span>
-              <button type="button" class="btk-cb-skip" @click="anCauNoiNghe = true">Để lúc khác</button>
+              <button type="button" class="btk-cb-skip" @click="boQuaCauNoiNghe">Để lúc khác</button>
             </div>
             <div class="btk-cb-chips" role="group" aria-label="Chọn vị thế công việc">
               <button
@@ -283,7 +338,7 @@ function moNguonThe(the) {
                 class="btk-cb-chip"
                 :class="{ active: roleChon === r.id }"
                 :aria-pressed="roleChon === r.id"
-                @click="roleChon = roleChon === r.id ? '' : r.id"
+                @click="chonRole(r.id)"
               >{{ r.label }}</button>
             </div>
             <div class="btk-cb-chips" role="group" aria-label="Chọn nhóm ngành">
@@ -294,7 +349,7 @@ function moNguonThe(the) {
                 class="btk-cb-chip"
                 :class="{ active: nganhChon === ind.id }"
                 :aria-pressed="nganhChon === ind.id"
-                @click="nganhChon = nganhChon === ind.id ? '' : ind.id"
+                @click="chonNganh(ind.id)"
               >{{ ind.label }}</button>
             </div>
             <div v-if="loiDichNghe" class="btk-cb-out" role="status" aria-live="polite">

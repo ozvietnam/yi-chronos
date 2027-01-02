@@ -188,4 +188,89 @@ describe("BonTheKetQua", () => {
     await nextTick();
     expect(host.textContent).toContain("Tìm giờ sinh");
   });
+
+  it("hydrate 6×6 từ initialCareer (gồm cả 6 mã alias layers.career) sau F5 & reset sạch khi đổi hồ sơ", async () => {
+    const { h, reactive } = await import("vue");
+    const make6x6 = () => ({
+      roles: [
+        { id: "chu_dn", label: "Chủ DN" },
+        { id: "nhan_vien_vp", label: "Nhân viên VP" },
+        { id: "sinh_vien_chuyen_nghe", label: "Sinh viên" },
+        { id: "tu_do_noi_tro", label: "Tự do" },
+      ],
+      industries: [
+        { id: "thuong_mai_xnk", label: "Thương mại" },
+        { id: "cong_nghe_san_xuat", label: "Công nghệ" },
+        { id: "y_duoc_giao_duc_tu_van", label: "Y dược" },
+        { id: "nghe_thuat_truyen_thong", label: "Nghệ thuật" },
+      ],
+      theo_cap: {
+        nhan_vien_vp__cong_nghe_san_xuat: {
+          wealth_role_label: "Người giữ kho",
+          element_pair: "Kim · Hỏa",
+          loi_dich_lop_1: "Nhịp giữ quy trình kỹ thuật rõ ràng.",
+          tin_hieu_qua_tai: "Ôm nhiều đầu việc cùng lúc.",
+          nuoc_di_nghe_tuan_nay: "Khóa 1 việc cốt lõi mỗi sáng.",
+        },
+        chu_dn__thuong_mai_xnk: {
+          wealth_role_label: "Người mở đường",
+          element_pair: "Thủy · Kim",
+          loi_dich_lop_1: "Nhịp mở đầu mối giao thương linh hoạt.",
+          tin_hieu_qua_tai: "Đàm phán dàn trải.",
+          nuoc_di_nghe_tuan_nay: "Chốt 2 đầu mối trọng tâm.",
+        },
+      },
+    });
+    const state = reactive({
+      tomTat: { ...baseTomTat(), cau_noi_nghe_6x6: make6x6() },
+      ten: "Minh Lan",
+      sinh: "14/03/1990 · 08:00",
+      initialCareer: null,
+    });
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp({ render: () => h(BonTheKetQua, state) });
+    app.mount(host);
+    await nextTick();
+    expect(host.querySelector(".btk-cb-out")).toBeNull();
+
+    // Tải bất đồng bộ layers.career sau F5 với mã alias (nhan_vien -> nhan_vien_vp, cong_nghe_sx -> cong_nghe_san_xuat)
+    state.initialCareer = { role: "nhan_vien", industry: "cong_nghe_sx" };
+    await nextTick();
+    expect(host.querySelector(".btk-cb-out")?.textContent).toContain("Người giữ kho");
+
+    // Đổi hồ sơ sang người có mã chuẩn khác (chu_dn / thuong_mai_xnk)
+    state.tomTat = { ...baseTomTat(), cau_noi_nghe_6x6: make6x6() };
+    state.initialCareer = { role: "chu_dn", industry: "thuong_mai_xnk" };
+    await nextTick();
+    expect(host.querySelector(".btk-cb-out")?.textContent).toContain("Người mở đường");
+
+    // Đổi sang hồ sơ chưa khai nghề -> xóa sạch lựa chọn cũ, không rò chéo hồ sơ
+    state.tomTat = { ...baseTomTat(), cau_noi_nghe_6x6: make6x6() };
+    state.initialCareer = null;
+    await nextTick();
+    expect(host.querySelector(".btk-cb-out")).toBeNull();
+    expect(host.querySelectorAll('.btk-cb-chip[aria-pressed="true"]')).toHaveLength(0);
+
+    // Khóa an toàn mã lạ -> không crash
+    state.initialCareer = { role: "khong_co", industry: "la_hoac" };
+    await nextTick();
+    expect(host.querySelector(".btk-cb-out")).toBeNull();
+
+    // Khách tự bấm tay -> refetch nền initialCareer không ghi đè lựa chọn tay
+    const chips = host.querySelectorAll(".btk-cb-chip");
+    chips[0].click();
+    await nextTick();
+    state.initialCareer = { role: "sinh_vien", industry: "y_duoc_giao_duc" };
+    await nextTick();
+    expect(chips[0].getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("TrangChu.vue truyền :initial-career=triKyCareer xuống BonTheKetQua", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const sfc = fs.readFileSync(path.join(process.cwd(), "src/components/TrangChu.vue"), "utf8");
+    expect(sfc).toContain(':initial-career="triKyCareer"');
+    expect(sfc).toContain("soulmateProfile.layers.value.career || null");
+  });
 });
