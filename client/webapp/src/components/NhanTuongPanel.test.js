@@ -1114,6 +1114,9 @@ describe("NhanTuongPanel", () => {
       reopenPill.click();
       await nextTick();
       expect(drawer.classList.contains("is-hidden-pill")).toBe(false);
+      expect(drawer.hasAttribute("open")).toBe(true);
+      expect(drawer.open).toBe(true);
+      expect(drawer.querySelector('[data-test="khe-tinh-thuc-card"]')).not.toBeNull();
 
       // Bấm lại -> gỡ dấu ấn nhưng vẫn giữ nguyên note/living_space_note
       chips[0].click();
@@ -1128,6 +1131,180 @@ describe("NhanTuongPanel", () => {
       app.unmount();
       host.remove();
     } finally {
+      resetSoulmateStateForTest();
+      window.localStorage.clear();
+      globalThis.fetch = origFetch;
+    }
+  });
+
+  it("giữ nguyên open=true ngay sau 1 chạm Mở lại ở Tầng 8/9, nạp sẵn trạng thái ẩn từ localStorage và đóng sạch khi đổi hồ sơ", async () => {
+    const { resetSoulmateStateForTest } = await import("../composables/useSoulmateProfile.js");
+    const { currentUser } = await import("../stores/authStore.js");
+    const { apiActivePersonKey, apiPersons } = await import("../stores/userDataStore.js");
+    const prevUser = currentUser.value;
+    const prevPersons = apiPersons.value;
+    const prevKey = apiActivePersonKey.value;
+    resetSoulmateStateForTest();
+    window.localStorage.clear();
+
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ active_tiet_khi: { term_vi: "Đông Chí" }, tiet_khi_24: [] }),
+    }));
+
+    try {
+      // 1) Tầng 8: chọn đủ ngủ + năng lượng -> Lưu & ẩn -> Mở chỉnh lại 1 chạm bung ngay thẻ
+      const { createApp, nextTick } = await import("vue");
+      const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+      const host1 = document.createElement("div");
+      document.body.appendChild(host1);
+      const app1 = createApp(NhanTuongPanel);
+      app1.mount(host1);
+      await nextTick();
+
+      const t8Drawer = host1.querySelector("details.nt-tang8-drawer:not(.nt-awakening-drawer)");
+      expect(t8Drawer).not.toBeNull();
+      expect(t8Drawer.open).toBe(false);
+      t8Drawer.open = true;
+      t8Drawer.dispatchEvent(new Event("toggle"));
+      await nextTick();
+
+      const t8Chips = [...t8Drawer.querySelectorAll("button.t8-chip")];
+      t8Chips[0].click();
+      await nextTick();
+      t8Chips[3].click();
+      await nextTick();
+
+      const t8HideBtn = t8Drawer.querySelector('[data-test="tang8-done-hide-btn"]');
+      expect(t8HideBtn).not.toBeNull();
+      t8HideBtn.click();
+      await nextTick();
+      expect(t8Drawer.classList.contains("is-hidden-pill")).toBe(true);
+      expect(t8Drawer.hasAttribute("open")).toBe(true);
+      expect(t8Drawer.open).toBe(true);
+
+      const t8ReopenPill = t8Drawer.querySelector('[data-test="tang8-reopen-pill"]');
+      expect(t8ReopenPill).not.toBeNull();
+      t8ReopenPill.click();
+      await nextTick();
+      expect(t8Drawer.classList.contains("is-hidden-pill")).toBe(false);
+      expect(t8Drawer.hasAttribute("open")).toBe(true);
+      expect(t8Drawer.open).toBe(true);
+      expect(t8Drawer.querySelector('[data-test="tang8-battery-card"]')).not.toBeNull();
+
+      // Đóng thủ công qua sự kiện toggle vẫn đồng bộ đóng bình thường
+      t8Drawer.open = false;
+      t8Drawer.dispatchEvent(new Event("toggle"));
+      await nextTick();
+      expect(t8Drawer.hasAttribute("open")).toBe(false);
+      expect(t8Drawer.open).toBe(false);
+
+      app1.unmount();
+      host1.remove();
+
+      // 2) Mount mới có sẵn cờ ẩn trong localStorage -> vào thẳng .is-hidden-pill + open=true
+      window.localStorage.setItem("yi_tang8_hidden_v1:guest_self", "1");
+      window.localStorage.setItem("yi_awakening_hidden_v1:guest_self", "1");
+      const host2 = document.createElement("div");
+      document.body.appendChild(host2);
+      const app2 = createApp(NhanTuongPanel);
+      app2.mount(host2);
+      await nextTick();
+
+      const d8 = host2.querySelector("details.nt-tang8-drawer:not(.nt-awakening-drawer)");
+      const d9 = host2.querySelector("details.nt-awakening-drawer");
+      expect(d8.classList.contains("is-hidden-pill")).toBe(true);
+      expect(d8.hasAttribute("open")).toBe(true);
+      expect(d8.open).toBe(true);
+      expect(d9.classList.contains("is-hidden-pill")).toBe(true);
+      expect(d9.hasAttribute("open")).toBe(true);
+      expect(d9.open).toBe(true);
+
+      d8.querySelector('[data-test="tang8-reopen-pill"]').click();
+      d9.querySelector('[data-test="khe-reopen-pill"]').click();
+      await nextTick();
+      expect(d8.classList.contains("is-hidden-pill")).toBe(false);
+      expect(d8.hasAttribute("open")).toBe(true);
+      expect(d8.open).toBe(true);
+      expect(d8.querySelector('[data-test="tang8-battery-card"]')).not.toBeNull();
+      expect(d9.classList.contains("is-hidden-pill")).toBe(false);
+      expect(d9.hasAttribute("open")).toBe(true);
+      expect(d9.open).toBe(true);
+      expect(d9.querySelector('[data-test="khe-tinh-thuc-card"]')).not.toBeNull();
+
+      app2.unmount();
+      host2.remove();
+
+      // 3) Đổi storageScope từ hồ sơ đã ẩn sang hồ sơ chưa ẩn -> đóng sạch details, không bị mở nhầm
+      window.localStorage.clear();
+      window.localStorage.setItem("yi_tang8_hidden_v1:u_7--p1", "1");
+      window.localStorage.setItem("yi_awakening_hidden_v1:u_7--p1", "1");
+      apiPersons.value = [
+        { id: 1, person_key: "p1", name: "Hồ sơ A" },
+        { id: 2, person_key: "p2", name: "Hồ sơ B" },
+      ];
+      apiActivePersonKey.value = "p1";
+      currentUser.value = { user_id: 7 };
+
+      const host3 = document.createElement("div");
+      document.body.appendChild(host3);
+      const app3 = createApp(NhanTuongPanel);
+      app3.mount(host3);
+      await nextTick();
+
+      const s8 = host3.querySelector("details.nt-tang8-drawer:not(.nt-awakening-drawer)");
+      const s9 = host3.querySelector("details.nt-awakening-drawer");
+      expect(s8.classList.contains("is-hidden-pill")).toBe(true);
+      expect(s8.open).toBe(true);
+      expect(s9.classList.contains("is-hidden-pill")).toBe(true);
+      expect(s9.open).toBe(true);
+
+      // Giả lập sự kiện toggle bất đồng bộ khi trình duyệt tự bật open lúc ẩn
+      s8.dispatchEvent(new Event("toggle"));
+      s9.dispatchEvent(new Event("toggle"));
+      await nextTick();
+
+      apiActivePersonKey.value = "p2";
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+
+      expect(s8.classList.contains("is-hidden-pill")).toBe(false);
+      expect(s8.hasAttribute("open")).toBe(false);
+      expect(s8.open).toBe(false);
+      expect(s9.classList.contains("is-hidden-pill")).toBe(false);
+      expect(s9.hasAttribute("open")).toBe(false);
+      expect(s9.open).toBe(false);
+
+      // Trường hợp đang mở thẻ (sau khi bấm Mở lại) ở hồ sơ p1 rồi chuyển sang p2 cũng đóng sạch
+      apiActivePersonKey.value = "p1";
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+      expect(s8.classList.contains("is-hidden-pill")).toBe(true);
+      s8.querySelector('[data-test="tang8-reopen-pill"]').click();
+      await nextTick();
+      expect(s8.open).toBe(true);
+      expect(s8.classList.contains("is-hidden-pill")).toBe(false);
+      apiActivePersonKey.value = "p2";
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+      expect(s8.hasAttribute("open")).toBe(false);
+      expect(s8.open).toBe(false);
+
+      // Đồng bộ CSS nút pill giữa Tầng 8 và Tầng 9
+      const t8Src = readFileSync(resolve(__dirname, "./nhanTuong/Tang8BatteryAlertCard.vue"), "utf8");
+      expect(t8Src).toMatch(/\.t8-reopen-pill\s*\{[^}]*align-self:\s*flex-start/);
+      expect(t8Src).toMatch(/\.t8-hide-btn,\s*\.t8-reopen-pill\s*\{[^}]*min-height:\s*44px/);
+
+      app3.unmount();
+      host3.remove();
+    } finally {
+      currentUser.value = prevUser;
+      apiPersons.value = prevPersons;
+      apiActivePersonKey.value = prevKey;
       resetSoulmateStateForTest();
       window.localStorage.clear();
       globalThis.fetch = origFetch;

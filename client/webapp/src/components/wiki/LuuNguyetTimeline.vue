@@ -246,8 +246,8 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 .lnt-cell { cursor: pointer; transition: filter 150ms var(--ease-out-quart); }
 .lnt-cell:hover { filter: brightness(1.12); }
 .cell-inner { padding: 0.25rem 0.1rem; display: flex; flex-direction: column; gap: 0.1rem; align-items: center; }
-.cell-name { font-size: 0.7rem; color: var(--read-han); font-weight: 600; }
-.cell-rel { color: var(--read-text-dim); font-size: 0.62rem; }
+.cell-name { font-size: 0.75rem; color: var(--read-han); font-weight: 600; }
+.cell-rel { color: var(--read-text-dim); font-size: 0.75rem; }
 
 /* Drawer */
 .lnt-drawer {

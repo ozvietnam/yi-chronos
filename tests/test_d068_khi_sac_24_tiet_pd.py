@@ -16,7 +16,8 @@ PACK_PATH = PACKS_DIR / "pack_nhan_tuong_khi_sac_24_tiet_pd.json"
 
 FORBIDDEN_UI_RE = re.compile(
     r"t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|ADR-[\w-]+|card-nt-[\w-]+|PUBLIC-DOMAIN|Cheirognomy|FACS"
-    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case|tiểu nhân|POS-rPPG|rPPG|zeroize|RGB)\b",
+    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case|tiểu nhân|POS-rPPG|rPPG|zeroize|RGB)\b"
+    r"|stress|camera|tiêu hóa|thị giác|dung tích|suy nhược|áp lực thần kinh|mệt mỏi thần kinh|thần kinh|tuần hoàn|hệ thống tự hạ trọng số",
     re.I,
 )
 
@@ -144,7 +145,9 @@ def test_pack_khi_sac_24_tiet_quotes_and_4_pillars() -> None:
     for cp in handbook["contrast_pairs"]:
         assert cp["classical_anchor_zh"] in corpus
         for txt_field in ("title_vi", "positive_signal_vi", "caution_signal_vi"):
-            assert FORBIDDEN_UI_RE.search(cp[txt_field]) is None
+            assert FORBIDDEN_UI_RE.search(cp[txt_field]) is None, f"{cp['pair_id']}.{txt_field}"
+        for conf in cp.get("confounders_vi") or []:
+            assert FORBIDDEN_UI_RE.search(conf) is None, f"{cp['pair_id']}.confounders_vi"
 
     actual_bundle = json.loads(Path(OUT_FILE).read_text(encoding="utf-8"))
     assert actual_bundle == build_handbook_bundle()
@@ -153,7 +156,28 @@ def test_pack_khi_sac_24_tiet_quotes_and_4_pillars() -> None:
     assert actual_bundle["pos_min_frames"] == 90
     assert actual_bundle["pos_min_duration_ms"] == 3000
     assert len(actual_bundle["rule_cards"]) == 16
+    cards_by_id = {c["card_id"]: c for c in actual_bundle["rule_cards"]}
+    assert "hạt kê" in cards_by_id["card-nt-khisac-07"]["why_root_vi"]
+    assert "hạt li ti" in cards_by_id["card-nt-khisac-07"]["reversed_statement_vi"]
+    rev14 = cards_by_id["card-nt-khisac-14"]["reversed_statement_vi"]
+    assert "gắn trạng thái nghỉ" in rev14
+    assert "tự hạ độ tin cậy" in rev14
+    for p in actual_bundle["pillars"]:
+        for txt_field in ("title_vi", "classic_axis_vi", "honest_limit_vi", "weight_note_vi"):
+            assert FORBIDDEN_UI_RE.search(p[txt_field]) is None, f"bundle.{p['pillar_id']}.{txt_field}"
+    for cp in actual_bundle["cam_nang_khi_sac_ngu_hanh"]["contrast_pairs"]:
+        for txt_field in ("title_vi", "positive_signal_vi", "caution_signal_vi"):
+            assert FORBIDDEN_UI_RE.search(cp[txt_field]) is None, f"bundle.{cp['pair_id']}.{txt_field}"
+        for conf in cp.get("confounders_vi") or []:
+            assert FORBIDDEN_UI_RE.search(conf) is None, f"bundle.{cp['pair_id']}.confounders_vi"
     for c in actual_bundle["rule_cards"]:
+        for txt_field in (
+            "primary_statement_vi",
+            "reversed_statement_vi",
+            "why_root_vi",
+            "bai_duong_khi_sac_60s_vi",
+        ):
+            assert FORBIDDEN_UI_RE.search(c[txt_field]) is None, f"bundle.{c['card_id']}.{txt_field}"
         assert len(c["primary_statement_vi"]) >= 320, c["card_id"]
         assert len(c["reversed_statement_vi"]) >= 220, c["card_id"]
         assert len(c["why_root_vi"]) >= 200, c["card_id"]

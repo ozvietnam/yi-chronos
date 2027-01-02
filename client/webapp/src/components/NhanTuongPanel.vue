@@ -138,7 +138,21 @@ const soulmateProfile = useSoulmateProfile({
 
 const metaActiveTietKhi = ref("");
 const tang8Hidden = ref(false);
+const tang8Open = ref(false);
 const awakeningHidden = ref(false);
+const awakeningOpen = ref(false);
+watch(tietKhiStorageScope, () => {
+  tang8Open.value = false;
+  awakeningOpen.value = false;
+});
+function onTang8Toggle(ev) {
+  if (tang8Hidden.value) return;
+  tang8Open.value = Boolean(ev?.target?.open);
+}
+function onAwakeningToggle(ev) {
+  if (awakeningHidden.value) return;
+  awakeningOpen.value = Boolean(ev?.target?.open);
+}
 const tang8Layer = computed(() => soulmateProfile.layers.value.body_mirror || null);
 const tang8State = computed(() => ({
   battery_status: tang8Layer.value?.battery_status || "chua_ghi",
@@ -848,7 +862,8 @@ onBeforeUnmount(() => {
       <details
         class="nt-tang8-drawer"
         :class="{ 'is-hidden-pill': tang8Hidden }"
-        :open="tang8Hidden ? true : undefined"
+        :open="tang8Hidden || tang8Open"
+        @toggle="onTang8Toggle"
       >
         <summary>{{ tang8SummaryLabel }}</summary>
         <div class="nt-tang8-body">
@@ -861,13 +876,15 @@ onBeforeUnmount(() => {
             @update-layer8="onTang8Update"
             @open-mirror="openLocalMirrorFromFront"
             @hidden-change="tang8Hidden = $event"
+            @reopen="tang8Open = true"
           />
         </div>
       </details>
       <details
         class="nt-tang8-drawer nt-awakening-drawer"
         :class="{ 'is-hidden-pill': awakeningHidden }"
-        :open="awakeningHidden ? true : undefined"
+        :open="awakeningHidden || awakeningOpen"
+        @toggle="onAwakeningToggle"
       >
         <summary>{{ awakeningSummaryLabel }}</summary>
         <div class="nt-tang8-body">
@@ -878,6 +895,7 @@ onBeforeUnmount(() => {
             :storage-scope="tietKhiStorageScope"
             @mark-awakening="onAwakeningMark"
             @hidden-change="awakeningHidden = $event"
+            @reopen="awakeningOpen = true"
           />
         </div>
       </details>

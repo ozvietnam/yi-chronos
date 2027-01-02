@@ -1057,7 +1057,7 @@ h3 { margin-top: 0; }
   display: inline-block;
   padding: 1px 8px;
   border-radius: 8px;
-  font-size: 0.7em;
+  font-size: 0.75rem;
   vertical-align: middle;
 }
 .cc-loai.cat { background: var(--read-note-bg); color: var(--read-green); }
@@ -1084,7 +1084,7 @@ h3 { margin-top: 0; }
   display: inline-block;
   padding: 2px 10px;
   border-radius: 8px;
-  font-size: 0.7em;
+  font-size: 0.75rem;
   margin-right: 6px;
   color: var(--read-text);
   border: 1px solid var(--read-border);
@@ -1122,7 +1122,7 @@ h3 { margin-top: 0; }
   color: var(--read-han);
   border: 1px solid var(--read-border-strong);
   border-radius: 8px;
-  font-size: 0.72em;
+  font-size: 0.75rem;
 }
 
 .narrative-btn {
@@ -1179,7 +1179,7 @@ h3 { margin-top: 0; }
 .atoms-toggle:hover { background: var(--read-cite-bg); }
 .thien-luong { margin: 18px 0; padding: 16px 18px; background: var(--read-note-bg); border: 1px solid var(--read-border); border-radius: 12px; }
 .thien-luong h3 { margin: 0 0 10px; color: var(--read-note-accent); }
-.thien-luong h3 small { color: var(--read-text-faint); font-weight: 400; font-size: 0.62em; }
+.thien-luong h3 small { color: var(--read-text-faint); font-weight: 400; font-size: 0.75rem; }
 .tl-row { margin: 7px 0; font-size: 0.92em; color: var(--read-text); line-height: 1.55; }
 .tl-row b { color: var(--read-note-accent); }
 .tl-row em { color: var(--read-heading); font-style: normal; font-weight: 600; }
@@ -1251,7 +1251,7 @@ h3 { margin-top: 0; }
 .dl-van-hanh summary { cursor: pointer; font-weight: 600; color: var(--read-heading); }
 .dl-vh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
 .dl-vh-card { padding: 10px 12px; background: var(--read-surface); border: 1px solid var(--read-border); border-radius: 8px; }
-.dl-vh-kicker { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--read-cite-accent); }
+.dl-vh-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--read-cite-accent); }
 .dl-vh-card h5 { margin: 4px 0 6px; color: var(--read-heading); font-size: 0.96em; }
 .dl-vh-reason { margin: 0 0 6px; font-size: 0.88em; color: var(--read-text); line-height: 1.5; }
 .dl-vh-summary { margin: 0 0 8px; font-size: 0.86em; color: var(--read-text-soft); line-height: 1.5; }
