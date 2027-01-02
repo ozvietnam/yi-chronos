@@ -23,8 +23,15 @@ import {
   XCircle,
 } from "lucide-vue-next";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import InlineStoryBridge from "./InlineStoryBridge.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
-import { isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { useSoulmateProfile, fetchNumerologySnapshot } from "../composables/useSoulmateProfile.js";
+import {
+  CONCERN_TO_DOMAIN,
+  CONCERN_TO_EXACT_DILEMMA,
+  useSoulmateCadence,
+} from "../composables/useSoulmateCadence.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
 import {
   LOCAL_MIRROR_EVENT,
@@ -132,6 +139,136 @@ const birthDatetime = computed(() => activePerson.value?.birth_datetime_local ||
 const timezone = computed(() => resolvePersonTimezone(activePerson.value, birthDatetime.value));
 const gender = computed(() => activePerson.value?.gender || "nam");
 const hasBirth = computed(() => Boolean(birthDatetime.value));
+
+const bridgeUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+// Backend #2165 nhận person_id: int (> 0) cho PATCH /api/auth/my/persons/{person_id}/layer.
+// Giữ personKey ("self") riêng cho POST .../ung-nghiem và useSoulmateCadence.
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+const hoiTuSoulmate = useSoulmateProfile({
+  activePerson,
+  userId: bridgeUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+const hoiTuCadence = useSoulmateCadence({
+  userId: bridgeUserId,
+  personKey,
+  isAuthenticated,
+  sessionLimit: 1,
+});
+const hoiTuDoneBeats = ref([]);
+const hoiTuBridgeNote = ref("");
+const hoiTuHasName = computed(() => Boolean(
+  hoiTuSoulmate.layers.value.full_name?.full_birth_name
+  || String(activePerson.value?.name || "").trim(),
+));
+const hoiTuBridgeBeatId = computed(() => {
+  if (hoiTuDoneBeats.value.length >= 1) return "";
+  const candidate = hoiTuHasName.value ? "beat_3_dilemma_check" : "beat_1_name";
+  if (
+    hoiTuCadence.deferredIds.value.includes(candidate)
+    || hoiTuDoneBeats.value.includes(candidate)
+  ) {
+    return "";
+  }
+  return candidate;
+});
+const hoiTuBridgeInitial = computed(() => {
+  if (hoiTuBridgeBeatId.value === "beat_1_name") {
+    return {
+      full_birth_name: hoiTuSoulmate.layers.value.full_name?.full_birth_name || activePerson.value?.name || "",
+      current_name: hoiTuSoulmate.layers.value.full_name?.current_name || "",
+      birth_date: birthDatetime.value.slice(0, 10),
+    };
+  }
+  return {
+    nod: hoiTuSoulmate.layers.value.calibration?.outcome === "dung"
+      ? "dung"
+      : (hoiTuSoulmate.layers.value.calibration?.outcome === "chua_khop" ? "khac" : ""),
+    concern: "",
+  };
+});
+
+async function onHoiTuBridgeSubmit({ beatId, payload }) {
+  const saveOpts = {
+    userId: bridgeUserId.value,
+    personId: numericPersonId.value,
+    isLoggedIn: isAuthenticated.value,
+    sessionToken: sessionToken.value || "",
+  };
+  if (beatId === "beat_1_name") {
+    const birthName = String(payload?.full_birth_name || "").trim();
+    const currentName = String(payload?.current_name || "").trim();
+    if (!birthName) {
+      hoiTuBridgeNote.value = "Bạn điền họ tên khai sinh trước khi lưu nhé.";
+      return;
+    }
+    const saveRes = await hoiTuSoulmate.saveLayer(
+      "full_name",
+      { full_birth_name: birthName, current_name: currentName },
+      saveOpts,
+    );
+    if (!saveRes?.ok) {
+      hoiTuBridgeNote.value = "Chưa lưu được tên gọi lúc này, bạn thử lại sau nhé.";
+      return;
+    }
+    const numRes = await fetchNumerologySnapshot({
+      fullBirthName: birthName,
+      currentName,
+      birthDate: birthDatetime.value.slice(0, 10),
+    });
+    hoiTuBridgeNote.value = numRes.ok && numRes.snapshot?.personal_year_2027
+      ? `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`
+      : (numRes.message || "Đã lưu họ tên cho hồ sơ này.");
+    hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_1_name"])];
+    return;
+  }
+  if (beatId === "beat_3_dilemma_check") {
+    const concernId = String(payload?.concern || "").trim();
+    const hasNod = payload?.nod === "dung" || payload?.nod === "khac";
+    if (!concernId && !hasNod) {
+      hoiTuBridgeNote.value = "Bạn chọn một cảm nhận hoặc mối bận tâm trước khi ghi nhận nhé.";
+      return;
+    }
+    let allOk = true;
+    if (concernId) {
+      const dilemmaPatch = { concern: concernId };
+      const exactDilemma = CONCERN_TO_EXACT_DILEMMA[concernId];
+      if (exactDilemma) dilemmaPatch.active_dilemma = exactDilemma;
+      const dilemmaRes = await hoiTuSoulmate.saveLayer("dilemma", dilemmaPatch, saveOpts);
+      if (!dilemmaRes?.ok) allOk = false;
+    }
+    if (hasNod) {
+      const outcome = payload.nod === "dung" ? "dung" : "chua_khop";
+      const calRes = await hoiTuSoulmate.saveLayer("calibration", { outcome }, saveOpts);
+      if (!calRes?.ok) allOk = false;
+      if (isAuthenticated.value) {
+        const domain = CONCERN_TO_DOMAIN[concernId]
+          || (selectedFacet.value === "all" ? "tong_quan" : selectedFacet.value);
+        const fbOk = await sendFeedback(domain, outcome);
+        if (!fbOk) allOk = false;
+      }
+    }
+    if (!allOk) {
+      hoiTuBridgeNote.value = "Chưa ghi nhận được đầy đủ lúc này, bạn thử lại sau nhé.";
+      return;
+    }
+    hoiTuBridgeNote.value = "Đã ghi nhận cảm nhận cho lần đọc kế tiếp.";
+    hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_3_dilemma_check"])];
+  }
+}
+
+function onHoiTuBridgeDefer({ beatId }) {
+  hoiTuCadence.deferBeat(beatId);
+}
 
 const isEarlyZiWindow = computed(() => {
   if (report.value?.active_convention?.is_early_zi_window != null) {
@@ -681,10 +818,10 @@ async function loadConvergence() {
 }
 
 async function sendFeedback(domainId, outcome) {
-  if (feedbackSaving.value[domainId]) return;
+  if (feedbackSaving.value[domainId]) return false;
   if (!isAuthenticated.value) {
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
-    return;
+    return false;
   }
   const snap = lastSnapshot.value || {
     person_key: personKey.value,
@@ -718,31 +855,35 @@ async function sendFeedback(domainId, outcome) {
         note: "",
       }),
     });
-    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return false;
     if (r.ok) {
       const d = await r.json().catch(() => ({}));
       if (d?.saved) savedList.value = [d.saved, ...savedList.value].slice(0, 12);
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "saved" };
+      return true;
     } else if (r.status === 401 || r.status === 403) {
       const nextMap = { ...feedbackMap.value };
       if (prevOutcome) nextMap[domainId] = prevOutcome;
       else delete nextMap[domainId];
       feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "login" };
+      return false;
     } else {
       const nextMap = { ...feedbackMap.value };
       if (prevOutcome) nextMap[domainId] = prevOutcome;
       else delete nextMap[domainId];
       feedbackMap.value = nextMap;
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+      return false;
     }
   } catch {
-    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return false;
     const nextMap = { ...feedbackMap.value };
     if (prevOutcome) nextMap[domainId] = prevOutcome;
     else delete nextMap[domainId];
     feedbackMap.value = nextMap;
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
+    return false;
   } finally {
     if (epoch === feedbackEpoch && feedbackSeq[domainId] === runId) {
       feedbackSaving.value = { ...feedbackSaving.value, [domainId]: false };
@@ -777,6 +918,8 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
     lastPersonSig = pSig;
     savedList.value = [];
     pngStatus.value = "";
+    hoiTuDoneBeats.value = [];
+    hoiTuBridgeNote.value = "";
     feedbackMap.value = {};
     feedbackStatus.value = {};
     feedbackSaving.value = {};
@@ -1101,6 +1244,22 @@ onBeforeUnmount(() => {
           <span class="ht-tier1-kicker">{{ nhanTuongBridge.tieu_de }}<template v-if="nhanTuongBridge.nhan"> · {{ nhanTuongBridge.nhan }}</template></span>
           <p>{{ nhanTuongBridge.cau }}</p>
           <p v-if="nhanTuongBridge.viec" class="ht-bridge-act"><strong>Gợi ý nhỏ:</strong> {{ nhanTuongBridge.viec }}</p>
+        </div>
+
+        <div v-if="hoiTuBridgeBeatId || hoiTuBridgeNote" class="no-print" data-test="ht-story-bridge-wrap">
+          <InlineStoryBridge
+            v-if="hoiTuBridgeBeatId"
+            :beat-id="hoiTuBridgeBeatId"
+            :initial-data="hoiTuBridgeInitial"
+            @bridge-submit="onHoiTuBridgeSubmit"
+            @bridge-defer="onHoiTuBridgeDefer"
+            @bridge-open-mirror="reopenLocalMirrorStudio"
+            @bridge-open-family="jumpToTab('family')"
+            @bridge-open-tim-gio-sinh="jumpToTab('trang-chu')"
+          />
+          <p v-if="hoiTuBridgeNote" class="ht-bridge-act" role="status" aria-live="polite">
+            {{ hoiTuBridgeNote }}
+          </p>
         </div>
       </section>
 

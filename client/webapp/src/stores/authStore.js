@@ -7,12 +7,26 @@
  * to every visitor). Panels prompt guests to log in or enter their own birth.
  */
 import { ref, computed } from "vue";
+import { clearSoulmateSessionState } from "../composables/useSoulmateProfile.js";
+import { clearSoulmateCadenceState } from "../composables/useSoulmateCadence.js";
 
 const STORAGE_KEY = "yi-chronos-auth-v1";
+const MOT_CHAM_PREFIX = "yi.mot-cham.v1:";
 
 export const currentUser = ref(null);
 export const currentPerson = ref(null);
 export const sessionToken = ref(null);
+export const pendingOpenSoulmate = ref(false);
+
+export function requestOpenSoulmateProfile() {
+  pendingOpenSoulmate.value = true;
+}
+
+export function consumeOpenSoulmateProfile() {
+  if (!pendingOpenSoulmate.value) return false;
+  pendingOpenSoulmate.value = false;
+  return true;
+}
 const isLoadingAuth = ref(false);
 // Đã biết chắc người đang xem là khách hay có tài khoản (lượt /me đầu tiên đã xong).
 export const authReady = ref(false);
@@ -41,7 +55,15 @@ function _clearPendingJobKeys() {
   try {
     window.localStorage.removeItem("yi_council_job");
     window.localStorage.removeItem("yi_deep_reading_job");
+    const motChamKeys = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith(MOT_CHAM_PREFIX)) motChamKeys.push(k);
+    }
+    for (const k of motChamKeys) window.localStorage.removeItem(k);
   } catch {}
+  clearSoulmateSessionState();
+  clearSoulmateCadenceState();
 }
 
 function _persist() {
@@ -172,6 +194,7 @@ export async function logout() {
   currentPerson.value = null;
   sessionToken.value = null;
   needsProfileSetup.value = false;
+  pendingOpenSoulmate.value = false;
   isLoadingAuth.value = false;
   authReady.value = true;
   _clearPendingJobKeys();
