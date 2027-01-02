@@ -1,0 +1,3948 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_nhan_tuong_dau_3d_ast",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói 36 thẻ quy luật cổ thư đối chiếu 18 chỉ số đầu 3D & 52 cơ biểu cảm (Hình < Khí < Thần < Tâm)",
+  "monographs": [],
+  "rule_cards": [
+    {
+      "card_id": "card-nt-ts-mat3d-01",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-01",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "审辨官：鼻须要梁柱端直，印堂平阔，山根连印，年寿高隆，难圆库起、形如悬瞻、齐如截筒，色鲜黄明，乃为审辨官成",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.son_can_depth_ratio",
+            "value": 0.045
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng gốc sống mũi giữa hai mắt (Sơn căn) đang có độ nâng nối liền mạch từ trán xuống thân mũi theo chiều sâu khuôn mặt. Hãy dùng điểm nối thoáng này như lời nhắc giữ ánh nhìn ngay ngắn và thả lỏng vùng giữa hai mày khi trò chuyện, luôn xếp nét xương sau khí sắc, ánh mắt và nếp hành xử (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi đầu hơi nghiêng làm giảm độ cân xứng hai nửa mặt, hoặc lúc cơ thể đang thiếu ngủ và căng thẳng, ánh bóng đổ quanh gốc sống mũi dễ làm số đo chiều sâu bị lệch; hãy nghỉ ngơi và đặt mặt thẳng ngang tầm máy trước khi tự quan sát lại.",
+      "why_root_vi": "Ma Y Thần Tướng luôn nhìn vùng Sơn căn gắn liền với Ấn đường và thần mắt chung, không tách rời một đường cong hình học để gán nhãn hơn kém.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-01-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "son_can_depth_ratio": 0.0567
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-01-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "son_can_depth_ratio": 0.0567
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-02",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-02",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "秘诀云：邵子诗云：因探月窟方知物，为摄山根始识人",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.son_can_depth_ratio",
+            "value": 0.045
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Gốc sống mũi có dáng chuyển tiếp thoai thoải và mềm mại giữa hai mắt — đây là nét giải phẫu rất tự nhiên của nhiều người Á Đông. Độ thấp hay cao ở điểm nối này không báo hiệu sức khỏe kém, đường sự nghiệp trắc trở hay sự thiếu tự tin.",
+      "reversed_statement_vi": "Khi mặt xoay lệch hoặc bạn đang mỏi mệt do ngủ ít và áp lực, vùng bóng giữa hai hốc mắt càng sẫm lại khiến gốc sống mũi trông lún sâu hơn thực tế; tạm gác nhận xét về đường nét tĩnh để chớp mắt thư giãn và xoay đón sáng đều phía trước.",
+      "why_root_vi": "Tuân Tử trong thiên Phi Tướng nhấn mạnh không lấy hình khối bẩm sinh cao thấp để suy đoán phúc họa hay phẩm chất bền vững của một con người.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-02-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "son_can_depth_ratio": 0.028
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-02-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "son_can_depth_ratio": 0.028
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-03",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-03",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "问富在鼻，鼻为土生金，厚而丰隆者必富",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.chuan_dau_protrusion_ratio",
+            "value": 0.15
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng đầu mũi (Chuẩn đầu) có độ tròn đầy rõ nét trên mô hình khối mặt hiện tại. Trong đời sống tự soi, nét tròn đầy chỉ gợi hình ảnh hiền hòa và cởi mở để bạn tự hỏi cách mình đón nhận người đối diện, hoàn toàn không đại diện cho khả năng tích lũy tiền bạc hay may rủi.",
+      "reversed_statement_vi": "Độ nhô đầu mũi rất dễ phóng đại khi góc chụp bị nghiêng hoặc lệch cân xứng trái phải; nếu hôm nay bạn thiếu ngủ hay căng thẳng, hãy ưu tiên nhìn lại thần sắc tổng thể thay vì xoáy vào một vùng nhô nổi ở giữa mặt.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú đặt việc quan sát mũi trong mối hài hòa của cả vùng giữa mặt cùng tinh thần tỉnh táo, không tách đầu mũi thành thước đo tài lộc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-03-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "chuan_dau_protrusion_ratio": 0.1767
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-03-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "chuan_dau_protrusion_ratio": 0.1767
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-04",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:mat3d-04",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "鼻者面之山，不高則不靈",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.chuan_dau_protrusion_ratio",
+            "value": 0.15
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đầu mũi có đường nét gọn thanh và sắc sảo trong khung quan sát. Dáng mũi thanh hay tròn đều là nét tự nhiên riêng của từng gương mặt; đừng gán dáng mũi gọn thành tính cách hẹp hòi hay khó gần, bởi sự ấm áp thật đến từ lời nói và cách lắng nghe mỗi ngày.",
+      "reversed_statement_vi": "Khi mặt hơi cúi hoặc ánh sáng chiếu lệch một bên, phần chóp mũi trông sắc và hẹp hơn hẳn lúc nhìn thẳng; hãy ngồi ngay ngắn, hít thở sâu khi đang căng thẳng rồi soi lại sau một giấc ngủ đủ.",
+      "why_root_vi": "Băng Giám nhắc người đọc nhìn xuyên qua hình dáng ngoài để tìm sự chỉnh tề hòa nhã trong cách ứng xử (Hình < Khí < Thần < Tâm).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-04-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "chuan_dau_protrusion_ratio": 0.11
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-04-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "chuan_dau_protrusion_ratio": 0.11
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-05",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-05",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "鼻为审辨官：亦宜丰隆耸直有肉，伏犀龙虎鼻，狮牛胡羊鼻，截筒盛囊悬胆鼻，端正不歪不偏，不粗个小，此审辨官成也",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.canh_mui_width_ratio",
+            "value": 0.23
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai cánh mũi (Lan đài, Đình úy) có độ mở thoáng và rõ khối cân đối quanh trục giữa. Bạn có thể xem đây là lời nhắc dịu dàng để tập hít thở bằng mũi sâu và chậm hơn giữa ngày bận rộn — tuyệt đối không suy rộng độ nở cánh mũi thành khả năng giữ tiền.",
+      "reversed_statement_vi": "Cánh mũi dễ trông nở rộng hoặc lệch một bên khi đầu xoay nghiêng hoặc khi bạn vừa gắng sức, thiếu ngủ hay căng thẳng làm nhịp thở gấp; hãy nghỉ vài phút cho hơi thở dịu xuống trước khi quan sát lại.",
+      "why_root_vi": "Quản Tử thiên Nội Nghiệp liên hệ hơi thở êm trật tự với tâm trí sáng tĩnh, giữ trọng tâm tự soi ở dưỡng hơi thay vì bói chuyện tiền của.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-05-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "canh_mui_width_ratio": 0.2533
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-05-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "canh_mui_width_ratio": 0.2533
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-06",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-06",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "上相不出此五法，拘于口耳眉额手足背腹之间者，乃庸相士也",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.canh_mui_width_ratio",
+            "value": 0.23
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai cánh mũi khép gọn nhẹ theo trục dọc khuôn mặt. Cách quan sát văn minh là nhận ra độ gọn của cấu trúc mũi vốn khác nhau tùy cơ địa từng người; tuyệt nhiên không lấy cánh mũi hẹp hay nhỏ để kết luận chuyện chi tiêu hay độ rộng rãi trong lòng.",
+      "reversed_statement_vi": "Lúc góc máy nghiêng làm hụt độ cân xứng hoặc khi tinh thần căng thẳng khiến vùng cơ quanh mũi co nhẹ, cánh mũi trông nhỏ hơn bình thường; hãy thả lỏng cơ má và giữ tư thế nhìn thẳng để tránh hiểu lầm đường nét.",
+      "why_root_vi": "Bác bỏ lối đọc hình học tách rời khỏi thói quen sống: sự biết giữ gìn và chừng mực nằm ở quyết định thực tế mỗi ngày.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-06-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "canh_mui_width_ratio": 0.18
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-06-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "canh_mui_width_ratio": 0.18
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-07",
+      "monograph_slug": "nhan-tuong-mayi-tinh-than-vung",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than:mat3d-07",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "不怒而威，不但在眼，亦观颧骨神气取之",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.go_ma_z_prominence_ratio",
+            "value": 0.16
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai gò má có độ nâng chiều sâu rõ ràng, nâng đỡ tốt phần giữa khuôn mặt khi nhìn từ chính diện. Hãy đọc độ rõ này như nét tự nhiên của khung xương giúp giữ nét mặt sinh động khi cười nói — hoàn toàn không phải nhãn dán về quyền lực, tính lấn lướt hay sự khó hòa hợp.",
+      "reversed_statement_vi": "Độ nhô gò má bị ảnh hưởng mạnh bởi góc xoay đầu và nguồn sáng tạt ngang; khi đang thiếu ngủ hay căng thẳng, má dễ hóp nhẹ làm gò má trông cao gắt hơn thường ngày nên tạm dừng mọi kết luận hình khối.",
+      "why_root_vi": "Xóa bỏ định kiến lâu đời gắn gò má cao với sự khắc nghiệt, trả lại cách nhìn nhân văn đúng tinh thần Tuân Tử và Băng Giám.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-07-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "go_ma_z_prominence_ratio": 0.1933
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-07-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "go_ma_z_prominence_ratio": 0.1933
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-08",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot:mat3d-08",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "骨有九起：天庭骨隆起，枕骨強起，頂骨平起，佐串骨角起，太陽骨線起，眉骨伏犀起，鼻骨芽起，顴骨豐起，頰骨平伏起",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.go_ma_z_prominence_ratio",
+            "value": 0.16
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai gò má có đường cong êm phẳng và chuyển tiếp mềm về hai bên thái dương. Gương mặt êm đường nét không đồng nghĩa với thiếu chính kiến hay yếu mềm; bản lĩnh thật luôn biểu hiện ở cách bạn giữ lời hứa và bình tĩnh xử lý việc khó.",
+      "reversed_statement_vi": "Ánh sáng phẳng mạnh từ phía trước hoặc góc đầu lệch dễ làm độ nổi của hai gò má bị san đều bất thường; cộng thêm lúc mỏi mệt thiếu ngủ, hãy chờ cơ thể hồi sức rồi mới nhìn lại khí sắc vùng giữa mặt.",
+      "why_root_vi": "Ma Y Thần Tướng xem cốt cách nằm ở sự hài hòa tổng thể và thần thái điềm tĩnh, không chấm bản lĩnh qua độ nhô của riêng gò má.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-08-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "go_ma_z_prominence_ratio": 0.12
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-08-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "go_ma_z_prominence_ratio": 0.12
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-09",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-09",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "天庭日月二角为天府，宜方圆明净，不宜露骨，天府成也",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.thien_dinh_width_ratio",
+            "value": 0.65
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng trán cao (Thiên đình) có diện tích thoáng sáng và độ cong cân đối. Coi sự thoáng rộng ấy như lời mời giữ tâm trí bình tĩnh, sắp xếp suy nghĩ mạch lạc từng bước — chứ không phải thước đo chỉ số thông minh hay bảo chứng thành đạt tự nhiên.",
+      "reversed_statement_vi": "Chân tóc, góc máy thấp hay độ nghiêng đầu có thể làm vùng trán trông rộng hoặc chênh hẳn so với thực tế; khi thiếu ngủ hoặc căng thẳng đầu óc, hãy tạm gác nhận xét hình dáng để ưu tiên nghỉ mắt và ngủ sớm.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú nhắc đến trán như nơi thể hiện sự sáng tỏ của khí sắc chứ không dùng độ rộng trán thay cho nỗ lực học hỏi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-09-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "thien_dinh_width_ratio": 0.6933
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-09-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "thien_dinh_width_ratio": 0.6933
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-10",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-10",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "额方者顶起，则为辅佐良臣",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.thien_dinh_width_ratio",
+            "value": 0.65
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng trán có độ cao gọn vừa phải, tạo bố cục hài hòa gần với phần giữa và phần dưới mặt. Trán gọn không hề giới hạn tầm nhìn hay năng lực tư duy của bất kỳ ai; sự sáng suốt đến từ thói quen đọc kỹ, đặt câu hỏi và rèn luyện lâu dài.",
+      "reversed_statement_vi": "Nếu bạn chụp hơi ngửa cằm, để tóc mái rũ hoặc đầu đang xoay lệch khỏi trục cân xứng, số đo vùng trán sẽ hụt đi rõ rệt; thêm trạng thái thiếu ngủ hay căng thẳng thì chỉ nên kiểm tra lại ánh sáng và nghỉ ngơi trước.",
+      "why_root_vi": "Tuân Tử bác bỏ việc lấy kích thước sọ trán bẩm sinh để đoán định trí tuệ hay tương lai — rèn luyện có ý thức luôn thắng hình dáng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-10-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "thien_dinh_width_ratio": 0.58
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-10-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "thien_dinh_width_ratio": 0.58
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-11",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-11",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "盖缘印堂是官禄宫，若得眉宇宽则为官平生安稳",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.an_duong_width_ratio",
+            "value": 0.16
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khoảng giữa hai đầu lông mày (Ấn đường) đang rộng thoáng và phẳng mềm, cho thấy nhóm cơ cau mày không bị gồng giữ. Hãy tận dụng cảm giác thư thái này để nhắc mình giữ nét mặt hiền hòa và lắng nghe cởi mở suốt cả ngày.",
+      "reversed_statement_vi": "Khi cơ biểu cảm quanh mày đang siết lại hoặc bạn vừa trải qua giờ làm việc căng thẳng, thiếu ngủ, vùng Ấn đường dễ tạm hằn nếp nhẹ; đó chỉ là dấu hiệu cơ mặt mỏi chứ không phải điềm báo xui rủi hay tâm tính nặng nề.",
+      "why_root_vi": "Băng Giám xem khoảng sáng giữa hai mày là nơi dễ nhận ra sự thong dong hay vướng bận tạm thời của tâm trạng hơn là số phận cố định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-11-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "an_duong_width_ratio": 0.1867
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-11-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "an_duong_width_ratio": 0.1867
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-12",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:mat3d-12",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "科名星見於印堂、眉尾，時隱時見，或為剛針，或為小丸，常有光氣，酒後及發怒時易見",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.an_duong_width_ratio",
+            "value": 0.16
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khoảng giữa hai đầu lông mày khá khép gần nhau. Ngoài nét mọc chân mày tự nhiên, bạn có thể thử soi xem mình có hay nheo mắt nhìn màn hình hay nghĩ ngợi dồn dập không; tập thả lỏng trán vài nhịp thở sâu giúp nét mặt nhẹ nhàng hơn ngay lập tức.",
+      "reversed_statement_vi": "Nếu đang căng thẳng, thiếu ngủ hoặc vô tình nhíu mày tập trung lúc soi máy, vùng Ấn đường càng thu hẹp tạm thời; hãy đặt tay nhẹ thả lỏng hai thái dương, nghỉ ngơi đủ giấc và đừng đọc nếp nhíu thành vận hạn.",
+      "why_root_vi": "Thái Thanh Thần Giám dạy tách phản xạ cơ mặt tạm thời khỏi cốt cách bền vững: tâm lắng thì nét trán tự giãn ra.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-12-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "an_duong_width_ratio": 0.12
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-12-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "an_duong_width_ratio": 0.12
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-13",
+      "monograph_slug": "nhan-tuong-tqsj-thuy-kinh-hinh-than",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:preface:mat3d-13",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/001%E5%BA%8F.md",
+      "source_quote_zh": "眉秀而清，四海闻名；眉如初月，衣食不缺",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.dien_trach_mean_ratio",
+            "value": 0.075
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khoảng giữa lông mày và mí mắt trên (Điền trạch) đang sáng thoáng, tạo cảm giác nhẹ nhõm quanh đôi mắt. Ở góc nhìn tự soi đời thường, vùng này êm dịu cho thấy mắt không bị ép chặt bởi căng cơ; đừng gắn khoảng da trên mí với chuyện nhà cửa hay đất đai.",
+      "reversed_statement_vi": "Khi cơ trán nhướn cao hoặc bạn đang mệt mỏi, căng thẳng do thiếu ngủ, khoảng cách giữa mày và mí mắt bị kéo dãn hoặc sụp nặng tạm thời; hãy tạm dừng nhận xét và cho đôi mắt nghỉ xa màn hình ít phút.",
+      "why_root_vi": "Lấy tinh thần tự soi tỉnh táo để tách tên gọi cổ học khỏi lời đồn đoán tài sản, hướng người đọc về sự thoải mái của đôi mắt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-13-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "dien_trach_mean_ratio": 0.0869
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-13-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "dien_trach_mean_ratio": 0.0869
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-14",
+      "monograph_slug": "nhan-tuong-tqsj-thuy-kinh-hinh-than",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:preface:mat3d-14",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/001%E5%BA%8F.md",
+      "source_quote_zh": "面黑身白，位至相国；身黑面白，卖尽田宅",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.dien_trach_mean_ratio",
+            "value": 0.075
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khoảng giữa lông mày và mí mắt trên khá gần, tạo vẻ ánh nhìn sâu và tập trung tự nhiên. Điều này vốn rất thường gặp theo dáng mắt và cung mày riêng mỗi người, hoàn toàn không dự báo chuyện tích góp hay cuộc sống gia đình mai sau.",
+      "reversed_statement_vi": "Nheo mắt dưới đèn chói, gồng cơ biểu cảm quanh mắt hoặc thức khuya thiếu ngủ rất dễ làm mí sụp thấp khiến vùng trên mí trông chật hơn bình thường; hãy chớp mắt thư giãn và kiểm tra lại sau khi ngủ đủ.",
+      "why_root_vi": "Ngăn người đọc tự lo về một cấu trúc mí gần mày tự nhiên — Hình đứng thấp hơn hẳn Khí, Thần và cách sống chủ động.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-14-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "dien_trach_mean_ratio": 0.055
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-14-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "dien_trach_mean_ratio": 0.055
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-15",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-15",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "眉为保寿官，喜清高疏秀弯长，亦宜高目一寸",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.long_may_arch_ratio",
+            "value": 0.15
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường lông mày nâng thoáng và đều nét quanh khung xương trán, giúp ánh nhìn trông cởi mở và thân thiện khi giao tiếp. Hãy nhớ dáng mày chỉ đóng vai trò làm khung biểu cảm phụ trợ, còn sự tin cậy vẫn nằm ở cách bạn giữ lời.",
+      "reversed_statement_vi": "Khi cơ mày đang nhướn giữ vì bất ngờ, gồng biểu cảm hay áp lực tinh thần kéo dài, vị trí lông mày bị lệch khỏi trạng thái thả lỏng thật; tạm dừng đọc dáng mày và hít chậm ba nhịp cho vầng trán mềm trở lại.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú luôn đọc đôi mày đi cặp với đôi mắt để nhận biết hòa khí hiện tại chứ không đoán tính cách suốt đời.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-15-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "long_may_arch_ratio": 0.2026
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-15-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "long_may_arch_ratio": 0.2026
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-16",
+      "monograph_slug": "nhan-tuong-bg-c5-tu-mi",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi:mat3d-16",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "長有起伏，短有神氣，濃忌浮光，淡忌枯索",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.long_may_arch_ratio",
+            "value": 0.15
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường lông mày nằm ngang gọn và hơi gần trục mắt, dễ tạo nét mặt điềm đạm hoặc tập trung cao. Đừng vội nghĩ dáng mày thấp là khó tính hay thiếu thiện cảm; một nụ cười nhẹ và giọng nói ôn hòa đủ làm cả khuôn mặt sáng ấm ngay.",
+      "reversed_statement_vi": "Lông mày dễ bị kéo sụp xuống khi bạn đang cau nhẹ, thiếu ngủ hoặc chịu áp lực công việc; đó chỉ là tín hiệu cơ mặt cần buông lỏng, hoàn toàn không phản ánh khí chất cố định hay thiện ý của bạn.",
+      "why_root_vi": "Tuân Tử thiên Tu Thân nhắc rằng khí chất có thể điều hòa mềm dịu bằng thói quen giữ sắc diện tươi hòa khi mệt mỏi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-16-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "long_may_arch_ratio": 0.09
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-16-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "long_may_arch_ratio": 0.09
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-17",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-17",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "眼为监察官，黑白分明，或风眼、象眼、牛眼、龙虎眼、鹤眼、猴眼",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.khe_mat_open_ratio",
+            "value": 0.28
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khe mắt mở đều và sáng rõ, tạo cảm giác tiếp nhận ánh sáng và môi trường xung quanh đầy tỉnh táo. Đôi mắt nghỉ ngơi đủ là điểm tựa lớn của tầng Thần, giúp bạn tập trung lắng nghe sâu hơn trong các cuộc trao đổi quan trọng.",
+      "reversed_statement_vi": "Mở mắt trừng giữ gượng vì căng thẳng, gồng cơ biểu cảm hay cố tỉnh táo khi thiếu ngủ có thể làm khe mắt trông lớn bất thường nhưng ánh nhìn lại căng cứng; hãy chớp mắt mềm mại và cho mắt nghỉ ngơi trước khi tự soi.",
+      "why_root_vi": "Băng Giám đặt đôi mắt làm nơi tụ tinh thần rõ nhất, đồng thời phân biệt sự tỉnh táo an nhiên với trạng thái căng mắt vì cố gắng quá mức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-17-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "khe_mat_open_ratio": 0.3313
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-17-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "khe_mat_open_ratio": 0.3313
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-18",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-18",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "眼乃心之门户，观其眼之善恶，必知心事之好歹",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.khe_mat_open_ratio",
+            "value": 0.28
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khe mắt mở nhẹ nhàng và gọn thanh — nhiều người có dáng mắt dài thanh tự nhiên trông rất dịu và sâu lắng. Không được lấy độ rộng hẹp của khe mắt để gán nhãn chân thành hay khép kín; điều chạm đến người nghe nằm ở ánh nhìn vững và sự tử tế.",
+      "reversed_statement_vi": "Khi thiếu ngủ, nheo dưới đèn gắt hoặc gồng cơ má lúc cười căng, khe mắt sẽ thu hẹp lại tạm thời do cơ thể cần nghỉ; đừng nhầm cơn mỏi mắt cuối ngày với nét mặt thiếu nhiệt huyết.",
+      "why_root_vi": "Chặn mọi định kiến theo dáng mắt dài hay tròn, đưa người đọc quay lại chất lượng chú tâm và nghỉ ngơi mắt thật.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-18-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "khe_mat_open_ratio": 0.21
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-18-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "khe_mat_open_ratio": 0.21
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-19",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-19",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "眼正视，其人中正，入党无偏",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.con_nguoi_gaze_score",
+            "value": 75
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Ánh nhìn qua hai con ngươi đang đồng hướng, vững vàng và không chao đảo — đây là tín hiệu quý ở tầng Thần, luôn đứng cao hơn mọi tỷ lệ xương mặt tĩnh (Hình < Khí < Thần < Tâm). Khi tâm trí yên ổn, ánh nhìn tự khắc sáng gọn và giúp người đối diện cảm thấy an tâm.",
+      "reversed_statement_vi": "Nếu bạn đang thức khuya thiếu ngủ, căng thẳng hay gồng cơ mặt lúc đọc chữ nhỏ trên màn hình, sự ổn định của ánh nhìn sẽ tụt xuống tạm thời; hãy rời màn hình nhìn xa hai mươi giây và ưu tiên giấc ngủ sâu thay vì tự đánh giá bản thân.",
+      "why_root_vi": "Băng Giám xem toàn bộ tinh thần hội tụ nơi ánh mắt vững yên, nên khi cơ thể thiếu ngủ thì phép đọc tầng Thần bắt buộc phải tạm dừng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-19-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "con_nguoi_gaze_score": 100
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-19-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "con_nguoi_gaze_score": 100
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-20",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-20",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "眼转动而不言，心有疑虑",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.con_nguoi_gaze_score",
+            "value": 75
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hướng nhìn giữa hai con ngươi có lúc hơi tán nhẹ hoặc lệch điểm tựa. Ngoài lý do mắt đang liếc đọc hướng dẫn trên màn hình, đây cũng là lời nhắc nhẹ bạn nên gom sự chú ý về một việc duy nhất thay vì ôm nhiều luồng suy nghĩ cùng lúc.",
+      "reversed_statement_vi": "Ánh nhìn phân tán rất thường gặp khi bạn buồn ngủ, áp lực tinh thần cao hoặc đang nheo gồng cơ quanh mắt; tuyệt đối cấm suy diễn ánh nhìn tạm chao thành thiếu trung thực hay bất ổn dài lâu (nếu mắt mỏi nhức hay nhìn mờ kéo dài, hãy đi khám chuyên khoa mắt).",
+      "why_root_vi": "Thái Thanh Thần Giám xếp thần ở trong mắt nhưng luôn đặt lòng trắc ẩn và thực tế sinh lý lên trước mọi phán xét vội vã.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-20-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "con_nguoi_gaze_score": 48
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-20-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "con_nguoi_gaze_score": 48
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-21",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-21",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "口为出纳官，唇红齿白、两唇齐丰，人中深长，仰月弯弓、四字口方，牛龙虎口，两唇不反不昂，不掀不尖，此出纳官成也",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.nhan_trung_length_ratio",
+            "value": 0.19
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Rãnh Nhân trung giữa gốc mũi và môi trên hiện rõ cân đối, giúp phần miệng và mũi nối tiếp mạch lạc. Hãy hiểu đây đơn thuần là nét giải phẫu tự nhiên tạo độ rõ cho phát âm — tuyệt đối không xem độ sâu rãnh làm thước đo tuổi thọ hay chuyện con cái.",
+      "reversed_statement_vi": "Khi môi mím chặt, cơ quanh miệng gồng biểu cảm hoặc lúc bạn đang mệt mỏi vì thiếu ngủ và căng thẳng, rãnh Nhân trung sẽ hằn sâu hoặc nghiêng lệch nhất thời; hãy thả lỏng môi và nghỉ hơi trước khi quan sát tiếp.",
+      "why_root_vi": "Dứt khoát bỏ lối gán rãnh Nhân trung với lời tiên đoán sức khỏe hay đời sau, giữ cách tự soi thực tế và an lành.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-21-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "nhan_trung_length_ratio": 0.2199
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-21-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "nhan_trung_length_ratio": 0.2199
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-22",
+      "monograph_slug": "nhan-tuong-bg-c5-tu-mi",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi:mat3d-22",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "他如輔鬚先長終不利，人中不見一世窮，鼻毛接鬚多晦滯，短髭遮口餓終身，此其顯可見矣",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.nhan_trung_length_ratio",
+            "value": 0.19
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Rãnh Nhân trung có nét nông êm và thanh nhẹ giữa mũi và môi trên. Đây là dáng tự nhiên hoàn toàn bình thường, không hề mang bất kỳ ý nghĩa bất lợi nào về sức khỏe, nghị lực hay tương lai của bạn.",
+      "reversed_statement_vi": "Khi mỉm cười rộng kéo ngang cơ môi trên hoặc dưới ánh sáng tạt phẳng cùng trạng thái căng thẳng, thiếu ngủ, rãnh Nhân trung gần như mờ đi; đừng lo lắng hay suy đoán bất cứ điều gì từ một khoảnh khắc chụp nhanh.",
+      "why_root_vi": "Giải tỏa hoàn toàn nỗi lo vô căn cứ quanh rãnh Nhân trung bằng kiến thức cơ mặt và nguyên tắc Hình < Khí < Thần < Tâm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-22-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "nhan_trung_length_ratio": 0.14
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-22-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "nhan_trung_length_ratio": 0.14
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-23",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:mat3d-23",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "口闊而方祿千鍾，齒多而固不家食",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.moi_fullness_ratio",
+            "value": 0.045
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đôi môi có độ đầy cân đối và thả lỏng mềm mại khi khép tự nhiên. Bạn có thể xem khoảnh khắc này như lời nhắc chăm sóc cách ăn nói ấm áp, gãy gọn và giữ đủ nước để cổ họng cùng giọng nói luôn dễ chịu suốt buổi trò chuyện.",
+      "reversed_statement_vi": "Độ dày và nét môi đổi ngay khi cơ biểu cảm quanh miệng mím hay mở, hoặc lúc bạn thiếu nước, thiếu ngủ và căng thẳng làm môi khô sậm tạm thời; đừng đánh giá phẩm chất hay cảm xúc dài hạn chỉ qua dáng môi một lúc.",
+      "why_root_vi": "Lễ Ký thiên Nhạc Ký nối hòa khí bên trong với lời nói ôn hòa bên ngoài, không phán tính cách qua độ dày của đôi môi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-23-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "moi_fullness_ratio": 0.0536
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-23-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "moi_fullness_ratio": 0.0536
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-24",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch6-thanh-am:mat3d-24",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "大言不張唇，細言若無齒，上也",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.moi_fullness_ratio",
+            "value": 0.045
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đôi môi có nét mỏng gọn và thanh thoát. Hãy gạt bỏ hoàn toàn định kiến dân gian gắn môi mỏng với lời lẽ sắc lạnh hay ích kỷ; sự chân thành và cẩn trọng trong giao tiếp do tâm ý cùng thói quen lắng nghe quyết định chứ không do hình môi.",
+      "reversed_statement_vi": "Khi đang lo nghĩ, mím môi kiềm nén hay mệt mỏi do ngủ ít và áp lực, môi thường bị thu vào trong trông mỏng hơn hẳn bình thường; hãy thả lỏng hàm, uống ngụm nước ấm và nghỉ vài phút trước khi tự soi lại.",
+      "why_root_vi": "Gỡ bỏ định kiến dân gian bất công về dáng môi mỏng, khẳng định thước đo thật nằm ở lời nói có tâm và hành động tử tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-24-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "moi_fullness_ratio": 0.031
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-24-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "moi_fullness_ratio": 0.031
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-25",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-25",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "地角边腮为末景地府，喜府地阁悬壁，木昏不惨，不尖不歪，不粗不大，地府成也",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.cam_dia_cac_length_ratio",
+            "value": 0.175
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Phần cằm (Địa các) hiện rõ độ vững cân đối, khép lại tổng thể ba phần khuôn mặt khá chắc chắn. Trong tinh thần tự rèn bản thân, nét nền dưới vững nhắc bạn chú trọng sự bền bỉ, giữ nếp sinh hoạt điều độ — chứ không đoán trước cảnh sống lúc về già.",
+      "reversed_statement_vi": "Độ nhô hay gọn của cằm biến đổi rõ rệt theo tư thế ngửa hay cúi đầu và độ cân xứng trái phải của khung hình; cộng thêm mệt mỏi thiếu ngủ, hãy chỉnh lại góc ngồi ngang tầm mắt thay vì đọc hình cằm thành điềm hậu vận.",
+      "why_root_vi": "Ma Y Thần Tướng đặt cằm vào bố cục tổng thể cùng cả cổ vai và thần khí, không tách một vùng xương làm lời đoán tuổi xế chiều.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-25-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "cam_dia_cac_length_ratio": 0.1907
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-25-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "cam_dia_cac_length_ratio": 0.1907
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-26",
+      "monograph_slug": "nhan-tuong-nldt-thanh-am-va-chi-ban-tay",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:rev2514842:tay-va-am:mat3d-26",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "地閣明而饒田宅，天獄暗而罹桎梏",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.cam_dia_cac_length_ratio",
+            "value": 0.175
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Phần cằm có dáng thon gọn và thanh nhã, tạo điểm kết nhẹ nhàng cho khuôn mặt. Dáng cằm gọn tuyệt đối không nói lên sự thiếu bền bỉ hay bấp bênh ở tương lai; sự vững vàng thật đến từ kỷ luật mỗi ngày và cách chăm sóc sức khỏe lâu dài.",
+      "reversed_statement_vi": "Nếu góc máy đặt cao nhìn xuống, đầu hơi cúi hoặc cơ thể đang thiếu ngủ và căng thẳng, phần cằm sẽ bị thu ngắn giả so với thực tế; hãy vươn thẳng cổ tự nhiên và nghỉ ngơi trước khi tự quan sát lại.",
+      "why_root_vi": "Bác bỏ nỗi lo sai lệch về cằm gọn và hậu vận, đặt tương lai vào lựa chọn hành động có ý thức theo đúng thứ bậc Hình < Khí < Thần < Tâm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-26-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "cam_dia_cac_length_ratio": 0.145
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-26-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "cam_dia_cac_length_ratio": 0.145
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-27",
+      "monograph_slug": "nhan-tuong-tqsj-thuy-kinh-hinh-than",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:preface:mat3d-27",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/001%E5%BA%8F.md",
+      "source_quote_zh": "有胸有背，富贵无穷；有背无胸，晚岁孤穷",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.quai_ham_width_ratio",
+            "value": 0.72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường quai hàm hai bên có khung nở vững và rõ nét. Dáng hàm vuông hay tròn đều là vẻ đẹp đa dạng tự nhiên; hãy nhớ sự kiên định đáng quý nhất nằm ở khả năng lắng nghe phản biện và giữ bình tĩnh trước khó khăn chứ không ở góc cạnh xương hàm.",
+      "reversed_statement_vi": "Thói quen nghiến nhẹ răng hàm khi căng thẳng, gồng cơ biểu cảm hoặc thiếu ngủ có thể làm phần hàm hai bên phồng cứng hơn bình thường; hãy tách nhẹ hai hàm răng, thả lỏng vai và thở chậm ra để giải tỏa lực ép.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú nhắc tinh thần yên ổn thì cơ thể mới trầm tĩnh trước chuyện vui buồn, tránh gồng hàm thành định kiến tính nóng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-27-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "quai_ham_width_ratio": 0.7467
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-27-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "quai_ham_width_ratio": 0.7467
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-28",
+      "monograph_slug": "nhan-tuong-bg-c5-tu-mi",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi:mat3d-28",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "然而，紫面無眉自貴，暴腮缺鬚亦榮",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.quai_ham_width_ratio",
+            "value": 0.72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường quai hàm thu mềm tạo khung mặt thanh dịu và uyển chuyển. Đừng bao giờ suy diễn hàm nhỏ là dễ bỏ cuộc hay thiếu ý chí; sự mềm dẻo bên ngoài đi cùng đầu óc kiên nhẫn bên trong vốn là thế mạnh rất đáng trân trọng.",
+      "reversed_statement_vi": "Khi cười mím, gồng cơ cổ hoặc lúc bạn đang mệt mỏi vì ngủ ít và áp lực tinh thần, viền hàm dưới có thể trông hụt gọn hơn trạng thái thả lỏng; hãy ngừng soi dáng tĩnh để chăm sóc giấc ngủ và nhịp thở.",
+      "why_root_vi": "Gỡ bỏ định kiến lấy độ rộng xương hàm để chấm độ cứng cỏi, đặt ý chí trở lại đúng tầng Tâm & Ngôn hành.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-28-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "quai_ham_width_ratio": 0.65
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-28-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "quai_ham_width_ratio": 0.65
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-29",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh:mat3d-29",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "上停长少年忙，中停长福禄昌，下停长老吉祥，三停平等，一生衣禄无亏",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LTE",
+            "field": "face3d.tam_dinh_spread",
+            "value": 0.08
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Ba phần khuôn mặt (trán, vùng mũi gò má, vùng cằm) đo theo đường cong khối mặt đang hài hòa gần đều nhau. Đây chỉ là bức ảnh mô tả bố cục ở hiện tại — luôn đặt sau khí sắc, ánh mắt và nếp hành xử hàng ngày theo thứ bậc Hình < Khí < Thần < Tâm.",
+      "reversed_statement_vi": "Ngay cả phép đo theo đường cong khối mặt cũng dễ sai lệch khi đầu nghiêng làm giảm độ cân xứng hai nửa hoặc lúc thiếu ngủ, căng thẳng làm cơ mặt sụp nặng; kiểm tra tư thế thẳng trước khi ghi nhận bất kỳ tỷ lệ nào.",
+      "why_root_vi": "Ma Y Thần Tướng mở đầu bằng bố cục ba phần nhưng đặt trọn ý nghĩa vào sự thông suốt của thần khí chứ không tôn thờ tỷ lệ tuyệt đối.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-29-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "tam_dinh_spread": 0.0535
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-29-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "tam_dinh_spread": 0.0535
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-30",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:mat3d-30",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "若三停尖削、歪斜、粗露，俱不利也，可照流年部位气色而推，不可一体而断",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GT",
+            "field": "face3d.tam_dinh_spread",
+            "value": 0.08
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Tỷ lệ ba phần khuôn mặt đo theo đường cong đang có độ chênh tự nhiên giữa trán, giữa mặt và cằm. Sự khác biệt ấy làm nên nét riêng nhận diện từng gương mặt chứ hoàn toàn không chia người đẹp xấu, giàu nghèo hay thuận nghịch theo giai đoạn tuổi.",
+      "reversed_statement_vi": "Chênh lệch ba phần mặt tăng vọt ngay khi bạn chụp gần làm méo phối cảnh (theo đối chiếu của Ward và cộng sự năm 2018), đầu xoay lệch cân xứng, hoặc cơ mặt mệt mỏi vì thiếu ngủ và căng thẳng; hãy lùi ra xa ngang tầm mắt rồi xem lại.",
+      "why_root_vi": "Kết hợp tinh thần phản biện của Tuân Tử với hiểu biết quang học hiện đại để chặn mọi suy diễn nặng nề từ tỷ lệ ba tầng mặt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-30-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "tam_dinh_spread": 0.11
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-30-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 62,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false,
+              "tam_dinh_spread": 0.11
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-31",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:mat3d-31",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "相顧相稱則福生，如肖如湊，則林林總總不足論也",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai nửa khuôn mặt trái và phải đang đạt độ cân xứng cao trong không gian khối hiện tại — dấu hiệu rất thuận lợi cho biết tư thế đầu ngay ngắn và nguồn sáng đang trải đều, giúp bạn tự quan sát khí sắc và ánh mắt ít bị nhiễu.",
+      "reversed_statement_vi": "Khi nhóm cơ biểu cảm đang kéo lệch một bên, hoặc cơ thể mỏi mệt do ngủ ít và áp lực tinh thần, độ cân xứng tự nhiên sẽ thay đổi tạm thời; đừng coi con số cân xứng là thang chấm ngoại hình hay phẩm chất bên trong.",
+      "why_root_vi": "Băng Giám phân biệt rất rõ sự chỉnh tề cân đối theo thể trạng riêng với việc ép mọi gương mặt vào một khuôn mẫu hình học duy nhất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-31-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-31-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 24,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-32",
+      "monograph_slug": "nhan-tuong-bg-c5-tu-mi",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi:mat3d-32",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "少者宜健、宜光、宜圓、宜有情照顧",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_uneven_light",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ cân xứng hai nửa mặt đang thấp hơn ngưỡng chuẩn — nguyên nhân phổ biến nhất là đầu hơi nghiêng nhẹ, bóng đèn rọi lệch một phía hoặc góc nhìn tự nhiên của gương mặt (gần như không ai cân xứng tuyệt đối). Hệ thống tự giảm trọng số mọi chỉ số hình khối tĩnh để tránh đọc sai.",
+      "reversed_statement_vi": "Nét lệch nhất thời rất dễ tăng lên khi bạn nhếch nhẹ một khóe môi, gồng cơ biểu cảm, thiếu ngủ hay căng thẳng vai cổ; hãy xoay mặt đón sáng chính diện, thả lỏng hai vai và tạm gác nhận xét cấu trúc tĩnh.",
+      "why_root_vi": "Giữ kỷ luật đo lường trung thực: độ lệch góc máy hay ánh sáng phải khóa bớt diễn giải hình khối trước khi chạm tới lời đọc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-32-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 58,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-32-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 58,
+              "co_bieu_cam_tension": 24,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-33",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot:mat3d-33",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "二者實看向內處，稍移外便落情態矣，情態易見",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.co_bieu_cam_available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_blink_asym",
+            "value": 0.3
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Các nhóm cơ biểu cảm trên mặt đang ở mức thả lỏng tự nhiên, ít gồng căng từ trán, mày tới khóe môi và quai hàm. Đây là nền lý tưởng để tự soi trung thực nhất vì đường nét ít bị kéo lệch bởi phản xạ cảm xúc thoáng qua.",
+      "reversed_statement_vi": "Đôi khi sự thả lỏng lại là biểu hiện cơ thể đã cạn sức vì thiếu ngủ hoặc căng thẳng kéo dài khiến nét mặt chùng lặng; hãy lắng nghe mức năng lượng thật bên trong thay vì chỉ nhìn mặt phẳng yên bên ngoài.",
+      "why_root_vi": "Tuân Tử và Quản Tử đều đặt sự bình an nội tâm và nhịp nghỉ hài hòa làm gốc trước khi đọc bất kỳ nét biểu cảm nào.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-33-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-33-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.4,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-34",
+      "monograph_slug": "nhan-tuong-bg-c4-tinh-thai",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai:mat3d-34",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "飾其中機，不苟言笑，察言觀色，趨吉避凶，此周旋態也",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.co_bieu_cam_available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_blink_asym",
+            "value": 0.3
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Hệ thống ghi nhận nhiều nhóm cơ biểu cảm đang hoạt động mạnh hoặc gồng giữ tạm thời — thường gặp khi bạn cười rạng rỡ, nói chuyện sôi nổi hoặc tập trung sâu. Trong lúc cơ mặt đang cử động, hệ thống tạm gác mọi nhận xét đường nét xương tĩnh để tôn trọng khoảnh khắc tự nhiên.",
+      "reversed_statement_vi": "Khi thiếu ngủ hay căng thẳng cao làm chân mày cau lại, môi mím và cơ hàm siết chặt ngoài ý muốn, đó là tín hiệu nhắc bạn nghỉ năm phút và thở ra chậm ba vòng chứ tuyệt đối không phải nét mặt cứng nhắc hay tính nóng bẩm sinh.",
+      "why_root_vi": "Phân biệt cảm xúc biểu đạt thoáng qua với cốt cách dài hạn giúp việc tự soi luôn ấm áp và không dán nhãn vội.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-34-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 24,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-34-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 24,
+              "co_bieu_cam_blink_asym": 0.4,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-35",
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:mat3d-35",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "骨怯神怯，三犯须倾，形重骨刚，寿命延长",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.khi_sac_evenness_score",
+            "value": 60
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_over_exposed",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khí sắc động trên toàn khuôn mặt đang tươi đều và ổn định qua nhịp ánh sáng hiện tại — gợi dấu hiệu nghỉ ngơi và tuần hoàn nhịp sống khá hài hòa. Vẫn luôn nhớ sắc mặt thay đổi tự nhiên từ sáng tới tối nên hãy tiếp tục giữ giấc ngủ và bữa ăn đều đặn thay vì chủ quan.",
+      "reversed_statement_vi": "Nếu bạn đang thiếu ngủ, áp lực cao hoặc xoay mặt lệch khỏi ánh sáng cân xứng khiến đèn vàng hoặc màn hình hắt màu ấm lên da, sắc diện tươi bên ngoài có thể là lớp ánh sáng giả; hãy lắng nghe cảm giác mệt mỏi thật của cơ thể.",
+      "why_root_vi": "Thái Thanh Thần Giám dạy tinh khí bên trong sung mãn thì thần sắc bên ngoài tự khắc trong sáng, còn sắc diện biến chuyển từng buổi trong ngày nên luôn kiểm tra đồng thời nguồn sáng và nhịp nghỉ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-35-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-35-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 80,
+              "khi_sac_low_light": true,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat3d-36",
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac:mat3d-36",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "人以氣為主，於內為精神，於外為氣色",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_available",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.khi_sac_evenness_score",
+            "value": 60
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_over_exposed",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Khí sắc động đang dịu trầm hoặc kém đều nhẹ trong khoảnh khắc quan sát này. Điều đầu tiên cần nghĩ tới luôn là những yếu tố đời thường như ánh đèn lạnh, phòng kín thiếu gió, uống ít nước hoặc một buổi sáng còn ngái ngủ — không được suy ra điềm báo xấu hay vấn đề sức khỏe nặng.",
+      "reversed_statement_vi": "Khi thiếu ngủ, căng thẳng tạm thời hoặc đầu nghiêng tạo bóng râm không đều trên da, khí sắc càng dễ sạm giả tạm thời; hãy uống ngụm nước ấm, ra đón sáng ban ngày dịu và ngủ sớm tối nay (nếu da đổi màu khác thường kéo dài, hãy thăm khám bác sĩ thay vì tự đoán).",
+      "why_root_vi": "Khóa ranh giới nhân văn của tầng Khí: sắc diện mờ nhất thời là lời nhắc tự chăm sóc chứ không bao giờ là lời hù dọa vận hạn hay chẩn bệnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mat3d-36-chuan",
+          "label_vi": "Đạt điều kiện tự soi ổn định",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 42,
+              "khi_sac_low_light": false,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "mat3d-36-dao-chieu",
+          "label_vi": "Gặp nhiễu tư thế, ánh sáng hoặc mệt mỏi",
+          "facts": {
+            "face3d": {
+              "available": true,
+              "co_bieu_cam_available": true,
+              "khi_sac_available": true,
+              "can_xung_score": 100,
+              "co_bieu_cam_tension": 5,
+              "co_bieu_cam_blink_asym": 0.0,
+              "khi_sac_evenness_score": 42,
+              "khi_sac_low_light": true,
+              "khi_sac_over_exposed": false,
+              "khi_sac_uneven_light": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
