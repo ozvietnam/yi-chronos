@@ -81,7 +81,7 @@ export function buildIntegratedAdvice(result) {
     );
   }
   items.push(
-    "Human Design / Pythagoras: lớp mở rộng v1 đang ở chế độ placeholder để không bỏ sót hướng phát triển."
+    "Gợi ý tự chiêm nghiệm: đối chiếu tín hiệu quẻ với dữ kiện đời thường hiện có và ghi lại diễn biến thực tế để tự kiểm chứng theo thời gian."
   );
   return items;
 }

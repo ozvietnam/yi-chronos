@@ -45,6 +45,7 @@ tests/test_cach_cuc_sach.py
 tests/test_campbell_1931_gate.py
 tests/test_catalog_sync.py
 tests/test_cau_hoi_router.py
+tests/test_cau_noi_tam_tinh_0062.py
 tests/test_cau_sach.py
 tests/test_celery_tasks.py
 tests/test_cham_cap.py
@@ -195,6 +196,7 @@ tests/test_minimax_provider.py
 tests/test_nap_am_60_parity.py
 tests/test_narrate_fallback.py
 tests/test_natal_universe.py
+tests/test_nganh_nghe_ngu_hanh_2027.py
 tests/test_nhan_tuong_api.py
 tests/test_nhan_tuong_dot6_7_8.py
 tests/test_nhan_tuong_engine.py

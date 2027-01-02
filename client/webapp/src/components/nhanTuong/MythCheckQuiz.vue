@@ -1,5 +1,27 @@
 <script setup>
 import { computed, reactive } from "vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
+
+const PDF_BY_ID = new Map(PDF_CATALOG.map((b) => [b.id, b]));
+const BASE_QUIZ_PDF_IDS = Object.freeze({
+  "sinh-dao": ["nhan-tuong-tay-phuong-cheiro-galton"],
+  "hoa-tay": ["nhan-tuong-tay-phuong-cheiro-galton"],
+  "mot-anh-tinh": ["nhan-tuong-bang-giam-tam-tuong-tuan-tu"],
+  "nu-cuoi-duchenne": ["nhan-tuong-duchenne-1862-pd"],
+  "giong-khan-van-han": ["nhan-tuong-le-ky-nhac-ky-pd", "nhan-tuong-helmholtz-1895-pd"],
+  "gap-mot-lan-biet-nguoi": ["nhan-tuong-nhan-vat-chi-pd", "nhan-tuong-francis-warner-1885-pd"],
+});
+
+function quizPdfLinks(qId, idx) {
+  const ids = BASE_QUIZ_PDF_IDS[qId] || (idx >= 8 && idx + 10 < PDF_CATALOG.length ? [PDF_CATALOG[idx + 10].id] : []);
+  return ids
+    .filter((id) => typeof id === "string" && /^[a-z0-9-]+$/i.test(id) && PDF_BY_ID.has(id))
+    .map((id) => ({
+      id,
+      title: PDF_BY_ID.get(id).title,
+      url: `/api/library/restored-books/${id}/export-pdf`,
+    }));
+}
 
 // Một trăm ba mươi hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
 // phủ kín trọn vẹn 71 cặp đối thoại Đông–Tây trên 142 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×66).
@@ -1129,6 +1151,15 @@ function resetQuiz() {
           <strong>{{ answers[q.id] === q.answer ? "Chính xác." : "Chưa chính xác." }}</strong>
           {{ q.explainVi }}
           <span class="mq-source">({{ q.sourceVi }})</span>
+          <template v-for="lnk in quizPdfLinks(q.id, idx)" :key="lnk.id">
+            <a
+              :href="lnk.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mq-pdf-link"
+              :title="`Mở sách gốc PDF: ${lnk.title}`"
+            >Mở PDF · {{ lnk.title }}</a>
+          </template>
         </p>
       </div>
     </div>
@@ -1242,5 +1273,17 @@ function resetQuiz() {
 }
 .mq-source {
   color: var(--read-text-dim, #bfa98b);
+}
+.mq-pdf-link {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--read-accent, #e8be5a);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mq-pdf-link:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 </style>

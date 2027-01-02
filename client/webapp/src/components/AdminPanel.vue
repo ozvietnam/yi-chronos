@@ -922,10 +922,10 @@ const actionIcon = {
           <label>Vai trò
             <select v-model="newUserForm.role">
               <option value="user">Thành viên</option>
-              <option value="owner">Chủ hệ thống (quản trị)</option>
             </select>
           </label>
         </div>
+        <small>Tài khoản mới luôn khởi tạo ở vai trò Thành viên. Để nâng quyền Chủ hệ thống, dùng mục sửa vai trò tài khoản trong danh sách.</small>
         <p v-if="newUserError" class="ap-error" role="alert">{{ newUserError }}</p>
         <p v-if="newUserSuccess" class="ap-ok">{{ newUserSuccess }}</p>
         <button type="submit" class="ap-btn-create" :disabled="newUserBusy">
