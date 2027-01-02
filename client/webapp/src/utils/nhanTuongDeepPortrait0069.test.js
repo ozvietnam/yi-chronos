@@ -218,6 +218,64 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
     expect(rep.tier2.layers[1].detail.length).toBeGreaterThan(240);
   });
 
+  it("nối trung thực kết quả analyzeBanTay3d bị khóa biên (65% / ~46%), khử trùng Ma Y và không rò anchorZh khi đảo chiều hoặc rỗng", async () => {
+    const { analyzeBanTay3d } = await import("./nhanTuongBanTay3dAnalyzer.js");
+    const explicitEye = { mode: "single_image_static", pillars: [{ key: "dinh_quang" }] };
+
+    // 1. Khi tất cả thẻ bị đảo chiều (sleepHours=4, stressLevel=5, manualRulerUsed=true) -> anchorZh rỗng, dùng caution_signal_vi, không lặp Ma Y
+    const allReversedHand = analyzeBanTay3d({
+      mode: "single_image_2d_flat",
+      hasWorldLandmarks: false,
+      manualRulerUsed: true,
+      ratio2d4d: 0.96,
+      palmAspectRatio: 0.92,
+      sleepHours: 4,
+      stressLevel: 5,
+    });
+    const portrait = buildDeepPortrait0069({
+      hand3d: allReversedHand,
+      palmResult: { shapeLabel: "Bàn tay Thực tiễn" },
+      eyeShen: explicitEye,
+    });
+    const sec4Text = portrait.sections[3].paragraphs.join(" ");
+    expect(sec4Text).toContain("Bàn tay Thực tiễn");
+    expect(sec4Text).toContain("46%");
+    expect(sec4Text).toContain("Đối chiếu thận trọng");
+    expect(sec4Text).not.toContain("đo trong không gian 3D");
+    expect(allReversedHand.matchedCards[0]?.isReversed).toBe(true);
+    const handCite = portrait.classicalCitations.find((c) => c.bookVi.includes("Ma Y") || c.bookVi.includes("Băng Giám") || c.bookVi.includes("Galton"));
+    expect(handCite).toBeDefined();
+    expect(handCite?.anchorZh || "").toBe("");
+    const maYCount = portrait.classicalCitations.filter((c) => c.bookVi.startsWith("Ma Y Thần Tướng")).length;
+    expect(maYCount).toBeLessThanOrEqual(1);
+
+    // 2. Khi truyền trực tiếp idleHand (confidencePct === 0) -> tuyệt đối không rò trích dẫn tay hay Galton
+    const idleHand = analyzeBanTay3d({ mode: "single_image_2d_flat", hasWorldLandmarks: false });
+    expect(idleHand.confidencePct).toBe(0);
+    const idlePortrait = buildDeepPortrait0069({
+      hand3d: idleHand,
+      palmResult: { shapeLabel: "Bàn tay Vuông" },
+      eyeShen: explicitEye,
+    });
+    expect(idlePortrait.sections[3].paragraphs.join(" ")).not.toContain("Đối chiếu thận trọng");
+    expect(idlePortrait.classicalCitations.some((c) => c.bookVi.includes("Galton") || c.pillarId === "ranh_gioi_do_3d_va_ty_le_ngon")).toBe(false);
+    expect(idlePortrait.classicalCitations.some((c) => c.bookVi.includes("Ma Y"))).toBe(false);
+
+    // 3. Khi matchedCards rỗng nhưng pillars có phần tử & confidencePct hữu hạn -> fallback đúng pillar đầu
+    const partialHand = {
+      confidencePct: 65,
+      confidenceCapPct: 65,
+      calibrated3d: false,
+      limitationNoteVi: "Trần ảnh phẳng 65%.",
+      pillars: [{ key: "ngon_tay_va_khop_21_diem_3d", measured: true }],
+      matchedCards: [],
+    };
+    const partialPortrait = buildDeepPortrait0069({ hand3d: partialHand, eyeShen: explicitEye });
+    expect(partialPortrait.sections[3].paragraphs.join(" ")).toContain("Ma Y Thần Tướng · Bát Thủ Túc");
+    expect(partialPortrait.sections[3].paragraphs.join(" ")).toContain("Nếp tay thanh gọn hài hòa");
+    expect(partialPortrait.sections[3].cues.join(" ")).not.toContain("Dẫn nguồn cổ thư tay (1)");
+  });
+
   it("0 từ cấm UI, 0 nhãn miệt thị và 0 gọi mạng trong nhanTuongDeepPortrait0069.js", () => {
     const src = readFileSync(resolve(__dirname, "nhanTuongDeepPortrait0069.js"), "utf8");
     expect(src).not.toMatch(/fetch\s*\(|https?:\/\/|localStorage|sessionStorage/i);

@@ -1410,6 +1410,76 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
     expect(khiSacComp.props.analysis.confidencePct).toBe(55);
     expect(khiSacComp.props.analysis.limitationNoteVi).toContain("lóa sắc da thật");
+
+    // 1) Fail-closed trong Chân Dung 6 Phần khi vẫn 0 ảnh bàn tay: không rò kết quả/trích dẫn tay 3D
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+    const deepBoxIdle = host.querySelector('[data-test="deep-portrait-0069"]');
+    expect(deepBoxIdle).not.toBeNull();
+    const sec4Idle = Array.from(deepBoxIdle.querySelectorAll(".lsm-dp-card")).find((el) =>
+      (el.textContent || "").includes("4. Dáng Tay 3D & Thanh Âm"),
+    );
+    expect(sec4Idle).not.toBeUndefined();
+    expect(sec4Idle.textContent || "").not.toContain("đo trong không gian 3D");
+    expect(sec4Idle.textContent || "").not.toContain("Đối chiếu thận trọng");
+    expect(sec4Idle.textContent || "").not.toContain("46%");
+
+    // 2) Khi thật sự có ảnh bàn tay cục bộ -> banTay3d.confidencePct > 0 -> Mục 4 nối thật cảnh báo 46% & Đối chiếu thận trọng
+    tabs[1].click();
+    await nextTick();
+    const origMediaPalm = navigator.mediaDevices;
+    const origGetCtxPalm = HTMLCanvasElement.prototype.getContext;
+    const fakePalmTrack = { stop: vi.fn(), getCapabilities: () => ({}), applyConstraints: vi.fn() };
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakePalmTrack],
+          getVideoTracks: () => [fakePalmTrack],
+        }),
+      },
+    });
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      clearRect: vi.fn(),
+      getImageData: () => ({ data: new Uint8ClampedArray(64 * 64 * 4).fill(150), width: 64, height: 64 }),
+    }));
+    try {
+      const palmCamBtn = Array.from(host.querySelectorAll(".lsm-station")[1].querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera"),
+      );
+      palmCamBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      const palmCapBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+        b.textContent.includes("Chụp vào khung tại máy"),
+      );
+      palmCapBtn.click();
+      await nextTick();
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetCtxPalm;
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaPalm });
+    }
+
+    expect(banTayComp.props.analysis.confidencePct).toBeGreaterThan(0);
+    submitBtn.click();
+    await nextTick();
+
+    const deepBox = host.querySelector('[data-test="deep-portrait-0069"]');
+    expect(deepBox).not.toBeNull();
+    const sec4Card = Array.from(deepBox.querySelectorAll(".lsm-dp-card")).find((el) =>
+      (el.textContent || "").includes("4. Dáng Tay 3D & Thanh Âm"),
+    );
+    expect(sec4Card).not.toBeUndefined();
+    const sec4Text = sec4Card.textContent || "";
+    expect(sec4Text).toContain("46%");
+    expect(sec4Text).toContain("Đối chiếu thận trọng");
+    expect(sec4Text).not.toContain("đo trong không gian 3D");
+    expect(deepBox.textContent || "").not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
