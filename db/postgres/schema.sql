@@ -63,11 +63,13 @@ CREATE TABLE IF NOT EXISTS user_persons (
     timezone             TEXT DEFAULT 'Asia/Ho_Chi_Minh',
     birth_place          TEXT,
     notes                TEXT,
+    layers_json          TEXT DEFAULT '{}',
     created_at           BIGINT NOT NULL,
     updated_at           BIGINT,
     UNIQUE(user_id, person_key)
 );
 CREATE INDEX IF NOT EXISTS idx_user_persons_user ON user_persons(user_id);
+ALTER TABLE user_persons ADD COLUMN IF NOT EXISTS layers_json TEXT DEFAULT '{}';
 
 -- =====================================================================
 -- 3. user_castings  (lịch sử cast — H1; có algo_version cho freshness §5bis)

@@ -266,7 +266,7 @@ def test_all_9_layers_and_string_truncation(users_db):
             "battery_pct": 89,
             "updated_at": "2027-01-02T03:45:00.000Z",
         },
-        "journal": {"note": "x" * 300},
+        "journal": {"note": "x" * 600, "living_space_note": "y" * 300},
     }
     assert set(payloads) == set(ALL_9_LAYERS)
 
@@ -280,7 +280,8 @@ def test_all_9_layers_and_string_truncation(users_db):
 
     stored = client.get("/api/auth/my/persons", headers=user["headers"]).json()["persons"][0]["layers"]
     assert set(stored.keys()) == set(ALL_9_LAYERS)
-    assert len(stored["journal"]["note"]) == 240
+    assert len(stored["journal"]["note"]) == 500
+    assert len(stored["journal"]["living_space_note"]) == 240
 
 
 @pytest.mark.parametrize(
@@ -294,6 +295,9 @@ def test_all_9_layers_and_string_truncation(users_db):
         ("career", {"a": {"b": {"c": 1}}}, 400),
         ("location", {"a": [{"b": 1}]}, 400),
         ("location", {"a": [["nested"]]}, 400),
+        ("career", {" role": "chu_dn"}, 400),
+        ("career", {"role ": "chu_dn"}, 400),
+        ("journal", {"note": "co ky tu\x00an"}, 400),
         ("journal", {"note": "a" * 4500}, 413),
         ("journal", {"note": "á" * 2200}, 413),  # UTF-8 > 4096 bytes dù < 4096 chars
     ],
@@ -309,6 +313,8 @@ def test_rejects_invalid_layer_dangerous_keys_depth_and_size(users_db, layer, da
         headers=user["headers"],
     )
     assert resp.status_code == expected_status, resp.text
+    assert resp.headers["cache-control"] == "private, no-store"
+    assert resp.headers["pragma"] == "no-cache"
 
 
 def test_layer8_body_mirror_contract_and_blocks_media(users_db):
@@ -364,6 +370,13 @@ def test_layer8_body_mirror_contract_and_blocks_media(users_db):
         {**valid_payload, "battery_pct": True},
         {**valid_payload, "mirror_present": "yes"},
         {**valid_payload, "updated_at": "not-a-timestamp"},
+        {**valid_payload, "updated_at": "9999-99-99T99:99:99Z"},
+        {**valid_payload, "updated_at": "2027-02-30T10:00:00Z"},
+        {**valid_payload, " sleep_band": "lt6"},
+        {**valid_payload, "sleep_band": "lt6\x00"},
+        {},
+        {"schema": "nt-layer8-v1"},
+        {"schema": "nt-layer8-v1", "sleep_band": ""},
     ]
     for bad in bad_payloads:
         resp = client.patch(
@@ -372,6 +385,7 @@ def test_layer8_body_mirror_contract_and_blocks_media(users_db):
             headers=user["headers"],
         )
         assert resp.status_code == 400, (bad, resp.text)
+        assert resp.headers["cache-control"] == "private, no-store"
 
 
 def test_parse_layers_json_resilience_and_corrupt_db_row(users_db):
@@ -399,3 +413,105 @@ def test_parse_layers_json_resilience_and_corrupt_db_row(users_db):
     r_list = client.get("/api/auth/my/persons", headers=user["headers"])
     assert r_list.status_code == 200
     assert r_list.json()["persons"][0]["layers"] == {}
+
+
+def test_cas_retry_preserves_concurrent_layer_write_and_returns_409_on_exhaustion(users_db, monkeypatch):
+    client = TestClient(app)
+    user = _signup_user(client, "cas@example.com", "203.0.113.48")
+    person_id = _create_person(client, user["headers"])
+
+    # Seed tầng career
+    r_seed = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "career", "data": {"role": "quan_ly"}},
+        headers=user["headers"],
+    )
+    assert r_seed.status_code == 200
+
+    # Mô phỏng writer song song chèn thêm tầng full_name ngay giữa SELECT và UPDATE lần đầu
+    real_connect = auth._connect
+    injected = {"done": False}
+
+    class _InterleavingConn:
+        def __init__(self, inner):
+            self._inner = inner
+
+        def execute(self, sql, params=()):
+            if (
+                not injected["done"]
+                and "UPDATE user_persons" in sql
+                and "COALESCE(layers_json" in sql
+            ):
+                injected["done"] = True
+                other = real_connect()
+                try:
+                    other.execute(
+                        "UPDATE user_persons SET layers_json=? WHERE id=? AND user_id=?",
+                        (
+                            json.dumps({"career": {"role": "quan_ly"}, "full_name": {"full_birth_name": "Lan"}}),
+                            person_id,
+                            user["user_id"],
+                        ),
+                    )
+                    other.commit()
+                finally:
+                    other.close()
+            return self._inner.execute(sql, params)
+
+        def commit(self):
+            return self._inner.commit()
+
+        def close(self):
+            return self._inner.close()
+
+    monkeypatch.setattr(auth, "_connect", lambda: _InterleavingConn(real_connect()))
+    r_loc = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "location", "data": {"living_city": "Đà Nẵng"}},
+        headers=user["headers"],
+    )
+    assert r_loc.status_code == 200, r_loc.text
+    assert injected["done"] is True
+    assert r_loc.json()["layers"] == {
+        "career": {"role": "quan_ly"},
+        "full_name": {"full_birth_name": "Lan"},
+        "location": {"living_city": "Đà Nẵng"},
+    }
+
+    # Xung đột liên tục vượt quá 5 lần retry → trả 409 kèm private, no-store
+    class _AlwaysStaleConn:
+        def __init__(self, inner):
+            self._inner = inner
+
+        def execute(self, sql, params=()):
+            if "UPDATE user_persons" in sql and "COALESCE(layers_json" in sql:
+                class _ZeroResult:
+                    rowcount = 0
+                return _ZeroResult()
+            return self._inner.execute(sql, params)
+
+        def commit(self):
+            return self._inner.commit()
+
+        def close(self):
+            return self._inner.close()
+
+    monkeypatch.setattr(auth, "_connect", lambda: _AlwaysStaleConn(real_connect()))
+    r_conflict = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "dilemma", "data": {"active_dilemma": "doi_viec"}},
+        headers=user["headers"],
+    )
+    assert r_conflict.status_code == 409, r_conflict.text
+    assert r_conflict.headers["cache-control"] == "private, no-store"
+    assert r_conflict.headers["pragma"] == "no-cache"
+
+
+def test_postgres_schema_sql_includes_layers_json_and_idempotent_alter():
+    from pathlib import Path
+
+    schema_path = Path(__file__).resolve().parents[1] / "db" / "postgres" / "schema.sql"
+    content = schema_path.read_text(encoding="utf-8")
+    assert "layers_json          TEXT DEFAULT '{}'" in content
+    assert "ALTER TABLE user_persons ADD COLUMN IF NOT EXISTS layers_json TEXT DEFAULT '{}';" in content
+
