@@ -8,6 +8,7 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import {
   MAX_VAULT_ENTRIES,
   isAllowedLocalImageSrc,
+  loadSnapshot,
   wipeVault,
 } from "../../utils/nhanTuongBestFrameVault.js";
 
@@ -44,6 +45,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  snapshotLoader: {
+    type: Function,
+    default: null,
+  },
 });
 
 const emit = defineEmits(["update:split", "update:consent", "wipe-vault", "select-pair"]);
@@ -60,8 +65,15 @@ const selectedBeforeId = ref(props.beforeEntry?.id || "");
 const selectedAfterId = ref(props.afterEntry?.id || "");
 const wipedNotice = ref("");
 const wipedOverrideCount = ref(null);
+const loadedBeforeSrc = ref("");
+const loadedAfterSrc = ref("");
+const loadingBefore = ref(false);
+const loadingAfter = ref(false);
 const stageRef = ref(null);
 const isDragging = ref(false);
+let beforeLoadSeq = 0;
+let afterLoadSeq = 0;
+let isUnmounted = false;
 
 watch(
   () => props.initialSplit,
@@ -117,8 +129,63 @@ function pickRawSrc(entry) {
   return "";
 }
 
-const rawBeforeSrc = computed(() => pickRawSrc(resolvedBefore.value));
-const rawAfterSrc = computed(() => pickRawSrc(resolvedAfter.value));
+async function hydrateEntrySrc(entry, side) {
+  const isBefore = side === "before";
+  const seq = isBefore ? ++beforeLoadSeq : ++afterLoadSeq;
+  const targetSrc = isBefore ? loadedBeforeSrc : loadedAfterSrc;
+  const targetLoading = isBefore ? loadingBefore : loadingAfter;
+
+  const direct = pickRawSrc(entry);
+  if (wipedOverrideCount.value === 0 || direct || !entry?.id) {
+    targetSrc.value = "";
+    targetLoading.value = false;
+    return;
+  }
+
+  const loader = typeof props.snapshotLoader === "function" ? props.snapshotLoader : loadSnapshot;
+  targetSrc.value = "";
+  targetLoading.value = true;
+  try {
+    const decrypted = await loader(String(entry.id));
+    if (isUnmounted || wipedOverrideCount.value === 0) return;
+    if ((isBefore ? beforeLoadSeq : afterLoadSeq) !== seq) return;
+    const raw = typeof decrypted?.blobOrDataUrl === "string" ? decrypted.blobOrDataUrl.trim() : "";
+    targetSrc.value = raw;
+  } catch {
+    if (!isUnmounted && (isBefore ? beforeLoadSeq : afterLoadSeq) === seq) {
+      targetSrc.value = "";
+    }
+  } finally {
+    if (!isUnmounted && (isBefore ? beforeLoadSeq : afterLoadSeq) === seq) {
+      targetLoading.value = false;
+    }
+  }
+}
+
+watch(
+  () => [resolvedBefore.value?.id || "", pickRawSrc(resolvedBefore.value), wipedOverrideCount.value],
+  () => {
+    void hydrateEntrySrc(resolvedBefore.value, "before");
+  },
+  { immediate: true },
+);
+
+watch(
+  () => [resolvedAfter.value?.id || "", pickRawSrc(resolvedAfter.value), wipedOverrideCount.value],
+  () => {
+    void hydrateEntrySrc(resolvedAfter.value, "after");
+  },
+  { immediate: true },
+);
+
+const rawBeforeSrc = computed(() => {
+  if (wipedOverrideCount.value === 0) return "";
+  return pickRawSrc(resolvedBefore.value) || loadedBeforeSrc.value;
+});
+const rawAfterSrc = computed(() => {
+  if (wipedOverrideCount.value === 0) return "";
+  return pickRawSrc(resolvedAfter.value) || loadedAfterSrc.value;
+});
 
 const safeBeforeSrc = computed(() => (isAllowedLocalImageSrc(rawBeforeSrc.value) ? rawBeforeSrc.value : ""));
 const safeAfterSrc = computed(() => (isAllowedLocalImageSrc(rawAfterSrc.value) ? rawAfterSrc.value : ""));
@@ -255,6 +322,12 @@ function onChangeAfter(event) {
 }
 
 async function onWipeVault() {
+  beforeLoadSeq += 1;
+  afterLoadSeq += 1;
+  loadedBeforeSrc.value = "";
+  loadedAfterSrc.value = "";
+  loadingBefore.value = false;
+  loadingAfter.value = false;
   try {
     await wipeVault();
   } catch {
@@ -268,6 +341,13 @@ async function onWipeVault() {
 }
 
 onBeforeUnmount(() => {
+  isUnmounted = true;
+  beforeLoadSeq += 1;
+  afterLoadSeq += 1;
+  loadedBeforeSrc.value = "";
+  loadedAfterSrc.value = "";
+  loadingBefore.value = false;
+  loadingAfter.value = false;
   stopDragging();
 });
 </script>
@@ -342,6 +422,7 @@ onBeforeUnmount(() => {
         />
         <div v-else class="ba-placeholder" data-test="after-placeholder">
           <span v-if="afterBlocked">Đã chặn đường dẫn ảnh bên ngoài để bảo vệ riêng tư.</span>
+          <span v-else-if="loadingAfter">Đang giải mã ảnh cục bộ…</span>
           <span v-else>Chưa có ảnh cục bộ cho {{ afterLabel }}.</span>
         </div>
       </div>
@@ -360,6 +441,7 @@ onBeforeUnmount(() => {
         />
         <div v-else class="ba-placeholder" data-test="before-placeholder">
           <span v-if="beforeBlocked">Đã chặn đường dẫn ảnh bên ngoài để bảo vệ riêng tư.</span>
+          <span v-else-if="loadingBefore">Đang giải mã ảnh cục bộ…</span>
           <span v-else>Chưa có ảnh cục bộ cho {{ beforeLabel }}.</span>
         </div>
       </div>
