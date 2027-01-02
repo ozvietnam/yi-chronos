@@ -1,7 +1,7 @@
 {
   "version": "2027.1",
   "quyet_dinh": "decisions/0061",
-  "nguyen_tac_dong_dang": "Đọc đồng dạng 0-LLM: ánh xạ 5 hành ↔ 6 nhóm ngành × 6 vị thế hiện đại 2027 để hiểu nhịp công việc và điểm cân bằng, không dự đoán giàu nghèo hay chốt một nghề duy nhất.",
+  "nguyen_tac_dong_dang": "Đọc đồng dạng tất định: ánh xạ 5 hành ↔ 6 nhóm ngành × 6 vị thế hiện đại 2027 để hiểu nhịp công việc và điểm cân bằng, không dự đoán giàu nghèo hay chốt một nghề duy nhất.",
   "vai_tro_sinh_loc_3": {
     "nguoi_mo_duong": {
       "label": "Người mở đường",
@@ -370,6 +370,7 @@
       ],
       "tu_khoa_2027": [
         "cong nghe",
+        "cong nghe sx",
         "san xuat",
         "it",
         "phan mem",
@@ -417,9 +418,11 @@
       ],
       "tu_khoa_2027": [
         "y duoc",
+        "y duoc giao duc",
         "giao duc",
         "tu van",
         "y te",
+        "bac si",
         "duoc si",
         "y ta",
         "dieu duong",
@@ -461,6 +464,7 @@
       ],
       "tu_khoa_2027": [
         "nghe thuat",
+        "nghe thuat tt",
         "truyen thong",
         "media",
         "marketing",
@@ -507,6 +511,7 @@
         "dich vu",
         "doi song",
         "fnb",
+        "f b",
         "nha hang",
         "quan an",
         "ca phe",

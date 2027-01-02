@@ -124,6 +124,22 @@ def test_modern_2027_lookup_normalization_and_safety():
     for raw, exp in (("mộc", "Mộc"), ("Hoa", "Hỏa"), ("水", "Thủy"), (unicodedata.normalize("NFD", "Thổ"), "Thổ")):
         assert m27.chuan_hoa_ngu_hanh(raw) == exp
 
+    # Hồi quy P2: từ khóa đơn lẻ có '&' hoặc chức danh + ID rút gọn đồng bộ useSoulmateCadence.js
+    assert m27.chuan_hoa_nganh_2027("F&B") == "dich_vu_doi_song"
+    assert m27.chuan_hoa_nganh_2027("bác sĩ") == "y_duoc_giao_duc_tu_van"
+    for alias_nganh, exp_nganh in (
+        ("cong_nghe_sx", "cong_nghe_san_xuat"),
+        ("y_duoc_giao_duc", "y_duoc_giao_duc_tu_van"),
+        ("nghe_thuat_tt", "nghe_thuat_truyen_thong"),
+    ):
+        assert m27.chuan_hoa_nganh_2027(alias_nganh) == exp_nganh
+    for alias_role, exp_role in (
+        ("nhan_vien", "nhan_vien_vp"),
+        ("sinh_vien", "sinh_vien_chuyen_nghe"),
+        ("tu_do", "tu_do_noi_tro"),
+    ):
+        assert m27.chuan_hoa_vi_the_2027(alias_role) == exp_role
+
 
 def test_element_to_modern_industries_and_ky_than_guard():
     res = m27.goi_y_nganh_theo_ngu_hanh_2027("mộc", hanh_tranh="thủy", vi_the="Chủ doanh nghiệp")

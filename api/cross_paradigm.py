@@ -320,7 +320,7 @@ def get_nganh_nghe_ngu_hanh_2027(
     vi_the: Optional[str] = Query(default=None, max_length=64),
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Tra cứu bảng chuẩn Ngũ hành ↔ Ngành nghề hiện đại 2027 (0-LLM, Zero-PII, < 5ms)."""
+    """Tra cứu bảng chuẩn Ngũ hành ↔ Ngành nghề hiện đại 2027 (tất định, không lưu dữ liệu cá nhân)."""
     import time
     from engine.tinh_hoa.nganh_nghe_ngu_hanh_2027 import danh_muc_api_nganh_nghe_2027
 
