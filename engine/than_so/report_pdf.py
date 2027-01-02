@@ -5,7 +5,6 @@ PDF = artifact chính thức.
 """
 from __future__ import annotations
 
-import re
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
@@ -178,6 +177,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     _p(pdf, "II. Tên khai sinh, tần suất & cầu nối", size=12, bold=True)
     for ln in s["name_part_lines"]:
         _p(pdf, f"• {ln}", size=8)
+    _p(pdf, "Dấu * là nguyên âm tính cho Linh Hồn; chữ còn lại là phụ âm tính cho Nhân Cách.", size=7)
     _p(pdf, s["letter_markers"], size=8)
     _p(pdf, s["ext_summary"], size=9)
     _p(pdf, " · ".join(f"{lbl}:{cnt}({tag})" for lbl, cnt, tag in s["freq_cells"]), size=8)

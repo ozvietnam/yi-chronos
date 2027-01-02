@@ -20,7 +20,7 @@ from .public_clean import (
     sanitize_than_so_text,
 )
 
-_VOWELS = frozenset("AEIOUY")
+_VOWELS = frozenset("AEIOU")
 
 _DIGIT_MOTIF: dict[int, str] = {
     1: "mở lối",
@@ -164,14 +164,33 @@ def _relation_tag(a: int, b: int) -> str:
     return f"đối cực rõ, lệch {diff} bậc"
 
 
+def _safe_int(val: Any, default: int | None = None) -> int | None:
+    if isinstance(val, bool) or val is None:
+        return default
+    try:
+        return int(val)
+    except (TypeError, ValueError):
+        return default
+
+
+def _is_vowel_item(item: dict) -> bool:
+    if "is_vowel" in item:
+        return bool(item.get("is_vowel"))
+    return str(item.get("letter") or "").upper() in _VOWELS
+
+
 def _short_date_dm(iso_date: str) -> str:
-    parts = str(iso_date or "").split("-")
+    raw = str(iso_date or "")
+    parts = raw.split("-")
     if len(parts) == 3:
-        return f"{int(parts[2]):02d}/{int(parts[1]):02d}"
-    return str(iso_date or "")
+        day = _safe_int(parts[2])
+        month = _safe_int(parts[1])
+        if day is not None and month is not None:
+            return f"{day:02d}/{month:02d}"
+    return raw
 
 
-def _split_part_letters(part_text: str, breakdown: list[dict]) -> tuple[list[str], list[str], list[str]]:
+def _split_part_letters(breakdown: list[dict]) -> tuple[list[str], list[str], list[str]]:
     all_pairs: list[str] = []
     vowels: list[str] = []
     consonants: list[str] = []
@@ -181,7 +200,7 @@ def _split_part_letters(part_text: str, breakdown: list[dict]) -> tuple[list[str
         if not ltr:
             continue
         all_pairs.append(f"{ltr}={val}")
-        if ltr in _VOWELS:
+        if _is_vowel_item(item):
             vowels.append(f"{ltr}({val})")
         else:
             consonants.append(f"{ltr}({val})")
@@ -224,21 +243,22 @@ def _core_role_blocks(chart: dict) -> list[dict[str, str]]:
     age = cy.get("age")
     breakdown = core.get("breakdown") or []
 
-    lp = int((core.get("life_path") or {}).get("value") or 0)
-    ex = int((core.get("expression") or {}).get("value") or 0)
-    su = int((core.get("soul_urge") or {}).get("value") or 0)
-    pe = int((core.get("personality") or {}).get("value") or 0)
-    bd = int((core.get("birthday") or {}).get("value") or 0)
-    ma = int((core.get("maturity") or {}).get("value") or 0)
+    lp = _safe_int((core.get("life_path") or {}).get("value"), 0) or 0
+    ex = _safe_int((core.get("expression") or {}).get("value"), 0) or 0
+    su = _safe_int((core.get("soul_urge") or {}).get("value"), 0) or 0
+    pe = _safe_int((core.get("personality") or {}).get("value"), 0) or 0
+    bd = _safe_int((core.get("birthday") or {}).get("value"), 0) or 0
+    ma = _safe_int((core.get("maturity") or {}).get("value"), 0) or 0
 
     lp_comp = (core.get("life_path") or {}).get("components") or {}
     lp_raw = (core.get("life_path") or {}).get("raw")
     ex_parts = (core.get("expression") or {}).get("parts") or []
     ex_part_txt = " + ".join(f"{p.get('part')}({p.get('reduced')})" for p in ex_parts) or name_norm
-    _, vowel_tokens, cons_tokens = _split_part_letters(name_norm, breakdown)
+    _, vowel_tokens, cons_tokens = _split_part_letters(breakdown)
 
     bdate_parts = str(inp.get("birth_date") or "").split("-")
-    day_raw = int(bdate_parts[2]) if len(bdate_parts) == 3 and bdate_parts[2].isdigit() else bd
+    day_parsed = _safe_int(bdate_parts[2]) if len(bdate_parts) == 3 else None
+    day_raw = day_parsed if day_parsed is not None else bd
 
     def _kd_suffix(key: str) -> str:
         kd = (core.get(key) or {}).get("karmic_debt")
@@ -377,15 +397,15 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
     age = cy.get("age")
     target_year = (cy.get("personal_year") or {}).get("target_year") or datetime.now().year
 
-    lp = int((core.get("life_path") or {}).get("value") or 0)
-    ex = int((core.get("expression") or {}).get("value") or 0)
-    su = int((core.get("soul_urge") or {}).get("value") or 0)
-    pe = int((core.get("personality") or {}).get("value") or 0)
-    bd = int((core.get("birthday") or {}).get("value") or 0)
-    ma = int((core.get("maturity") or {}).get("value") or 0)
+    lp = _safe_int((core.get("life_path") or {}).get("value"), 0) or 0
+    ex = _safe_int((core.get("expression") or {}).get("value"), 0) or 0
+    su = _safe_int((core.get("soul_urge") or {}).get("value"), 0) or 0
+    pe = _safe_int((core.get("personality") or {}).get("value"), 0) or 0
+    bd = _safe_int((core.get("birthday") or {}).get("value"), 0) or 0
+    ma = _safe_int((core.get("maturity") or {}).get("value"), 0) or 0
 
     masters = [
-        lbl for key, lbl in _CORE_LABELS if int((core.get(key) or {}).get("value") or 0) in (11, 22, 33)
+        lbl for key, lbl in _CORE_LABELS if (_safe_int((core.get(key) or {}).get("value"), 0) or 0) in (11, 22, 33)
     ]
     kds = [
         f"{lbl} ({(core.get(key) or {}).get('karmic_debt')})"
@@ -410,6 +430,17 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
             return str(val)
         return f"{lhs}={raw}" if str(raw) == str(val) else f"{lhs}={raw}→{val}"
 
+    su_raw = (core.get("soul_urge") or {}).get("raw")
+    pe_raw = (core.get("personality") or {}).get("raw")
+    bday_tail = birth_date.split("-")[-1] if birth_date else ""
+    bday_raw_int = _safe_int(bday_tail)
+    if bday_raw_int is not None:
+        bd_formula = str(bday_raw_int) if bday_raw_int == bd else f"{bday_raw_int}→{bd}"
+    elif bday_tail:
+        bd_formula = f"{bday_tail}→{bd}"
+    else:
+        bd_formula = str(bd)
+
     formulas = {
         "life_path": _fmt_formula(
             f"{lp_comp.get('day')}+{lp_comp.get('month')}+{lp_comp.get('year')}",
@@ -423,23 +454,13 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
         )
         if ex_parts
         else str(ex),
-        "soul_urge": _fmt_formula(
-            str((core.get("soul_urge") or {}).get("raw") or su),
-            None,
-            su,
-        )
-        if str((core.get("soul_urge") or {}).get("raw")) == str(su)
-        else f"{(core.get('soul_urge') or {}).get('raw')}→{su}",
+        "soul_urge": (
+            str(su) if su_raw is None or str(su_raw) == str(su) else f"{su_raw}→{su}"
+        ),
         "personality": (
-            str(pe)
-            if str((core.get("personality") or {}).get("raw")) == str(pe)
-            else f"{(core.get('personality') or {}).get('raw')}→{pe}"
+            str(pe) if pe_raw is None or str(pe_raw) == str(pe) else f"{pe_raw}→{pe}"
         ),
-        "birthday": (
-            f"{int(birth_date.split('-')[-1])}"
-            if birth_date and int(birth_date.split("-")[-1]) == bd
-            else (f"{birth_date.split('-')[-1]}→{bd}" if birth_date else str(bd))
-        ),
+        "birthday": bd_formula,
         "maturity": _fmt_formula(f"{lp}+{ex}", (core.get("maturity") or {}).get("raw"), ma),
     }
     for key, label in _CORE_LABELS:
@@ -453,10 +474,10 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
     grouped = _group_breakdown_by_part(name_norm, breakdown)
     name_part_lines: list[str] = []
     for part, chunk in grouped:
-        raw_sum = sum(int(c.get("value") or 0) for c in chunk)
+        raw_sum = sum(_safe_int(c.get("value"), 0) or 0 for c in chunk)
         red = reduce_number(raw_sum, keep_master=True) if raw_sum else 0
         pairs = " ".join(
-            f"{c.get('letter')}({c.get('value')}{'*' if str(c.get('letter','')).upper() in _VOWELS else ''})"
+            f"{c.get('letter')}({c.get('value')}{'*' if _is_vowel_item(c) else ''})"
             for c in chunk
         )
         name_part_lines.append(f"{part}: {pairs} = {raw_sum}→{red}")
@@ -466,11 +487,11 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
     fv = ext.get("first_vowel") or {}
     letter_markers = (
         f"Chữ mở tên {cs.get('letter', '—')}={cs.get('value', '—')} "
-        f"({_LETTER_HINT.get(int(cs.get('value') or 0), 'tùy nhịp')}) · "
+        f"({_LETTER_HINT.get(_safe_int(cs.get('value'), 0) or 0, 'tùy nhịp')}) · "
         f"Chữ khép tên {cp.get('letter', '—')}={cp.get('value', '—')} "
-        f"({_LETTER_HINT.get(int(cp.get('value') or 0), 'khép gọn')}) · "
+        f"({_LETTER_HINT.get(_safe_int(cp.get('value'), 0) or 0, 'khép gọn')}) · "
         f"Nguyên âm đầu {fv.get('letter', '—')}={fv.get('value', '—')} "
-        f"({_motif(fv.get('value'))})."
+        f"({_motif(_safe_int(fv.get('value')))})."
     )
 
     # Frequency 1..9 & planes
@@ -576,7 +597,10 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
     pm_val = (cy.get("personal_month") or {}).get("value")
     pd_val = (cy.get("personal_day") or {}).get("value")
     ess_val = (cy.get("essence") or {}).get("value")
-    du = cy.get("duality") or {}
+    py_int = _safe_int(py_val)
+    pm_int = _safe_int(pm_val)
+    pd_int = _safe_int(pd_val)
+    ess_int = _safe_int(ess_val)
 
     pinnacles = cy.get("pinnacles") or []
     challenges = cy.get("challenges") or []
@@ -584,35 +608,49 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
     active_ch = None
     pin_lines: list[str] = []
     for idx, p in enumerate(pinnacles):
-        p_val = int(p.get("value") or 0)
-        p_red = reduce_number(p_val, keep_master=True)
-        a_start = p.get("age_start", 0)
-        a_end = p.get("age_end", 999)
-        is_now = isinstance(age, int) and a_start <= age <= a_end
+        p_int = _safe_int(p.get("value"))
+        p_val = p_int if p_int is not None else 0
+        p_red = reduce_number(p_val, keep_master=True) if p_int is not None else 0
+        a_start = _safe_int(p.get("age_start"), 0)
+        a_end = _safe_int(p.get("age_end"), 999)
+        is_now = isinstance(age, int) and a_start is not None and a_end is not None and a_start <= age <= a_end
         if is_now:
             active_pin = p
             active_ch = challenges[idx] if idx < len(challenges) else None
         status = f" ← tuổi {age} đang đi qua" if is_now else ""
-        focus = _PINNACLE_FOCUS.get(p_red) or _PINNACLE_FOCUS.get(reduce_number(p_val, keep_master=False), "quan sát")
-        pin_lines.append(f"Đỉnh {p.get('index')} = {p_val} (tuổi {p.get('age_range')}): {focus}{status}.")
+        focus = (
+            _PINNACLE_FOCUS.get(p_red)
+            or _PINNACLE_FOCUS.get(reduce_number(p_val, keep_master=False), "quan sát")
+            if p_int is not None
+            else "quan sát"
+        )
+        p_disp = str(p_int) if p_int is not None else "—"
+        pin_lines.append(f"Đỉnh {p.get('index')} = {p_disp} (tuổi {p.get('age_range')}): {focus}{status}.")
 
     ch_lines: list[str] = []
     for c in challenges:
-        c_val = int(c.get("value") or 0)
+        c_int = _safe_int(c.get("value"))
+        c_val = c_int if c_int is not None else 0
         tag = " (chính xuyên đời)" if c.get("main") else ""
-        ch_lines.append(f"Thử thách {c.get('index')}{tag} = {c_val}: {_CHALLENGE_FOCUS.get(c_val, 'luyện cân nhịp')}.")
+        c_disp = str(c_int) if c_int is not None else "—"
+        ch_lines.append(f"Thử thách {c.get('index')}{tag} = {c_disp}: {_CHALLENGE_FOCUS.get(c_val, 'luyện cân nhịp')}.")
 
     now_line = (
-        f"Năm {target_year} (tuổi {age}): Năm CN {py_val} ({_YEAR_MOTIF.get(int(py_val or 0), '—')}) · "
-        f"Tháng CN {pm_val} ({_MONTH_NOTE.get(int(pm_val or 0), '—')}) · "
-        f"Ngày CN {pd_val} ({_motif(pd_val)}) · "
-        f"Nhịp chữ năm tuổi {age}: {ess_val} ({_motif(ess_val)})."
+        f"Năm {target_year} (tuổi {age}): Năm CN {py_val if py_val is not None else '—'} ({_YEAR_MOTIF.get(py_int or 0, '—')}) · "
+        f"Tháng CN {pm_val if pm_val is not None else '—'} ({_MONTH_NOTE.get(pm_int or 0, '—')}) · "
+        f"Ngày CN {pd_val if pd_val is not None else '—'} ({_motif(pd_int)}) · "
+        f"Nhịp chữ năm tuổi {age}: {ess_val if ess_val is not None else '—'} ({_motif(ess_int)})."
     )
     if active_pin:
-        now_line += f" Đang ở Đỉnh {active_pin['index']} ({active_pin['value']})"
+        ap_int = _safe_int(active_pin.get("value"))
+        ap_disp = str(ap_int) if ap_int is not None else "—"
+        now_line += f" Đang ở Đỉnh {active_pin.get('index')} ({ap_disp})"
         if active_ch:
-            now_line += f" × Thử thách {active_ch['index']} ({active_ch['value']})"
-        now_line += f" — giao nhịp với Năm CN {py_val} ({_relation_tag(int(active_pin['value']), int(py_val or 1))})."
+            now_line += f" × Thử thách {active_ch.get('index')} ({active_ch.get('value') if active_ch.get('value') is not None else '—'})"
+        if ap_int is not None and py_int is not None:
+            now_line += f" — giao nhịp với Năm CN {py_int} ({_relation_tag(ap_int, py_int)})."
+        else:
+            now_line += "."
 
     # Transit timeline (9 upcoming ages)
     transit_rows: list[tuple[str, str, str, str, str]] = []
@@ -627,19 +665,19 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
                 f"{ph.get('letter', '—')}({ph.get('value', '—')})",
                 f"{mn.get('letter', '—')}({mn.get('value', '—')})",
                 f"{sp.get('letter', '—')}({sp.get('value', '—')})",
-                f"{es} · {_motif(es)}",
+                f"{es} · {_motif(_safe_int(es))}",
             )
         )
 
     # 9 personal years compact
     year_items = [
-        f"{r.get('year')}: {r.get('personal_year')} ({_YEAR_MOTIF.get(int(r.get('personal_year') or 0), '')})"
+        f"{r.get('year')}: {r.get('personal_year')} ({_YEAR_MOTIF.get(_safe_int(r.get('personal_year'), 0) or 0, '')})"
         for r in (cy.get("personal_year_calendar") or [])[:9]
     ]
 
     # 21 personal days compact (dd/mm without repeating full YYYY-MM prefix)
     day_items = [
-        f"{_short_date_dm(r.get('date'))} → {r.get('personal_day')} ({_MONTH_NOTE.get(int(r.get('personal_day') or 0), '')})"
+        f"{_short_date_dm(r.get('date'))} → {r.get('personal_day')} ({_MONTH_NOTE.get(_safe_int(r.get('personal_day'), 0) or 0, '')})"
         for r in (cy.get("personal_day_window") or [])[:21]
     ]
 
@@ -695,7 +733,6 @@ def build_chart_sections(chart: dict) -> dict[str, Any]:
         "bridge_lines": bridge_lines,
         "layers_lines": [x for x in (nb_line, cheiro_line, bt_line) if x],
         "now_line": now_line,
-        "du_pair": f"{du.get('essence')} × {du.get('personal_year')}" if du else "",
         "pin_lines": pin_lines,
         "ch_lines": ch_lines,
         "transit_rows": transit_rows,
@@ -788,6 +825,7 @@ def chart_to_html(chart: dict) -> str:
 
     <h2>II. Tên khai sinh, tần suất &amp; cầu nối</h2>
     <ul>{name_parts_html}</ul>
+    <p class="disc">Dấu * là nguyên âm tính cho Linh Hồn; chữ còn lại là phụ âm tính cho Nhân Cách.</p>
     <p>{_e(s['letter_markers'])}</p>
     <p>{_e(s['ext_summary'])}</p>
     <table><thead><tr><th>Tần số (1–9)</th><th>Số lần</th><th>Mức</th></tr></thead>

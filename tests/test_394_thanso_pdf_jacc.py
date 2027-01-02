@@ -10,9 +10,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import pytest
+
 from engine.than_so.cast import cast_than_so
 from engine.than_so.compatibility import analyze_compatibility
-from engine.than_so.report_html import chart_to_html, compatibility_to_html, render_html_pdf
+from engine.than_so.report_html import (
+    build_chart_sections,
+    chart_to_html,
+    compatibility_to_html,
+    render_html_pdf,
+)
 
 # Bộ mẫu đại diện đa dạng ngày sinh & họ tên (không dùng PII khách hàng thật)
 SAMPLE_PROFILES = [
@@ -44,8 +51,10 @@ def _extract_pdf_text(pdf_bytes: bytes) -> str:
         with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
             Path(tmp.name).write_bytes(pdf_bytes)
             return subprocess.check_output(["pdftotext", tmp.name, "-"], text=True)
-    import fitz
-
+    try:
+        import fitz
+    except ImportError:
+        pytest.skip("Thiếu pdftotext và PyMuPDF (fitz)")
     with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
         return "\n".join(page.get_text() for page in doc)
 
@@ -184,3 +193,77 @@ def test_ca394_report_and_compat_edge_profiles_clean() -> None:
         assert not FORBIDDEN_RE.search(html), f"edge html rò chuỗi cấm cho {name}"
         raw = render_html_pdf(html)
         assert raw[:5] == b"%PDF-"
+
+
+def test_ca394_vowel_y_matches_core_soul_urge_and_personality() -> None:
+    """Chữ Y không phải nguyên âm trong 'Nguyễn Văn An' và 'Đặng Thúy Yên' (is_vowel=False)."""
+    for name, bdate, expected_v, expected_c, expected_su, expected_pe in (
+        (
+            "Nguyễn Văn An",
+            "1990-11-23",
+            "U(3), E(5), A(1), A(1)",
+            "N(5), G(7), Y(7), N(5), V(4), N(5), N(5)",
+            1,
+            2,
+        ),
+        (
+            "Đặng Thúy Yên",
+            "1995-05-12",
+            "A(1), U(3), E(5)",
+            "D(4), N(5), G(7), T(2), H(8), Y(7), Y(7), N(5)",
+            9,
+            9,
+        ),
+    ):
+        chart = cast_than_so(name=name, birth_date=bdate, target_year=2027)
+        assert chart["core"]["soul_urge"]["value"] == expected_su
+        assert chart["core"]["personality"]["value"] == expected_pe
+        sec = build_chart_sections(chart)
+        blocks = sec["core_blocks"]
+        su_read = blocks[2]["read"]
+        pe_read = blocks[3]["read"]
+        assert expected_v in su_read, f"{name}: thiếu nguyên âm đúng trong '{su_read}'"
+        assert "Y(7)" not in su_read, f"{name}: Y(7) bị xếp nhầm vào nguyên âm: '{su_read}'"
+        assert expected_c in pe_read, f"{name}: thiếu phụ âm đúng trong '{pe_read}'"
+        assert "Y(7)" in pe_read, f"{name}: Y(7) phải nằm ở phụ âm: '{pe_read}'"
+        assert "Y(7*)" not in " ".join(sec["name_part_lines"])
+        html = chart_to_html(chart)
+        assert "Dấu * là nguyên âm tính cho Linh Hồn" in html
+
+
+def test_ca394_build_chart_sections_defensive_malformed_inputs() -> None:
+    """Chịu được chart khuyết hoặc sai kiểu ở birth_date, ngày lịch, đỉnh vận, raw=None."""
+    chart = cast_than_so("Nguyễn Văn An", "1990-11-23", target_year=2027)
+    chart["input"]["birth_date"] = "1990-01-XX"
+    chart["core"]["soul_urge"]["raw"] = None
+    chart["core"]["personality"]["raw"] = None
+    chart["cycles"]["personal_year"]["value"] = "bad"
+    chart["cycles"]["personal_day_window"] = [{"date": "2027-aa-bb", "personal_day": "x"}]
+    chart["cycles"]["pinnacles"] = [
+        {"index": 1, "value": None, "age_range": "0–36", "age_start": None, "age_end": 99},
+    ]
+    chart["cycles"]["challenges"] = [{"index": 1, "value": None}]
+    sec = build_chart_sections(chart)
+    assert "None→" not in " ".join(row[2] for row in sec["core_rows"])
+    assert "2027-aa-bb" in sec["day_items"][0]
+    assert "Đỉnh 1 = —" in sec["pin_lines"][0]
+    assert "Thử thách 1 = —" in sec["ch_lines"][0]
+    html = chart_to_html(chart)
+    assert "Lá số Thần Số Học" in html
+
+
+def test_ca394_extract_pdf_text_skips_when_missing_extractors(monkeypatch) -> None:
+    """Thiếu cả pdftotext và fitz thì skip sạch thay vì ModuleNotFoundError."""
+    import builtins
+
+    real_import = builtins.__import__
+    monkeypatch.setattr(shutil, "which", lambda _cmd: None)
+
+    def _fake_import(name, *args, **kwargs):
+        if name == "fitz":
+            raise ImportError("mocked missing fitz")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", _fake_import)
+    with pytest.raises(pytest.skip.Exception):
+        _extract_pdf_text(b"%PDF-1.4")
