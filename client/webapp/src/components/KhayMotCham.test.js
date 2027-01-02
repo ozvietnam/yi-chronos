@@ -10,7 +10,7 @@ import {
   resolveLifeStage,
   useLifeStageGenderLens,
 } from "../composables/useLifeStageGenderLens.js";
-import { resetSoulmateStateForTest } from "../composables/useSoulmateProfile.js";
+import { resetSoulmateStateForTest, useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import KhayMotCham from "./KhayMotCham.vue";
 
 vi.mock("../stores/authStore.js", () => ({
@@ -458,6 +458,88 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     await nextTick();
     expect(host.querySelector('[data-test="kmc-step-feedback"]')).not.toBeNull();
     expect(host.querySelector('[data-test="kmc-fb-status"]').textContent).toContain("Chưa kết nối được");
+  });
+
+  it("P1 V2: lỗi mạng (reject) và HTTP 404/405 với requireServer KHÔNG ghi local giả và KHÔNG ẩn vĩnh viễn", async () => {
+    const fetchMock = vi
+      .fn()
+      // 1. concern -> 404
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      // 2. concern -> 405
+      .mockResolvedValueOnce({ ok: false, status: 405 })
+      // 3. concern -> network reject
+      .mockRejectedValueOnce(new Error("offline"))
+      // 4. birth_place PATCH /my/persons/88 -> 404 (không được bỏ qua!)
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      // 5. birth_place PATCH /my/persons/88 -> 405
+      .mockResolvedValueOnce({ ok: false, status: 405 })
+      // 6. birth_place PATCH /my/persons/88 -> network reject
+      .mockRejectedValueOnce(new Error("offline"))
+      // 7. feedback: POST ung-nghiem 200 nhưng PATCH /layer calibration trả 404
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ status: "ok" }) })
+      .mockResolvedValueOnce({ ok: false, status: 404 });
+    vi.stubGlobal("fetch", fetchMock);
+
+    mountKhay({
+      userId: 101,
+      personId: 88,
+      isLoggedIn: true,
+      personKey: "p_offline",
+      storageKey: "u_101_p_offline",
+      activePerson: { id: 88, person_key: "p_offline", birth_datetime_local: "1995-01-01T08:00", gender: "nam" },
+    });
+    await nextTick();
+
+    for (let i = 0; i < 3; i += 1) {
+      host.querySelector('[data-test="kmc-concern-su_nghiep"]').click();
+      await flushPromises();
+      await nextTick();
+      expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
+    }
+
+    const select = host.querySelector('[data-test="kmc-province-select"]');
+    for (let i = 0; i < 3; i += 1) {
+      select.value = "Hà Nội";
+      select.dispatchEvent(new Event("change"));
+      await flushPromises();
+      await nextTick();
+      expect(host.querySelector('[data-test="kmc-step-province"]')).not.toBeNull();
+      expect(select.value).toBe("");
+    }
+
+    host.querySelector('[data-test="kmc-fb-dung"]').click();
+    await flushPromises();
+    await nextTick();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-fb-status"]').textContent).toContain("Chưa kết nối được");
+
+    // Tuyệt đối không ghi localStorage giả khi máy chủ chưa xác nhận
+    expect(localStorage.getItem("yi.mot-cham.v1:u_101_p_offline")).toBeNull();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:101:88")).toBeNull();
+  });
+
+  it("P2 #6 V2: clearLayer xóa luôn bản serverConfirmedByScope để không rò lại giá trị cũ", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ layers: { location: { living_city: "Hồ Chí Minh", birth_place: "Huế" } } }),
+    });
+    const profile = useSoulmateProfile({
+      userId: 101,
+      personId: 91,
+      isLoggedIn: true,
+      activePerson: { id: 91, layers: { location: { living_city: "Hồ Chí Minh" } } },
+    });
+    const saved = await profile.saveLayer(
+      "location",
+      { living_city: "Hồ Chí Minh", birth_place: "Huế" },
+      { fetchFn: fetchMock, requireServer: true },
+    );
+    expect(saved.ok).toBe(true);
+    expect(profile.layers.value.location.birth_place).toBe("Huế");
+
+    expect(profile.clearLayer("location")).toBe(true);
+    expect(profile.layers.value.location.birth_place).toBeUndefined();
   });
 
   it("chế độ hideAnswered=false (BatTuPanel) giữ nguyên các mục để lọc liên tục", async () => {

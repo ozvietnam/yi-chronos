@@ -939,6 +939,7 @@ export function useSoulmateProfile(options = {}) {
       personId: safePersonId,
     });
     const fn = callOptions.fetchFn ?? globalThis.fetch;
+    const requireServer = Boolean(callOptions.requireServer);
 
     if (useLoggedIn && safePersonId && typeof fn === "function") {
       try {
@@ -970,6 +971,15 @@ export function useSoulmateProfile(options = {}) {
           return { ok: true, persisted: "server", layer: ringId, data: persistedData };
         }
         if (res?.status === 404 || res?.status === 405) {
+          if (requireServer) {
+            return {
+              ok: false,
+              persisted: "none",
+              status: res.status,
+              error: "server_error",
+              layer: ringId,
+            };
+          }
           commitLocal(info, ringId, cleanPayload);
           return {
             ok: true,
@@ -987,6 +997,16 @@ export function useSoulmateProfile(options = {}) {
           layer: ringId,
         };
       } catch {
+        if (requireServer) {
+          return {
+            ok: false,
+            persisted: "none",
+            status: 0,
+            offline: true,
+            error: "network_error",
+            layer: ringId,
+          };
+        }
         commitLocal(info, ringId, cleanPayload);
         return {
           ok: true,
@@ -996,6 +1016,17 @@ export function useSoulmateProfile(options = {}) {
           data: cleanPayload,
         };
       }
+    }
+
+    if (useLoggedIn && safePersonId && requireServer) {
+      return {
+        ok: false,
+        persisted: "none",
+        status: 0,
+        offline: true,
+        error: "network_error",
+        layer: ringId,
+      };
     }
 
     commitLocal(info, ringId, cleanPayload);
@@ -1011,8 +1042,18 @@ export function useSoulmateProfile(options = {}) {
     if (!RING_MAP.has(ringId)) return false;
     const info = scopeInfoRef.value;
     hydrateScope(info);
+    let changed = false;
+    if (
+      serverConfirmedByScope[info.scope]
+      && Object.prototype.hasOwnProperty.call(serverConfirmedByScope[info.scope], ringId)
+    ) {
+      const nextConfirmed = { ...serverConfirmedByScope[info.scope] };
+      delete nextConfirmed[ringId];
+      serverConfirmedByScope[info.scope] = nextConfirmed;
+      changed = true;
+    }
     if (!layersByScope[info.scope] || !Object.prototype.hasOwnProperty.call(layersByScope[info.scope], ringId)) {
-      return false;
+      return changed;
     }
     const nextMap = { ...layersByScope[info.scope] };
     delete nextMap[ringId];

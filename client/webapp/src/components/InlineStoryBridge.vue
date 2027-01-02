@@ -184,7 +184,7 @@ watch(
     confirming.value = false;
     hiddenAfterConfirm.value = Boolean(props.completed);
     hydrateAllFromInitial();
-    if (props.saved) {
+    if (props.saved && !hiddenAfterConfirm.value) {
       scheduleHideAfterConfirm();
     }
   },

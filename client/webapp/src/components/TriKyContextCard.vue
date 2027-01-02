@@ -216,6 +216,7 @@ function buildPayload(ringId) {
       };
     case "calibration":
       return {
+        ...(layers.value.calibration || {}),
         outcome: draftCalibration.value,
         note: draftCalibrationNote.value,
       };

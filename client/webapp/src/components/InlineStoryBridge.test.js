@@ -513,10 +513,17 @@ describe("InlineStoryBridge.vue — nếp gấp giấy tương tác nhẹ trong 
   it("decisions/0064: lưu thành công hiện xác nhận 1.5s rồi ẩn vĩnh viễn; completed=true từ server ẩn ngay; lỗi không ẩn; clearTimeout khi đổi scope/unmount", async () => {
     vi.useFakeTimers();
     try {
-      // 1. Mount lại sau F5 với completed=true -> ẩn ngay lập tức
-      mountBridge({ beatId: "beat_1_name", completed: true });
+      // 1. Mount lại sau F5 với completed=true (kể cả saved=true) -> ẩn ngay, không bật timer/emit
+      const alreadyHiddenEvents = [];
+      mountBridge(
+        { beatId: "beat_1_name", completed: true, saved: true },
+        { onBridgeHidden: (p) => alreadyHiddenEvents.push(p) },
+      );
+      await nextTick();
+      vi.advanceTimersByTime(3000);
       await nextTick();
       expect(host.querySelector('[data-test="isb-beat_1_name"]')).toBeNull();
+      expect(alreadyHiddenEvents).toHaveLength(0);
       app.unmount();
       host.remove();
 

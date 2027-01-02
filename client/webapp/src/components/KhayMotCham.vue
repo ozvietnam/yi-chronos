@@ -240,6 +240,7 @@ function buildSaveOpts() {
     personId: effectivePersonId.value,
     isLoggedIn: effectiveLoggedIn.value,
     sessionToken: sessionToken.value || "",
+    requireServer: true,
   };
 }
 
@@ -373,7 +374,7 @@ async function onProvinceChange(event) {
           },
         );
         if (!alive || seq !== provinceSeq || storageKey.value !== activeScope) return;
-        if (!personRes.ok && personRes.status !== 404 && personRes.status !== 405) {
+        if (!personRes.ok) {
           if (event?.target) event.target.value = selectedProvince.value;
           stepStatus.value = formatLayerSaveError({ status: personRes.status });
           return;
