@@ -2,6 +2,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
 import LucHaoResultPage from "./LucHaoResultPage.vue";
+import {
+  decisionQualityLabel,
+  paceBucketLabel,
+  strategyModeLabel,
+  timingUnitHintLabel,
+} from "../utils/lucHaoLabels.js";
 
 let mounted = [];
 
@@ -112,14 +118,14 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
       const host = mountResult(SAMPLE_RESULT);
       await nextTick();
 
-      const copyBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Copy Markdown"));
+      const copyBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Sao chép Markdown"));
       expect(copyBtn).toBeTruthy();
       copyBtn.click();
       await nextTick();
       await Promise.resolve();
       await nextTick();
       expect(writeText).toHaveBeenCalledTimes(1);
-      expect(host.querySelector('p.ok-msg[role="status"][aria-live="polite"]')?.textContent).toContain("Đã copy");
+      expect(host.querySelector('p.ok-msg[role="status"][aria-live="polite"]')?.textContent).toContain("Đã sao chép");
 
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
       copyBtn.click();
@@ -127,7 +133,7 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
       await Promise.resolve();
       await nextTick();
       expect(host.querySelector("p.ok-msg")).toBeNull();
-      expect(host.querySelector('p.err-msg[role="alert"]')?.textContent).toContain("Không copy được");
+      expect(host.querySelector('p.err-msg[role="alert"]')?.textContent).toContain("Không sao chép được");
     } finally {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: prevClip });
     }
@@ -176,5 +182,173 @@ describe("LucHaoResultPage — Cặp Hình Tượng Kép (0054) & Việt hóa Ta
     expect(host.querySelector(".jf-intro")?.textContent).toContain("Kinh Phòng Dịch");
     expect(host.querySelector(".jf-intro")?.textContent).toContain("tính theo hành bản cung quẻ Chánh");
     expect(host.querySelector(".jf-intro")?.textContent).not.toContain("TA = nguyên tố cung");
+  });
+
+  it("Việt hóa đầy đủ nhãn Thước đo, Ứng kỳ, Lời khuyên, Phản hồi và 28-tú", async () => {
+    expect(decisionQualityLabel("favorable")).toBe("Thuận lợi");
+    expect(decisionQualityLabel("mixed")).toBe("Đan xen");
+    expect(decisionQualityLabel("regret-risk")).toBe("Rủi ro hối tiếc");
+    expect(decisionQualityLabel(null)).toBe("Đan xen");
+    expect(decisionQualityLabel("tuy_chinh")).toBe("tuy_chinh");
+
+    expect(strategyModeLabel("execute")).toBe("Triển khai có kiểm soát");
+    expect(strategyModeLabel("reframe")).toBe("Điều chỉnh hướng tiếp cận");
+    expect(strategyModeLabel("stabilize")).toBe("Giữ ổn định");
+    expect(strategyModeLabel(undefined)).toBe("Giữ ổn định");
+
+    expect(paceBucketLabel("fast")).toBe("Nhanh");
+    expect(paceBucketLabel("medium")).toBe("Trung bình");
+    expect(paceBucketLabel("slow")).toBe("Chậm");
+    expect(paceBucketLabel(null)).toBe("Trung bình");
+    expect(paceBucketLabel("vua")).toBe("vua");
+
+    expect(timingUnitHintLabel("day_or_hour")).toBe("Ngày hoặc giờ");
+    expect(timingUnitHintLabel("day_or_week")).toBe("Ngày hoặc tuần");
+    expect(timingUnitHintLabel("month_or_year")).toBe("Tháng hoặc năm");
+    expect(timingUnitHintLabel(null)).toBe("Ngày hoặc tuần");
+
+    const richResult = {
+      ...SAMPLE_RESULT,
+      timing_prediction: {
+        best_match: { offset_days: 3, branch: "Mùi", reason: "Hợp ngày" },
+        pace_bucket: "fast",
+        timing_unit_hint: "day_or_hour",
+      },
+      ruler_profile: {
+        id: "tam_thien_v1",
+        confidence: "high",
+        layers: {
+          context: "Trợ lực",
+          process: "Ổn định",
+          timing: "Gần",
+          action: "Làm nhỏ",
+        },
+        decision_quality: "favorable",
+        strategy_mode: "execute",
+        posture_mode: "advance",
+        leverage_mode: "normal",
+        coalition_strength: "high",
+        conflict_mode: "negotiate_first",
+        counterparty_risk: "normal_watch",
+        scope_gate: "small_ok_big_wait",
+        triple_condition_check: {
+          timing_ready: true,
+          resource_ready: true,
+          social_ready: true,
+          score: "3/3",
+          allow_execute: true,
+        },
+        one_line_verdict: "Triển khai từng bước.",
+        tradeoff_hint: "Giữ nguồn lực.",
+        evidence_gate: { status: "ready", note: "Đủ dữ kiện." },
+        pair_dynamics: "thunder_wind",
+        timing_dual_view: { forward_offsets: [1, 3], reverse_check_offsets: [2, 3, 4] },
+        virtue_anchor: "Giữ chuẩn mực.",
+        reverse_probe: { best_offset_days: 3, check_offsets: [2, 3, 4], note: "Kiểm tra." },
+        staged_plan: { prepare: "Chuẩn bị dữ liệu.", trigger: "Ngày thứ 3.", push: "Mở rộng dần." },
+        recovery_cycle: { is_recovery_case: true, reentry_window: [2, 3], note: "Dựng nền." },
+        notes: "Ghi chú mẫu.",
+      },
+      jingfang_scaffold: {
+        ...SAMPLE_RESULT.jingfang_scaffold,
+        primary_xiu: {
+          name_vi: "Giác",
+          name_cn: "角",
+          quadrant: "Đông",
+          spirit: "Thanh Long",
+          element_7yao: "Mộc",
+          animal: "Giao",
+        },
+      },
+    };
+    const host = mountResult(richResult);
+    await nextTick();
+
+    expect(host.textContent).toContain("Thẻ gắn (ngăn cách bằng dấu phẩy)");
+    expect(host.textContent).not.toContain("Tags (phẩy ngăn cách)");
+
+    const tabs = [...host.querySelectorAll(".insight-tabs button")];
+    tabs[1].click();
+    await nextTick();
+    const tab2Text = host.textContent;
+    for (const label of [
+      "Thước đo đang dùng",
+      "Tam Thiên v1 · Độ tin cậy",
+      "Bối cảnh",
+      "Diễn tiến",
+      "Thời điểm",
+      "Hành động",
+      "Chất lượng quyết định",
+      "Thuận lợi",
+      "Hướng chiến lược",
+      "Triển khai có kiểm soát",
+      "Tư thế hành động",
+      "Mức đòn bẩy",
+      "Sức mạnh hợp lực",
+      "Cách xử lý xung đột",
+      "Rủi ro đối tác",
+      "Phạm vi triển khai",
+      "Kiểm tra tam yếu tố",
+      "Cho phép triển khai",
+      "Tóm tắt một dòng",
+      "Gợi ý đánh đổi",
+      "Ngưỡng bằng chứng",
+      "Động lực cặp quẻ",
+      "Ứng kỳ hai chiều",
+      "Chiều thuận:",
+      "Kiểm tra ngược:",
+      "Điểm neo đức hạnh",
+      "Dò kiểm đảo pha",
+      "Kế hoạch theo chặng",
+      "Chuẩn bị:",
+      "Kích hoạt:",
+      "Mở rộng:",
+      "Chu kỳ phục hồi",
+      "Tình huống phục hồi",
+      "Thời điểm quay lại:",
+      "Nhanh",
+      "Ngày hoặc giờ",
+    ]) {
+      expect(tab2Text).toContain(label);
+    }
+    for (const forbidden of [
+      "Ruler đang dùng",
+      "confidence:",
+      "Decision quality",
+      "Strategy mode",
+      "Posture mode",
+      "Leverage mode",
+      "Coalition strength",
+      "Conflict mode",
+      "Counterparty risk",
+      "Scope gate",
+      "Triple condition check",
+      "Cho phép execute",
+      "One-line verdict",
+      "Tradeoff hint",
+      "Evidence gate",
+      "Pair dynamics",
+      "Timing dual view",
+      "Reverse check:",
+      "Virtue anchor",
+      "Reverse probe",
+      "Staged plan",
+      "Recovery cycle",
+      "Case phục hồi",
+      "Re-entry:",
+      "day_or_hour",
+    ]) {
+      expect(tab2Text).not.toContain(forbidden);
+    }
+
+    tabs[2].click();
+    await nextTick();
+    expect(host.textContent).toContain("dốc toàn lực");
+    expect(host.textContent).not.toContain("all-in");
+
+    tabs[3].click();
+    await nextTick();
+    expect(host.textContent).toContain("Biểu tượng: Giao");
+    expect(host.textContent).not.toContain("Totem:");
   });
 });

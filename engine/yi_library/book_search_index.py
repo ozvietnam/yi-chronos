@@ -30,9 +30,15 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote
 
+from engine.yi_library.unified_catalog import (
+    SUBJECT_SCHOOL_TAGS,
+    normalize_book_filter_token,
+    resolve_book_search_tags,
+)
+
 logger = logging.getLogger(__name__)
 
-_CACHE_SCHEMA_VERSION = "4"
+_CACHE_SCHEMA_VERSION = "5"
 _MAX_SECTION_CHARS = 24_000
 _VIRTUAL_PAGE_CHARS = 2_500
 _MIN_PERSIST_BOOKS = 50
@@ -75,6 +81,7 @@ class _IndexedBook:
     total_pages: int
     public_domain: bool
     source_license_spdx: str | None
+    school_tags: tuple[str, ...] = ()
     upgraded_from_doc_gg: bool = False
     raw_text: str | None = None
     clean_text: str | None = None
@@ -486,7 +493,7 @@ def _try_attach_existing_disk_fts(
             """
             SELECT doc_idx, book_id, title, title_orig, author, category,
                    subject_id, subject_label, total_pages, public_domain,
-                   source_license_spdx, upgraded_from_doc_gg
+                   source_license_spdx, upgraded_from_doc_gg, school_tags
             FROM books_meta
             ORDER BY doc_idx
             """
@@ -509,6 +516,7 @@ def _try_attach_existing_disk_fts(
                 public_domain=bool(r[9]),
                 source_license_spdx=str(r[10]) if r[10] is not None else None,
                 upgraded_from_doc_gg=bool(r[11]),
+                school_tags=tuple(t for t in str(r[12] or "").split("|") if t),
             )
             for r in rows
             if not public_only or bool(r[9])
@@ -548,6 +556,7 @@ def _build_fts_connection_and_persist(
                 1 if e.public_domain else 0,
                 e.source_license_spdx,
                 1 if e.upgraded_from_doc_gg else 0,
+                "|".join(e.school_tags),
             )
         )
 
@@ -582,7 +591,8 @@ def _build_fts_connection_and_persist(
                         total_pages INTEGER NOT NULL,
                         public_domain INTEGER NOT NULL,
                         source_license_spdx TEXT,
-                        upgraded_from_doc_gg INTEGER NOT NULL DEFAULT 0
+                        upgraded_from_doc_gg INTEGER NOT NULL DEFAULT 0,
+                        school_tags TEXT NOT NULL DEFAULT ''
                     )
                     """
                 )
@@ -600,7 +610,7 @@ def _build_fts_connection_and_persist(
                         ],
                     )
                     wconn.executemany(
-                        "INSERT INTO books_meta VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        "INSERT INTO books_meta VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         meta_rows,
                     )
                     wconn.executemany("INSERT INTO books_fts (doc_idx, content) VALUES (?, ?)", fts_rows)
@@ -639,6 +649,19 @@ def _entries_from_metadata(root: Path, books_meta: list[dict[str, Any]]) -> tupl
         bid = str(book["book_id"])
         if not (root / bid / "content.md").is_file():
             continue
+        raw_tags = book.get("school_tags")
+        if isinstance(raw_tags, (list, tuple)) and raw_tags:
+            tags = tuple(dict.fromkeys(str(t) for t in raw_tags if isinstance(t, str) and t))
+        else:
+            sid = str(book.get("subject_id") or "")
+            tags = resolve_book_search_tags(
+                bid,
+                school_hint=book.get("school") if isinstance(book.get("school"), str) else None,
+                subject_info={
+                    "subject_id": sid,
+                    "school_tags": SUBJECT_SCHOOL_TAGS.get(sid, ()),
+                },
+            )
         entries.append(
             _IndexedBook(
                 doc_idx=len(entries),
@@ -652,6 +675,7 @@ def _entries_from_metadata(root: Path, books_meta: list[dict[str, Any]]) -> tupl
                 total_pages=int(book.get("total_pages") or 1),
                 public_domain=bool(book.get("public_domain")),
                 source_license_spdx=book.get("source_license_spdx"),
+                school_tags=tags,
                 upgraded_from_doc_gg=bool(book.get("upgraded_from_doc_gg")),
             )
         )
@@ -780,25 +804,45 @@ def _ensure_search_index(
         return idx_obj
 
 
+def _entry_matches_filters(
+    entry: _IndexedBook,
+    *,
+    subject_filter: str | None,
+    school_filter: str | None,
+) -> bool:
+    if subject_filter is not None:
+        if entry.subject_id != subject_filter and subject_filter not in entry.school_tags:
+            return False
+    if school_filter is not None:
+        if school_filter not in entry.school_tags and entry.subject_id != school_filter:
+            return False
+    return True
+
+
 def _query_candidate_entries(
     idx: _CorpusSearchIndex,
     query_for_trigram: str,
     *,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
 ) -> tuple[_IndexedBook, ...]:
     """Lọc danh sách sách ứng viên bằng FTS5 `trigram` (O(1) khi >= 3 ký tự) hoặc bộ nhớ RAM."""
     if book_id is not None:
         entry = idx.by_id.get(book_id)
         if entry is None:
             return ()
-        if subject_id and entry.subject_id != subject_id:
+        if not _entry_matches_filters(entry, subject_filter=subject_id, school_filter=school):
             return ()
         return (entry,)
 
     base = idx.entries
-    if subject_id:
-        base = tuple(e for e in base if e.subject_id == subject_id)
+    if subject_id is not None or school is not None:
+        base = tuple(
+            e
+            for e in base
+            if _entry_matches_filters(e, subject_filter=subject_id, school_filter=school)
+        )
     if not base:
         return ()
 
@@ -843,6 +887,7 @@ def _format_hit(
         "category": entry.category,
         "subject_id": entry.subject_id,
         "subject_label": entry.subject_label,
+        "school_tags": list(entry.school_tags),
         "chapter": chapter,
         "chapter_index": chap_idx,
         "page": page,
@@ -882,6 +927,7 @@ def _prepare_search_context(
     public_only: bool,
     book_id: str | None,
     subject_id: str | None,
+    school: str | None = None,
     root: Path,
     sig: tuple[Any, ...],
     list_books_fn: Callable[[bool], list[dict[str, Any]]],
@@ -905,7 +951,8 @@ def _prepare_search_context(
         if validate_book_id_fn(root, clean_cand) is None:
             return None
         clean_book_id = clean_cand
-    clean_subj = str(subject_id).strip() if subject_id else None
+    clean_subj = normalize_book_filter_token(subject_id) if (subject_id and str(subject_id).strip()) else None
+    clean_school = normalize_book_filter_token(school) if (school and str(school).strip()) else None
 
     idx = _ensure_search_index(
         root=root,
@@ -921,6 +968,7 @@ def _prepare_search_context(
         tri_query,
         book_id=clean_book_id,
         subject_id=clean_subj,
+        school=clean_school,
     )
     return q_lower, q_plain, safe_max, idx, candidates
 
@@ -932,6 +980,7 @@ def search_books_indexed(
     public_only: bool = False,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
     root: Path,
     sig: tuple[Any, ...],
     list_books_fn: Callable[[bool], list[dict[str, Any]]],
@@ -946,6 +995,7 @@ def search_books_indexed(
         public_only=public_only,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
         root=root,
         sig=sig,
         list_books_fn=list_books_fn,
@@ -983,6 +1033,7 @@ def locate_quote_indexed(
     *,
     book_id: str | None = None,
     subject_id: str | None = None,
+    school: str | None = None,
     max_results: int = 10,
     public_only: bool = True,
     root: Path,
@@ -1003,6 +1054,7 @@ def locate_quote_indexed(
         public_only=public_only,
         book_id=book_id,
         subject_id=subject_id,
+        school=school,
         root=root,
         sig=sig,
         list_books_fn=list_books_fn,

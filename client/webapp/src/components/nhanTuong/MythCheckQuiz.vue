@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive } from "vue";
+import { computed, reactive, ref } from "vue";
 import { PDF_CATALOG } from "./pdfCatalog.js";
 
 const PDF_BY_ID = new Map(PDF_CATALOG.map((b) => [b.id, b]));
@@ -1085,19 +1085,67 @@ const QUESTIONS = [
   },
 ];
 
-const answers = reactive({});
+const STORAGE_KEY = "yi_nt_myth_quiz_v1";
+const VALID_QIDS = new Set(QUESTIONS.map((q) => q.id));
+
+function readSavedAnswers() {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const clean = {};
+    for (const k of Object.keys(parsed)) {
+      if (VALID_QIDS.has(k) && typeof parsed[k] === "boolean") {
+        clean[k] = parsed[k];
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+function writeSavedAnswers(map) {
+  if (typeof window === "undefined") return;
+  try {
+    const keys = Object.keys(map);
+    if (keys.length === 0) {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+  } catch {
+    /* bộ nhớ trình duyệt bị khóa — vẫn chạy mượt trên RAM */
+  }
+}
+
+const answers = reactive(readSavedAnswers());
+const onlyUnanswered = ref(false);
 
 const answeredCount = computed(() => QUESTIONS.filter((q) => typeof answers[q.id] === "boolean").length);
 const correctCount = computed(() => QUESTIONS.filter((q) => answers[q.id] === q.answer).length);
+const remainingCount = computed(() => QUESTIONS.length - answeredCount.value);
+const progressPct = computed(() => Math.round((answeredCount.value / QUESTIONS.length) * 100));
+const displayedQuestions = computed(() =>
+  QUESTIONS.map((q, idx) => ({ q, idx })).filter(
+    ({ q }) => !onlyUnanswered.value || typeof answers[q.id] !== "boolean",
+  ),
+);
 
 function choose(id, val) {
   answers[id] = val;
+  writeSavedAnswers(answers);
+  if (remainingCount.value === 0) onlyUnanswered.value = false;
 }
 
 function resetQuiz() {
   for (const q of QUESTIONS) {
     delete answers[q.id];
   }
+  onlyUnanswered.value = false;
+  writeSavedAnswers({});
 }
 </script>
 
@@ -1111,14 +1159,39 @@ function resetQuiz() {
           <template v-if="answeredCount > 0">
             · Đúng <strong>{{ correctCount }}/{{ answeredCount }}</strong>
           </template>
+          · Tự lưu tiến độ trên máy
         </p>
       </div>
-      <button v-if="answeredCount > 0" type="button" class="mq-reset" @click="resetQuiz">Làm lại</button>
+      <div class="mq-actions">
+        <button
+          v-if="answeredCount > 0 && remainingCount > 0"
+          type="button"
+          class="mq-filter-btn"
+          :class="{ 'is-active': onlyUnanswered }"
+          :aria-pressed="onlyUnanswered"
+          data-test="mq-only-unanswered"
+          @click="onlyUnanswered = !onlyUnanswered"
+        >
+          Chỉ câu chưa làm ({{ remainingCount }})
+        </button>
+        <button v-if="answeredCount > 0" type="button" class="mq-reset" @click="resetQuiz">Làm lại</button>
+      </div>
+    </div>
+
+    <div
+      class="mq-progress"
+      role="progressbar"
+      :aria-valuenow="answeredCount"
+      aria-valuemin="0"
+      :aria-valuemax="QUESTIONS.length"
+      :aria-label="`Tiến độ tự kiểm ${answeredCount} trên ${QUESTIONS.length} câu`"
+    >
+      <span class="mq-progress-fill" :style="{ width: `${progressPct}%` }" />
     </div>
 
     <div class="mq-list">
       <div
-        v-for="(q, idx) in QUESTIONS"
+        v-for="{ q, idx } in displayedQuestions"
         :key="q.id"
         :class="[
           'mq-item',
@@ -1193,6 +1266,44 @@ function resetQuiz() {
   font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
+.mq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mq-filter-btn {
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.32));
+  border-radius: 7px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.mq-filter-btn.is-active {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.14));
+  color: var(--read-han, #e8be5a);
+}
+.mq-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--read-surface, #1c1611);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  overflow: hidden;
+}
+.mq-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--read-jade-soft, #9ecbb3);
+  transition: width 180ms ease;
+}
 .mq-reset {
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
@@ -1207,6 +1318,7 @@ function resetQuiz() {
   cursor: pointer;
 }
 .mq-reset:focus-visible,
+.mq-filter-btn:focus-visible,
 .mq-btn:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
   outline-offset: 2px;

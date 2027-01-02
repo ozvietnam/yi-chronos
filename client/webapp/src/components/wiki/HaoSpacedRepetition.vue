@@ -128,7 +128,7 @@ function restart() {
 }
 
 function resetAll() {
-  if (!confirm("Xoá toàn bộ progress? (Card đã học sẽ thành 'mới')")) return;
+  if (!confirm("Xoá toàn bộ tiến độ ôn tập? (Thẻ đã học sẽ quay lại trạng thái 'mới')")) return;
   state.value = {};
   saveState();
   restart();
@@ -158,7 +158,7 @@ onMounted(() => {
         <span><b>{{ stats.learned }}</b>/{{ stats.total }} đã học</span>
         <span class="due"><b>{{ stats.due }}</b> đến hạn ôn</span>
         <span>{{ stats.new_left }} chưa học</span>
-        <button class="btn-reset" @click="resetAll" title="Xoá toàn bộ progress">↻ Reset</button>
+        <button class="btn-reset" @click="resetAll" title="Xoá toàn bộ tiến độ ôn tập">↻ Đặt lại</button>
       </div>
     </header>
 
@@ -167,7 +167,7 @@ onMounted(() => {
 
     <div v-if="!loading && !error">
       <div v-if="sessionDone || !currentCard" class="hsr-done">
-        <p>✨ Hoàn thành phiên hôm nay! Quay lại sau hoặc reset để học thêm.</p>
+        <p>✨ Hoàn thành phiên hôm nay! Quay lại sau hoặc đặt lại để học thêm.</p>
         <button @click="restart">↻ Học lại</button>
       </div>
 
@@ -179,8 +179,8 @@ onMounted(() => {
         <div class="hsr-card">
           <div class="hsr-front">
             <div class="card-prompt">{{ currentCard.front }}</div>
-            <div class="card-meta">
-              {{ currentCard.hexagram_structure }} · Hào {{ currentCard.hao_num }} ({{ currentCard.lookup_key }})
+            <div class="card-meta" :title="currentCard.lookup_key ? `Mã tra cứu: ${currentCard.lookup_key}` : undefined">
+              {{ currentCard.hexagram_structure }} · Hào {{ currentCard.hao_num }}
             </div>
           </div>
 
@@ -209,7 +209,7 @@ onMounted(() => {
     </div>
 
     <p class="hsr-foot">
-      ⓘ Spaced repetition (SM-2). Progress lưu trong browser localStorage. Mỗi ngày tối đa {{ DAILY_LIMIT_NEW }} card mới.
+      ⓘ Lặp lại ngắt quãng (SM-2). Tiến độ được lưu trên trình duyệt này. Mỗi ngày tối đa {{ DAILY_LIMIT_NEW }} thẻ mới.
     </p>
   </div>
 </template>
