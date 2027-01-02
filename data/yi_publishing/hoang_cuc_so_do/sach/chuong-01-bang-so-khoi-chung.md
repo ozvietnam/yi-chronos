@@ -1,7 +1,7 @@
 # Chương 1 — Bảng Số Khởi–Chung Của Trời Đất
-### 天地始终之数表 · Hệ số 元会运世 của Hoàng Cực Kinh Thế
+### 天地始終之數表 · Hệ số 元會運世 của Hoàng Cực Kinh Thế
 
-> *Phục dựng từ bản 皇极经世书今说 (Diêm Tu Triện tập thuyết) — tr.230–234.*
+> *Phục dựng từ bản 皇極經世書今說 (Diêm Tu Triện tập thuyết) — tr.230–234.*
 > *Đọc → hiểu → vẽ lại → biên sách. Đồng tác giả: Anh Thắng + trợ thủ.*
 
 ---
@@ -21,13 +21,13 @@ Vũ trụ Hoàng Cực chia làm **8 đẳng (rank)**. Mỗi đẳng mang đồn
 | Đẳng | Quẻ (tiên thiên) | Thời gian | Thiên thể | Số nền **S** |
 |---|---|---|---|---|
 | 1 | 乾 Càn | Nguyên (元) | Nhật (日) | 1 |
-| 2 | 兑 Đoài | Hội (会) | Nguyệt (月) | 12 |
-| 3 | 离 Ly | Vận (运) | Tinh (星) | 360 |
+| 2 | 兌 Đoài | Hội (會) | Nguyệt (月) | 12 |
+| 3 | 離 Ly | Vận (運) | Tinh (星) | 360 |
 | 4 | 震 Chấn | Thế (世) | Thần (辰) | 4.320 |
-| 5 | 巽 Tốn | Tuế (岁) | Thạch (石) | 129.600 |
+| 5 | 巽 Tốn | Tuế (歲) | Thạch (石) | 129.600 |
 | 6 | 坎 Khảm | Nguyệt-tháng (月) | Thổ (土) | 1.555.200 |
 | 7 | 艮 Cấn | Nhật-ngày (日) | Hỏa (火) | 46.656.000 |
-| 8 | 坤 Khôn | Thời (时) | Thủy (水) | 559.872.000 |
+| 8 | 坤 Khôn | Thời (時) | Thủy (水) | 559.872.000 |
 
 **Số nền sinh ra sao:** khởi từ **1**, rồi nhân **luân phiên ×12 và ×30** —
 1 ×12→ 12 ×30→ 360 ×12→ 4.320 ×30→ 129.600 ×12→ 1.555.200 ×30→ 46.656.000 ×12→ 559.872.000.
@@ -44,8 +44,8 @@ Vì sao 12 và 30 đan nhau? Vì đó là nhịp của lịch: **1 nguyên = 12 
 - **CON SỐ = S[a] × S[b].**
 
 Chính công thức **S[a]×S[b]** là chìa khóa. Kiểm chứng:
-- Ly-chi-Ly (Vận×Vận) = 360 × 360 = **129.600** ✓ (sách: 离 一十二万九千六百)
-- Minh Di = Ly-chi-Khôn (Vận×Thời) = 360 × 559.872.000 = **201.553.920.000** ✓ (sách: 二千零一十五亿五千三百九十二万)
+- Ly-chi-Ly (Vận×Vận) = 360 × 360 = **129.600** ✓ (sách: 離 一十二萬九千六百)
+- Minh Di = Ly-chi-Khôn (Vận×Thời) = 360 × 559.872.000 = **201.553.920.000** ✓ (sách: 二千零一十五億五千三百九十二萬)
 - Khôn-chi-Khôn (Thời×Thời) = 559.872.000² = **313.456.656.384.000.000** — số tột cùng, chu kỳ đóng của vũ trụ.
 
 > Ta không *chép* bảng — ta *tái sinh* nó từ nguyên lý, rồi đối chiếu từng ô với ảnh gốc (qwen-VL đọc). Khớp. **Hiểu được luật sinh tức là hiểu được bảng.**
@@ -64,4 +64,4 @@ Chính công thức **S[a]×S[b]** là chìa khóa. Kiểm chứng:
 
 ---
 
-*Chương 1 dựng xong. Bảng số khởi-chung — bộ khung của cả Hoàng Cực — đã được đọc, hiểu (giải mã luật sinh), và vẽ lại (2 đồ + generator tái sinh được 64 ô). Các chương sau: Biến Hóa Đồ (经世变化图), Lịch sử gắn vận-thế, hệ Luật-Lữ Thanh Âm.*
+*Chương 1 dựng xong. Bảng số khởi-chung — bộ khung của cả Hoàng Cực — đã được đọc, hiểu (giải mã luật sinh), và vẽ lại (2 đồ + generator tái sinh được 64 ô). Các chương sau: Biến Hóa Đồ (經世變化圖), Lịch sử gắn vận-thế, hệ Luật-Lữ Thanh Âm.*

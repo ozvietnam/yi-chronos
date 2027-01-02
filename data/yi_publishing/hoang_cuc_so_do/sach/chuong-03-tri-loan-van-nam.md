@@ -1,5 +1,5 @@
 # Chương 3 — Lịch Sử Gắn Vận-Thế: Mô Hình Trị–Loạn Vạn Năm
-### 午会由禹至今 · Đọc dòng sử bằng lưới số Hoàng Cực
+### 午會由禹至今 · Đọc dòng sử bằng lưới số Hoàng Cực
 
 > *Phục dựng từ tập Thượng (tr.149, 162, 167, 185). Đọc → hiểu → vẽ lại — kèm GIỚI HẠN trung thực.*
 
@@ -9,7 +9,7 @@
 
 Đây là phần làm nên danh tiếng "tiên tri vạn năm" của Hoàng Cực: Thiệu Ung **đặt lịch sử thật vào lưới số** — mỗi triều đại rơi vào một Vận, một Thế, mang một quẻ, từ đó đọc khí trị–loạn của thời đại.
 
-**Cập nhật quan trọng (2026):** Anh đã tìm được **bộ trọn Thượng-Hạ (950 trang)**. Phần tự tự dẫn 何氏《皇极经世解知要》cho **MỐC NEO chính xác**: năm Giáp Tý 304 CN (Lưu Uyên xưng Hán) = **Nguyên Giáp-1 · Hội Ngọ-7 · Vận 188 · Thế 2245**. Nhờ mốc này, engine `hoang_cuc` đã **neo lại đúng** (xem mục 5) — chương này giờ là **ĐỊNH LƯỢNG có cơ sở**, không còn chỉ định tính.
+**Cập nhật quan trọng (2026):** Anh đã tìm được **bộ trọn Thượng-Hạ (950 trang)**. Phần tự tự dẫn 何氏《皇極經世解知要》cho **MỐC NEO chính xác**: năm Giáp Tý 304 CN (Lưu Uyên xưng Hán) = **Nguyên Giáp-1 · Hội Ngọ-7 · Vận 188 · Thế 2245**. Nhờ mốc này, engine `hoang_cuc` đã **neo lại đúng** (xem mục 5) — chương này giờ là **ĐỊNH LƯỢNG có cơ sở**, không còn chỉ định tính.
 
 ## 2. Cái sách Thượng NÓI RÕ: hội Tỵ → hội Ngọ tại Hạ Vũ
 
@@ -43,17 +43,17 @@ Nghĩa: lịch sử suy tới cực (Bá/Lực/đông) thì **có cơ xoay lại
 
 **(a) Làm kỹ → lộ bug.** Khi dựng chương này, em thấy engine `hoang_cuc` đặt Nghiêu (2357 TCN) sai chỗ, và mốc "1980 = thế 2227" (em nhập round 8) **mâu thuẫn toán học** với lời sách "hội Ngọ từ Hạ Vũ". Nếu không vẽ timeline, bug này ẩn mãi.
 
-**(b) Tìm được mốc neo thật.** Anh đưa bộ trọn Thượng-Hạ. Tự tự dẫn 何氏《皇极经世解知要》ghi rõ: **304 CN (Giáp Tý) = Vận 188, Thế 2245, Hội Ngọ 7** (1 thế = 30 năm; 10 năm 甲子→癸酉 = đầu thế 2245). Tự kiểm: ⌈2245/12⌉=188 ✓ ⌈188/30⌉=7 Ngọ ✓.
+**(b) Tìm được mốc neo thật.** Anh đưa bộ trọn Thượng-Hạ. Tự tự dẫn 何氏《皇極經世解知要》ghi rõ: **304 CN (Giáp Tý) = Vận 188, Thế 2245, Hội Ngọ 7** (1 thế = 30 năm; 10 năm 甲子→癸酉 = đầu thế 2245). Tự kiểm: ⌈2245/12⌉=188 ✓ ⌈188/30⌉=7 Ngọ ✓.
 
 **(c) Neo lại + kiểm tam-trùng.** Engine neo lại theo mốc này (`NGUYEN_START = 67017 TCN`). Kiểm 4 mốc độc lập đều khớp sách:
 - **304 CN** → thế 2245, vận 188, hội Ngọ, **Giáp Tý** ✓ (chính mốc)
 - **Nghiêu 2357 TCN** → hội Tỵ (cuối), can chi **Giáp Thìn** ✓ (khớp cả "trước Ngọ hội" lẫn tên "Nghiêu Giáp Thìn")
-- **Hạ Vũ ~2071 TCN** → **vận 181 = đầu hội Ngọ** ✓ (khớp "午会由禹至今")
+- **Hạ Vũ ~2071 TCN** → **vận 181 = đầu hội Ngọ** ✓ (khớp "午會由禹至今")
 - **1980** → **Canh Thân** ✓
 
 Engine cũ lệch **74 thế (~2.220 năm)** — nay đã đúng. 8/8 test xanh.
 
-**(d) ĐÃ XONG (cập nhật 2026-06-15):** OCR bộ trọn 950 trang hoàn tất → bảng năm-quẻ chi tiết nằm trong text (vd 10 năm đầu thế 2245: 甲子**革** Cách · 乙丑 同人 · 丙寅 临 · 丁卯 损 · 戊辰 节 · 己巳 中孚 · 庚午 归妹 · 辛未 睽 · 壬申 兑 · 癸酉 履). *Sửa lỗi trước: 304 là quẻ năm **革 Cách** chứ không phải 萃 Tụy — bộ trọn ghi rõ 「甲子年卦直革」.* Sẽ trích đủ vào Chương 5.
+**(d) ĐÃ XONG (cập nhật 2026-06-15):** OCR bộ trọn 950 trang hoàn tất → bảng năm-quẻ chi tiết nằm trong text (vd 10 năm đầu thế 2245: 甲子**革** Cách · 乙丑 同人 · 丙寅 臨 · 丁卯 損 · 戊辰 節 · 己巳 中孚 · 庚午 歸妹 · 辛未 睽 · 壬申 兌 · 癸酉 履). *Sửa lỗi trước: 304 là quẻ năm **革 Cách** chứ không phải 萃 Tụy — bộ trọn ghi rõ 「甲子年卦直革」.* Sẽ trích đủ vào Chương 5.
 
 ---
 
