@@ -1,6 +1,6 @@
 <script setup>
 /** Luận mười hai cung (3 tầng đời thường — decisions/0052): Tầng 1 thuần đời thường mở sẵn, Tầng 2 nền năng lượng & giải thích sâu mặc định đóng, Tầng 3 nguyên văn sách cổ & thư viện mặc định đóng. */
-import { ref } from "vue";
+import { isRef, ref } from "vue";
 import { hoiTheoNguoi, khoaNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 
 const props = defineProps({ laSo: { type: Object, required: true }, interpretation: { type: Object, default: null } });
@@ -56,7 +56,7 @@ const CAU_HOI_TU_SOI = {
 const _TU_NGHE_CAM = /(miếu|vượng|hãm|tứ hóa|hóa khí|sát tinh|cát tinh|hung tinh|vô chính diệu|tam hợp|xung chiếu|bát chánh đạo|bắc đẩu|nam đẩu|thọ uẩn|tham sân si|đế tọa|bách quan|tử vi bôn ba|video để ngỏ|chẩn-nhân-dứt-đạo|kiêu thần|thực thần|dụng thần|phú quý khả kỳ|điếu thuốc|người yêu thì đá|thằng bạn|cung phúc đức|cái nghiệp)/i;
 
 function hienTenCung(ten) {
-  return String(ten ?? "").replace(/nô\s+bộc/gi, "Cộng sự");
+  return String(ten ?? "").normalize("NFC").replace(/nô\s+bộc/gi, "Cộng sự");
 }
 
 function khoaCung(ten) {
@@ -65,9 +65,10 @@ function khoaCung(ten) {
 }
 
 function cungDoc(ten) {
-  const ps = (cungReading?.value ?? cungReading)?.palaces;
+  const raw = isRef(cungReading) ? cungReading.value : cungReading;
+  const ps = raw?.palaces;
   if (!ps || typeof ps !== "object") return null;
-  if (Object.hasOwn(ps, ten)) return ps[ten];
+  if (typeof ten === "string" && Object.hasOwn(ps, ten)) return ps[ten];
   if (khoaCung(ten) === "Cộng sự") {
     for (const k of ["Cộng sự", "Cộng Sự", "Nô Bộc"]) {
       if (Object.hasOwn(ps, k)) return ps[k];
@@ -77,7 +78,8 @@ function cungDoc(ten) {
 }
 
 function tomTatDoiThuong(r) {
-  const chuDe = CHU_DE_DOI_THUONG[khoaCung(r.palace_name)] || "đời sống hằng ngày của bạn";
+  const key = khoaCung(r.palace_name);
+  const chuDe = Object.hasOwn(CHU_DE_DOI_THUONG, key) ? CHU_DE_DOI_THUONG[key] : "đời sống hằng ngày của bạn";
   if (r.polarity_tag === "favorable") {
     return `Mảng ${chuDe} đang khá thuận nhịp — dễ phát huy sở trường khi giữ đều thói quen tốt.`;
   }
@@ -103,7 +105,10 @@ function goiYHomNay(r) {
 function tuSoiSach(r) {
   const goc = r.ngu_uan?.cau_hoi_tu_soi || "";
   if (goc && !_TU_NGHE_CAM.test(goc)) return goc;
-  return CAU_HOI_TU_SOI[khoaCung(r.palace_name)] || "Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?";
+  const key = khoaCung(r.palace_name);
+  return Object.hasOwn(CAU_HOI_TU_SOI, key)
+    ? CAU_HOI_TU_SOI[key]
+    : "Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?";
 }
 
 // Chỉ dùng bên trong Tầng 2 (mặc định đóng) — không hiển thị thô ở Tầng 1.
@@ -219,8 +224,8 @@ function coTang2(r) {
         <!-- Tầng 3 (mặc định đóng): Ngăn kéo học thuật & sách cổ -->
         <details v-if="expandedPalace === r.palace_name
                        && (r.ngu_uan
-                           || cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
-                           || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length)"
+                           || cungDoc(r.palace_name)?.q1_passages?.length
+                           || cungDoc(r.palace_name)?.q3_passages?.length)"
                  class="l12-tier l12-t3" @click.stop>
           <summary>📜 Xem nguyên văn sách cổ &amp; số trang</summary>
           <div class="l12-tier-body">
