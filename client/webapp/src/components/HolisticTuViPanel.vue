@@ -5,6 +5,9 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { kemTuHoaPhai, phaiTuHoa } from '../composables/useTuHoaPhai.js'
 import { resolvePersonTimezone } from '../lib/dongHo.js'
+import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
+import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
+import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
@@ -60,6 +63,17 @@ const daTai = ref(false)
 const dangTai = ref(false)
 const loi = ref('')
 const ketQua = ref(null)
+const moNguyenLy = ref(false)
+const modalSach = ref({
+  open: false,
+  title: '',
+  citation: '',
+  quoteText: '',
+  bookId: '',
+  pageHint: null,
+  sourceNote: '',
+  isPd: true,
+})
 let lanGoi = 0
 let alive = true
 
@@ -156,6 +170,8 @@ watch(khoaLa, () => {
   dangTai.value = false
   loi.value = ''
   ketQua.value = null
+  moNguyenLy.value = false
+  modalSach.value.open = false
   if (drawerRef.value) drawerRef.value.open = false
 })
 
@@ -229,6 +245,21 @@ async function doiTinh() {
   emit('province-change', selectedProvince.value.trim())
   daTai.value = false
   await taiDuLieu()
+}
+
+function moNguonToanCuc() {
+  const dau = tier3Sources.value[0] || 'Tử Vi Đẩu Số Toàn Thư'
+  const info = giaiMaNguonSach(dau)
+  modalSach.value = {
+    open: true,
+    title: info.title,
+    citation: tier3Sources.value.join(' · ') || 'Đối chiếu Tam phương Tứ chính và sách gốc',
+    quoteText: tier3Notes.value.join(' · ') || ketQua.value?.tier1_plain_vi?.headline || '',
+    bookId: info.bookId,
+    pageHint: info.pageHint,
+    sourceNote: 'Kiểm chứng toàn cục cân đối Thanh–Trọc & 5 trục khí chất.',
+    isPd: info.isPd,
+  }
 }
 </script>
 
@@ -311,6 +342,26 @@ async function doiTinh() {
           <li v-for="(sig, idx) in signals" :key="idx">{{ sig }}</li>
         </ul>
 
+        <div class="htv-actions" role="group" aria-label="Truy xuất nguyên lý và nguồn sách toàn cục">
+          <button
+            type="button"
+            class="htv-pill"
+            :aria-expanded="moNguyenLy"
+            @click="moNguyenLy = !moNguyenLy"
+          >
+            Nguyên lý vận hành
+          </button>
+          <button
+            type="button"
+            class="htv-pill htv-pill-src"
+            @click="moNguonToanCuc"
+          >
+            Nguồn sách &amp; Trích dẫn gốc
+          </button>
+        </div>
+
+        <DinhLyInlineDrawer :open="moNguyenLy" context-key="toan_cuc" :toi-da="2" />
+
         <details v-if="tier3Notes.length || tier3Sources.length" class="htv-t3">
           <summary>Chi tiết căn cứ cổ điển (Tầng 3)</summary>
           <ul v-if="tier3Notes.length" class="htv-t3-list">
@@ -326,6 +377,19 @@ async function doiTinh() {
         </p>
       </template>
     </div>
+
+    <TuViBookSourceModal
+      :open="modalSach.open"
+      :title="modalSach.title"
+      :citation="modalSach.citation"
+      quote-label="Ghi chú tổng hợp toàn cục (không phải nguyên văn cổ thư)"
+      :quote-text="modalSach.quoteText"
+      :book-id="modalSach.bookId"
+      :page-hint="modalSach.pageHint"
+      :source-note="modalSach.sourceNote"
+      :is-pd="modalSach.isPd"
+      @close="modalSach.open = false"
+    />
   </details>
 </template>
 
@@ -454,6 +518,25 @@ async function doiTinh() {
 .htv-solar p { margin: 0.2rem 0 0; font-size: 0.86rem; color: #363026; line-height: 1.45; }
 .htv-signals { margin: 0 0 0.7rem; padding-left: 1.15rem; font-size: 0.87rem; color: #332d22; line-height: 1.48; }
 .htv-signals li + li { margin-top: 0.25rem; }
+.htv-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.25rem; }
+.htv-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.72rem;
+  border: 1px solid rgba(94, 126, 108, 0.42);
+  border-radius: 7px;
+  background: #f2f6f3;
+  color: #2c4336;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.htv-pill-src {
+  border-color: rgba(154, 116, 56, 0.42);
+  background: #f4ece0;
+  color: #5b4628;
+}
 .htv-t3 { margin-top: 0.5rem; border-top: 1px dashed rgba(154, 134, 98, 0.42); padding-top: 0.4rem; }
 .htv-t3 > summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: #4f4635; }
 .htv-t3-list { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: 0.83rem; color: #4b402f; line-height: 1.45; }

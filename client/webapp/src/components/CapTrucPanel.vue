@@ -2,9 +2,12 @@
 /** Tổng hợp 4 Cặp Trục Đời Thường + Hình Tượng Hiện Đại 2027 (`decisions/0053`, `0054`).
  * Mặc định đóng gọn; tải lười đúng 1 lần khi mở, tự xóa dữ liệu cũ và chặn phản hồi về trễ khi đổi người xem.
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { kemTuHoaPhai, phaiTuHoa } from '../composables/useTuHoaPhai.js'
 import { resolvePersonTimezone } from '../lib/dongHo.js'
+import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
+import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
+import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
@@ -18,6 +21,17 @@ const daTai = ref(false)
 const dangTai = ref(false)
 const loi = ref('')
 const ketQua = ref(null)
+const moNguyenLy = reactive({})
+const modalSach = ref({
+  open: false,
+  title: '',
+  citation: '',
+  quoteText: '',
+  bookId: '',
+  pageHint: null,
+  sourceNote: '',
+  isPd: true,
+})
 let lanGoi = 0
 let alive = true
 
@@ -35,6 +49,8 @@ watch(khoaLa, () => {
   dangTai.value = false
   loi.value = ''
   ketQua.value = null
+  Object.keys(moNguyenLy).forEach((k) => delete moNguyenLy[k])
+  modalSach.value.open = false
   if (drawerRef.value) drawerRef.value.open = false
 })
 
@@ -104,6 +120,20 @@ async function khiMo(e) {
   if (!e?.target?.open || daTai.value || dangTai.value || !props.birthDatetimeLocal) return
   await taiDuLieu()
 }
+
+function moNguonTruc(truc) {
+  const info = giaiMaNguonSach(truc?.tang_2?.nguon || 'Tử Vi Đẩu Số Toàn Thư')
+  modalSach.value = {
+    open: true,
+    title: info.title,
+    citation: truc?.tang_2?.nguon || 'Đối chiếu cấu trúc cặp trục theo sách gốc',
+    quoteText: truc?.tang_2?.vi_sao || truc?.tang_1?.tom_tat || '',
+    bookId: info.bookId,
+    pageHint: info.pageHint,
+    sourceNote: `Cặp trục đang xem: ${truc?.ten_doi_thuong || ''}.`,
+    isPd: info.isPd,
+  }
+}
 </script>
 
 <template>
@@ -145,6 +175,26 @@ async function khiMo(e) {
             <p class="ctp-row"><b>Một việc hôm nay:</b> {{ truc.tang_1?.mot_viec_hom_nay }}</p>
             <p class="ctp-khe"><b>Khe tỉnh thức:</b> {{ truc.tang_1?.khe_tinh_thuc }}</p>
 
+            <div class="ctp-actions" role="group" aria-label="Truy xuất nguyên lý và nguồn sách cặp trục">
+              <button
+                type="button"
+                class="ctp-pill"
+                :aria-expanded="Boolean(moNguyenLy[truc.id])"
+                @click="moNguyenLy[truc.id] = !moNguyenLy[truc.id]"
+              >
+                Nguyên lý vận hành
+              </button>
+              <button
+                type="button"
+                class="ctp-pill ctp-pill-src"
+                @click="moNguonTruc(truc)"
+              >
+                Nguồn sách &amp; Trích dẫn gốc
+              </button>
+            </div>
+
+            <DinhLyInlineDrawer :open="Boolean(moNguyenLy[truc.id])" :context-key="truc.id" :toi-da="2" />
+
             <details v-if="truc.tang_2?.vi_sao" class="ctp-t2">
               <summary>Vì sao có sự liên hệ này?</summary>
               <p class="ctp-t2-body">{{ truc.tang_2.vi_sao }}</p>
@@ -155,6 +205,19 @@ async function khiMo(e) {
         <p v-if="ketQua.disclaimer" class="ctp-disclaimer">{{ ketQua.disclaimer }}</p>
       </template>
     </div>
+
+    <TuViBookSourceModal
+      :open="modalSach.open"
+      :title="modalSach.title"
+      :citation="modalSach.citation"
+      quote-label="Diễn giải liên hệ cặp trục (không phải nguyên văn cổ thư)"
+      :quote-text="modalSach.quoteText"
+      :book-id="modalSach.bookId"
+      :page-hint="modalSach.pageHint"
+      :source-note="modalSach.sourceNote"
+      :is-pd="modalSach.isPd"
+      @close="modalSach.open = false"
+    />
   </details>
 </template>
 
@@ -225,6 +288,21 @@ async function khiMo(e) {
   line-height: 1.48;
   color: #3a2e1d;
 }
+.ctp-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.55rem; }
+.ctp-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.72rem;
+  border: 1px solid rgba(154, 116, 56, 0.4);
+  border-radius: 7px;
+  background: #f7f1e5;
+  color: #3c2f1c;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctp-pill-src { background: #f2ead8; color: #6b5026; }
 .ctp-t2 { margin-top: 0.5rem; border-top: 1px dashed rgba(180, 150, 95, 0.4); padding-top: 0.35rem; }
 .ctp-t2 > summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #6b5431; }
 .ctp-t2-body { margin: 0.3rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #4b3e2a; }
