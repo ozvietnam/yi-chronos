@@ -190,138 +190,138 @@ _ELEMENT_VN: dict[str, str] = {
     "thủy": "linh hoạt sâu lắng",
 }
 
-_ELEMENT_STYLE: dict[str, tuple[str, str, str]] = {
-    "mộc": ("vươn mở từng mầm mới", "nuôi dần đà tăng trưởng", "mở lối từ gốc xanh"),
-    "hỏa": ("giữ lửa ấm chậm rãi", "truyền nhiệt mà không vội", "thắp sáng đều từng chặng"),
-    "thổ": ("đắp nền chắc tay", "bền bỉ qua việc nhỏ", "giữ gốc vững mỗi ngày"),
-    "kim": ("gọt gọn đúng trọng tâm", "tách bạch rõ số liệu", "sắc nét trong từng bước"),
-    "thủy": ("xoay chuyển mềm dẻo", "lắng sâu nghe dòng đời", "uyển chuyển theo tình thế"),
+_ELEMENT_STYLE: dict[str, tuple[str, ...]] = {
+    "mộc": ("vươn mở chậm", "nuôi mầm mới", "gốc xanh bền", "lớn từng nấc"),
+    "hỏa": ("lửa ấm đều", "nhiệt vừa phải", "sáng từng chặng", "ấm không vội"),
+    "thổ": ("nền chắc tay", "tích việc nhỏ", "gốc vững đều", "bền từng ngày"),
+    "kim": ("gọn trọng tâm", "rõ số liệu", "sắc từng bước", "dứt khoát nhẹ"),
+    "thủy": ("xoay mềm dẻo", "lắng nghe sâu", "nương dòng êm", "linh hoạt gọn"),
 }
 
-# Lăng kính Thập Thần năm (10 khóa thật từ Bát Tự) — mỗi thẻ có cách nhìn riêng biệt.
-_TT_CARD_LENS: dict[str, dict[str, str]] = {
+# Lăng kính Thập Thần năm (10 khóa thật từ Bát Tự) — mỗi thẻ 3 diễn đạt ngắn tự nhiên.
+_TT_CARD_LENS: dict[str, dict[str, tuple[str, ...]]] = {
     "mo_rong_lam_an": {
-        "Tỷ Kiên": "lợi thế tự chủ giúp bạn trực tiếp thử sản phẩm mới",
-        "Kiếp Tài": "dễ nảy ý tưởng cạnh tranh, cần chia vai rõ ràng ngay đầu",
-        "Thực Thần": "dịch vụ chỉn chu tự kéo thêm khách quen bền vững",
-        "Thương Quan": "cách làm mới lạ gây chú ý nhưng đừng bỏ qua pháp lý",
-        "Chính Tài": "dòng thu ổn định thuận bồi đắp mảng cốt lõi hiện tại",
-        "Thiên Tài": "cơ hội ngoài luồng xuất hiện, chỉ nên thử bằng phần vốn nhẹ",
-        "Chính Quan": "chữ tín và quy chuẩn rõ là chìa khóa chốt khách lớn",
-        "Thất Sát": "thị trường đòi hỏi nhanh nhạy, bám chắc biên an toàn vốn",
-        "Chính Ấn": "uy tín tích lũy và lời giới thiệu giúp mở cửa hợp tác",
-        "Thiên Ấn": "góc nhìn khác biệt rất hợp tung ngách chuyên sâu nhỏ gọn",
+        "Tỷ Kiên": ("tự chủ thử một mảng nhỏ", "tự tay kiểm gói sản phẩm mới", "độc lập chạy thử lô đầu"),
+        "Kiếp Tài": ("chia vai rõ ngay từ đầu", "tránh tranh khách cùng nguồn cũ", "góp sức nhưng rạch ròi quyền lợi"),
+        "Thực Thần": ("dịch vụ gọn tự kéo khách quen", "chăm chất lượng để khách tự giới thiệu", "làm kỹ từng đơn tạo uy tín"),
+        "Thương Quan": ("ý tưởng lạ nhưng soát kỹ pháp lý", "khác biệt hút mắt kèm hợp đồng chặt", "đổi mới cách bán giữ chuẩn mực"),
+        "Chính Tài": ("thu đều giúp bồi mảng cốt lõi", "lấy doanh thu chính nuôi phần mới", "nền tiền ổn thuận nâng cấp dần"),
+        "Thiên Tài": ("cơ hội phụ chỉ thử vốn nhẹ", "nhánh ngoài luồng nên test cỡ nhỏ", "kèo phát sinh chừa biên rút gọn"),
+        "Chính Quan": ("giữ chữ tín mở cửa khách lớn", "quy trình chuẩn là điểm cộng ký kết", "đúng hẹn minh bạch tạo lòng tin"),
+        "Thất Sát": ("đua tốc độ nhưng giữ biên an toàn", "áp lực cao nhớ khóa giới hạn vốn", "thị trường gấp vẫn chốt giá chắc"),
+        "Chính Ấn": ("uy tín cũ mở thêm mối hợp tác", "mượn lời giới thiệu nối tệp mới", "nền danh tiếng sẵn dễ bắt tay"),
+        "Thiên Ấn": ("ngách chuyên sâu hợp thử quy mô nhỏ", "góc nhìn riêng dễ tách khỏi đám đông", "mở dòng đặc thù ít đụng hàng"),
     },
     "doi_viec": {
-        "Tỷ Kiên": "ưu tiên vị trí cho phép tự quyết phần việc của mình",
-        "Kiếp Tài": "tránh cạnh tranh vội, chọn đội ngũ biết phối hợp lành mạnh",
-        "Thực Thần": "nghề phát huy chuyên môn sâu và sáng tạo nhẹ sẽ rất hợp",
-        "Thương Quan": "bạn khao khát đổi mới, hãy tìm sếp trân trọng ý kiến phản biện",
-        "Chính Tài": "chế độ lương thưởng minh bạch nên đặt làm thước đo đầu tiên",
-        "Thiên Tài": "vai trò gắn dự án hoặc kinh doanh linh hoạt dễ hợp nhịp hơn",
-        "Chính Quan": "tổ chức bài bản, lộ trình thăng tiến rõ ràng là lựa chọn sáng",
-        "Thất Sát": "thử thách cao mở cơ hội bứt phá nếu bạn đã sẵn tâm thế",
-        "Chính Ấn": "học hỏi từ người dẫn dắt giàu kinh nghiệm quan trọng hơn lương đầu",
-        "Thiên Ấn": "công việc nghiên cứu, phân tích hay chuyên biệt hóa rất đáng thử",
+        "Tỷ Kiên": ("chọn ghế cho phép tự quyết việc", "ưu tiên vai trò chủ động phần mình", "hợp môi trường ít rườm rà tầng nấc"),
+        "Kiếp Tài": ("tìm đội biết phối hợp lành mạnh", "né chỗ cạnh tranh ngầm hao sức", "xem kỹ cách chia công giữa đồng đội"),
+        "Thực Thần": ("nghề phát huy tay nghề chuyên sâu", "chọn việc sáng tạo vừa nhịp sống", "vai trò thiên chuyên môn sẽ rất bền"),
+        "Thương Quan": ("tìm sếp trân trọng góc phản biện", "hợp nơi khuyến khích cải tiến cách làm", "nói rõ nhu cầu đổi mới khi phỏng vấn"),
+        "Chính Tài": ("đặt lương thưởng minh bạch lên đầu", "xét kỹ hợp đồng và chế độ đều", "ưu tiên thu nhập ổn định rõ ràng"),
+        "Thiên Tài": ("vai trò gắn dự án hợp nhịp hơn", "công việc linh hoạt mở thêm cơ hội", "ưu tiên vị trí có phần thưởng hiệu quả"),
+        "Chính Quan": ("tổ chức bài bản dễ vạch lộ trình", "nơi làm rõ cấp bậc rất đáng xét", "môi trường quy chuẩn giúp đi xa"),
+        "Thất Sát": ("thử thách lớn hợp khi sẵn tâm thế", "chọn ghế khó kèm quyền tự xoay", "đo sức chịu tải trước lúc gật đầu"),
+        "Chính Ấn": ("ưu tiên người dẫn dắt giàu kinh nghiệm", "cơ hội học nghề quý hơn lương đầu", "chọn bến có văn hóa kèm cặp"),
+        "Thiên Ấn": ("việc phân tích sâu rất hợp bạn", "ngách nghiên cứu riêng mở nhiều đất dụng", "vai trò chuyên biệt dễ tỏa sáng"),
     },
     "giu_an_toan_tien": {
-        "Tỷ Kiên": "giữ ranh giới rõ khi bạn bè hay người thân rủ chung vốn",
-        "Kiếp Tài": "tuyệt đối tách quỹ khẩn cấp khỏi mọi khoản đầu tư chung",
-        "Thực Thần": "tích góp đều từ nguồn thu tay nghề vẫn an tâm nhất",
-        "Thương Quan": "kiềm lại thói quen chi theo cảm hứng mỗi khi mệt mỏi",
-        "Chính Tài": "lập bảng thu chi hàng tuần giúp dòng tiền càng thêm dày",
-        "Thiên Tài": "lợi nhuận bất ngờ nên cất ngay một nửa vào ngăn dự phòng",
-        "Chính Quan": "tuân thủ kỷ luật thuế, hợp đồng và hóa đơn để tránh rò rỉ",
-        "Thất Sát": "tránh vay mượn gấp hoặc chạy theo kèo lãi nhanh thiếu cơ sở",
-        "Chính Ấn": "ưu tiên tích sản an toàn dài hạn giúp đầu óc thật nhẹ",
-        "Thiên Ấn": "đọc kỹ điều khoản nhỏ vì chi tiết ẩn hay gây tốn kém",
+        "Tỷ Kiên": ("giữ ranh giới khi được rủ góp vốn", "nói rõ nguyên tắc với bạn bè", "tách bạch chuyện tình cảm và ví"),
+        "Kiếp Tài": ("tách hẳn quỹ dự phòng khỏi kèo chung", "không đụng khoản khẩn khi hùn hạp", "khóa tiền dự trữ riêng một tài khoản"),
+        "Thực Thần": ("tích đều từ thu nhập tay nghề", "nguồn thu bền tự làm gốc an tâm", "ưu tiên khoản kiếm đều ít rủi ro"),
+        "Thương Quan": ("hãm thói chi hứng khi đang mệt", "đợi qua ngày rồi mới bấm mua", "tránh xả căng thẳng bằng giỏ hàng"),
+        "Chính Tài": ("ghi thu chi tuần giúp quỹ dày thêm", "bám đều ngân sách đã chia sẵn", "soi dòng ra vào đều mỗi cuối tuần"),
+        "Thiên Tài": ("lãi bất ngờ cất ngay một nửa", "tiền thưởng ngoài nên chuyển dự phòng", "giữ chặt phần dư từ nguồn phụ"),
+        "Chính Quan": ("chuẩn hóa thuế và hóa đơn tránh rò", "tuân kỷ luật giấy tờ đỡ phạt oan", "lưu đủ chứng từ mọi khoản lớn"),
+        "Thất Sát": ("né kèo lãi nhanh thiếu căn cứ", "tránh vay gấp xử lý việc cảm tính", "đặt an toàn gốc lên trước lợi nhuận"),
+        "Chính Ấn": ("ưu tiên tích sản dài hạn yên đầu", "chọn kênh chậm bền ngủ ngon giấc", "giữ danh mục gọn nhẹ dễ theo dõi"),
+        "Thiên Ấn": ("đọc kỹ chữ nhỏ trong mọi điều khoản", "soi phí ẩn trước khi ký gói mới", "kiểm chéo chi tiết hợp đồng dịch vụ"),
     },
     "go_khuc_mac_tinh_cam": {
-        "Tỷ Kiên": "học cách hạ cái tôi xuống một nhịp để nghe trọn ý đối phương",
-        "Kiếp Tài": "tránh đem chuyện riêng so sánh với người ngoài kẻo thêm chạnh lòng",
-        "Thực Thần": "bữa ăn ấm tự tay chuẩn bị dễ mở lời hơn trăm tin nhắn",
-        "Thương Quan": "chọn từ ngữ mềm lại khi góp ý để người nghe không tổn thương",
-        "Chính Tài": "sự chân thành trong hành động nhỏ hằng ngày xây lại niềm tin",
-        "Thiên Tài": "đổi bầu không khí bằng buổi dạo ngắn giúp hai bên cười lại",
-        "Chính Quan": "giữ đúng lời hẹn nhỏ sẽ làm đối phương thấy được trân trọng",
-        "Thất Sát": "đừng dồn ép giải quyết lúc cả hai đang căng thẳng công việc",
-        "Chính Ấn": "sự bao dung và cái ôm nhẹ có sức tháo gỡ rất sâu",
-        "Thiên Ấn": "cho nhau khoảng tĩnh lặng vừa đủ rồi hãy chia sẻ lòng mình",
+        "Tỷ Kiên": ("hạ cái tôi để nghe trọn ý nhau", "nhường một nhịp trước khi đáp lại", "giữ bình tĩnh thay vì tranh phần đúng"),
+        "Kiếp Tài": ("bớt đem chuyện nhà so người ngoài", "chăm tổ ấm riêng đỡ chạnh lòng", "tránh kéo ý kiến thứ ba vào giữa"),
+        "Thực Thần": ("bữa ăn ấm dễ mở lời hơn chữ", "cùng ngồi ăn tối dịu bầu không khí", "chăm sóc nhỏ làm hai bên gần lại"),
+        "Thương Quan": ("mềm giọng lại khi cần góp ý", "chọn từ dịu tránh làm đau lòng nhau", "nói điều mình cảm thay vì trách"),
+        "Chính Tài": ("giữ trọn lời hứa nhỏ bồi niềm tin", "chân thành mỗi ngày thắng lời hoa mỹ", "hành động đều đặn gắn kết dài lâu"),
+        "Thiên Tài": ("rủ đi dạo đổi gió cho nhẹ lòng", "rời bối cảnh cũ dễ mỉm cười lại", "buổi hẹn ngắn giúp quên chuyện căng"),
+        "Chính Quan": ("đúng giờ hẹn thể hiện sự trân trọng", "giữ cam kết nhỏ để đối phương yên", "nói sao làm vậy bớt nghi ngại"),
+        "Thất Sát": ("đừng gỡ mâu thuẫn lúc cả hai mệt", "hoãn cuộc tranh luận qua giờ nghỉ", "giảm áp lực trước khi bàn việc khó"),
+        "Chính Ấn": ("sự bao dung xoa dịu rất sâu", "một cái ôm nhẹ mở nút khó nói", "giữ ánh nhìn hiền khi nghe tâm sự"),
+        "Thiên Ấn": ("cho nhau khoảng lặng rồi mới nói", "đợi tâm dịu hãy chia sẻ lòng mình", "tôn trọng nhịp nghỉ riêng từng người"),
     },
     "huong_di_con_cai": {
-        "Tỷ Kiên": "tập cho con tự quyết việc nhỏ trong nhà để tăng tự tin",
-        "Kiếp Tài": "dạy con chơi hòa nhã và chia sẻ công bằng cùng bạn bè",
-        "Thực Thần": "nuôi dưỡng niềm vui nấu ăn, vẽ vời hay đọc sách tự nhiên",
-        "Thương Quan": "khuyến khích con đặt câu hỏi ngược thay vì chỉ học thuộc lòng",
-        "Chính Tài": "rèn thói quen tiết kiệm tiêu vặt giúp con hiểu giá trị lao động",
-        "Thiên Tài": "cho con trải nghiệm hoạt động ngoại khóa rộng mở góc nhìn",
-        "Chính Quan": "xây nhịp giờ ngủ và giờ học đều đặn đầy yêu thương",
-        "Thất Sát": "lắng nghe nỗi sợ của con trước điểm số để con bớt áp lực",
-        "Chính Ấn": "tạo góc đọc sách yên tĩnh bên cha mẹ mỗi buổi tối",
-        "Thiên Ấn": "tôn trọng năng khiếu lạ của con thay vì ép theo khuôn mẫu chung",
+        "Tỷ Kiên": ("cho con tự chọn việc nhỏ hằng ngày", "tập con ra quyết định sớm vừa sức", "để con tự tin chịu trách nhiệm"),
+        "Kiếp Tài": ("dạy con chia sẻ công bằng với bạn", "rèn thói quen hợp tác nhẹ nhàng", "dẫn con vui chơi hòa nhã nhóm"),
+        "Thực Thần": ("nuôi niềm vui đọc và vẽ tự nhiên", "để con thỏa sức sáng tạo lành", "gắn việc học với điều con thích"),
+        "Thương Quan": ("khuyến khích con đặt câu hỏi ngược", "tránh ép học thuộc lòng khô cứng", "mở đất cho trí tò mò phát triển"),
+        "Chính Tài": ("tập tiết kiệm nhỏ hiểu giá lao động", "cho con giữ sổ chi vặt gọn gàng", "rèn ý thức trân trọng đồ dùng"),
+        "Thiên Tài": ("thêm hoạt động ngoại khóa mở góc nhìn", "cho con va chạm thực tế vừa tầm", "khơi hứng từ trải nghiệm bên ngoài"),
+        "Chính Quan": ("giữ giờ ngủ học đều đầy thương yêu", "xây lịch sinh hoạt nhẹ mà vững", "nếp nhà rõ ràng giúp con an tâm"),
+        "Thất Sát": ("hỏi nỗi lo của con trước điểm số", "giảm áp lực so sánh trong nhà", "ôm con động viên khi bài quá khó"),
+        "Chính Ấn": ("ngồi đọc sách yên cùng con mỗi tối", "dựng góc học ấm ít tiếng ồn", "đồng hành lặng lẽ cạnh bàn học"),
+        "Thiên Ấn": ("tôn trọng năng khiếu riêng lạ của con", "tránh gò con vào khuôn giống bạn", "lắng nghe cách hiểu khác biệt ở trẻ"),
     },
     "hoi_phuc_nang_luong": {
-        "Tỷ Kiên": "tập thể dục nhẹ một mình mỗi sáng giúp tâm trí thật vững",
-        "Kiếp Tài": "cắt bớt cuộc vui ồn ào không cần thiết để đỡ kiệt sức",
-        "Thực Thần": "ưu tiên bữa ăn thanh ấm và nhâm nhi trà thảo mộc chiều",
-        "Thương Quan": "giải tỏa cảm xúc bằng viết nhật ký hoặc nghe nhạc êm",
-        "Chính Tài": "ngủ đủ tám tiếng đúng giờ là khoản đầu tư sinh lời nhất",
-        "Thiên Tài": "chuyến đi ngắn ra vùng ngoại ô xanh mát sạc lại hứng khởi",
-        "Chính Quan": "tắt máy đúng giờ tan làm để giữ ranh giới nghỉ ngơi",
-        "Thất Sát": "giãn cơ cổ vai và thở chậm mỗi khi vai thấy căng cứng",
-        "Chính Ấn": "đọc vài trang sách nhẹ trước lúc ngủ giúp giấc thật sâu",
-        "Thiên Ấn": "ngồi yên mười phút không màn hình để nghe lại hơi thở mình",
+        "Tỷ Kiên": ("tập nhẹ một mình sáng giữ tâm vững", "dành nửa giờ riêng đi bộ sớm", "tự giữ nhịp vận động đều đặn"),
+        "Kiếp Tài": ("bớt cuộc vui ồn đỡ hao pin nhanh", "chọn gặp gỡ ít người thật thân", "giảm lịch xã giao cuối tuần mệt"),
+        "Thực Thần": ("ưu tiên bữa ấm kèm trà thảo mộc", "ăn uống thanh đạm nhẹ bụng chiều", "tự nấu món đơn giản nuôi sức"),
+        "Thương Quan": ("viết vài dòng nhật ký xả cảm xúc", "bật nhạc êm dìu tâm trạng dịu", "giải tỏa bức bối bằng nghệ thuật nhẹ"),
+        "Chính Tài": ("ngủ đủ giờ đúng nếp sinh lợi nhất", "giữ mốc tắt đèn cố định mỗi đêm", "coi giấc sâu như lịch hẹn chính"),
+        "Thiên Tài": ("đi ngắn ngoại ô xanh nạp hứng mới", "đổi không gian cuối tuần cho mắt nghỉ", "ra ngoài hít thở khí trời trong"),
+        "Chính Quan": ("tắt máy đúng giờ bảo toàn buổi tối", "giữ vạch ngăn giữa việc và nghỉ", "không mang tin công việc lên giường"),
+        "Thất Sát": ("giãn cơ vai gáy kèm thở chậm rãi", "đứng dậy vươn người giữa mỗi giờ", "nhả bớt gồng cứng vùng cổ lưng"),
+        "Chính Ấn": ("đọc vài trang sách nhẹ trước lúc ngủ", "giữ đầu êm bằng thói quen đọc chậm", "tìm khoảng lặng ấm cuối ngày"),
+        "Thiên Ấn": ("ngồi yên mười phút rời mọi màn hình", "nghe lại hơi thở giữa buổi chiều", "cho đầu óc nghỉ trắng ít phút"),
     },
 }
 
-# Tách Lưu Nguyệt thành 2 mệnh đề độc lập (6 lead × 6 tháng × 3 verdict = 108 tổ hợp/thẻ, gọn mã và chống va chạm 4-gram).
+# Tách Lưu Nguyệt thành 2 mệnh đề độc lập (đan xen thứ tự tháng thuận/chậm để giảm trùng cụm).
 _LN_LEADS: dict[str, tuple[str, ...]] = {
     "mo_rong_lam_an": (
         "Nhìn {year} ({cc}): {verdict}.",
-        "Suốt {year} ({cc}) nổi {verdict}.",
-        "Kinh doanh {year} ({cc}) gặp {verdict}.",
-        "Đặt lịch {year} ({cc}): {verdict}.",
-        "Chặng {year} ({cc}) thiên {verdict}.",
-        "Tổng thể {year} ({cc}) là {verdict}.",
+        "Đà {cc} năm {year} mang {verdict}.",
+        "Kinh doanh {year} gặp {verdict} ({cc}).",
+        "Bức tranh {cc} ({year}) là {verdict}.",
+        "Chặng {year} có {verdict} — {cc}.",
+        "Xét {year} ({cc}), nhịp {verdict}.",
     ),
     "doi_viec": (
         "Mạch nghề {year} ({cc}): {verdict}.",
-        "Đường việc {year} ({cc}) ghi {verdict}.",
-        "Sự nghiệp {year} ({cc}) gặp {verdict}.",
-        "Hành trình {year} ({cc}): {verdict}.",
-        "Chuyển dịch {year} ({cc}) mang {verdict}.",
+        "Đường việc {cc} năm {year} ghi {verdict}.",
+        "Sự nghiệp {year} gặp {verdict} ({cc}).",
+        "Nhịp chuyển {cc} ({year}): {verdict}.",
+        "Chuyển dịch {year} mang {verdict} — {cc}.",
         "Chu kỳ {year} ({cc}) báo {verdict}.",
     ),
     "giu_an_toan_tien": (
         "Dòng tiền {year} ({cc}): {verdict}.",
-        "Ngân sách {year} ({cc}) gặp {verdict}.",
-        "Tài vận {year} ({cc}) là {verdict}.",
-        "Giữ ví {year} ({cc}) mang {verdict}.",
-        "Thu chi {year} ({cc}) nhắc {verdict}.",
+        "Ngân sách {cc} năm {year} gặp {verdict}.",
+        "Tài vận {year} là {verdict} ({cc}).",
+        "Giữ ví {cc} ({year}) mang {verdict}.",
+        "Thu chi {year} nhắc {verdict} — {cc}.",
         "Tài chính {year} ({cc}): {verdict}.",
     ),
     "go_khuc_mac_tinh_cam": (
         "Tình cảm {year} ({cc}): {verdict}.",
-        "Chuyện gần {year} ({cc}) gặp {verdict}.",
-        "Cảm xúc {year} ({cc}) mang {verdict}.",
-        "Gắn kết {year} ({cc}) là {verdict}.",
-        "Hai phía {year} ({cc}) thấy {verdict}.",
-        "Tình thân {year} ({cc}) thiên {verdict}.",
+        "Chuyện gần {cc} năm {year} gặp {verdict}.",
+        "Cảm xúc {year} mang {verdict} ({cc}).",
+        "Gắn kết {cc} ({year}) là {verdict}.",
+        "Hai phía {year} thấy {verdict} — {cc}.",
+        "Tình thân {year} ({cc}) đón {verdict}.",
     ),
     "huong_di_con_cai": (
         "Nếp học {year} ({cc}): {verdict}.",
-        "Chuyện con {year} ({cc}) gặp {verdict}.",
-        "Gia đạo {year} ({cc}) mang {verdict}.",
-        "Lớn lên {year} ({cc}) là {verdict}.",
-        "Đồng hành {year} ({cc}) nhắc {verdict}.",
-        "Nhịp trẻ {year} ({cc}) thiên {verdict}.",
+        "Chuyện con {cc} năm {year} gặp {verdict}.",
+        "Gia đạo {year} mang {verdict} ({cc}).",
+        "Lớn lên {cc} ({year}) là {verdict}.",
+        "Đồng hành {year} nhắc {verdict} — {cc}.",
+        "Nhịp trẻ {year} ({cc}) đón {verdict}.",
     ),
     "hoi_phuc_nang_luong": (
         "Sức khỏe {year} ({cc}): {verdict}.",
-        "Thể trạng {year} ({cc}) gặp {verdict}.",
-        "Sức bền {year} ({cc}) là {verdict}.",
-        "Năng lượng {year} ({cc}) mang {verdict}.",
-        "Hồi sức {year} ({cc}) thiên {verdict}.",
+        "Thể trạng {cc} năm {year} gặp {verdict}.",
+        "Sức bền {year} là {verdict} ({cc}).",
+        "Năng lượng {cc} ({year}) mang {verdict}.",
+        "Hồi sức {year} có {verdict} — {cc}.",
         "Tâm thể {year} ({cc}) nhắc {verdict}.",
     ),
 }
@@ -329,51 +329,51 @@ _LN_LEADS: dict[str, tuple[str, ...]] = {
 _LN_MONTH_CLAUSES: dict[str, tuple[str, ...]] = {
     "mo_rong_lam_an": (
         "Bứt lên tháng {fm} ({fcc}, {ftt}); giữ phanh tháng {sm} ({stt}).",
-        "Mở thử tháng {fm} ({ftk}, {ftt}); soát chi tháng {sm} ({scc}).",
+        "Soát chi tháng {sm} ({scc}); mở thử tháng {fm} ({ftk}, {ftt}).",
         "Hẹn khách tháng {fm} ({ftt}); thủ nền tháng {sm} ({stk}, {stt}).",
-        "Tăng mềm tháng {fm} ({fcc}, {ftt}); gom gọn tháng {sm} ({stt}).",
+        "Gom gọn tháng {sm} ({stt}) trước khi tăng mềm tháng {fm} ({fcc}).",
         "Điểm sáng tháng {fm} ({ftk}); lắng quanh tháng {sm} ({scc}, {stt}).",
-        "Gói nhỏ tháng {fm} ({fcc}); rà hợp đồng tháng {sm} ({stt}).",
+        "Rà giấy tờ tháng {sm} ({stt}); gói nhỏ tháng {fm} ({fcc}, {ftt}).",
     ),
     "doi_viec": (
         "Gõ cửa tháng {fm} ({fcc}, {ftt}); quan sát tháng {sm} ({stt}).",
-        "Ứng tuyển tháng {fm} ({ftk}, {ftt}); chậm rời tháng {sm} ({scc}).",
+        "Chậm rời tháng {sm} ({scc}); ứng tuyển tháng {fm} ({ftk}, {ftt}).",
         "Phỏng vấn tháng {fm} ({ftt}); học thêm tháng {sm} ({stk}, {stt}).",
-        "Mở kênh tháng {fm} ({fcc}, {ftt}); giữ ghế tháng {sm} ({stt}).",
+        "Giữ ghế tháng {sm} ({stt}); mở kênh tháng {fm} ({fcc}, {ftt}).",
         "Đón mời tháng {fm} ({ftk}); xét kỹ tháng {sm} ({scc}, {stt}).",
-        "Thăm dò tháng {fm} ({fcc}); dưỡng nghề tháng {sm} ({stt}).",
+        "Dưỡng nghề tháng {sm} ({stt}); thăm dò tháng {fm} ({fcc}, {ftt}).",
     ),
     "giu_an_toan_tien": (
         "Tích lũy tháng {fm} ({fcc}, {ftt}); siết chi tháng {sm} ({stt}).",
-        "Ổn ví tháng {fm} ({ftk}, {ftt}); giảm mua tháng {sm} ({scc}).",
+        "Giảm mua tháng {sm} ({scc}); ổn ví tháng {fm} ({ftk}, {ftt}).",
         "Bồi quỹ tháng {fm} ({ftt}); giữ mặt tháng {sm} ({stk}, {stt}).",
-        "Cơ cấu tháng {fm} ({fcc}, {ftt}); khóa mức tháng {sm} ({stt}).",
+        "Khóa mức tháng {sm} ({stt}); cơ cấu tháng {fm} ({fcc}, {ftt}).",
         "Tăng dư tháng {fm} ({ftk}); phòng chi lạ tháng {sm} ({scc}, {stt}).",
-        "Đóng sổ tháng {fm} ({fcc}); hoãn góp tháng {sm} ({stt}).",
+        "Hoãn góp tháng {sm} ({stt}); đóng sổ tháng {fm} ({fcc}, {ftt}).",
     ),
     "go_khuc_mac_tinh_cam": (
         "Cởi mở tháng {fm} ({fcc}, {ftt}); bớt tranh tháng {sm} ({stt}).",
-        "Chuyện sâu tháng {fm} ({ftk}, {ftt}); nhường bước tháng {sm} ({scc}).",
+        "Nhường bước tháng {sm} ({scc}); chuyện sâu tháng {fm} ({ftk}, {ftt}).",
         "Ấm áp tháng {fm} ({ftt}); dịu giọng tháng {sm} ({stk}, {stt}).",
-        "Hâm nóng tháng {fm} ({fcc}, {ftt}); giữ riêng tháng {sm} ({stt}).",
+        "Giữ riêng tháng {sm} ({stt}); hâm nóng tháng {fm} ({fcc}, {ftt}).",
         "Hòa nhịp tháng {fm} ({ftk}); tránh nhắc cũ tháng {sm} ({scc}, {stt}).",
-        "Tháo nút tháng {fm} ({fcc}); nghe sâu tháng {sm} ({stt}).",
+        "Nghe sâu tháng {sm} ({stt}); tháo nút tháng {fm} ({fcc}, {ftt}).",
     ),
     "huong_di_con_cai": (
         "Đà học tháng {fm} ({fcc}, {ftt}); giảm áp tháng {sm} ({stt}).",
-        "Hứng thú tháng {fm} ({ftk}, {ftt}); nhẹ lịch tháng {sm} ({scc}).",
+        "Nhẹ lịch tháng {sm} ({scc}); hứng thú tháng {fm} ({ftk}, {ftt}).",
         "Rèn nếp tháng {fm} ({ftt}); lắng nghe tháng {sm} ({stk}, {stt}).",
-        "Khích lệ tháng {fm} ({fcc}, {ftt}); bớt so sánh tháng {sm} ({stt}).",
+        "Bớt so tháng {sm} ({stt}); khích lệ tháng {fm} ({fcc}, {ftt}).",
         "Tự giác tháng {fm} ({ftk}); thêm chơi tháng {sm} ({scc}, {stt}).",
-        "Môn mới tháng {fm} ({fcc}); vỗ về tháng {sm} ({stt}).",
+        "Vỗ về tháng {sm} ({stt}); môn mới tháng {fm} ({fcc}, {ftt}).",
     ),
     "hoi_phuc_nang_luong": (
         "Sung sức tháng {fm} ({fcc}, {ftt}); ngủ bù tháng {sm} ({stt}).",
-        "Hồi nhanh tháng {fm} ({ftk}, {ftt}); giảm ca tháng {sm} ({scc}).",
+        "Giảm ca tháng {sm} ({scc}); hồi nhanh tháng {fm} ({ftk}, {ftt}).",
         "Nếp mới tháng {fm} ({ftt}); nghỉ sâu tháng {sm} ({stk}, {stt}).",
-        "Sinh khí tháng {fm} ({fcc}, {ftt}); bớt gồng tháng {sm} ({stt}).",
+        "Bớt gồng tháng {sm} ({stt}); sinh khí tháng {fm} ({fcc}, {ftt}).",
         "Đổi gió tháng {fm} ({ftk}); cắt tối tháng {sm} ({scc}, {stt}).",
-        "Khỏe đều tháng {fm} ({fcc}); ăn ấm tháng {sm} ({stt}).",
+        "Ăn ấm tháng {sm} ({stt}); khỏe đều tháng {fm} ({fcc}, {ftt}).",
     ),
 }
 
@@ -418,235 +418,292 @@ _TN_CARD_VERB: dict[str, tuple[str, ...]] = {
     ),
 }
 
-# Gợi ý Kỳ Môn đa dạng (8 khung/thẻ, có dệt sao {tinh}).
-_KM_EL_FRAMES: dict[str, tuple[str, ...]] = {
+# Gợi ý Kỳ Môn tách 2 mảnh (5 đầu × 4 đuôi = 20 tổ hợp/thẻ, gọn mã và tránh đụng cả câu 18 chữ).
+_KM_PARTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "mo_rong_lam_an": (
-        "Quay bàn gặp khách về phía {dir}: {mon_phrase}, lại {than_phrase} nên trao đổi dễ xuôi.",
-        "Tận dụng trục {dir} — nơi hội {mon_phrase} cùng thế {than_phrase} — phác thảo ý tưởng chào hàng.",
-        "Đặt cuộc gọi đối tác hướng {dir}, mượn nét {mon_phrase} và sao {tinh} tạo sự tin cậy.",
-        "Soi rõ số liệu trước khi bàn ở phương {dir}, chỗ {mon_phrase} kề {than_phrase} rất gọn.",
-        "Mở luồng kết nối cung {dir} ({mon_phrase}, {tinh}), giữ đối thoại nhẹ mà sâu.",
-        "Ghế trao đổi chính kê nghiêng {dir}: vừa đón {than_phrase}, vừa giữ nét {mon_phrase}.",
-        "Thử gửi bản đề xuất đầu ngày theo trục {dir} để cộng hưởng {tinh} và {mon_phrase}.",
-        "Hẹn buổi khảo sát nhỏ quanh góc {dir} — {than_phrase} nâng đỡ, {mon_phrase} thuận bước.",
+        (
+            "Quay bàn họp phía {dir}",
+            "Trục {dir} đang mở ({tinh})",
+            "Gọi đối tác hướng {dir}",
+            "Đặt hẹn nhỏ góc {dir}",
+            "Xoay ghế trao đổi {dir}",
+        ),
+        (
+            ": {mon_phrase}, lại {than_phrase}.",
+            ", mượn nét {mon_phrase} kèm {tinh}.",
+            " — đón {than_phrase}, dễ xuôi.",
+            " ({mon_phrase}, {than_phrase}) cho gọn.",
+        ),
     ),
     "doi_viec": (
-        "Tìm hiểu cơ hội nghề nghiêng về góc {dir}: {mon_phrase} đi đôi {than_phrase}.",
-        "Ưu tiên cà phê hỏi thăm đồng nghiệp phía {dir}, vừa {mon_phrase} vừa {tinh}.",
-        "Sắp góc viết hồ sơ hướng {dir} — khí {mon_phrase}, thêm điểm {than_phrase}.",
-        "Rà tin tuyển dụng trục {dir} nơi hội {mon_phrase} và sao {tinh}.",
-        "Để tâm gợi ý từ vùng {dir} ({mon_phrase}, {than_phrase}) cho chặng kế tiếp.",
-        "Thử liên hệ người cố vấn phía {dir}, nhịp {than_phrase} giúp câu chuyện thẳng thắn.",
-        "Bàn phỏng vấn trực tuyến quay về {dir} đón ánh {tinh} và nét {mon_phrase}.",
-        "Khảo sát môi trường làm việc theo tuyến {dir}: {than_phrase} rõ, {mon_phrase} êm.",
+        (
+            "Hỏi cơ hội phía {dir}",
+            "Cà phê nghề góc {dir}",
+            "Sắp góc hồ sơ {dir}",
+            "Rà tin việc trục {dir}",
+            "Liên hệ cố vấn {dir}",
+        ),
+        (
+            ": {mon_phrase}, đi cùng {than_phrase}.",
+            ", nhờ {tinh} soi rõ tiêu chí.",
+            " — nhịp {than_phrase}, dễ mở lời.",
+            " ({mon_phrase}, {tinh}) cho sáng.",
+        ),
     ),
     "giu_an_toan_tien": (
-        "Cất gọn giấy tờ tài chính về góc {dir}: mang sắc {mon_phrase} lẫn {than_phrase}.",
-        "Bàn chuyện chi tiêu gia đình xoay phía {dir} cho êm ({mon_phrase}, {tinh}).",
-        "Kê ngăn hồ sơ sổ sách phía {dir}, mượn sự {mon_phrase} kèm {than_phrase} giữ lòng vững.",
-        "Mười phút kiểm sao kê quay mặt hướng {dir} ({mon_phrase} nối {tinh}).",
-        "Giữ quyết định rót vốn kín kẽ vùng {dir}: thế {mon_phrase} đi cùng {than_phrase}.",
-        "Khóa lại bảng dự phòng tại bàn góc {dir} nhờ {than_phrase} kết hợp {tinh}.",
-        "Lưu trữ hóa đơn quan trọng ở ngăn {dir}, để {mon_phrase} bảo toàn nhịp đều.",
-        "Soát phụ lục hợp đồng xoay nhẹ sang {dir}: có {tinh} giúp mắt tinh tường.",
+        (
+            "Cất giấy tiền góc {dir}",
+            "Bàn chi tiêu phía {dir}",
+            "Soát sao kê hướng {dir}",
+            "Khóa bảng quỹ góc {dir}",
+            "Lưu hóa đơn ngăn {dir}",
+        ),
+        (
+            ": {mon_phrase}, thêm {than_phrase}.",
+            " ({mon_phrase}, {tinh}) giữ lòng vững.",
+            " — {than_phrase}, mắt soi tinh.",
+            ", mượn nét {tinh} rà kỹ.",
+        ),
     ),
     "go_khuc_mac_tinh_cam": (
-        "Chọn quán nhỏ ấm phía {dir} ngồi lại: chỗ đó {mon_phrase} lại {than_phrase}.",
-        "Rủ nhau dạo bộ tuyến {dir}, nhờ nhịp {mon_phrase} và {tinh} dễ mở lòng.",
-        "Sắp tối nói chuyện riêng hướng {dir}: không khí {mon_phrase}, điểm tựa {than_phrase}.",
-        "Viết điều muốn gửi gắm tại góc {dir} ({mon_phrase}, {tinh}) cho giọng dịu.",
-        "Lắng nghe trọn hai phía phương {dir}, để {mon_phrase} cùng {than_phrase} làm mềm lời.",
-        "Đặt bó hoa nhỏ hay đèn ấm ở phía {dir}: {than_phrase} giúp không gian thân gần.",
-        "Ngồi cạnh nhau nhìn về {dir} — có {tinh} soi rõ, bớt suy đoán xa.",
-        "Mở tin nhắn hòa giải lúc quay hướng {dir}, giữ nét {mon_phrase} hiền hòa.",
+        (
+            "Hẹn quán nhỏ phía {dir}",
+            "Dạo bộ tuyến {dir}",
+            "Ngồi tâm sự hướng {dir}",
+            "Viết lời gửi góc {dir}",
+            "Mở lời dịu phía {dir}",
+        ),
+        (
+            ": {mon_phrase}, lại {than_phrase}.",
+            ", có {tinh} bớt suy đoán xa.",
+            " — không khí {mon_phrase}, dễ gần.",
+            " ({than_phrase}, {tinh}) êm ái.",
+        ),
     ),
     "huong_di_con_cai": (
-        "Thử kê bàn tự học của con nhìn phía {dir}: vừa {mon_phrase} lại {than_phrase}.",
-        "Rủ con đọc truyện khám phá góc {dir} ({mon_phrase} đi kèm {tinh}).",
-        "Khích lệ con đặt câu hỏi sáng quanh trục {dir}: chỗ {mon_phrase} lẫn {than_phrase}.",
-        "Giữ khung học tối ngăn nắp phía {dir} — {mon_phrase}, thêm ánh {tinh}.",
-        "Đồng hành thủ thỉ cùng con hướng {dir} ({mon_phrase}, {than_phrase}) dễ sẻ chia.",
-        "Treo thời gian biểu nhẹ nhàng ở mảng tường {dir} để {than_phrase} giữ nếp.",
-        "Dựng kệ sách nhỏ phía {dir}: {tinh} khơi tò mò, {mon_phrase} giúp tập trung.",
-        "Cùng con vẽ ước mơ bên cửa {dir}, nhịp {than_phrase} lẫn {mon_phrase} rất ấm.",
+        (
+            "Kê bàn học nhìn {dir}",
+            "Đọc truyện cùng góc {dir}",
+            "Dựng kệ sách phía {dir}",
+            "Treo lịch học mảng {dir}",
+            "Thủ thỉ bên cửa {dir}",
+        ),
+        (
+            ": {mon_phrase}, kèm {than_phrase}.",
+            ", ánh {tinh} khơi tò mò.",
+            " — {than_phrase}, giữ nếp đều.",
+            " ({mon_phrase}, {tinh}) dễ tập trung.",
+        ),
     ),
     "hoi_phuc_nang_luong": (
-        "Trải thảm thở chậm mảng sáng phía {dir}: nhịp {mon_phrase} cộng {than_phrase}.",
-        "Góc nghỉ buổi chiều xoay về {dir} đón khí {mon_phrase} và nét {tinh}.",
-        "Chợp mắt trưa yên tĩnh hướng {dir}, nhờ {mon_phrase} kề {than_phrase} dịu đầu.",
-        "Dọn thoáng kệ sách phía {dir} ({mon_phrase}, {tinh}) cho mắt thư giãn.",
-        "Pha ly trà ấm cạnh cửa {dir}: {mon_phrase}, lại {than_phrase} rất êm ái.",
-        "Đặt chậu cây xanh gần góc {dir} — {than_phrase} dịu tâm, {tinh} sáng lòng.",
-        "Thả lỏng vai gáy quay về phía {dir}: {tinh} hỗ trợ giấc sâu hơn.",
-        "Nghe bản nhạc không lời ngồi sát mảng {dir} ({mon_phrase} nuôi sinh khí).",
+        (
+            "Thở chậm sáng phía {dir}",
+            "Góc nghỉ chiều hướng {dir}",
+            "Chợp mắt trưa góc {dir}",
+            "Pha trà ấm cạnh {dir}",
+            "Nghe nhạc êm phía {dir}",
+        ),
+        (
+            ": {mon_phrase}, cộng {than_phrase}.",
+            ", nét {tinh} dịu căng đầu.",
+            " — {than_phrase}, dễ ngủ sâu.",
+            " ({mon_phrase}, {tinh}) rất êm.",
+        ),
     ),
 }
 
-# Chủ đề Năm Cá Nhân 1..9 riêng biệt hoàn toàn theo từng thẻ (không còn tiền tố lặp).
-_TS_PY_THEME: dict[str, dict[int, str]] = {
+# Chủ đề Năm Cá Nhân tách lead × ý gọn (6 lead × 2 ý = 12 biến thể/thẻ/số, tránh lặp nguyên câu khi trùng py).
+_TS_PY_LEAD_FRAMES: tuple[str, ...] = (
+    "{y} số {n}: {idea}.",
+    "Nhịp {n} của {y} gợi {idea}.",
+    "Trong {y}, mã {n} nhắc {idea}.",
+    "Vòng {y} (số {n}) hợp {idea}.",
+    "Đà số {n} năm {y} chuộng {idea}.",
+    "Suốt {y}, số {n} thiên {idea}.",
+)
+
+_TS_PY_IDEAS: dict[str, dict[int, tuple[str, str]]] = {
     "mo_rong_lam_an": {
-        1: "Khởi động {y} bằng mã số 1: gieo thử đúng một dự án mũi nhọn.",
-        2: "Năm {y} gọi số 2: kết nối đối tác tin cậy chia sẻ nguồn lực.",
-        3: "Trong {y}, sóng số 3 bật ý tưởng truyền thông bán hàng sinh động.",
-        4: "Chu kỳ {y} số 4 tập trung khóa quy trình nền móng chắc bền.",
-        5: "Đà {y} mang số 5 mở rộng thử nghiệm thị trường mới linh hoạt.",
-        6: "Giai đoạn {y} số 6 chăm sóc kỹ khách cũ dựng uy tín bền.",
-        7: "Suốt {y}, nhịp số 7 khuyên nghiên cứu sâu trước khi rót vốn.",
-        8: "Tiến trình {y} số 8 thuận tối ưu biên lợi nhuận đường dài.",
-        9: "Chặng {y} số 9 nên dọn gọn mảng cũ không còn hiệu quả.",
+        1: ("gieo đúng một dự án mũi nhọn", "mở thí điểm sản phẩm đầu tay"),
+        2: ("bắt tay đối tác tin cậy", "chia sẻ nguồn lực hai bên"),
+        3: ("làm mới cách truyền thông bán hàng", "kể câu chuyện sản phẩm sinh động"),
+        4: ("khóa quy trình nền móng chắc", "chuẩn hóa vận hành trước khi tăng"),
+        5: ("thử nghiệm thị trường mới linh hoạt", "xoay nhanh gói chào khách gọn"),
+        6: ("chăm kỹ tệp khách cũ thân quen", "giữ chữ tín nâng mua lặp"),
+        7: ("nghiên cứu sâu trước lúc rót vốn", "đo kỹ số liệu rồi mới chi"),
+        8: ("tối ưu biên lãi chặng dài", "rà giá vốn tăng hiệu quả đơn"),
+        9: ("dọn gọn mảng cũ kém hiệu quả", "khép đầu việc kéo chân lâu ngày"),
     },
     "doi_viec": {
-        1: "Sức bật số 1 năm {y} ủng hộ bước sang vai trò tự chủ.",
-        2: "Nhờ số 2 trong {y}, hãy hâm nóng mạng lưới đồng nghiệp cũ.",
-        3: "Sắc màu số 3 năm {y} hợp việc sáng tạo và thuyết trình.",
-        4: "Nền số 4 suốt {y} thiên về rèn sâu nghề tại chỗ vững.",
-        5: "Làn gió số 5 năm {y} dễ mở cánh cửa chuyển ngành mới.",
-        6: "Với số 6 năm {y}, cân nhắc nơi làm cân bằng mái ấm.",
-        7: "Nhịp số 7 của {y} quá đẹp để học thêm chứng chỉ mới.",
-        8: "Hướng số 8 trong {y} nhắm bậc quản lý và thu nhập rõ.",
-        9: "Cửa số 9 năm {y} khép lại vai trò cũ đã thấm mệt.",
+        1: ("bước sang vai trò tự chủ hơn", "chủ động mở hướng nghề mới"),
+        2: ("hâm nóng mạng lưới đồng nghiệp cũ", "nhờ mối quen giới thiệu cửa tốt"),
+        3: ("chọn việc sáng tạo và trình bày", "phát huy khả năng nói viết"),
+        4: ("rèn sâu chuyên môn tại chỗ", "dựng gốc tay nghề thật chắc"),
+        5: ("mở cửa chuyển ngách nghề mới", "thử vai trò năng động khác hẳn"),
+        6: ("cân bằng công việc và gia đình", "chọn bến đỡ áp lực nhà cửa"),
+        7: ("học thêm chứng chỉ chuyên sâu", "nâng trình độ trước khi nhảy"),
+        8: ("nhắm bậc quản lý rõ ràng", "đàm phán thu nhập theo năng lực"),
+        9: ("khép vai trò cũ đã thấm mệt", "tạm biệt gọn gàng chương cũ"),
     },
     "giu_an_toan_tien": {
-        1: "Mốc {y} số 1 gợi lập tài khoản tiết kiệm mục tiêu mới.",
-        2: "Ở {y}, bài học số 2 nhắc minh bạch giấy tờ góp chung.",
-        3: "Qua {y} số 3, tiết chế nhẹ khoản mua sắm theo cảm hứng.",
-        4: "Vững như số 4 năm {y}: đều đặn gửi tích lũy hàng tháng.",
-        5: "Lưu ý số 5 năm {y}: chừa ví dự phòng cho việc bất ngờ.",
-        6: "Tới {y} số 6, dồn ưu tiên ngân sách chăm lo nhà cửa.",
-        7: "Cùng số 7 trong {y}, soi kỹ bảng số trước mọi quyết chi.",
-        8: "Cơ hội số 8 năm {y} hợp sắp xếp lại kỳ hạn trả nợ.",
-        9: "Cuối vòng số 9 năm {y}, thanh lý đồ dư thu hồi tiền mặt.",
+        1: ("mở tài khoản tiết kiệm mới", "đặt mục tiêu gom quỹ đầu năm"),
+        2: ("minh bạch giấy tờ góp chung", "rõ ràng tỷ lệ khi chia vốn"),
+        3: ("giảm khoản mua theo cảm hứng", "chậm tay lại trước sale bất chợt"),
+        4: ("gửi tích lũy đều mỗi tháng", "giữ kỷ luật cắt phần dư đầu"),
+        5: ("chừa ví phòng việc bất ngờ", "tách đệm tiền mặt dễ rút"),
+        6: ("ưu tiên ngân sách chăm nhà cửa", "cất phần dành riêng gia đình"),
+        7: ("soi bảng số trước mọi chi lớn", "đọc kỹ điều khoản từng gói"),
+        8: ("xếp lại kỳ hạn khoản trả nợ", "tối ưu chi phí vay dài hạn"),
+        9: ("thanh lý đồ dư thu tiền mặt", "dọn gọn đăng ký lặp phí thừa"),
     },
     "go_khuc_mac_tinh_cam": {
-        1: "Bài học {y} số 1: bày tỏ mong muốn thật bằng giọng êm.",
-        2: "Số 2 năm {y} mở nghệ thuật lắng nghe nhường nhau nhịp thở.",
-        3: "Nét vui số 3 trong {y} dễ sưởi ấm lại cuộc trò chuyện.",
-        4: "Lòng tin {y} số 4 xây từ những cam kết nhỏ giữ lời.",
-        5: "Hơi thở số 5 năm {y} hợp đổi cảnh hẹn hò thoáng nhẹ.",
-        6: "Ưu tiên số 6 của {y} dành trọn sự ân cần cho gia đình.",
-        7: "Tĩnh tại số 7 năm {y}: thấu hiểu lặng lẽ thay vì cãi dài.",
-        8: "Cân đối số 8 trong {y}: chia đều giờ làm và giờ thương.",
-        9: "Nhẹ lòng số 9 năm {y}: bỏ qua lỗi cũ cho hai bên thanh thản.",
+        1: ("nói thật mong mỏi bằng giọng êm", "mở câu trước thay vì giữ im"),
+        2: ("lắng nghe nhường nhau nhịp thở", "đặt mình vào chỗ đối phương"),
+        3: ("sưởi ấm lại bằng câu vui nhẹ", "thêm tiếng cười vào bữa ăn"),
+        4: ("xây tin cậy từ lời hứa nhỏ", "đều đặn quan tâm chuyện thường"),
+        5: ("đổi cảnh hẹn hò cho thoáng", "cùng đi chơi ngắn giải tỏa căng"),
+        6: ("dành ân cần cho người thân nhà", "gác bớt việc ngoài buổi tối"),
+        7: ("thấu hiểu lặng lẽ đỡ cãi dài", "chờ bình tĩnh hãy nói chuyện sâu"),
+        8: ("chia đều giờ làm và giờ thương", "giữ hẹn riêng cuối tuần"),
+        9: ("bỏ qua lỗi cũ cho lòng nhẹ", "khép lại hiểu lầm đã qua"),
     },
     "huong_di_con_cai": {
-        1: "Tinh thần {y} số 1 để con tập tự chọn mục tiêu học.",
-        2: "Dịu dàng số 2 năm {y} làm bạn đồng hành kiên nhẫn bên con.",
-        3: "Năng lượng {y} số 3 nuôi dưỡng khiếu kể chuyện và mỹ thuật.",
-        4: "Khuôn nếp số 4 suốt {y} giữ đều giờ ngủ học mỗi tối.",
-        5: "Bước chân {y} số 5 hợp cho con trải nghiệm thực tế ngoài lớp.",
-        6: "Hơi ấm số 6 năm {y} vun bữa cơm nhà rộn tiếng cười.",
-        7: "Chiều sâu {y} số 7 khuyến khích những câu hỏi khám phá hay.",
-        8: "Thực tế số 8 trong {y}: tập con quản lý tiền tiêu vặt.",
-        9: "Nhân ái số 9 năm {y} dạy con san sẻ và biết cảm thông.",
+        1: ("để con tự chọn mục tiêu học", "tập trẻ tính tự lập sớm"),
+        2: ("làm bạn kiên nhẫn bên con", "nhẹ nhàng nghe chuyện ở lớp"),
+        3: ("nuôi khiếu kể chuyện và vẽ", "khơi trí tưởng tượng tự nhiên"),
+        4: ("giữ đều giờ ngủ học tối", "dựng nếp sinh hoạt êm ả"),
+        5: ("thêm trải nghiệm thực tế ngoài", "cho con khám phá môn mới"),
+        6: ("vun bữa cơm nhà rộn cười", "tạo cảm giác an toàn ấm áp"),
+        7: ("đón câu hỏi tò mò sâu sắc", "khích lệ con tự tìm đáp án"),
+        8: ("tập con giữ tiền tiêu vặt", "dạy sớm giá trị tiết kiệm"),
+        9: ("dạy con sẻ chia cảm thông", "rèn lòng tử tế quanh bạn"),
     },
     "hoi_phuc_nang_luong": {
-        1: "Sáng tạo số 1 năm {y}: dựng thói quen vận động buổi sớm.",
-        2: "Nhu cầu số 2 của {y}: đặt giấc ngủ sâu lên hàng đầu.",
-        3: "Màu sắc số 3 trong {y}: nạp hứng qua vẽ hay đàn hát.",
-        4: "Đều đặn số 4 năm {y}: ăn nghỉ đúng giờ bớt thức khuya.",
-        5: "Khoảng mở số 5 suốt {y}: trốn phố cuối tuần gần cỏ cây.",
-        6: "Ấm áp số 6 năm {y}: tự tay nấu bữa ngon chăm thân.",
-        7: "Tĩnh lặng số 7 của {y}: dành tối yên đọc vài trang sách.",
-        8: "Điều tiết số 8 năm {y}: cân bằng giờ làm tránh quá sức.",
-        9: "Buông nhẹ số 9 trong {y}: gác bớt việc thừa cho vai nhẹ.",
+        1: ("dựng nếp vận động buổi sáng", "khởi động nhẹ mỗi đầu ngày"),
+        2: ("đặt giấc ngủ sâu lên đầu", "tắt đèn sớm dưỡng tinh thần"),
+        3: ("nạp hứng qua vẽ hay đàn hát", "tìm thú vui tay chân thư giãn"),
+        4: ("ăn nghỉ đúng giờ bớt khuya", "giữ lịch sinh hoạt thật đều"),
+        5: ("trốn phố cuối tuần gần cây", "đổi gió ngoài trời cho nhẹ"),
+        6: ("tự nấu bữa ngon chăm thân", "chọn món ấm dễ tiêu buổi tối"),
+        7: ("tối yên đọc vài trang sách", "giảm tiếng ồn và ánh sáng gắt"),
+        8: ("cân giờ làm tránh quá tải", "chia nhỏ ca nghỉ giữa buổi"),
+        9: ("gác bớt việc thừa nhẹ vai", "từ chối gọn những hẹn không gấp"),
     },
 }
 
-_NAME_HARMONY_COPY: dict[str, dict[str, tuple[str, str, str]]] = {
+_NAME_HARMONY_COPY: dict[str, dict[str, tuple[str, ...]]] = {
     "hoa_nhip": {
         "mo_rong_lam_an": (
-            "Cách gọi hiện tại đồng pha nền gốc, tạo uy tín liền mạch.",
-            "Tên quen dùng khớp hẳn hướng đi, khách nghe thấy rất tin.",
-            "Nhịp tên thống nhất giúp thương hiệu cá nhân bật rõ hơn.",
+            "Tên gọi đồng pha gốc, dễ tạo tin.",
+            "Âm tên khớp hướng đi, khách nhớ lâu.",
+            "Nhịp tên thống nhất, uy tín bật rõ.",
+            "Cách gọi liền mạch, đối tác yên tâm.",
         ),
         "doi_viec": (
-            "Tên quen dùng hợp đích đến, dễ ghi điểm vòng phỏng vấn.",
-            "Âm tên hài hòa năng lực, tự tin bước vào đội ngũ mới.",
-            "Cách xưng hô nhất quán làm hồ sơ nghề nghiệp sáng gọn.",
+            "Tên quen hợp đích, dễ ghi điểm.",
+            "Âm tên hài hòa, tự tin ứng tuyển.",
+            "Xưng hô nhất quán, hồ sơ sáng gọn.",
+            "Nhịp tên đồng điệu, dễ kết nối mới.",
         ),
         "giu_an_toan_tien": (
-            "Âm tên ổn định nâng thái độ điềm đạm khi thương lượng.",
-            "Nhịp tên cân bằng giúp kiềm tốt quyết định chi nóng vội.",
-            "Gốc tên đồng pha nhắc bạn giữ kế hoạch tích lũy dài.",
+            "Âm tên ổn định, thương lượng điềm đạm.",
+            "Nhịp tên cân bằng, bớt chi nóng vội.",
+            "Gốc tên đồng pha, giữ đều tích lũy.",
+            "Tên gọi vững vàng, dễ bám ngân sách.",
         ),
         "go_khuc_mac_tinh_cam": (
-            "Nhịp tên thuận nhau giúp câu mở đầu tự nhiên tin cậy.",
-            "Âm điệu tên dịu hòa hỗ trợ gỡ nút thật êm ái.",
-            "Tên đồng nhịp tạo cảm giác chân thành ngay khi cất lời.",
+            "Nhịp tên thuận nhau, mở lời tự nhiên.",
+            "Âm tên dịu hòa, gỡ nút êm ái.",
+            "Tên đồng nhịp, nghe rất chân thành.",
+            "Cách gọi ấm áp, giảm hiểu lầm nhỏ.",
         ),
         "huong_di_con_cai": (
-            "Sự nhất quán nơi tên gợi gương sống thẳng thắn cho con.",
-            "Nhịp tên đồng điệu nuôi bầu không khí ấm áp quanh nhà.",
-            "Nền tên hòa hợp giúp cha mẹ giữ lời hứa rất vững.",
+            "Tên nhất quán, gương sống thẳng thắn.",
+            "Nhịp tên đồng điệu, nhà thêm ấm áp.",
+            "Gốc tên hòa hợp, giữ vững lời hứa.",
+            "Âm tên dịu êm, gần gũi với trẻ.",
         ),
         "hoi_phuc_nang_luong": (
-            "Tên và gốc hòa hợp, nội tâm đỡ giằng co mệt mỏi.",
-            "Âm tên êm tai giữ tâm thế nhẹ ngay giữa ngày bận.",
-            "Nhịp tên thuận chiều giúp buông lo nhanh trước giấc ngủ.",
+            "Tên gốc hòa hợp, lòng đỡ giằng co.",
+            "Âm tên êm tai, nhẹ giữa ngày bận.",
+            "Nhịp tên thuận chiều, ngủ nhanh sâu hơn.",
+            "Cách gọi bình ổn, tâm trí thư thái.",
         ),
     },
     "lech_nhip": {
         "mo_rong_lam_an": (
-            "Tên thường gọi bổ trợ góc lạ, tiện xoay cách chào khách.",
-            "Hai nhịp tên bù nhau, cứ thử thông điệp tiếp thị linh hoạt.",
-            "Sắc thái tên phụ mang nét tươi, dễ mở thêm tệp mới.",
+            "Tên phụ gợi góc lạ, tiện chào khách.",
+            "Hai nhịp bù nhau, tiếp thị linh hoạt.",
+            "Sắc tên phụ tươi, mở thêm tệp mới.",
+            "Hai cách gọi tạo điểm nhấn khác biệt.",
         ),
         "doi_viec": (
-            "Sắc thái tên hiện tại tươi mới, hợp thử sang mảng khác.",
-            "Hai âm tên tạo lực bật chuyển mình sang vai trò rộng.",
-            "Nét tên phụ giúp CV nổi bật góc nhìn khác biệt.",
+            "Tên hiện tại tươi, hợp rẽ mảng khác.",
+            "Hai âm tên đẩy đà chuyển vai rộng.",
+            "Nét tên phụ giúp hồ sơ nổi riêng.",
+            "Sắc tên linh hoạt, mở nhiều lựa chọn.",
         ),
         "giu_an_toan_tien": (
-            "Hai nhịp tên khác nhẹ, càng nhắc giữ nguyên tắc ví rõ.",
-            "Độ lệch tên gợi rà kỹ số liệu trước khi chi khoản lớn.",
-            "Sắc tên đôi khi kéo hứng mua, chốt trần tuần sẽ yên.",
+            "Hai nhịp khác nhẹ, nhắc giữ kỷ luật.",
+            "Độ lệch tên gợi rà kỹ số lớn.",
+            "Sắc tên ưa mới, chốt trần chi tuần.",
+            "Khác nhịp tên khuyên tách rõ hai ví.",
         ),
         "go_khuc_mac_tinh_cam": (
-            "Độ bù trừ giữa hai tên giúp dễ hiểu góc nhìn đối phương.",
-            "Hai sắc tên đối thoại nhau như bài tập lắng nghe kiên nhẫn.",
-            "Khác nhịp tên nhắc nói thật rõ ý tránh hiểu lệch nhẹ.",
+            "Độ bù trừ giúp hiểu góc người kia.",
+            "Hai sắc tên tập bài lắng nghe bền.",
+            "Khác nhịp nhắc nói thẳng tránh lệch ý.",
+            "Sắc tên đa chiều, dịu khi kiên nhẫn.",
         ),
         "huong_di_con_cai": (
-            "Màu tên linh hoạt nhắc thay đổi cách khen mỗi giai đoạn.",
-            "Hai nhịp tên gợi mở cả kỷ luật lẫn khoảng chơi sáng tạo.",
-            "Sắc thái bù trừ hỗ trợ đồng hành đa dạng cùng cá tính con.",
+            "Màu tên linh hoạt, đổi cách khen trẻ.",
+            "Hai nhịp gợi kèm kỷ luật và chơi.",
+            "Sắc bù trừ hợp cá tính đa dạng.",
+            "Cách gọi mới mẻ, khơi hứng sáng tạo.",
         ),
         "hoi_phuc_nang_luong": (
-            "Ôm hai sắc thái tên dễ hao tâm, nhớ chừa giờ nghỉ tĩnh.",
-            "Khác nhịp tên đôi lúc gây phân tâm, giảm đa nhiệm buổi tối.",
-            "Tên phụ năng động nhắc giữ lại góc yên tĩnh mỗi sáng.",
+            "Hai sắc tên dễ mỏi, chừa giờ tĩnh.",
+            "Khác nhịp gây phân tâm, giảm đa nhiệm.",
+            "Tên phụ sôi nổi, giữ góc yên sáng.",
+            "Cân bằng hai nhịp bằng ngủ trưa ngắn.",
         ),
     },
     "don_ban": {
         "mo_rong_lam_an": (
-            "Giữ nguyên tên gốc mộc mạc, phát huy chữ tín trực tiếp.",
-            "Không tách tên phụ, bám sát giá trị cốt lõi sẵn có.",
-            "Một nhịp tên thuần giúp thông điệp bán hàng giản dị rõ.",
+            "Một tên mộc mạc, giữ chữ tín thẳng.",
+            "Không tách tên phụ, bám giá trị lõi.",
+            "Nhịp tên thuần, thông điệp bán rõ.",
+            "Cách gọi giản dị, dễ gần khách quen.",
         ),
         "doi_viec": (
-            "Không tách tên phụ, kể câu chuyện nghề giản dị chân thật.",
-            "Một tên gốc duy nhất tạo cảm giác vững chãi đáng tin.",
-            "Nhịp tên gọn gàng hợp phỏng vấn nhấn vào thành quả thật.",
+            "Kể chuyện nghề giản dị, chân thật.",
+            "Một tên gốc tạo vẻ vững chãi.",
+            "Nhịp tên gọn, nhấn vào thành quả.",
+            "Giữ nguyên tên mộc, tạo niềm tin.",
         ),
         "giu_an_toan_tien": (
-            "Lớp tên để gọn gàng, mọi khoản chi bám thẳng số liệu.",
-            "Không pha tên phụ, giữ kỷ luật ngân sách cực kỳ sáng rõ.",
-            "Một nhịp tên thuần nhắc ưu tiên kênh tích lũy minh bạch.",
+            "Lớp tên gọn, chi bám thẳng số.",
+            "Không pha tên phụ, ngân sách rõ.",
+            "Một nhịp thuần chuộng tích lũy sạch.",
+            "Giữ giản dị để soát dòng tiền.",
         ),
         "go_khuc_mac_tinh_cam": (
-            "Chưa có tên phụ đối chiếu, sự mộc mạc chân thành thắng tất.",
-            "Giữ tên gốc đơn sơ, đối thoại thẳng lòng sẽ dễ êm.",
-            "Nhịp tên gọn nhắc nói bằng giọng giản dị ít vòng vo.",
+            "Chưa có tên phụ, chân thành đi trước.",
+            "Tên gốc đơn sơ, đối thoại thẳng lòng.",
+            "Nhịp gọn nhắc nói ít vòng vo.",
+            "Giữ mộc mạc cho hai bên yên.",
         ),
         "huong_di_con_cai": (
-            "Nhịp tên giản dị, quý nhất vẫn là thời gian nghe con kể.",
-            "Không thêm lớp tên phụ, cứ làm điểm tựa bình dị bên con.",
-            "Một nhịp tên thuần nuôi sự gần gũi ấm áp mỗi tối.",
+            "Tên giản dị, quý giờ nghe con kể.",
+            "Không tách tên phụ, cứ gần bên con.",
+            "Một nhịp thuần nuôi sự ấm áp.",
+            "Bình dị mỗi tối là quà lớn nhất.",
         ),
         "hoi_phuc_nang_luong": (
-            "Bỏ nhẹ chuyện tên gọi, dõi theo hơi thở và giấc ngủ thật.",
-            "Giữ mộc mạc tối giản giúp tinh thần đỡ mang vác thừa.",
-            "Một nhịp tên gọn nhắc chăm sóc cơ thể từ điều cơ bản.",
+            "Bỏ nhẹ tên gọi, theo dõi giấc ngủ.",
+            "Giữ tối giản cho tâm đỡ mang nặng.",
+            "Một nhịp gọn, chăm thân từ cơ bản.",
+            "Mộc mạc giúp đầu óc dễ thả lỏng.",
         ),
     },
 }
@@ -708,34 +765,43 @@ _MOVING_STEP_PLAIN: dict[int, str] = {
     6: "nấc khép vòng",
 }
 
-_COMPAT_PHRASES: dict[str, tuple[str, str, str]] = {
+_COMPAT_PHRASES: dict[str, tuple[str, ...]] = {
     "binh_hoa": (
-        "Nhịp ngày hòa tuổi nên đầu óc nhẹ.",
-        "Hôm đó khá thuận khí riêng, dễ gặp chuyện êm.",
-        "Không vướng xung tuổi, cứ làm gọn gàng.",
+        "Ngày hòa tuổi, dễ nhẹ đầu.",
+        "Khá thuận khí riêng hôm đó.",
+        "Không xung tuổi, làm gọn thôi.",
+        "Nhịp ngày êm với bản mệnh.",
+        "Thuận tay khi hẹn việc chính.",
+        "Khí ngày lành, bước vừa tầm.",
     ),
     "luc_xung_chi": (
-        "Có chút xung nhẹ tuổi, chọn việc gọn nhẹ thôi.",
-        "Khí ngày hơi chệch tuổi, nhớ chừa biên an toàn.",
-        "Hơi ngược nhịp tuổi, lùi hẹn quá gấp nếu cần.",
+        "Hơi xung tuổi, chọn việc gọn.",
+        "Chệch nhẹ nhịp, chừa biên trống.",
+        "Ngược tuổi chút, tránh lịch gấp.",
+        "Nên đi chậm khi gặp việc lớn.",
+        "Hẹn gọn giờ rồi về nghỉ sớm.",
+        "Giữ dự phòng thời gian di chuyển.",
     ),
     "thien_khac_dia_xung": (
-        "Ngày khá gắt với tuổi, ưu tiên khâu kiểm tra.",
-        "Lực ngày ngược tuổi rõ, giữ quyết định sang hôm kế.",
-        "Hơi khắc nhịp riêng, tránh cam kết miệng vội.",
+        "Hơi gắt tuổi, ưu tiên rà soát.",
+        "Khí ngược rõ, lùi chốt sang mai.",
+        "Tránh cam kết miệng trong ngày.",
+        "Giữ nhịp chậm, soát kỹ giấy.",
+        "Lùi việc ký nặng sang hôm sau.",
+        "Tạm hoãn tranh luận chuyện nhạy.",
     ),
 }
 
-_PM_PLAIN: dict[int, str] = {
-    1: "tháng cá nhân 1 hợp gieo ý nhỏ",
-    2: "tháng cá nhân 2 chuộng lắng nghe",
-    3: "tháng cá nhân 3 bật sáng giao tiếp",
-    4: "tháng cá nhân 4 cần nền nếp rõ",
-    5: "tháng cá nhân 5 mở cửa linh hoạt",
-    6: "tháng cá nhân 6 nghiêng về gia đình",
-    7: "tháng cá nhân 7 hợp rà soát sâu",
-    8: "tháng cá nhân 8 nhắm kết quả gọn",
-    9: "tháng cá nhân 9 nên buông việc thừa",
+_PM_PLAIN: dict[int, tuple[str, ...]] = {
+    1: ("tháng cá nhân 1 mở ý nhỏ", "tháng cá nhân 1 gieo bước đầu", "tháng cá nhân 1 thử nhẹ"),
+    2: ("tháng cá nhân 2 chuộng lắng nghe", "tháng cá nhân 2 hợp phối hợp", "tháng cá nhân 2 dịu nhịp"),
+    3: ("tháng cá nhân 3 bật giao tiếp", "tháng cá nhân 3 sáng ý mới", "tháng cá nhân 3 dễ chia sẻ"),
+    4: ("tháng cá nhân 4 cần nền nếp", "tháng cá nhân 4 giữ kỷ luật", "tháng cá nhân 4 rèn đều"),
+    5: ("tháng cá nhân 5 xoay linh hoạt", "tháng cá nhân 5 dễ đổi mới", "tháng cá nhân 5 thoáng hơn"),
+    6: ("tháng cá nhân 6 hướng mái ấm", "tháng cá nhân 6 chăm người thân", "tháng cá nhân 6 chuộng ấm"),
+    7: ("tháng cá nhân 7 hợp rà sâu", "tháng cá nhân 7 soi kỹ số", "tháng cá nhân 7 cần yên"),
+    8: ("tháng cá nhân 8 chốt kết quả", "tháng cá nhân 8 đo hiệu quả", "tháng cá nhân 8 rõ đích"),
+    9: ("tháng cá nhân 9 buông việc thừa", "tháng cá nhân 9 dọn cho gọn", "tháng cá nhân 9 khép cũ"),
 }
 
 _LP_PLAIN: dict[int, str] = {
@@ -786,7 +852,10 @@ def _parse_as_of(as_of_iso: str | None, tz_name: str) -> datetime:
     return dt.replace(tzinfo=tz) if dt.tzinfo is None else dt.astimezone(tz)
 
 
-def _parse_birth_datetime(raw: str | None) -> tuple[str | None, date | None]:
+def _parse_birth_datetime(
+    raw: str | None, timezone: str = DEFAULT_TIMEZONE
+) -> tuple[str | None, date | None]:
+    """Chuẩn hóa ngày giờ sinh qua `doi_gio.gio_chuan` (ADR-0040) và giữ nguyên offset `+07:00` để không lùi đúp."""
     if not raw or not str(raw).strip():
         return None, None
     s = str(raw).strip()
@@ -796,15 +865,13 @@ def _parse_birth_datetime(raw: str | None) -> tuple[str | None, date | None]:
             return f"{d.isoformat()}T12:00:00", d
         except ValueError:
             return None, None
-    norm = s.replace(" ", "T")
-    if norm.endswith("Z"):
-        norm = norm[:-1] + "+00:00"
+    norm = doi_gio.norm_iso_z(s.replace(" ", "T"))
+    norm = doi_gio.gio_chuan(norm, timezone)
     try:
         dt = datetime.fromisoformat(norm)
     except ValueError:
         return None, None
-    naive = dt.replace(tzinfo=None)
-    return naive.isoformat(timespec="seconds"), naive.date()
+    return dt.isoformat(timespec="seconds"), dt.date()
 
 
 def _normalize_gender(gender: str | None) -> tuple[str, bool]:
@@ -1118,31 +1185,36 @@ def _extract_than_so(
     }
 
 
-_OPENER_PREFIX_BY_EL: dict[str, tuple[str, str, str]] = {
+_OPENER_PREFIX_BY_EL: dict[str, tuple[str, ...]] = {
     "mộc": (
         "Đang lúc {style} — {lens}.",
         "Hợp lối {style}: {lens}.",
-        "Bản chất {style} gợi ý {lens}.",
+        "Chọn cách {lens} ({style}).",
+        "Gợi ý {lens}, đúng nét {style}.",
     ),
     "hỏa": (
-        "Vốn tính {style}; lần này {lens}.",
-        "Sắc thái {style} nhắc {lens}.",
-        "Nhờ nét {style}, {lens}.",
+        "Vốn {style}; lần này {lens}.",
+        "Nét {style} nhắc {lens}.",
+        "Cứ {lens} với {style}.",
+        "Ưu tiên {lens} ({style}).",
     ),
     "thổ": (
-        "Giữ thói quen {style}: {lens}.",
-        "Nền tính {style} cho thấy {lens}.",
-        "Đi bền bằng {style} — {lens}.",
+        "Giữ {style}: {lens}.",
+        "Thế {style} gợi {lens}.",
+        "Đi theo {lens} — {style}.",
+        "Hãy {lens} — giữ {style}.",
     ),
     "kim": (
-        "Đi theo lối {style}, vì thế {lens}.",
-        "Ưu thế {style} mở hướng {lens}.",
-        "Góc nhìn {style}: {lens}.",
+        "Theo lối {style}, hãy {lens}.",
+        "Điểm {style} mở hướng {lens}.",
+        "Nhờ {lens} giữ nhịp {style}.",
+        "Nhịp {style}: {lens}.",
     ),
     "thủy": (
-        "Tự nhiên {style}, nên {lens}.",
-        "Mạch tính {style} khuyên {lens}.",
-        "Lợi thế {style} là {lens}.",
+        "Sẵn {style}, nên {lens}.",
+        "Mạch {style} khuyên {lens}.",
+        "Khéo {lens} nhờ {style}.",
+        "Thuận {lens} ({style}).",
     ),
 }
 
@@ -1191,71 +1263,117 @@ _DUNG_BRIDGE_BY_EL: dict[str, dict[str, tuple[str, str, str, str]]] = {
     },
 }
 
-# Tách câu Mai Hoa thành 2 mảnh độc lập (4 đầu × 4 đuôi × 2 gợi ý = 32 tổ hợp/mã, luôn dệt hào động {step}).
-_MH_HEAD_BY_CODE: dict[str, tuple[str, str, str, str]] = {
-    "bi_hoa": ("Đồng pha ở {step}:", "Mạch {c} thuận {b} ({step}):", "Khớp nhịp tại {step}:", "Từ {c} nối {b} ({step}):"),
-    "dung_sinh_the": ("Gió đẩy nhẹ ({step}):", "Dòng {c} nâng {b} ({step}):", "Trợ lực qua {step}:", "Mở {c} sang {b} ({step}):"),
-    "the_sinh_dung": ("Phân bổ lực ({step}):", "Đường {c} rót {b} ({step}):", "Giữ sức tại {step}:", "Chuyển {c} sang {b} ({step}):"),
-    "the_khac_dung": ("Cầm nhịp ở {step}:", "Từ {c} dẫn {b} ({step}):", "Rõ khung tại {step}:", "Điều phối {c} về {b} ({step}):"),
-    "dung_khac_the": ("Cản nhẹ tại {step}:", "Gặp {c} đổi {b} ({step}):", "Soát kỹ ở {step}:", "Ngược gió {c} → {b} ({step}):"),
+# Tách câu Mai Hoa thành 2 mảnh độc lập (6 đầu × 6 đuôi × 3 gợi ý, luôn dệt hào động {step}).
+_MH_HEAD_BY_CODE: dict[str, tuple[str, ...]] = {
+    "bi_hoa": (
+        "Đồng pha ({step}):",
+        "Mạch {c} thuận {b}, {step}:",
+        "Khớp nhịp tại {step}:",
+        "{c} nối {b} ở {step} —",
+        "Ngang lực {step} ({c}→{b}):",
+        "Quẻ {c}–{b} tại {step}:",
+    ),
+    "dung_sinh_the": (
+        "Gió đẩy nhẹ ({step}):",
+        "Dòng {c} nâng {b}, {step}:",
+        "Trợ lực tại {step}:",
+        "{c} sang {b} ở {step} —",
+        "Có đà {step} ({c}→{b}):",
+        "Thuận chiều {c}–{b}, {step}:",
+    ),
+    "the_sinh_dung": (
+        "Phân bổ lực ({step}):",
+        "Đường {c} rót {b}, {step}:",
+        "Giữ sức ở {step}:",
+        "{c} chuyển {b} tại {step} —",
+        "Dàn đều {step} ({c}→{b}):",
+        "Tản lực {c}–{b}, {step}:",
+    ),
+    "the_khac_dung": (
+        "Cầm nhịp ({step}):",
+        "Từ {c} dẫn {b}, {step}:",
+        "Rõ khung ở {step}:",
+        "{c} hướng {b} tại {step} —",
+        "Chủ động {step} ({c}→{b}):",
+        "Nắm trục {c}–{b}, {step}:",
+    ),
+    "dung_khac_the": (
+        "Cản nhẹ ({step}):",
+        "Gặp {c} đổi {b}, {step}:",
+        "Soát kỹ tại {step}:",
+        "{c} chuyển {b} ở {step} —",
+        "Ngược gió {step} ({c}→{b}):",
+        "Hạ tốc {c}–{b}, {step}:",
+    ),
 }
 
-_MH_TAIL_FRAMES: tuple[str, str, str, str] = (
+_MH_TAIL_FRAMES: tuple[str, ...] = (
     "ưu tiên {short_hint}.",
     "cứ {short_hint} đều tay.",
     "{short_hint} rồi mới tăng.",
-    "nhớ {short_hint} trước hết.",
+    "giữ {short_hint} trước hết.",
+    "bắt đầu từ {short_hint}.",
+    "chọn {short_hint} cho chắc.",
 )
 
-_MH_SHORT_HINTS: dict[str, dict[str, tuple[str, str]]] = {
+_MH_SHORT_HINTS: dict[str, dict[str, tuple[str, ...]]] = {
     "mo_rong_lam_an": {
-        "bi_hoa": ("giữ vai trò rõ", "chia phần việc gọn"),
-        "dung_sinh_the": ("đón kèo vừa tầm", "nhận đơn vừa sức"),
-        "the_sinh_dung": ("chia nhỏ vốn thử", "bung từng nấc nhỏ"),
-        "the_khac_dung": ("chốt điều khoản rõ", "ghi rõ cam kết"),
-        "dung_khac_the": ("thử cỡ nhỏ trước", "kiểm nghiệm chậm rãi"),
+        "bi_hoa": ("vai trò rõ", "chia phần gọn", "đồng thuận sớm"),
+        "dung_sinh_the": ("kèo vừa tầm", "đơn vừa sức", "bước thử nhẹ"),
+        "the_sinh_dung": ("vốn thử nhỏ", "bung từng nấc", "nhịp chi chậm"),
+        "the_khac_dung": ("điều khoản rõ", "ghi cam kết", "khung giá nét"),
+        "dung_khac_the": ("thử cỡ nhỏ", "kiểm nghiệm dần", "bớt vội tăng"),
     },
     "doi_viec": {
-        "bi_hoa": ("giữ cầu nối cũ", "tạm biệt lịch sự chỗ cũ"),
-        "dung_sinh_the": ("hỏi kỹ văn hóa", "xem rõ môi trường"),
-        "the_sinh_dung": ("giữ sẵn quỹ đệm", "dự phòng sinh hoạt"),
-        "the_khac_dung": ("lọc đúng tiêu chí", "bám sát thước đo"),
-        "dung_khac_the": ("quan sát thêm vòng", "chờ thêm tín hiệu"),
+        "bi_hoa": ("cầu nối cũ", "lời chào đẹp", "quan hệ bền"),
+        "dung_sinh_the": ("hỏi văn hóa", "xem đội ngũ", "soi môi trường"),
+        "the_sinh_dung": ("quỹ đệm sẵn", "dự phòng sống", "biên an toàn"),
+        "the_khac_dung": ("đúng tiêu chí", "bám thước đo", "rõ mục tiêu"),
+        "dung_khac_the": ("quan sát thêm", "chờ tín hiệu", "đọc kỹ vòng"),
     },
     "giu_an_toan_tien": {
-        "bi_hoa": ("tách rõ hai ví", "phân ngăn thu chi"),
-        "dung_sinh_the": ("chọn kênh an toàn", "ưu tiên tích lũy"),
-        "the_sinh_dung": ("ghi chép từng khoản", "theo dõi chi lẻ"),
-        "the_khac_dung": ("khóa trần chi tuần", "đặt hạn mức rõ"),
-        "dung_khac_the": ("giữ tiền mặt linh", "để đệm thanh khoản"),
+        "bi_hoa": ("tách hai ví", "ngăn thu chi", "bảng riêng biệt"),
+        "dung_sinh_the": ("kênh an toàn", "tích lũy bền", "gốc bền vững"),
+        "the_sinh_dung": ("ghi từng khoản", "soát chi lẻ", "nhật ký ví"),
+        "the_khac_dung": ("trần chi tuần", "hạn mức rõ", "ngưỡng an toàn"),
+        "dung_khac_the": ("tiền mặt linh", "đệm thanh khoản", "quỹ xoay sẵn"),
     },
     "go_khuc_mac_tinh_cam": {
-        "bi_hoa": ("mở lời chân thành", "bắt đầu thật dịu"),
-        "dung_sinh_the": ("nghe trọn không ngắt", "để họ nói hết"),
-        "the_sinh_dung": ("giữ ranh giới nghỉ", "tự chăm cảm xúc"),
-        "the_khac_dung": ("trò chuyện không trách", "nói nhẹ bỏ lỗi"),
-        "dung_khac_the": ("chờ nguội rồi gỡ", "cho nhau khoảng yên"),
+        "bi_hoa": ("lời chân thành", "mở câu dịu", "giọng hiền hòa"),
+        "dung_sinh_the": ("nghe trọn vẹn", "không ngắt lời", "kiên nhẫn nghe"),
+        "the_sinh_dung": ("ranh giới nghỉ", "tự chăm lòng", "dưỡng cảm xúc"),
+        "the_khac_dung": ("nói không trách", "nhẹ bỏ lỗi", "lựa lời êm"),
+        "dung_khac_the": ("chờ nguội gỡ", "khoảng yên riêng", "chậm đối thoại"),
     },
     "huong_di_con_cai": {
-        "bi_hoa": ("làm gương nhẹ nhàng", "đồng hành tự nhiên"),
-        "dung_sinh_the": ("nuôi sở thích lành", "khích lệ đam mê"),
-        "the_sinh_dung": ("để con tự quyết", "trao quyền việc nhỏ"),
-        "the_khac_dung": ("rõ giờ học chơi", "giữ lịch cân bằng"),
-        "dung_khac_the": ("giảm bớt lịch học", "hỏi xem con mệt"),
+        "bi_hoa": ("gương nhẹ nhàng", "đồng hành tự nhiên", "kề vai bền"),
+        "dung_sinh_the": ("sở thích lành", "khích lệ vui", "trò hay bổ"),
+        "the_sinh_dung": ("con tự quyết", "trao việc nhỏ", "tự tin chọn"),
+        "the_khac_dung": ("giờ học chơi", "lịch cân bằng", "nếp ổn định"),
+        "dung_khac_the": ("bớt lịch học", "hỏi con mệt", "nhẹ kỳ vọng"),
     },
     "hoi_phuc_nang_luong": {
-        "bi_hoa": ("ăn ấm ngủ sớm", "giữ nhịp sinh hoạt"),
-        "dung_sinh_the": ("hít thở chỗ thoáng", "tắm nắng dịu sáng"),
-        "the_sinh_dung": ("tắt máy sớm tối", "bớt ôm việc phụ"),
-        "the_khac_dung": ("bỏ hẹn chưa gấp", "lược gọn lịch tối"),
-        "dung_khac_the": ("giãn vai mỗi giờ", "thở chậm giữa ca"),
+        "bi_hoa": ("ăn ấm ngủ", "nhịp đều đặn", "nếp nhẹ nhàng"),
+        "dung_sinh_the": ("thở chỗ thoáng", "nắng dịu sáng", "gió mát nhẹ"),
+        "the_sinh_dung": ("tắt máy sớm", "bớt việc phụ", "dọn giờ tối"),
+        "the_khac_dung": ("bỏ hẹn gấp", "gọn lịch tối", "cắt phần thừa"),
+        "dung_khac_the": ("giãn vai giờ", "thở chậm rãi", "nhả căng lưng"),
     },
 }
 
-_VOID_NOTES: tuple[str, ...] = (
-    "Riêng giờ hỏi hơi lửng, check lại thông tin gốc trước khi chốt.",
-    "Còn biến số nhỏ ẩn sau, đừng vội tin lời cam kết miệng.",
-    "Nên xác minh thêm một đầu mối khác rồi hãy quyết.",
+_VOID_HEADS: tuple[str, ...] = (
+    "Giờ hỏi hơi lửng,",
+    "Còn biến nhỏ ẩn,",
+    "Tín hiệu chưa kín,",
+    "Nhịp giờ hơi trôi,",
+    "Đầu mối còn mờ,",
+    "Chưa nên vội chốt,",
+)
+_VOID_TAILS: tuple[str, ...] = (
+    "soát lại gốc trước.",
+    "xác minh thêm nguồn.",
+    "đừng tin lời miệng.",
+    "kiểm chéo một lượt.",
 )
 
 
@@ -1305,22 +1423,30 @@ def _compose_narrative(
     slow = ln["slow_months"][0]
     fav_m = int(fav["month_index"])
     slow_m = int(slow["month_index"])
-    sig = (el_idx, dung_idx, py_idx, pm_idx, lp_val, fav_m, slow_m)
-
+    verdict_key = ln.get("overall_verdict", "trung")
+    compat_loai = str(tn["best_day"].get("compat_loai") or "")
+    harmony_key = ts.get("name_harmony", "don_ban")
     tt_name = ln.get("thap_than_year") or ""
+    sig = (
+        el_idx, dung_idx, py_idx, pm_idx, lp_val, fav_m, slow_m,
+        tt_name, verdict_key, harmony_key, compat_loai,
+        fav.get("can_chi", ""), slow.get("can_chi", ""),
+    )
+
     el_style_opts = _ELEMENT_STYLE[el_key]
     style_text = el_style_opts[_pick_idx(card_id, "style", len(el_style_opts), sig)]
     if ln["personalized"] and tt_name in _TT_CARD_LENS[card_id]:
+        lens_opts = _TT_CARD_LENS[card_id][tt_name]
+        lens_text = lens_opts[_pick_idx(card_id, "lens", len(lens_opts), sig)]
         op_opts = _OPENER_PREFIX_BY_EL[el_key]
         base_opener = op_opts[_pick_idx(card_id, "opener", len(op_opts), sig)].format(
-            style=style_text, lens=_TT_CARD_LENS[card_id][tt_name]
+            style=style_text, lens=lens_text
         )
         bridge_opts = _DUNG_BRIDGE_BY_EL[card_id][dung_key]
         opener = f"{base_opener} {bridge_opts[_pick_idx(card_id, 'bridge', len(bridge_opts), sig)]}"
     else:
         opener = f"Khi chưa có ngày giờ sinh, cứ {style_text} và nghe lại nhịp thật."
 
-    verdict_key = ln.get("overall_verdict", "trung")
     verdict_choices = _VERDICT_PLAIN[verdict_key][card_id]
     verdict_text = verdict_choices[_pick_idx(card_id, "verdict", len(verdict_choices), sig)]
 
@@ -1361,13 +1487,14 @@ def _compose_narrative(
         avoid_d=_short_dm(avoid_d["date"]),
         avoid_truc=avoid_d["truc"],
     )
-    compat_loai = str(best_d.get("compat_loai") or "")
     if compat_loai in _COMPAT_PHRASES:
         c_opts = _COMPAT_PHRASES[compat_loai]
         tn_line = f"{tn_line} {c_opts[_pick_idx(card_id, 'tn_compat', len(c_opts), sig)]}"
 
-    km_frame_idx = _pick_idx(card_id, "km", len(_KM_EL_FRAMES[card_id]), sig)
-    km_line = _KM_EL_FRAMES[card_id][km_frame_idx].format(
+    km_opens, km_closes = _KM_PARTS[card_id]
+    km_open = km_opens[_pick_idx(card_id, "km_open", len(km_opens), sig)]
+    km_close = km_closes[_pick_idx(card_id, "km_close", len(km_closes), sig)]
+    km_line = f"{km_open}{km_close}".format(
         dir=km["best_direction"],
         mon_phrase=km["mon_friendly"],
         than_phrase=km["than_friendly"],
@@ -1387,20 +1514,27 @@ def _compose_narrative(
     )
     mh_line = f"{mh_head} {mh_tail}"
     if mh["hour_in_void"]:
-        mh_line = f"{mh_line} {_VOID_NOTES[_pick_idx(card_id, 'void', len(_VOID_NOTES), sig)]}"
+        v_head = _VOID_HEADS[_pick_idx(card_id, "void_h", len(_VOID_HEADS), sig)]
+        v_tail = _VOID_TAILS[_pick_idx(card_id, "void_t", len(_VOID_TAILS), sig)]
+        mh_line = f"{mh_line} {v_head} {v_tail}"
 
     if py_idx >= 1:
-        ts_line = _TS_PY_THEME[card_id][py_idx].format(y=ref_year)
+        lead_tpl = _TS_PY_LEAD_FRAMES[_pick_idx(card_id, "ts_lead", len(_TS_PY_LEAD_FRAMES), sig)]
+        idea_opts = _TS_PY_IDEAS[card_id][py_idx]
+        idea_txt = idea_opts[_pick_idx(card_id, "ts_idea", len(idea_opts), sig)]
+        ts_line = lead_tpl.format(y=ref_year, n=py_idx, idea=idea_txt)
         extras: list[str] = []
         if pm_idx in _PM_PLAIN:
-            extras.append(_PM_PLAIN[pm_idx])
+            pm_opts = _PM_PLAIN[pm_idx]
+            extras.append(pm_opts[_pick_idx(card_id, "ts_pm", len(pm_opts), sig)])
         if lp_val in _LP_PLAIN:
             extras.append(f"cộng {_LP_PLAIN[lp_val]}")
         if extras:
-            ts_line = f"{ts_line[:-1]} ({', '.join(extras)})."
+            ext_join = ", ".join(extras)
+            ext_tpls = (f" ({ext_join}).", f" — {ext_join}.", f"; {ext_join}.")
+            ts_line = f"{ts_line[:-1]}{ext_tpls[_pick_idx(card_id, 'ts_ext', len(ext_tpls), sig)]}"
     else:
         ts_line = f"Lịch dương {ref_year} sẽ nối nhịp số rõ hơn ngay khi thêm ngày tháng sinh."
-    harmony_key = ts.get("name_harmony", "don_ban")
     harmony_opts = _NAME_HARMONY_COPY[harmony_key]
     h_tuple = harmony_opts[card_id]
     harmony_line = h_tuple[_pick_idx(card_id, "harmony", len(h_tuple), sig)]
@@ -1440,13 +1574,14 @@ def resolve_tam_su_card(
         valid = ", ".join(_CARD_MAP.keys())
         raise ValueError(f"card_id không hợp lệ: {cid!r}. Chỉ chấp nhận: {valid}")
 
-    tz_name = doi_gio.mui_hien_tai(timezone or DEFAULT_TIMEZONE)
+    raw_tz = str(timezone or DEFAULT_TIMEZONE).strip() or DEFAULT_TIMEZONE
+    tz_name = doi_gio.mui_hien_tai(raw_tz)
     as_of_dt = _parse_as_of(as_of_iso, tz_name)
     ref_year = int(reference_year) if reference_year is not None else as_of_dt.year
     ref_cc = _year_can_chi(ref_year)
     lap_xuan_dt = _lap_xuan_local(ref_year, tz_name)
 
-    birth_dt_str, birth_date = _parse_birth_datetime(birth_datetime_local)
+    birth_dt_str, birth_date = _parse_birth_datetime(birth_datetime_local, raw_tz)
     birth_year = birth_date.year if birth_date is not None else None
     gender_norm, has_gender = _normalize_gender(gender)
 

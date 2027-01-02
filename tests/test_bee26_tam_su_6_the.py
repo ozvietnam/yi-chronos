@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from core import doi_gio
 from engine.cross_paradigm.tam_su_6_the import (
     _cached_ky_mon_snapshot,
     _load_verified_pd_sources,
@@ -45,6 +46,17 @@ DIVERSE_PROFILES_SET2 = [
     {"birth_datetime_local": "1998-09-09T13:10:00", "gender": "nam", "full_birth_name": "Lý Quang Vinh", "current_name": "Vinh"},
     {"birth_datetime_local": "1981-12-17T15:50:00", "gender": "nữ", "full_birth_name": None, "current_name": None},
     {"birth_datetime_local": "1993-02-28T08:40:00", "gender": "nam", "full_birth_name": "Ngô Thanh Tùng", "current_name": "Ngô Thanh Tùng"},
+]
+
+UNSEEN_SET_B = [
+    {"birth_datetime_local": "1975-04-12T08:15:00", "gender": "nam", "full_birth_name": "Lê Quốc Cường", "current_name": "Quốc Cường"},
+    {"birth_datetime_local": "1991-11-28T23:10:00", "gender": "nữ", "full_birth_name": "Nguyễn Khánh Linh", "current_name": "Linh"},
+    {"birth_datetime_local": "1986-07-07T12:00:00", "gender": "nữ", "full_birth_name": "Trần Mỹ Duyên", "current_name": "Trần Mỹ Duyên"},
+    {"birth_datetime_local": "2002-02-03T06:45:00", "gender": "nam", "full_birth_name": "Phạm Anh Tuấn", "current_name": None},
+    {"birth_datetime_local": "1968-09-19T17:30:00", "gender": "nam", "full_birth_name": None, "current_name": None},
+    {"birth_datetime_local": "1995-03-22T02:20:00", "gender": "nữ", "full_birth_name": "Đặng Thảo Nguyên", "current_name": "Thảo Nguyên"},
+    {"birth_datetime_local": "1982-12-05T14:55:00", "gender": "nam", "full_birth_name": "Vũ Đức Thịnh", "current_name": "Thịnh Vũ"},
+    {"birth_datetime_local": "1999-06-30T20:05:00", "gender": "nữ", "full_birth_name": "Hoàng Bích Ngọc", "current_name": "Bích Ngọc"},
 ]
 
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
@@ -227,17 +239,26 @@ def test_graceful_degradation_without_birth_or_name() -> None:
     assert "1979" not in json.dumps(res_no_name, ensure_ascii=False)
 
 
-def _assert_set_jaccard4(label: str, profiles: list[dict]) -> None:
+def _assert_set_jaccard4(
+    label: str,
+    profiles: list[dict],
+    as_of_iso: str = "2027-02-10T09:30:00",
+    reference_year: int = 2027,
+) -> None:
+    dup_re = re.compile(r"\b([a-zà-ỹ]{2,})\s+\1\b", re.IGNORECASE)
     for cid in EXPECTED_CARD_IDS:
         outs_8 = [
             resolve_tam_su_card(
                 cid,
-                as_of_iso="2027-02-10T09:30:00",
-                reference_year=2027,
+                as_of_iso=as_of_iso,
+                reference_year=reference_year,
                 **profile,
             )
             for profile in profiles
         ]
+        for out in outs_8:
+            full_text = out["tom_tat_10s"] + " " + " ".join(out["hanh_dong_tuan_nay"])
+            assert not dup_re.search(full_text), f"Doubled word in {label} {cid} @ {as_of_iso}: {full_text}"
         max_8_sum = max(_jaccard4(outs_8[i]["tom_tat_10s"], outs_8[j]["tom_tat_10s"]) for i in range(8) for j in range(i + 1, 8))
         max_8_full = max(
             _jaccard4(
@@ -247,8 +268,8 @@ def _assert_set_jaccard4(label: str, profiles: list[dict]) -> None:
             for i in range(8)
             for j in range(i + 1, 8)
         )
-        assert max_8_sum < 0.30, f"{label} {cid} 8-profile summary Jaccard4={max_8_sum:.4f}"
-        assert max_8_full < 0.30, f"{label} {cid} 8-profile full Jaccard4={max_8_full:.4f}"
+        assert max_8_sum < 0.30, f"{label} {cid} @ {as_of_iso} 8-profile summary Jaccard4={max_8_sum:.4f}"
+        assert max_8_full < 0.30, f"{label} {cid} @ {as_of_iso} 8-profile full Jaccard4={max_8_full:.4f}"
 
 
 def test_jaccard4_diversity_across_6_cards_and_two_8_profile_sets() -> None:
@@ -274,9 +295,57 @@ def test_jaccard4_diversity_across_6_cards_and_two_8_profile_sets() -> None:
     assert max_6_sum < 0.30, f"6-card summary Jaccard4={max_6_sum:.4f}"
     assert max_6_full < 0.30, f"6-card full Jaccard4={max_6_full:.4f}"
 
-    # 2) Hai bộ 8 hồ sơ tiếng Việt độc lập (cùng as_of_iso="2027-02-10T09:30:00")
-    _assert_set_jaccard4("set1", DIVERSE_PROFILES)
-    _assert_set_jaccard4("set2", DIVERSE_PROFILES_SET2)
+    # 2) Hai bộ 8 hồ sơ gốc + bộ mù UNSEEN_SET_B trên nhiều mốc thời điểm (gồm cả giờ không vong).
+    _assert_set_jaccard4("set1", DIVERSE_PROFILES, "2027-02-10T09:30:00", 2027)
+    _assert_set_jaccard4("set2", DIVERSE_PROFILES_SET2, "2027-02-10T09:30:00", 2027)
+    _assert_set_jaccard4("unseen_b", UNSEEN_SET_B, "2027-08-18T15:00:00", 2027)
+    _assert_set_jaccard4("unseen_b", UNSEEN_SET_B, "2028-05-11T10:15:00", 2028)
+    _assert_set_jaccard4("set2", DIVERSE_PROFILES_SET2, "2027-08-18T15:00:00", 2027)
+
+
+def test_engine_direct_adr0040_rollback_and_idempotent() -> None:
+    def _call(bdt: str, tz: str) -> dict:
+        out = resolve_tam_su_card(
+            "mo_rong_lam_an",
+            birth_datetime_local=bdt,
+            gender="nam",
+            as_of_iso="2027-02-10T09:30:00",
+            reference_year=2027,
+            timezone=tz,
+        )
+        out.pop("elapsed_ms", None)
+        return out
+
+    # 1) Các mốc nhạy cảm 1970 (đổi giờ, vượt 23h, vượt 0h): Etc/GMT-8 == Asia/Bangkok (-1h), != Etc/GMT-7.
+    for gmt8_ts, bkk_ts in (
+        ("1970-06-15T07:30:00", "1970-06-15T06:30:00"),
+        ("1970-06-15T23:30:00", "1970-06-15T22:30:00"),
+        ("1970-02-05T23:30:00", "1970-02-05T22:30:00"),
+        ("1970-06-15T00:30:00", "1970-06-14T23:30:00"),
+    ):
+        saigon = _call(gmt8_ts, "Etc/GMT-8")
+        bangkok = _call(bkk_ts, "Asia/Bangkok")
+        hanoi = _call(gmt8_ts, "Etc/GMT-7")
+        assert saigon == bangkok, f"Lệch lùi giờ cho {gmt8_ts}"
+        assert saigon != hanoi, f"Không phân biệt được Etc/GMT-8 và Etc/GMT-7 cho {gmt8_ts}"
+        once = doi_gio.gio_chuan(gmt8_ts, "Etc/GMT-8")
+        assert doi_gio.gio_chuan(once, "Etc/GMT-8") == once
+        assert _call(once, "Etc/GMT-8") == saigon
+
+    # 2) Tháng 6/1945 (lùi 2 giờ cả nước): gọi đúp không được lùi thành 4 giờ.
+    once_1945 = doi_gio.gio_chuan("1945-06-15T07:30:00", "Asia/Ho_Chi_Minh")
+    assert once_1945 == "1945-06-15T05:30:00+07:00"
+    assert doi_gio.gio_chuan(once_1945, "Asia/Ho_Chi_Minh") == once_1945
+    assert _call("1945-06-15T07:30:00", "Asia/Ho_Chi_Minh") == _call("1945-06-15T05:30:00", "Asia/Bangkok")
+    assert _call(once_1945, "Asia/Ho_Chi_Minh") == _call("1945-06-15T07:30:00", "Asia/Ho_Chi_Minh")
+
+    # 3) Timestamp đã có offset sẵn / Z / z và dạng ngày YYYY-MM-DD.
+    assert _call("1970-06-15T07:30:00+08:00", "Etc/GMT-8") == _call("1970-06-15T06:30:00", "Asia/Bangkok")
+    assert _call("1970-06-15T00:30:00Z", "Asia/Ho_Chi_Minh") == _call("1970-06-15T07:30:00", "Asia/Bangkok")
+    assert _call("1970-06-15T00:30:00z", "Asia/Ho_Chi_Minh") == _call("1970-06-15T07:30:00", "Asia/Bangkok")
+    date_only = _call("1970-06-15", "Etc/GMT-8")
+    assert date_only["signals"]["luu_nguyet"]["personalized"] is True
+    assert date_only["signals"]["than_so"]["available"] is True
 
 
 def test_r2_real_signals_woven_into_output() -> None:
