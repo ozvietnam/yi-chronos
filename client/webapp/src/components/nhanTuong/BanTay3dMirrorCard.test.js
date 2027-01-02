@@ -59,6 +59,16 @@ describe("BanTay3dMirrorCard", () => {
     await nextTick();
     expect(btnGuide.getAttribute("aria-expanded")).toBe("true");
     expect(host.querySelector("#bt3d-guide-panel")?.textContent).toContain("46%");
+    expect(host.textContent).toContain("Nhân quả đời sống:");
+    expect(host.textContent).toContain("Dưỡng tay 60 giây:");
+    expect(host.textContent).toContain("Ma Y Thần Tướng");
+
+    const btnContrast = host.querySelector("button.bt3d-btn-primary");
+    expect(btnContrast).not.toBeNull();
+    btnContrast.click();
+    await nextTick();
+    expect(host.querySelectorAll(".bt3d-contrast-item")).toHaveLength(4);
+    expect(host.querySelector("#bt3d-contrast-panel")?.textContent).toContain("Yếu tố gây nhiễu:");
 
     app.unmount();
     host.remove();

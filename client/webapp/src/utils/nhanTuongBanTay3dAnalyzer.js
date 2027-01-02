@@ -16,6 +16,7 @@ import {
   zeroizeHandFrame,
 } from "./hand3dAdapter.js";
 import { evaluateRuleAst } from "./nhanTuongAstEval.js";
+import defaultBanTayHandbook from "../data/nhanTuongBanTay3dHandbook.json";
 
 export const HAND_3D_CAPTURE_MODES = Object.freeze({
   WORLD_3D: "hand_3d_world",
@@ -287,9 +288,12 @@ export function analyzeBanTay3d(input = {}) {
   }
 
   const hb = raw.handbook && typeof raw.handbook === "object" && !Array.isArray(raw.handbook) ? raw.handbook : null;
-  const ruleCards = Array.isArray(hb?.rule_cards) ? hb.rule_cards : [];
+  const effectiveHb = hb || defaultBanTayHandbook;
+  const evalRules = Array.isArray(hb ? hb.rule_cards : hasHandData ? effectiveHb?.rule_cards : [])
+    ? (hb ? hb.rule_cards : hasHandData ? effectiveHb?.rule_cards : [])
+    : [];
   const matchedCards = [];
-  for (const rule of ruleCards) {
+  for (const rule of evalRules) {
     if (!rule || typeof rule !== "object") continue;
     if (!evaluateRuleAst(rule.when_ast, facts)) continue;
     const isReversed = rule.unless_reversal_ast
@@ -301,6 +305,7 @@ export function analyzeBanTay3d(input = {}) {
       sourceQuoteZh: String(rule.source_quote_zh || ""),
       isReversed,
       statementVi: String((isReversed ? rule.reversed_statement_vi : rule.primary_statement_vi) || ""),
+      whyRootVi: String(rule.why_root_vi || ""),
       breathTip60sVi: String(rule.bai_duong_ban_tay_60s_vi || ""),
     });
   }
@@ -319,7 +324,45 @@ export function analyzeBanTay3d(input = {}) {
         ),
       );
 
-  const pillars = Array.isArray(hb?.pillars)
+  const fallbackRulesByPillar = new Map();
+  for (const rule of Array.isArray(effectiveHb?.rule_cards) ? effectiveHb.rule_cards : []) {
+    if (rule?.pillar_id && !fallbackRulesByPillar.has(rule.pillar_id)) {
+      fallbackRulesByPillar.set(rule.pillar_id, rule);
+    }
+  }
+
+  const attachCausal = (pillar) => {
+    const hits = matchedCards.filter((c) => c.pillarId === pillar.key);
+    const first = hits[0] || null;
+    const refRule = first
+      ? {
+          whyRootVi: first.whyRootVi,
+          breathTip60sVi: first.breathTip60sVi,
+          sourceBookVi: first.sourceBookVi,
+          sourceQuoteZh: first.sourceQuoteZh,
+        }
+      : hasHandData && fallbackRulesByPillar.has(pillar.key)
+        ? (() => {
+            const fb = fallbackRulesByPillar.get(pillar.key);
+            return {
+              whyRootVi: String(fb.why_root_vi || ""),
+              breathTip60sVi: String(fb.bai_duong_ban_tay_60s_vi || ""),
+              sourceBookVi: String(fb.source_book_vi || ""),
+              sourceQuoteZh: String(fb.source_quote_zh || ""),
+            };
+          })()
+        : null;
+    if (!refRule) return pillar;
+    return {
+      ...pillar,
+      whyRootVi: refRule.whyRootVi,
+      breathTip60sVi: refRule.breathTip60sVi,
+      sourceBookVi: refRule.sourceBookVi,
+      sourceQuoteZh: refRule.sourceQuoteZh,
+    };
+  };
+
+  const rawPillars = Array.isArray(hb?.pillars)
     ? hb.pillars
         .filter((p) => p && typeof p === "object")
         .map((p) => {
@@ -344,6 +387,7 @@ export function analyzeBanTay3d(input = {}) {
         tiltedOver,
         manualRuler: manualRulerUsed,
       });
+  const pillars = rawPillars.map(attachCausal);
 
   const metricsSummary = [
     {
@@ -376,7 +420,7 @@ export function analyzeBanTay3d(input = {}) {
       ? `Chế độ tự đo bằng thước tay chỉ đạt độ tin cậy lặp lại khoảng ${SELF_MEASURE_REPEATABILITY_PCT}% nên hệ thống tự khóa suy đoán.`
       : "Thiếu tọa độ chiều sâu ba chiều hoặc bàn tay nghiêng quá hai mươi lăm độ nên trần tin cậy khóa ở 65%.";
 
-  const cpSection = hb?.cam_nang_ban_tay_3d_chong_doan_kien || {};
+  const cpSection = effectiveHb?.cam_nang_ban_tay_3d_chong_doan_kien || {};
 
   return {
     captureMode,

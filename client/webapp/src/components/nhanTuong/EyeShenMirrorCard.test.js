@@ -95,6 +95,18 @@ describe("EyeShenMirrorCard", () => {
     await nextTick();
     expect(btn.getAttribute("aria-expanded")).toBe("true");
     expect(host.querySelector(`#${panelId}`)?.textContent).toContain("65%");
+    expect(host.textContent).toContain("Nhân quả đời sống:");
+    expect(host.textContent).toContain("Ma Y Thần Tướng");
+
+    const btnContrast = host.querySelector("button.esm-contrast-btn");
+    expect(btnContrast).not.toBeNull();
+    expect(btnContrast.getAttribute("aria-expanded")).toBe("false");
+    btnContrast.click();
+    await nextTick();
+    expect(btnContrast.getAttribute("aria-expanded")).toBe("true");
+    expect(host.querySelectorAll(".esm-contrast-item")).toHaveLength(4);
+    expect(host.textContent).toContain("Yếu tố gây nhiễu:");
+    expect(host.textContent).not.toMatch(/card-nt-|https?:\/\//i);
 
     app.unmount();
     host.remove();

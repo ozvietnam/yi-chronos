@@ -10,6 +10,97 @@
  */
 
 import { computePurkinjeGazeVector } from "./nhanTuongOneEuroFilter.js";
+import bangGiamHandbook from "../data/nhanTuongNhanThanBangGiam.json";
+
+const BANG_GIAM_GUIDE = bangGiamHandbook?.cam_nang_bang_giam_quan_nhan || {};
+const BANG_GIAM_RULES = Array.isArray(bangGiamHandbook?.rule_cards) ? bangGiamHandbook.rule_cards : [];
+const BANG_GIAM_PAIRS = Array.isArray(BANG_GIAM_GUIDE.contrast_pairs) ? BANG_GIAM_GUIDE.contrast_pairs : [];
+
+const EYE_PILLAR_TO_PACK = Object.freeze({
+  dinh_quang: "dinh_quang",
+  tang_than: "tang_than",
+  thanh_minh: "thanh_minh_thuy_quang",
+  hoa_khi: "hoa_khi_chan_thanh",
+});
+
+function hasCautionAstCondition(node) {
+  if (!node || typeof node !== "object") return false;
+  if (node.op === "LT" || node.field === "eye_shen.saccade_flicker_rate") {
+    return true;
+  }
+  if (
+    node.field === "eye_shen.sclera_show_band" &&
+    typeof node.value === "string" &&
+    node.value !== "none"
+  ) {
+    return true;
+  }
+  if (Array.isArray(node.args)) {
+    return node.args.some((child) => hasCautionAstCondition(child));
+  }
+  if (node.arg) {
+    return hasCautionAstCondition(node.arg);
+  }
+  return false;
+}
+
+function isStaticDinhQuangRule(node) {
+  if (!node || typeof node !== "object") return false;
+  if (node.field === "eye_shen.capture_mode" && node.value === "single_image_static") {
+    return true;
+  }
+  if (Array.isArray(node.args)) {
+    return node.args.some((child) => isStaticDinhQuangRule(child));
+  }
+  return node.arg ? isStaticDinhQuangRule(node.arg) : false;
+}
+
+function pickEyeShenPackRule(pillarKey, pillar, isDynamic) {
+  const packPid = EYE_PILLAR_TO_PACK[pillarKey];
+  if (!packPid || BANG_GIAM_RULES.length === 0) return null;
+  const group = BANG_GIAM_RULES.filter((r) => r && r.pillar_id === packPid);
+  if (group.length === 0) return null;
+
+  if (pillarKey === "dinh_quang" && !isDynamic) {
+    return group.find((r) => isStaticDinhQuangRule(r.when_ast)) || group[group.length - 1];
+  }
+  if (pillar?.status === "rest") {
+    return group.find((r) => hasCautionAstCondition(r.when_ast)) || group[0];
+  }
+  return group[0];
+}
+
+function enrichEyePillarWithPack(pillar, isDynamic) {
+  if (!pillar || typeof pillar !== "object") return pillar;
+  const rule = pickEyeShenPackRule(pillar.key, pillar, isDynamic);
+  if (!rule) return pillar;
+  const isStaticBound = pillar.key === "dinh_quang" && !isDynamic;
+  const isCaution = pillar.status === "rest";
+  const hasDetail = Boolean(pillar.measured || isStaticBound);
+  return {
+    ...pillar,
+    causalDetailVi: String(rule.why_root_vi || ""),
+    statementDetailVi: hasDetail
+      ? String((isCaution && rule.reversed_statement_vi ? rule.reversed_statement_vi : rule.primary_statement_vi) || "")
+      : "",
+    breathTip60sVi: String(rule.bai_duong_than_mat_60s_vi || ""),
+    sourceBookVi: String(rule.source_book_vi || ""),
+    sourceQuoteZh: String(rule.source_quote_zh || ""),
+  };
+}
+
+function buildSanitizedEyeContrastPairs() {
+  return BANG_GIAM_PAIRS.map((cp) => ({
+    pair_id: String(cp?.pair_id || ""),
+    pillar_id: String(cp?.pillar_id || ""),
+    title_vi: String(cp?.title_vi || ""),
+    positive_signal_vi: String(cp?.positive_signal_vi || ""),
+    caution_signal_vi: String(cp?.caution_signal_vi || ""),
+    confounders_vi: Array.isArray(cp?.confounders_vi) ? cp.confounders_vi.map((x) => String(x || "")) : [],
+    classical_anchor_zh: String(cp?.classical_anchor_zh || ""),
+    source_book_vi: String(cp?.source_book_vi || ""),
+  }));
+}
 
 export const EYE_SHEN_MODES = Object.freeze({
   SINGLE_IMAGE: "single_image_static",
@@ -452,12 +543,13 @@ export function analyzeEyeShen(rawInput = {}) {
   const isDynamic = mode === EYE_SHEN_MODES.MULTI_FRAME;
   const confidenceCapPct = isDynamic ? MULTI_FRAME_CONFIDENCE_CAP : SINGLE_IMAGE_CONFIDENCE_CAP;
 
-  const pillars = [
+  const rawPillars = [
     scoreDinhQuang(input, isDynamic, confidenceCapPct),
     scoreTangThan(input, confidenceCapPct),
     scoreThanhMinh(input, confidenceCapPct),
     scoreHoaKhi(input, confidenceCapPct),
   ];
+  const pillars = rawPillars.map((p) => enrichEyePillarWithPack(p, isDynamic));
 
   const measuredPillars = pillars.filter((p) => p.measured && p.score !== null);
   const staticMeasuredCount = pillars
@@ -515,6 +607,9 @@ export function analyzeEyeShen(rawInput = {}) {
     summaryVi,
     disclaimerVi:
       "Nhận xét chỉ mô tả trạng thái quan sát tạm thời từ ánh sáng và góc nhìn trên thiết bị, không phán xét tính cách hay vận số.",
+    handbookTitleVi: String(BANG_GIAM_GUIDE.title_vi || ""),
+    handbookSummaryVi: String(BANG_GIAM_GUIDE.summary_vi || ""),
+    contrastPairs: buildSanitizedEyeContrastPairs(),
     pillars,
   };
 }
