@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import mimetypes
 import os
 import re
 import time
@@ -10238,6 +10239,10 @@ _CACHE_DAY = "public, max-age=86400"
 # Tệp lẻ ở gốc web (PDF, video...): giữ 1 giờ.
 _CACHE_HOUR = {"Cache-Control": "public, max-age=3600"}
 
+# `/models`: WASM + mô hình MediaPipe tự host (decisions/0065) — đăng ký MIME `.wasm`/`.task` trước khi mount.
+mimetypes.add_type("application/wasm", ".wasm")
+mimetypes.add_type("application/octet-stream", ".task")
+
 _DIST_ROOT = _Path(__file__).resolve().parent.parent / "client" / "webapp" / "dist"
 if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
     _ASSETS_DIR = _DIST_ROOT / "assets"
@@ -10263,6 +10268,14 @@ if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
             _CachedStatic(directory=str(_ORACLE_DIR), cache_control=_CACHE_DAY),
             name="oracle-cards",
         )
+    # Mô hình & WASM tự host (decisions/0065): không gọi CDN ngoài, giữ bộ nhớ đệm dài hạn.
+    _MODELS_DIR = _DIST_ROOT / "models"
+    if _MODELS_DIR.exists():
+        app.mount(
+            "/models",
+            _CachedStatic(directory=str(_MODELS_DIR), cache_control=_CACHE_IMMUTABLE),
+            name="webapp-models",
+        )
 
     # index.html PHẢI no-cache: tên file asset đã băm (immutable), nhưng index.html
     # trỏ tới chúng — nếu browser cache index.html cũ thì user kẹt bundle cũ (stale).
@@ -10271,8 +10284,10 @@ if _DIST_ROOT.exists() and (_DIST_ROOT / "index.html").exists():
 
     @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def _serve_spa(full_path: str):
-        # Don't intercept api/figures/assets/que-images/oracle-cards
-        if full_path.startswith(("api/", "figures/", "assets/", "que-images/", "oracle-cards/")):
+        # Don't intercept api/figures/assets/que-images/oracle-cards/models
+        if full_path == "models" or full_path.startswith(
+            ("api/", "figures/", "assets/", "que-images/", "oracle-cards/", "models/")
+        ):
             from fastapi import HTTPException
             raise HTTPException(status_code=404)
         candidate = _safe_dist_file(_DIST_ROOT, full_path)

@@ -11,6 +11,8 @@ data/yi_users/
 data/tinh_hoa/
 client/webapp/node_modules/
 client/webapp/dist/
+# Tự host MediaPipe WASM + face_landmarker.task (decisions/0065) — tải lúc Docker build, KHÔNG commit vào Git
+client/webapp/public/models/
 .env
 .env.local
 **/.env.development.local
