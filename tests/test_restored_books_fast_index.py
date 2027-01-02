@@ -1,0 +1,273 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử chỉ mục tra nhanh đoạn trích -> `(slug sách, chương, trang)` < 300ms (ADR-0059/0060)."""
+from __future__ import annotations
+
+import json
+import time
+import unicodedata
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+from engine.yi_library import book_search_index as bsi
+from engine.yi_library import restored_books
+
+
+def _write_fixture_book(
+    root: Path,
+    slug: str,
+    md: str,
+    *,
+    public_domain: bool = True,
+    spdx: str = "PUBLIC-DOMAIN",
+    title_vi: str = "Sách Cổ Thử Nghiệm",
+    school: str = "tu_vi",
+    pages: int = 4,
+) -> None:
+    d = root / slug
+    d.mkdir(parents=True)
+    (d / "content.md").write_text(md, encoding="utf-8")
+    (d / "manifest.json").write_text(
+        json.dumps(
+            {
+                "book_id": slug,
+                "title_vi": title_vi,
+                "school": school,
+                "public_domain": public_domain,
+                "source_license_spdx": spdx,
+                "extractor": "lop_chu",
+                "pages": pages,
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_locate_and_search_return_slug_chapter_page_line_and_enforce_pd(tmp_path: Path, monkeypatch) -> None:
+    import api.auth as auth_mod
+
+    root = tmp_path / "restored_books"
+    root.mkdir()
+    _write_fixture_book(
+        root,
+        "tu-vi-tinh-he-thu-nghiem-pd",
+        (
+            "# Khái Yếu Tinh Hệ\n\n"
+            "<!-- page 1 -->\n"
+            "Phần mở đầu dẫn nhập.\n\n"
+            "## Chương 1 · Tam Hợp Tử Phủ\n\n"
+            "<!-- page 2 -->\n"
+            "Khi cung Mệnh đóng tại **Dần Thân**, thế **Tử Phủ Vũ Tướng**\n"
+            "giữ trục cân bằng tự nhiên giữa công việc và gia đạo.\n\n"
+            "## Chương 2 · Cơ Nguyệt Đồng Lương\n\n"
+            "<!-- page 3 -->\n"
+            "Cách cục Cơ Nguyệt Đồng Lương ưu tiên đường công chức và tham mưu.\n"
+        ),
+        title_vi="Tử Vi Tinh Hệ Thử Nghiệm",
+        school="tu_vi",
+    )
+    _write_fixture_book(
+        root,
+        "tu-vi-sach-mat-noi-bo",
+        "# Bí Mật Nội Bộ\n\n<!-- page 1 -->\nThế Tử Phủ Vũ Tướng chỉ dành cho tài khoản chủ trang.\n",
+        public_domain=False,
+        spdx="UNKNOWN",
+        title_vi="Sách Mật Nội Bộ",
+        school="tu_vi",
+    )
+
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: root)
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: None)
+    restored_books.clear_list_books_cache()
+    client = TestClient(app)
+
+    # 1. Tìm đúng trích đoạn xuyên qua **đậm** & xuống dòng trên kho công cộng
+    r_loc = client.get(
+        "/api/library/restored-books/locate",
+        params={"q": "thế Tử Phủ Vũ Tướng giữ trục cân bằng", "subject_id": "tu_vi"},
+    )
+    assert r_loc.status_code == 200
+    assert "public" in r_loc.headers["cache-control"]
+    d_loc = r_loc.json()
+    assert d_loc["total_hits"] == 1
+    hit = d_loc["hits"][0]
+    assert hit["book_id"] == "tu-vi-tinh-he-thu-nghiem-pd"
+    assert hit["slug"] == "tu-vi-tinh-he-thu-nghiem-pd"
+    assert hit["chapter"] == "Chương 1 · Tam Hợp Tử Phủ"
+    assert hit["chapter_index"] == 1
+    assert hit["page"] == 2
+    assert hit["line"] == 9
+    assert hit["match_kind"] == "normalized"
+    assert hit["public_domain"] is True
+    assert "**" not in hit["snippet"]
+
+    # 2. Đối xứng NFC vs NFD (macOS/Safari copy-paste)
+    q_nfc = unicodedata.normalize("NFC", "đường công chức và tham mưu")
+    q_nfd = unicodedata.normalize("NFD", "đường công chức và tham mưu")
+    assert q_nfc != q_nfd
+    res_nfc = client.get("/api/library/restored-books/locate", params={"q": q_nfc}).json()
+    res_nfd = client.get("/api/library/restored-books/locate", params={"q": q_nfd}).json()
+    assert res_nfc["hits"] == res_nfd["hits"]
+    assert res_nfc["hits"][0]["page"] == 3
+    assert res_nfc["hits"][0]["chapter"] == "Chương 2 · Cơ Nguyệt Đồng Lương"
+
+    # 3. Khách truyền thẳng book_id non-PD hoặc path traversal phải trả rỗng fail-closed
+    for bad_id in ("tu-vi-sach-mat-noi-bo", "../tu-vi-tinh-he-thu-nghiem-pd", "a/b"):
+        r_bad = client.get(
+            "/api/library/restored-books/locate",
+            params={"q": "Tử Phủ Vũ Tướng", "book_id": bad_id},
+        )
+        assert r_bad.status_code == 200
+        assert r_bad.json()["hits"] == []
+
+    # 4. Chủ trang mở toàn kho kèm private, no-store
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: {"user_id": 1, "role": "owner"})
+    r_own = client.get("/api/library/restored-books/locate", params={"q": "Tử Phủ Vũ Tướng"})
+    assert r_own.status_code == 200
+    assert r_own.headers["cache-control"] == "private, no-store"
+    assert {h["book_id"] for h in r_own.json()["hits"]} == {
+        "tu-vi-tinh-he-thu-nghiem-pd",
+        "tu-vi-sach-mat-noi-bo",
+    }
+
+
+def test_locate_and_search_handle_fts5_operators_and_edge_inputs(tmp_path: Path, monkeypatch) -> None:
+    root = tmp_path / "restored_books"
+    root.mkdir()
+    _write_fixture_book(
+        root,
+        "sach-toan-tu-pd",
+        "# Đề Mục\n\n<!-- page 1 -->\nNội dung chứa 100%_\\ AND OR NOT a:b x-y bình thường.\n",
+    )
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: root)
+    restored_books.clear_list_books_cache()
+    client = TestClient(app)
+
+    for weird_q in ("AND", "OR", "NOT", "NEAR", "a:b", "x-y", '""', "()", "!!!", "100%_\\", "a", "\x00"):
+        for path in ("/api/library/restored-books/locate", "/api/library/restored-books/search"):
+            r = client.get(path, params={"q": weird_q})
+            assert r.status_code == 200, (path, weird_q, r.status_code)
+            assert r.json()["status"] == "ok"
+
+    ok = client.get("/api/library/restored-books/locate", params={"q": "100%_\\ AND OR NOT"}).json()
+    assert ok["total_hits"] == 1
+    assert ok["hits"][0]["page"] == 1
+
+
+def test_real_pd_corpus_index_under_300ms_and_cold_ro_worker() -> None:
+    restored_books.clear_list_books_cache()
+    indexed_count = restored_books.warm_search_index(public_only=True)
+    assert indexed_count >= 700, f"Kho PD phải có >= 700 đầu sách đã lập chỉ mục, nhận {indexed_count}"
+
+    client = TestClient(app)
+
+    # Mô phỏng worker mới khởi động chỉ nối cache FTS5 RO trên đĩa (không đọc lại hàng trăm tệp)
+    restored_books.clear_list_books_cache()
+    t_cold = time.perf_counter()
+    r_cold = client.get("/api/library/restored-books/locate", params={"q": "Thái Ất"})
+    cold_ms = (time.perf_counter() - t_cold) * 1000.0
+    assert r_cold.status_code == 200
+    assert r_cold.json()["total_hits"] >= 1
+    assert cold_ms < 300.0, f"Nạp lại worker nguội vượt trần 300ms: {cold_ms:.1f}ms"
+
+    # Kiểm thử 8 kệ môn + truy vấn ngắn 2 ký tự + Hán tự + không trúng đều < 300ms & khớp chiaChuongSach
+    probes = [
+        ("kinh_dich", "Hà Đồ"),
+        ("tu_vi", "Tử Vi Viên"),
+        ("bat_tu", "Bích Uyên Phú"),
+        ("mai_hoa_luc_hao", "Thể Dụng"),
+        ("ky_mon_thai_at", "Tam Kỳ Đắc Sử"),
+        ("lich_phong_thuy", "Nhị Thập Tứ Sơn"),
+        ("nhan_tuong", "Băng Giám"),
+        (None, "Vượng Tướng"),
+        (None, "khong_ton_tai_2027_xyz"),
+    ]
+    for subj, q in probes:
+        params = {"q": q, "max_results": 3}
+        if subj:
+            params["subject_id"] = subj
+        t0 = time.perf_counter()
+        resp = client.get("/api/library/restored-books/locate", params=params)
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        assert resp.status_code == 200
+        assert elapsed_ms < 300.0, (subj, q, elapsed_ms)
+        data = resp.json()
+        if q != "khong_ton_tai_2027_xyz":
+            assert data["total_hits"] >= 1, (subj, q)
+            h = data["hits"][0]
+            assert h["public_domain"] is True
+            assert h["source_license_spdx"] == "PUBLIC-DOMAIN"
+            assert h["page"] >= 1 and h["line"] >= 1
+            content = client.get(f"/api/library/restored-books/{h['book_id']}/content").json()["content_md"]
+            secs = bsi._split_chia_chuong_like_webapp(content)
+            assert 0 <= h["chapter_index"] < len(secs)
+            assert secs[h["chapter_index"]][0] == h["chapter"]
+
+    t_2ch = time.perf_counter()
+    r_2ch = client.get("/api/library/restored-books/search", params={"q": "Lý", "max_results": 10})
+    ms_2ch = (time.perf_counter() - t_2ch) * 1000.0
+    assert r_2ch.status_code == 200 and r_2ch.json()["total_hits"] >= 1
+    assert ms_2ch < 300.0, ms_2ch
+
+
+def test_locate_across_bold_italic_code_adjacent_to_punctuation(tmp_path: Path, monkeypatch) -> None:
+    """Hồi quy P1: câu trích có **đậm**, *nghiêng*, `mã` sát dấu câu phải khớp cả trên FTS5 lẫn cold."""
+    root = tmp_path / "restored_books"
+    root.mkdir()
+    _write_fixture_book(
+        root,
+        "sach-markdown-noi-tuyen-pd",
+        (
+            "# Chương Đầu\n\n"
+            "<!-- page 1 -->\n"
+            "Khi cung Mệnh đóng tại **Dần Thân**, thế *Tử Phủ* giữ... chữ `Thiên Phủ`, và câu **đọc**.\n"
+        ),
+        school="tu_vi",
+    )
+    # Thêm 50 sách đệm để ép kích hoạt đường FTS5 persisted (ngưỡng _MIN_PERSIST_BOOKS = 50)
+    for i in range(55):
+        _write_fixture_book(root, f"sach-dem-{i:02d}-pd", f"# Mục {i}\n\n<!-- page 1 -->\nVăn bản đệm.\n")
+
+    fts_tmp = tmp_path / "fts_cache"
+    fts_tmp.mkdir()
+    monkeypatch.setattr(bsi.tempfile, "gettempdir", lambda: str(fts_tmp))
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: root)
+    restored_books.clear_list_books_cache()
+    restored_books.warm_search_index(public_only=True)
+    client = TestClient(app)
+
+    for q in ("Dần Thân, thế", "thế Tử Phủ giữ", "chữ Thiên Phủ, và", "câu đọc."):
+        r_all = client.get("/api/library/restored-books/locate", params={"q": q}).json()
+        r_bid = client.get(
+            "/api/library/restored-books/locate",
+            params={"q": q, "book_id": "sach-markdown-noi-tuyen-pd"},
+        ).json()
+        assert r_all["total_hits"] >= 1, q
+        assert r_bid["total_hits"] == 1, q
+        assert r_all["hits"][0]["book_id"] == "sach-markdown-noi-tuyen-pd"
+        assert r_bid["hits"][0]["page"] == 1
+        assert r_bid["hits"][0]["match_kind"] == "normalized"
+
+    # Kiểm chứng trực tiếp 5 trích dẫn nguyên văn thật từ kho PD công cộng (cả toàn kho lẫn truyền book_id)
+    monkeypatch.undo()
+    restored_books.clear_list_books_cache()
+    restored_books.warm_search_index(public_only=True)
+    real_cases = [
+        ("bat-tu-cung-thong-bao-giam-lan-giang-vong-pd", "sạch gồm 1.145 dòng, chia thành"),
+        ("bat-tu-lac-luc-tu-tam-gia-chu-dam-oanh-tu-kho-pd", "hành trên kinhdich.online, bộ"),
+        ("bat-tu-lac-luc-tu-tam-menh-tieu-tuc-phu-pd", "nam nữ là Sinh Nguyệt (cung Phụ Mẫu)."),
+        ("bat-tu-lan-dai-dieu-tuyen-ma-huy-phu-pd", "sang Tứ Trụ Tử Bình."),
+        ("balliett-philosophy-of-numbers", "Số Tên (Name Number)."),
+    ]
+    for bid, q in real_cases:
+        t0 = time.perf_counter()
+        r_all = client.get("/api/library/restored-books/locate", params={"q": q}).json()
+        r_bid = client.get("/api/library/restored-books/locate", params={"q": q, "book_id": bid}).json()
+        dt_ms = (time.perf_counter() - t0) * 1000.0
+        assert any(h["book_id"] == bid for h in r_all["hits"]), (bid, q, r_all)
+        assert r_bid["total_hits"] >= 1, (bid, q)
+        assert r_bid["hits"][0]["page"] >= 1 and r_bid["hits"][0]["line"] >= 1
+        assert dt_ms < 300.0, (bid, dt_ms)
+

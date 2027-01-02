@@ -217,6 +217,7 @@ tests/test_published_pdf_embedded.py
 tests/test_repo_zero_exc_and_tb.py
 tests/test_resend_client.py
 tests/test_restoration_plan.py
+tests/test_restored_books_fast_index.py
 tests/test_restored_books_list.py
 tests/test_returns.py
 tests/test_route_inventory.py
