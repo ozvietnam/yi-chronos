@@ -174,5 +174,7 @@ describe("LucHaoResultPage — Cặp Hình Tượng Kép (0054) & Việt hóa Ta
     await nextTick();
     expect(host.querySelector(".jingfang-block h3")?.textContent).toBe("Tầng sâu Kinh Phòng");
     expect(host.querySelector(".jf-intro")?.textContent).toContain("Kinh Phòng Dịch");
+    expect(host.querySelector(".jf-intro")?.textContent).toContain("tính theo hành bản cung quẻ Chánh");
+    expect(host.querySelector(".jf-intro")?.textContent).not.toContain("TA = nguyên tố cung");
   });
 });
