@@ -36,8 +36,46 @@ import { measureMicrophone5s } from "../../utils/nhanTuongVoiceMeter.js";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
+import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
+import { currentUser, isAuthenticated, sessionToken } from "../../stores/authStore.js";
+import { activePerson } from "../../stores/userDataStore.js";
+import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 
-const emit = defineEmits(["open-hoi-tu", "report-ready"]);
+const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
+
+const faceScanAdvancedOpen = ref(false);
+const faceScanInsight = ref(null);
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
+async function onFaceScanComplete(payload) {
+  if (!payload || typeof payload !== "object") return;
+  faceScanInsight.value = payload.insight || null;
+  if (payload.layer8Payload) {
+    emit("update-layer8", payload.layer8Payload);
+    await soulmateProfile.saveLayer("body_mirror", payload.layer8Payload, {
+      sessionToken: sessionToken.value || "",
+    });
+  }
+  if (payload.summary?.brightnessAvg >= 115) {
+    sleepHours.value = Math.max(sleepHours.value, 7);
+  }
+  generateLocalReport();
+}
 
 const activeStation = ref("face");
 const bufferClearedNotice = ref("");
@@ -981,6 +1019,7 @@ function resetEverything() {
   voiceError.value = "";
   voiceTone.value = "chua_ro";
   showPalmCreaseFilter.value = false;
+  faceScanInsight.value = null;
   report.value = null;
   reportAstCards.value = [];
   reportStationFlags.value = { face: false, palm: false, fp: false, voice: false };
@@ -1078,10 +1117,17 @@ onBeforeUnmount(() => {
     <p v-if="localError" class="lsm-warn" role="status">{{ localError }}</p>
     <p v-if="bufferClearedNotice" class="lsm-ok" role="status">{{ bufferClearedNotice }}</p>
 
-    <!-- Trạm 1: Khuôn mặt (Tam Đình + Ngũ Nhạc) -->
+    <!-- Trạm 1: Khuôn mặt (Face-ID Oval 32 vạch sáng · chỉnh tay cất gọn trong ngăn nâng cao) -->
     <div v-show="activeStation === 'face'" class="lsm-station">
-      <NtTrace3LayerDrawer station="face" />
-      <div class="lsm-btn-row">
+      <FaceIdGuidedScanner
+        @scan-complete="onFaceScanComplete"
+        @fallback-manual="faceScanAdvancedOpen = true"
+      />
+      <details class="lsm-advanced-drawer" :open="faceScanAdvancedOpen" @toggle="faceScanAdvancedOpen = $event.target.open">
+        <summary>Chỉnh thủ công (vạch kéo tay, khoảng cách ~30 cm &amp; tải ảnh cục bộ)</summary>
+        <div class="lsm-advanced-body">
+          <NtTrace3LayerDrawer station="face" />
+          <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-ghost" @click="openLocalCamera('face')">Mở camera trước</button>
         <label class="lsm-file-btn">
           Camera gốc điện thoại
@@ -1200,6 +1246,8 @@ onBeforeUnmount(() => {
           </p>
         </div>
       </div>
+        </div>
+      </details>
     </div>
 
     <!-- Trạm 2: Chỉ tay -->
@@ -1904,6 +1952,28 @@ onBeforeUnmount(() => {
 .lsm-habit-item input[type="checkbox"] { margin-top: 2px; }
 .lsm-habit-item.is-done span { color: var(--read-text-soft, #bfa98b); text-decoration: line-through; }
 .lsm-quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.lsm-advanced-drawer {
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px dashed var(--read-border-strong, rgba(232, 190, 90, 0.28));
+  background: var(--read-bg-soft, #16110d);
+  padding: 6px 10px;
+}
+.lsm-advanced-drawer summary {
+  min-height: 44px;
+  display: list-item;
+  padding: 10px 4px;
+  cursor: pointer;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
+  font-weight: 600;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.lsm-advanced-body {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .lsm-print-only { display: none; }
 .lsm-shell :is(button, summary, input, select, a):focus-visible {
   outline: 2px solid var(--read-accent, #e8be5a);
