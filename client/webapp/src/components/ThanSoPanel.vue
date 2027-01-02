@@ -826,8 +826,8 @@ const ARC = {
               <template v-if="result.balliett.life_song.keynote">
                 · nốt chủ <em class="ts-keynote">{{ result.balliett.life_song.keynote }}</em>
               </template>
-              <template v-if="result.balliett.life_song.colors?.length">
-                · {{ result.balliett.life_song.colors.join(", ") }}
+              <template v-if="result.balliett.life_song.colors_vi?.length || result.balliett.life_song.colors?.length">
+                · {{ (result.balliett.life_song.colors_vi?.length ? result.balliett.life_song.colors_vi : result.balliett.life_song.colors).join(", ") }}
               </template>
             </p>
             <p v-if="result.balliett.birth_digit?.wanamaker_mode" class="ts-meta">

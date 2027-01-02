@@ -80,7 +80,9 @@ beforeEach(() => {
           guest: { can_chi: "Quý Hợi", nap_am: "Đại Hải Thủy" },
           total_score: 7, band: "uu_tien_cao",
           reasons: ["Thiên can hợp chủ nhà (Quý–Mậu)"],
+          luu_y_hinh_hai: ["Lục Hại năm (Hợi–Mùi)"],
         }],
+        luu_y_pham_vi_loc: "Bộ lọc mặc định chỉ loại Lục Xung; tuổi dính Hình/Hại vẫn xuất hiện và được gắn nhãn tại trường luu_y_hinh_hai.",
         disclaimer_vi: "Gợi ý văn hóa dân gian tham khảo.",
       });
     }
@@ -165,6 +167,10 @@ it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ
   expect(note216k?.textContent).toContain("48/60");
   expect(note216k?.textContent).toContain("38 cặp khách Tuất hình Mùi");
   expect(note216k?.textContent).toContain("21 cặp phạm Trực Thái Tuế Mùi");
+  expect(host.querySelector('[data-test="xong-dat-hinh-hai-notes"]')?.textContent).toContain("Lục Hại năm (Hợi–Mùi)");
+  const filterNote = host.querySelector('[data-test="xong-dat-filter-note"]')?.textContent || "";
+  expect(filterNote).toContain("cột Cơ sở đối chiếu");
+  expect(filterNote).not.toContain("luu_y_hinh_hai");
 });
 
 it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông báo khi không có tuổi khách", async () => {
