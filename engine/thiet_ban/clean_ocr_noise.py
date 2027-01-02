@@ -1,4 +1,4 @@
-"""Lau OCR-noise 条文 bản CHUNG bằng bản PD digital sạch (repo/古籍).
+"""Lau OCR-noise 條文 bản CHUNG bằng bản PD digital sạch (repo/古籍).
 
 DB `thiet-ban-than-so` (OCR 邵乙) có lỗi OCR chữ-giống-hình (可↔元, 月↔用, 任↔往...).
 Bản PD digital (cùng lineage) sạch hơn. Script này CHỈ sửa lỗi OCR RÕ RÀNG (an toàn):

@@ -1,14 +1,14 @@
-"""Trích 条文 SẠCH từ bản 图解 (MinerU OCR) → corpus `thiet-ban-than-so-tujie`.
+"""Trích 條文 SẠCH từ bản 圖解 (MinerU OCR) → corpus `thiet-ban-than-so-tujie`.
 
-Nguyên lý CỐT: số 条文 LIÊN TỤC (1001..13000). Câu (verse CJK) đáng tin; số hay bị
+Nguyên lý CỐT: số 條文 LIÊN TỤC (1001..13000). Câu (verse CJK) đáng tin; số hay bị
 GỘP (rowspan: "7806780778087809") hoặc OCR bỏ. → Mỗi BẢNG: lấy verse theo thứ tự,
 NEO bằng số OCR đọc được, gán số theo SEGMENT giữa 2 anchor:
   - hàng có số OCR thật  → `anchored`
   - nội suy giữa 2 anchor KHỚP khoảng cách (không drift) → `counted`
   - segment DRIFT (anchor lệch số hàng) → BỎ phần trong (chỉ giữ anchor) = không bịa.
-Số 条文 cũng nằm ở text-block (vd 3142 ngoài bảng) → lấp `anchored`.
+Số 條文 cũng nằm ở text-block (vd 3142 ngoài bảng) → lấp `anchored`.
 
-Bản 图解 khác bản DB (邵乙) ở chừng 10% số (từng ghi ~38%, đó là do bảng cũ trôi số, xem ADR-0013) → giữ corpus RIÊNG, engine ưu tiên 图解, fallback DB.
+Bản 圖解 khác bản DB (邵乙) ở chừng 10% số (từng ghi ~38%, đó là do bảng cũ trôi số, xem ADR-0013) → giữ corpus RIÊNG, engine ưu tiên 圖解, fallback DB.
 MinerU pass này chỉ phủ ~57% (table-detect sót ~88 trang 下篇) → phần còn lại chờ
 re-OCR vision (bookflow Stage 5). KHÔNG bịa phần thiếu.
 """
@@ -125,7 +125,7 @@ def extract() -> dict:
             if better:
                 verses[num] = (age, verse, conf)
                 pages[num] = pg
-    # text-block 条文 (ngoài bảng) — có số rõ → anchored, chỉ lấp chỗ trống
+    # text-block 條文 (ngoài bảng) — có số rõ → anchored, chỉ lấp chỗ trống
     md = open(B + ".md", encoding="utf-8").read()
     notable = re.sub(r"<table>.*?</table>", "", md, flags=re.S)
     for m in re.finditer(r"(?<!\d)(\d{4,5})\s*[（(]?([\d\s]{0,6})[)）]?\s*"
@@ -168,7 +168,7 @@ if __name__ == "__main__":
         r = extract()
         v = r["verses"]
         anc = sum(1 for n in v if v[n][2] == "anchored")
-        print(f"tables {r['n_tables']} | 条文 {len(v)}/12000 ({len(v)*100//12000}%) "
+        print(f"tables {r['n_tables']} | 條文 {len(v)}/12000 ({len(v)*100//12000}%) "
               f"| anchored {anc} counted {len(v)-anc}")
         for lo in range(1000, 13000, 1000):
             print(f"  {lo+1:>5}-{lo+1000}: {sum(1 for n in v if lo<n<=lo+1000):>4}")

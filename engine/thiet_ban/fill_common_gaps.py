@@ -1,11 +1,11 @@
-"""Lấp lỗ 条文 bản CHUNG (邵/铁卜子 lineage) → 100% coverage 1001-13000.
+"""Lấp lỗ 條文 bản CHUNG (邵/鐵卜子 lineage) → 100% coverage 1001-13000.
 
 DB `thiet-ban-than-so` (OCR 邵乙) có 10907 điều, thiếu ~1102. Bản CHUNG này có nhiều
-nguồn 12000 điều DIGITAL công khai (古籍 PD: 古易资源网 Excel, 知乎 12000条, repo
+nguồn 12000 điều DIGITAL công khai (古籍 PD: 古易資源網 Excel, 知乎 12000條, repo
 xaminxan) — CÙNG lineage với DB (đã đối chiếu: khác chỉ do OCR lỗi 可/元 月/用...).
 
 Script này CHỈ THÊM các seq còn THIẾU (không đụng 10907 verse cũ → không vỡ test/đọc).
-Verse nguồn = 古籍 公有领域; đánh dấu note để truy nguồn. KHÔNG lấp 图解 edition (bản
+Verse nguồn = 古籍 公有領域; đánh dấu note để truy nguồn. KHÔNG lấp 圖解 edition (bản
 khác, scan thiếu — cần scan vật lý đầy đủ, không có digital).
 """
 from __future__ import annotations
