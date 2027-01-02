@@ -4,6 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import BuKhuyetTang7Card from "./BuKhuyetTang7Card.vue";
+import {
+  STORAGE_PREFIX,
+  resetSoulmateStateForTest,
+  useSoulmateProfile,
+} from "../composables/useSoulmateProfile.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const mountedApps = [];
@@ -193,6 +198,7 @@ const SAMPLE_SUMMARY = {
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  resetSoulmateStateForTest();
 });
 
 afterEach(() => {
@@ -201,7 +207,9 @@ afterEach(() => {
     entry.app.unmount();
     entry.host.remove();
   }
+  resetSoulmateStateForTest();
   document.body.innerHTML = "";
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -286,7 +294,12 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     );
     document.body.querySelector(".bsm-close")?.click();
     await flush();
-    expect(localStorage.length).toBe(0);
+    expect(host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
+    expect(localStorage.length).toBe(1);
+    expect(localStorage.key(0)).toBe(`${STORAGE_PREFIX}guest`);
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
+      circle: { count: 3 },
+    });
     expect(sessionStorage.length).toBe(0);
   });
 
@@ -320,7 +333,11 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
       timezone: "Asia/Ho_Chi_Minh",
     });
     expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
-    expect(localStorage.length).toBe(0);
+    expect(host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
+    const rawStored = localStorage.getItem(`${STORAGE_PREFIX}guest`);
+    expect(JSON.parse(rawStored)).toEqual({ circle: { count: 3 } });
+    expect(rawStored).not.toContain("1988-03-12");
+    expect(rawStored).not.toContain("1992-07-24");
     expect(sessionStorage.length).toBe(0);
   });
 
@@ -502,6 +519,37 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     expect(noteText).not.toContain("urn:yi:");
     expect(noteText).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
     expect(second.host.querySelector('[data-test="bkt7-year-badge"]').textContent).toContain("2027");
+  });
+
+  it("đã có dữ liệu hoặc hồ sơ đã ghi nhận vòng circle → ẩn lời mời thêm người lặp lại, 0 PII (decisions/0064)", async () => {
+    vi.useFakeTimers();
+    const withData = mountCard({ summary: SAMPLE_SUMMARY });
+    await Promise.resolve();
+    await nextTick();
+    expect(withData.host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
+    expect(withData.host.querySelector('[data-test="bkt7-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+    expect(withData.host.querySelector('[data-test="bkt7-drawer"]')).not.toBeNull();
+    await vi.advanceTimersByTimeAsync(1500);
+    await nextTick();
+    expect(withData.host.querySelector('[data-test="bkt7-saved-badge"]')).toBeNull();
+    withData.app.unmount();
+    withData.host.remove();
+    mountedApps.pop();
+
+    // Mô phỏng F5: hồ sơ đã có vòng circle (1 người) nhưng chưa truyền companions → không hiện lời mời thêm người!
+    resetSoulmateStateForTest();
+    const profile = useSoulmateProfile({ isLoggedIn: false });
+    await profile.saveLayer("circle", { count: 1, relation: "nguoi_thuong" });
+
+    const reloaded = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [],
+    });
+    await nextTick();
+    expect(reloaded.host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
+    expect(reloaded.host.querySelector('[data-test="bkt7-saved-note"]')?.textContent).toContain("1 người đồng hành");
+    expect(reloaded.host.textContent).not.toContain("Mời bạn thêm một người thương");
+    expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).not.toContain("1988-03-12");
   });
 
   it("tuân thủ tuyệt đối chuẩn 0062/0063: token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 new RegExp, 0 v-html, 0 mã thô/CJK", () => {

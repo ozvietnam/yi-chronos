@@ -4,11 +4,15 @@ let cardInstanceCounter = 0;
 
 <script setup>
 /**
- * Bù khuyết Ngũ hành & Thần Số Người Thương / Cộng Sự (Tầng 7, decisions/0063).
+ * Bù khuyết Ngũ hành & Thần Số Người Thương / Cộng Sự (Tầng 7, decisions/0063, decisions/0064).
  * Nguyên tắc Ba Không: không ô nhập tự do, không gọi LLM, không hiển thị phí dịch vụ.
- * Khớp hợp đồng build_tang_7_companions_summary; không lưu dữ liệu cá nhân vào bộ nhớ trình duyệt.
+ * Khớp hợp đồng build_tang_7_companions_summary; chỉ ghi số lượng phi định danh vào
+ * vòng `circle` của `useSoulmateProfile` (Zero-PII) để ẩn lời mời lặp lại.
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { activePerson } from "../stores/userDataStore.js";
+import { useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 
 const props = defineProps({
@@ -27,6 +31,37 @@ const yearHeadingId = `${instanceId}-year-heading`;
 const listHeadingId = `${instanceId}-list-heading`;
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
+const SAVED_BADGE_MS = 1500;
+
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
+const savedCircleLayer = computed(() => soulmateProfile.layers.value?.circle || null);
+const hasSavedCircle = computed(() => {
+  const c = savedCircleLayer.value;
+  if (!c || typeof c !== "object") return false;
+  return Boolean(c.relation || c.label || (typeof c.count === "number" && c.count > 0));
+});
+const savedCircleCount = computed(() => {
+  const n = savedCircleLayer.value?.count;
+  return typeof n === "number" && Number.isInteger(n) && n > 0 ? n : 0;
+});
 
 const PD_RE = /public[-_\s]+domain/gi;
 const RAW_SP_RE = /\bsp_[a-z0-9_]+/gi;
@@ -127,9 +162,27 @@ const fetchedSummary = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
 const collapsedMap = ref({});
+const showSavedBadge = ref(false);
 
 let activeController = null;
 let requestSeq = 0;
+let savedBadgeTimer = null;
+
+function clearSavedBadgeTimer() {
+  if (savedBadgeTimer !== null) {
+    clearTimeout(savedBadgeTimer);
+    savedBadgeTimer = null;
+  }
+}
+
+function flashSavedBadge() {
+  clearSavedBadgeTimer();
+  showSavedBadge.value = true;
+  savedBadgeTimer = setTimeout(() => {
+    showSavedBadge.value = false;
+    savedBadgeTimer = null;
+  }, SAVED_BADGE_MS);
+}
 
 function abortActive() {
   if (!activeController) return;
@@ -295,6 +348,7 @@ watch(
 
 onBeforeUnmount(() => {
   abortActive();
+  clearSavedBadgeTimer();
   requestSeq += 1;
 });
 
@@ -407,8 +461,38 @@ const normalizedItems = computed(() =>
   }),
 );
 
+async function recordCircleCompletion(count) {
+  const safeCount = Math.max(1, Math.min(50, Math.trunc(Number(count) || 0)));
+  if (safeCount < 1) return;
+  const existing = soulmateProfile.layers.value?.circle || {};
+  if (typeof existing.count === "number" && existing.count === safeCount) return;
+  const payload = { count: safeCount };
+  if (existing.relation) payload.relation = existing.relation;
+  if (existing.label) payload.label = existing.label;
+  const res = await soulmateProfile.saveLayer("circle", payload, {
+    sessionToken: sessionToken.value || "",
+  });
+  if (res?.ok) {
+    flashSavedBadge();
+  }
+}
+
+watch(
+  () => normalizedItems.value.length,
+  (len) => {
+    if (len >= 1) {
+      recordCircleCompletion(len);
+    }
+  },
+  { immediate: true },
+);
+
 const showEmptyState = computed(
-  () => !loading.value && !errorMsg.value && normalizedItems.value.length === 0,
+  () => !loading.value && !errorMsg.value && normalizedItems.value.length === 0 && !hasSavedCircle.value,
+);
+
+const showSavedCircleNotice = computed(
+  () => !loading.value && !errorMsg.value && normalizedItems.value.length === 0 && hasSavedCircle.value,
 );
 
 function itemHeadingId(idx) {
@@ -505,9 +589,20 @@ const showDrawer = computed(() => Boolean(activeSummary.value && drawerSources.v
         <p class="bkt7-kicker">Tầng 7 · Bù khuyết Ngũ hành &amp; Thần Số</p>
         <h2 :id="headingId" class="bkt7-title">Người thương &amp; Cộng sự</h2>
       </div>
-      <span v-if="yearBadge" class="bkt7-year-pill" data-test="bkt7-year-badge">
-        {{ yearBadge }}
-      </span>
+      <div class="bkt7-head-badges">
+        <span
+          v-if="showSavedBadge"
+          class="bkt7-saved-badge"
+          data-test="bkt7-saved-badge"
+          role="status"
+          aria-live="polite"
+        >
+          ✓ Đã lưu vào hồ sơ
+        </span>
+        <span v-if="yearBadge" class="bkt7-year-pill" data-test="bkt7-year-badge">
+          {{ yearBadge }}
+        </span>
+      </div>
     </header>
 
     <p v-if="overallNote" class="bkt7-overall" data-test="bkt7-overall-note">
@@ -741,6 +836,16 @@ const showDrawer = computed(() => Boolean(activeSummary.value && drawerSources.v
         </p>
       </div>
 
+      <p
+        v-else-if="showSavedCircleNotice"
+        class="bkt7-saved-note"
+        data-test="bkt7-saved-note"
+      >
+        Đã ghi nhận
+        {{ savedCircleCount > 0 ? `${savedCircleCount} người đồng hành` : "hồ sơ người đồng hành" }}
+        trong Sổ tay Hồ sơ Tri Kỷ.
+      </p>
+
       <TruyXuat3LopDrawer
         v-if="showDrawer"
         class="bkt7-drawer"
@@ -794,6 +899,36 @@ const showDrawer = computed(() => Boolean(activeSummary.value && drawerSources.v
   font-size: 1.18rem;
   line-height: 1.35;
   color: var(--read-heading);
+}
+
+.bkt7-head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bkt7-saved-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-note-bg);
+  color: var(--read-green);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bkt7-saved-note {
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .bkt7-year-pill {
