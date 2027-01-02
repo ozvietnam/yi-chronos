@@ -114,7 +114,7 @@ _LECH_TUOI: dict[str, re.Pattern[str]] = {
         rf"tự{_S}tử|tự{_S}sát|tự{_S}làm{_S}hại{_S}bản{_S}thân|nghĩ{_S}quẩn|"
         rf"chết{_S}non|chết{_S}yểu|yểu{_S}mệnh|đoản{_S}thọ|"
         rf"vỡ{_S}nợ|phá{_S}sản|nợ{_S}nần|thế{_S}chấp|cờ{_S}bạc|cá{_S}độ|"
-        rf"tù{_S}tội|ngồi{_S}tù|hình{_S}ngục|"
+        rf"tù{_S}tội|ngồi{_S}tù|hình{_S}ngục|lừa{_S}đảo|mưu{_S}hại|"
         rf"nghỉ{_S}hưu|hưu{_S}trí|về{_S}già|tuổi{_S}già|xế{_S}chiều|xế{_S}bóng|chăm{_S}cháu|"
         rf"con{_S}cháu{_S}sum{_S}vầy|tiền{_S}mãn{_S}kinh|mãn{_S}kinh|"
         rf"hậu{_S}vận|vãn{_S}niên|văn{_S}niên|tuổi{_S}trung{_S}niên"

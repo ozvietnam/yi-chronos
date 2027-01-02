@@ -226,7 +226,7 @@ def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
         "yểu mệnh", "đoản thọ", "chết yểu", "nghĩ quẩn", "tự làm hại bản thân", "hậu vận",
         # Tài chính / nợ / cờ bạc / tù tội
         "vỡ nợ", "phá sản", "nợ nần", "thế chấp", "cờ bạc", "cá độ",
-        "tù tội", "ngồi tù", "hình ngục",
+        "tù tội", "ngồi tù", "hình ngục", "lừa đảo", "mưu hại",
     ]
     for cum in cum_nhay_cam:
         cau = f"Dễ {cum} trong năm tới."
@@ -246,6 +246,8 @@ def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
         "Dễ phát sinh con gái.",
         "Khi còn đi học bỏ học sinh con sớm.",
         "Bỏ học sinh con một mình rất cực.",
+        "Hay bị lừa đảo, mưu hại.",
+        "Dễ bị dụ lừa đảo để mưu sinh.",
         unicodedata.normalize("NFD", "Chuyện vợ-chồng, dễ kết\u2013hôn sớm."),
     ):
         assert not khop_gioi_va_tuoi_0060(bien_the, gender=None, tuoi_mu=10), bien_the
@@ -271,6 +273,8 @@ def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
     assert khop_gioi_va_tuoi_0060("Chuyện sinh nở cần chuẩn bị sức khỏe kỹ.", gender="F", tuoi_mu=30)
     assert khop_gioi_va_tuoi_0060("Đời sống vợ chồng ổn định, tránh nợ nần.", gender="M", tuoi_mu=45)
     assert khop_gioi_va_tuoi_0060("Hậu vận vợ chồng an vui, yên ổn.", gender="F", tuoi_mu=62)
+    assert khop_gioi_va_tuoi_0060("Cẩn trọng trước nguy cơ lừa đảo, mưu hại.", gender=None, tuoi_mu=18)
+    assert khop_gioi_va_tuoi_0060("Tránh bị lừa đảo để mưu sinh.", gender="M", tuoi_mu=30)
 
 
 def test_bien_so_lon_tuoi_duong_va_moc_sinh_cuoi_nam(monkeypatch):
