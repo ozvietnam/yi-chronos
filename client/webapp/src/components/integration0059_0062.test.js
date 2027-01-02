@@ -384,8 +384,11 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     app.mount(host);
     await flush(12);
 
-    // P1: birth_province trên KhayMotCham vẫn giữ "Hà Nội"
-    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("Hà Nội");
+    // P1 + decisions/0064: birth_province đã lưu ("Hà Nội") không bị ghi đè bởi living_city ("Đà Nẵng"), và mục tỉnh sinh được ẩn khỏi KhayMotCham
+    const storedLayers = JSON.parse(window.localStorage.getItem("yi_soulmate_layers_v1:user:101:42") || "{}");
+    expect(storedLayers.location?.birth_place).toBe("Hà Nội");
+    expect(storedLayers.location?.living_city).toBe("Đà Nẵng");
+    expect(host.querySelector('[data-test="kmc-province-select"]')).toBeNull();
 
     // P2 #1: Bấm mở Phòng Tự Soi ở TietKhiGreetingCard -> consumeOpenLocalMirrorTab() === true
     consumeOpenLocalMirrorTab(); // reset
@@ -511,5 +514,73 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     expect(htDilemmaPatch?.body?.data?.concern).toBe("huong_di_con_cai");
     expect(htDilemmaPatch?.body?.data?.active_dilemma).toBeUndefined();
     expect(calls.some((c) => c.url.includes("/persons/self/layer"))).toBe(false);
+  });
+
+  it("P1 #2 + P2 #4 V2: onBridgeSubmit đa bước giữ thẻ khi đang chờ/lỗi bước 2 và bỏ qua kết quả cũ khi đổi người", async () => {
+    let resolveNumerology = null;
+    const origFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, init = {}) => {
+      const target = String(url);
+      let body = null;
+      if (init.body && typeof init.body === "string") {
+        try { body = JSON.parse(init.body); } catch { body = init.body; }
+      }
+      if (target === "/api/than-so/cast") {
+        return new Promise((resolve) => {
+          resolveNumerology = resolve;
+        });
+      }
+      if (target === "/api/auth/my/persons/42/layer" && body?.layer === "location") {
+        return new Response(JSON.stringify({ detail: "boom" }), { status: 500 });
+      }
+      return origFetch(url, init);
+    }));
+
+    currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      { id: 42, person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+      { id: 99, person_key: "other", name: "Trần Khác", relationship: "partner", gender: "nữ", birth_datetime_local: "1992-03-04T09:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    apiActivePersonKey.value = "self";
+
+    app = createApp(TrangChu);
+    app.mount(host);
+    await flush(12);
+
+    const bridgesWrap = host.querySelector('[data-test="tc-bridges-wrap"]');
+    // 1. beat_1_name: PATCH full_name 200 nhưng /api/than-so/cast đang treo -> giữ nguyên thẻ (chưa unmount, chưa hiện isb-confirm)
+    const nameInput = bridgesWrap.querySelector('[data-test="isb-input-birth-name"]');
+    nameInput.value = "Nguyễn Minh An";
+    nameInput.dispatchEvent(new Event("input"));
+    await flush();
+    bridgesWrap.querySelector('[data-test="isb-form-name"]').dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush(6);
+    expect(bridgesWrap.querySelector('[data-test="isb-beat_1_name"]')).not.toBeNull();
+    expect(bridgesWrap.querySelector('[data-test="isb-confirm"]')).toBeNull();
+
+    // 2. beat_2_career_place: career 200, location 500 -> giữ hiện thẻ để thử lại, báo lỗi (không chuyển sang confirm)
+    bridgesWrap.querySelector('[data-test="isb-role-chu_dn"]').click();
+    await flush();
+    const provSel = bridgesWrap.querySelector('[data-test="isb-province-select"]');
+    provSel.value = "Hồ Chí Minh";
+    provSel.dispatchEvent(new Event("change"));
+    await flush();
+    bridgesWrap.querySelector('[data-test="isb-submit-career"]').click();
+    await flush(10);
+    expect(bridgesWrap.querySelector('[data-test="isb-beat_2_career_place"]')).not.toBeNull();
+    expect(bridgesWrap.querySelector('[data-test="isb-beat_2_career_place"] [data-test="isb-confirm"]')).toBeNull();
+    expect(bridgesWrap.textContent).toContain("Chưa lưu được đầy đủ");
+
+    // 3. Đổi người (id: 99) trong lúc /api/than-so/cast của người 42 chưa trả về -> không ghi xác nhận/thông báo sang người mới
+    apiActivePersonKey.value = "other";
+    await flush(10);
+    resolveNumerology(new Response(JSON.stringify({
+      core: { life_path: { value: 7 } },
+      cycles: { personal_year: { target_year: 2027, value: 9 } },
+    }), { status: 200 }));
+    await flush(10);
+    expect(host.querySelector('[data-test="isb-confirm"]')).toBeNull();
+    expect(host.textContent).not.toContain("Năm cá nhân 2027: số 9");
   });
 });

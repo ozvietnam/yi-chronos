@@ -9,6 +9,7 @@ import { computed, ref, toValue, watch } from "vue";
 
 export const CADENCE_DEFER_KEY = "yi.soulmate-cadence.deferred.v1";
 export const MAX_VISIBLE_BRIDGES = 2;
+export const BRIDGE_CONFIRM_HIDE_MS = 1500;
 const SAFE_SEGMENT_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 export const CADENCE_ROLES = Object.freeze([
@@ -420,6 +421,38 @@ export function buildThanSoCastPayload(input = {}) {
 }
 
 /**
+ * Suy ra các nhịp cầu nối đã hoàn tất dựa trên hồ sơ chuẩn (từ server / localStorage)
+ * để ẩn vĩnh viễn sau khi tải lại trang hoặc đăng nhập trên thiết bị khác (decisions/0064).
+ */
+export function computeCompletedBeatIds(layers = null, extraCompletedIds = []) {
+  const safe = layers && typeof layers === "object" && !Array.isArray(layers) ? layers : {};
+  const ids = new Set(filterValidBeatIds(Array.isArray(extraCompletedIds) ? extraCompletedIds : [...toIdSet(extraCompletedIds)]));
+
+  if (cleanText(safe.full_name?.full_birth_name, 120)) {
+    ids.add("beat_1_name");
+  }
+  if (
+    cleanText(safe.career?.role, 40)
+    || cleanText(safe.career?.industry, 40)
+    || cleanText(safe.location?.living_city, 100)
+  ) {
+    ids.add("beat_2_career_place");
+  }
+  if (
+    cleanText(safe.dilemma?.concern, 40)
+    || cleanText(safe.dilemma?.active_dilemma, 40)
+    || cleanText(safe.calibration?.outcome, 24)
+  ) {
+    ids.add("beat_3_dilemma_check");
+  }
+  if (safe.journal?.season_opt_in === true) {
+    ids.add("beat_4_season_return");
+  }
+
+  return [...ids];
+}
+
+/**
  * Chọn tối đa 1–2 cầu nối hiển thị trong một lượt đọc theo đúng thứ tự 4 nhịp.
  * Bỏ qua các nhịp đã hoàn tất hoặc người đọc đã chọn "Để lúc khác".
  */
@@ -654,9 +687,17 @@ export function useSoulmateCadence(options = {}) {
       : MAX_VISIBLE_BRIDGES;
   });
 
+  const effectiveCompletedIds = computed(() => {
+    const rawLayers = toValue(options.layers);
+    if (rawLayers && typeof rawLayers === "object") {
+      return computeCompletedBeatIds(rawLayers, completedIds.value);
+    }
+    return completedIds.value;
+  });
+
   const activeBridges = computed(() =>
     pickActiveBridges({
-      completedIds: completedIds.value,
+      completedIds: effectiveCompletedIds.value,
       deferredIds: deferredIds.value,
       sessionLimit: sessionLimit.value,
     }),

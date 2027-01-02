@@ -16,6 +16,7 @@ import {
   concernToDomain,
   useLifeStageGenderLens,
 } from "../composables/useLifeStageGenderLens.js";
+import { useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import { sessionToken } from "../stores/authStore.js";
 
 const STORAGE_PREFIX = "yi.mot-cham.v1:";
@@ -66,6 +67,10 @@ const props = defineProps({
   referenceYear: { type: Number, default: undefined },
   provinces: { type: Array, default: () => [] },
   onSavePerson: { type: Function, default: null },
+  userId: { type: [String, Number], default: "" },
+  personId: { type: [String, Number], default: "" },
+  isLoggedIn: { type: Boolean, default: false },
+  hideAnswered: { type: Boolean, default: true },
   title: { type: String, default: "Chỉnh góc nhìn trong một chạm" },
   showFeedback: { type: Boolean, default: true },
 });
@@ -80,6 +85,35 @@ const { lens, concernOrder } = useLifeStageGenderLens(
   () => props.activePerson,
   { referenceYear: () => props.referenceYear },
 );
+
+const effectivePersonId = computed(() => {
+  const raw = props.personId;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  if (/^[1-9]\d*$/.test(s)) return Number(s);
+  const pRaw = props.activePerson?.id;
+  if (typeof pRaw === "number" && Number.isInteger(pRaw) && pRaw > 0) return pRaw;
+  const ps = String(pRaw ?? "").trim();
+  return /^[1-9]\d*$/.test(ps) ? Number(ps) : "";
+});
+
+const effectiveLoggedIn = computed(() =>
+  Boolean(
+    props.isLoggedIn
+      || (props.userId !== "" && props.userId !== null && props.userId !== undefined),
+  ),
+);
+
+const hasServerPersonScope = computed(() =>
+  Boolean(effectiveLoggedIn.value && effectivePersonId.value),
+);
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson: () => props.activePerson,
+  userId: () => props.userId,
+  personId: effectivePersonId,
+  isLoggedIn: effectiveLoggedIn,
+});
 
 const safePersonKey = computed(() => {
   const raw = String(
@@ -135,12 +169,20 @@ const orderedChips = computed(() => {
 
 const selectedConcern = ref("");
 const selectedProvince = ref("");
+const storedConcernVal = ref("");
+const storedProvinceVal = ref("");
+const concernSaving = ref(false);
+const provinceSaving = ref(false);
+const stepStatus = ref("");
+const stepStatusTone = ref("error");
 const feedbackOutcome = ref("");
 const feedbackSaving = ref(false);
 const feedbackStatus = ref(""); // "", "saving", "saved", "login", "unavailable", "error"
 
 let alive = true;
 let feedbackSeq = 0;
+let concernSeq = 0;
+let provinceSeq = 0;
 
 function readStorage(key) {
   if (typeof window === "undefined" || String(key || "").includes(":anon_")) return {};
@@ -168,20 +210,78 @@ function hydrateState() {
   const propConcern = VALID_CONCERN_IDS.has(String(props.concern || "").trim())
     ? String(props.concern).trim()
     : "";
+  const layerConcern = String(soulmateProfile.layers.value.dilemma?.concern || "").trim();
   const storedConcern = VALID_CONCERN_IDS.has(String(stored.concern || "").trim())
     ? String(stored.concern).trim()
     : "";
-  selectedConcern.value = propConcern || storedConcern || "";
+  storedConcernVal.value = storedConcern;
+  const authoritativeConcern = VALID_CONCERN_IDS.has(layerConcern) ? layerConcern : "";
+  selectedConcern.value = hasServerPersonScope.value
+    ? (authoritativeConcern || propConcern || "")
+    : (propConcern || authoritativeConcern || storedConcern || "");
 
   const propProv = String(props.birthProvince || "").trim();
   const personProv = String(
-    props.activePerson?.birth_province || props.activePerson?.birth_place || "",
+    soulmateProfile.layers.value.location?.birth_place
+      || props.activePerson?.birth_province
+      || props.activePerson?.birth_place
+      || "",
   ).trim();
   const storedProv = typeof stored.birthProvince === "string" ? stored.birthProvince.trim() : "";
-  selectedProvince.value = propProv || personProv || storedProv || "";
+  storedProvinceVal.value = storedProv;
+  selectedProvince.value = hasServerPersonScope.value
+    ? (personProv || propProv || "")
+    : (propProv || personProv || storedProv || "");
 }
 
+function buildSaveOpts() {
+  return {
+    userId: props.userId,
+    personId: effectivePersonId.value,
+    isLoggedIn: effectiveLoggedIn.value,
+    sessionToken: sessionToken.value || "",
+    requireServer: true,
+  };
+}
+
+function isConcernAnsweredNow() {
+  const dilemma = soulmateProfile.layers.value.dilemma;
+  if (dilemma && (String(dilemma.concern || "").trim() || String(dilemma.active_dilemma || "").trim())) {
+    return true;
+  }
+  if (!hasServerPersonScope.value && storedConcernVal.value) {
+    return true;
+  }
+  return false;
+}
+
+function isProvinceAnsweredNow() {
+  const layerBirthPlace = String(soulmateProfile.layers.value.location?.birth_place || "").trim();
+  const personBirthPlace = String(
+    props.activePerson?.birth_province || props.activePerson?.birth_place || "",
+  ).trim();
+  if (layerBirthPlace || personBirthPlace) return true;
+  if (!hasServerPersonScope.value && storedProvinceVal.value) return true;
+  return false;
+}
+
+function isFeedbackAnsweredNow() {
+  return Boolean(String(soulmateProfile.layers.value.calibration?.outcome || "").trim());
+}
+
+const showConcernStep = computed(() => !props.hideAnswered || !isConcernAnsweredNow());
+const showProvinceStep = computed(() => !props.hideAnswered || !isProvinceAnsweredNow());
+const showFeedbackStep = computed(
+  () => props.showFeedback && (!props.hideAnswered || !isFeedbackAnsweredNow()),
+);
+const showTray = computed(() => {
+  if (!props.hideAnswered) return true;
+  return showConcernStep.value || showProvinceStep.value || showFeedbackStep.value;
+});
+
 function persistLocal() {
+  storedConcernVal.value = selectedConcern.value;
+  storedProvinceVal.value = selectedProvince.value;
   writeStorage(storageKey.value, {
     concern: selectedConcern.value,
     birthProvince: selectedProvince.value,
@@ -202,20 +302,110 @@ function notifySavePerson(patch) {
   }
 }
 
-function selectConcern(chipId) {
-  const next = selectedConcern.value === chipId ? "" : chipId;
-  selectedConcern.value = next;
-  persistLocal();
-  emit("update:concern", next);
-  notifySavePerson({ concern: next });
+function formatLayerSaveError(res) {
+  if (res?.status === 401 || res?.status === 403) {
+    stepStatusTone.value = "login";
+    return "Bạn cần đăng nhập lại để lưu lựa chọn vào hồ sơ.";
+  }
+  stepStatusTone.value = "error";
+  return "Chưa lưu được lựa chọn lúc này, bạn thử lại sau nhé.";
 }
 
-function onProvinceChange(event) {
+async function selectConcern(chipId) {
+  if (!props.hideAnswered) {
+    const next = selectedConcern.value === chipId ? "" : chipId;
+    selectedConcern.value = next;
+    persistLocal();
+    emit("update:concern", next);
+    notifySavePerson({ concern: next });
+    return;
+  }
+  if (concernSaving.value) return;
+  const seq = ++concernSeq;
+  const activeScope = storageKey.value;
+  concernSaving.value = true;
+  stepStatus.value = "";
+  try {
+    const prevDilemma = soulmateProfile.layers.value.dilemma || {};
+    const res = await soulmateProfile.saveLayer(
+      "dilemma",
+      { ...prevDilemma, concern: chipId },
+      buildSaveOpts(),
+    );
+    if (!alive || seq !== concernSeq || storageKey.value !== activeScope) return;
+    if (!res?.ok) {
+      stepStatus.value = formatLayerSaveError(res);
+      return;
+    }
+    selectedConcern.value = chipId;
+    persistLocal();
+    emit("update:concern", chipId);
+    notifySavePerson({ concern: chipId });
+  } finally {
+    if (alive && seq === concernSeq) concernSaving.value = false;
+  }
+}
+
+async function onProvinceChange(event) {
   const next = String(event?.target?.value || "").trim();
-  selectedProvince.value = next;
-  persistLocal();
-  emit("update:birthProvince", next);
-  notifySavePerson({ birth_province: next });
+  if (!props.hideAnswered) {
+    selectedProvince.value = next;
+    persistLocal();
+    emit("update:birthProvince", next);
+    notifySavePerson({ birth_province: next });
+    return;
+  }
+  if (!next || provinceSaving.value) return;
+  const seq = ++provinceSeq;
+  const activeScope = storageKey.value;
+  const saveOpts = buildSaveOpts();
+  provinceSaving.value = true;
+  stepStatus.value = "";
+  try {
+    if (saveOpts.isLoggedIn && saveOpts.personId) {
+      try {
+        const personRes = await fetch(
+          `/api/auth/my/persons/${encodeURIComponent(saveOpts.personId)}`,
+          {
+            method: "PATCH",
+            headers: authHeaders(),
+            credentials: "include",
+            body: JSON.stringify({ birth_place: next }),
+          },
+        );
+        if (!alive || seq !== provinceSeq || storageKey.value !== activeScope) return;
+        if (!personRes.ok) {
+          if (event?.target) event.target.value = selectedProvince.value;
+          stepStatus.value = formatLayerSaveError({ status: personRes.status });
+          return;
+        }
+      } catch {
+        if (!alive || seq !== provinceSeq || storageKey.value !== activeScope) return;
+        if (event?.target) event.target.value = selectedProvince.value;
+        stepStatus.value = formatLayerSaveError({ status: 0 });
+        return;
+      }
+    }
+
+    const prevLoc = soulmateProfile.layers.value.location || {};
+    const res = await soulmateProfile.saveLayer(
+      "location",
+      { ...prevLoc, birth_place: next },
+      saveOpts,
+    );
+    if (!alive || seq !== provinceSeq || storageKey.value !== activeScope) return;
+    if (!res?.ok) {
+      if (event?.target) event.target.value = selectedProvince.value;
+      stepStatus.value = formatLayerSaveError(res);
+      return;
+    }
+    selectedProvince.value = next;
+    persistLocal();
+    emit("update:birthProvince", next);
+    notifySavePerson({ birth_province: next });
+  } finally {
+    if (alive && seq === provinceSeq) provinceSaving.value = false;
+  }
 }
 
 function authHeaders() {
@@ -268,6 +458,20 @@ async function submitFeedback(outcome) {
     if (!alive || seq !== feedbackSeq || safePersonKey.value !== activeKey) return;
 
     if (res.ok) {
+      if (props.hideAnswered) {
+        const prevCal = soulmateProfile.layers.value.calibration || {};
+        const layerRes = await soulmateProfile.saveLayer(
+          "calibration",
+          { ...prevCal, outcome },
+          buildSaveOpts(),
+        );
+        if (!alive || seq !== feedbackSeq || safePersonKey.value !== activeKey) return;
+        if (!layerRes?.ok) {
+          feedbackOutcome.value = prevOutcome;
+          feedbackStatus.value = layerRes?.status === 401 || layerRes?.status === 403 ? "login" : "error";
+          return;
+        }
+      }
       feedbackStatus.value = "saved";
       emit("feedback-saved", { outcome, domain: body.domain });
     } else if (res.status === 401 || res.status === 403) {
@@ -309,10 +513,15 @@ const provinceSelectId = computed(
 );
 
 watch(
-  storageKey,
+  [storageKey, () => props.userId, effectivePersonId],
   () => {
     feedbackSeq += 1;
+    concernSeq += 1;
+    provinceSeq += 1;
     feedbackSaving.value = false;
+    concernSaving.value = false;
+    provinceSaving.value = false;
+    stepStatus.value = "";
     feedbackOutcome.value = "";
     feedbackStatus.value = "";
     hydrateState();
@@ -342,7 +551,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="kmc-tray" aria-label="Khay tùy chỉnh một chạm">
+  <section v-if="showTray" class="kmc-tray" aria-label="Khay tùy chỉnh một chạm">
     <header class="kmc-head">
       <div class="kmc-title-wrap">
         <span class="kmc-eyebrow">{{ lens.label }}</span>
@@ -353,7 +562,7 @@ onBeforeUnmount(() => {
       </p>
     </header>
 
-    <div class="kmc-step" data-test="kmc-step-concern">
+    <div v-if="showConcernStep" class="kmc-step" data-test="kmc-step-concern">
       <p class="kmc-label">Mối bận tâm số 1 lúc này</p>
       <div class="kmc-chips" role="group" aria-label="Mối bận tâm số 1">
         <button
@@ -363,6 +572,7 @@ onBeforeUnmount(() => {
           class="kmc-chip"
           :class="{ 'is-active': selectedConcern === chip.id }"
           :aria-pressed="selectedConcern === chip.id ? 'true' : 'false'"
+          :disabled="concernSaving"
           :title="chip.hint"
           :data-test="`kmc-concern-${chip.id}`"
           @click="selectConcern(chip.id)"
@@ -372,7 +582,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="kmc-step kmc-step-province" data-test="kmc-step-province">
+    <div v-if="showProvinceStep" class="kmc-step kmc-step-province" data-test="kmc-step-province">
       <label class="kmc-label" :for="provinceSelectId">
         Tỉnh/Thành nơi sinh <span class="kmc-opt">(tùy chọn, giúp sát giờ Mặt Trời)</span>
       </label>
@@ -380,6 +590,7 @@ onBeforeUnmount(() => {
         :id="provinceSelectId"
         class="kmc-select"
         :value="selectedProvince"
+        :disabled="provinceSaving"
         data-test="kmc-province-select"
         @change="onProvinceChange"
       >
@@ -394,7 +605,18 @@ onBeforeUnmount(() => {
       </select>
     </div>
 
-    <div v-if="showFeedback" class="kmc-step kmc-step-feedback" data-test="kmc-step-feedback">
+    <p
+      v-if="stepStatus"
+      class="kmc-fb-status"
+      :class="`is-${stepStatusTone}`"
+      role="status"
+      aria-live="polite"
+      data-test="kmc-step-status"
+    >
+      {{ stepStatus }}
+    </p>
+
+    <div v-if="showFeedbackStep" class="kmc-step kmc-step-feedback" data-test="kmc-step-feedback">
       <p class="kmc-label">Nội dung này có sát thực tế của bạn không?</p>
       <div class="kmc-feedback-row" role="group" aria-label="Đối chiếu ứng nghiệm">
         <button

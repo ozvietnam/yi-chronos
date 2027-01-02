@@ -10,6 +10,7 @@ import {
   resolveLifeStage,
   useLifeStageGenderLens,
 } from "../composables/useLifeStageGenderLens.js";
+import { resetSoulmateStateForTest, useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import KhayMotCham from "./KhayMotCham.vue";
 
 vi.mock("../stores/authStore.js", () => ({
@@ -39,6 +40,8 @@ function flushPromises() {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
+  resetSoulmateStateForTest();
   vi.restoreAllMocks();
 });
 
@@ -197,7 +200,7 @@ describe("useLifeStageGenderLens — 4 nhóm tuổi & fallback an toàn", () => 
 });
 
 describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
-  it("hiện đủ 5 chip aria-pressed, lưu localStorage, emit & gọi onSavePerson khi chọn mối bận tâm và tỉnh sinh", async () => {
+  it("hiện đủ 5 chip aria-pressed, lưu localStorage/profile, emit, gọi onSavePerson và ẩn từng mục sau khi chọn (decisions/0064)", async () => {
     const onSavePerson = vi.fn();
     const emittedConcerns = [];
     const emittedProvinces = [];
@@ -224,43 +227,64 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     const btnTien = host.querySelector('[data-test="kmc-concern-tien_bac"]');
     expect(btnTien.getAttribute("aria-pressed")).toBe("false");
     btnTien.click();
+    await flushPromises();
     await nextTick();
 
-    expect(btnTien.getAttribute("aria-pressed")).toBe("true");
     expect(emittedConcerns).toEqual(["tien_bac"]);
     expect(onSavePerson).toHaveBeenCalledWith({ concern: "tien_bac" });
+    // Luật Sắt 0064: mục đã trả lời thì ẩn hẳn khỏi KhayMotCham
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).not.toBeNull();
 
     const select = host.querySelector('[data-test="kmc-province-select"]');
     select.value = "Đà Nẵng";
     select.dispatchEvent(new Event("change"));
+    await flushPromises();
     await nextTick();
 
     expect(emittedProvinces).toEqual(["Đà Nẵng"]);
     expect(onSavePerson).toHaveBeenCalledWith({ birth_province: "Đà Nẵng" });
+    expect(host.querySelector('[data-test="kmc-step-province"]')).toBeNull();
 
     const saved = JSON.parse(localStorage.getItem("yi.mot-cham.v1:ho_so_1"));
     expect(saved).toEqual({ concern: "tien_bac", birthProvince: "Đà Nẵng" });
+    const guestLayers = JSON.parse(localStorage.getItem("yi_soulmate_layers_v1:guest"));
+    expect(guestLayers.dilemma.concern).toBe("tien_bac");
+    expect(guestLayers.location.birth_place).toBe("Đà Nẵng");
   });
 
-  it("gọi POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem đúng schema Zero-PII và hiện trạng thái đã lưu", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ status: "ok", saved: { id: "uj_1" } }),
+  it("gọi POST ung-nghiem + PATCH /layer cho calibration, giữ sống living_city khi lưu birth_place và ẩn cả hộp khi đủ 3 mục", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/ung-nghiem")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ status: "ok", saved: { id: "uj_1" } }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ status: "ok", layers: {} }),
+      };
     });
     vi.stubGlobal("fetch", fetchMock);
 
     const savedEvents = [];
     mountKhay(
       {
+        userId: 101,
+        personId: 42,
+        isLoggedIn: true,
         activePerson: {
+          id: 42,
+          person_key: "p_demo",
           birth_datetime_local: "1994-07-08T10:00",
           gender: "nam",
-          birth_province: "Hà Nội",
           name: "Không gửi tên",
+          layers: { location: { living_city: "Hồ Chí Minh" } },
         },
         personKey: "p_demo",
-        concern: "tien_bac",
         ziConvention: "early",
         concordancePct: 78,
         snapshotDigest: "deadbeef1234",
@@ -271,13 +295,48 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     );
     await nextTick();
 
+    // 1. Chọn mối bận tâm -> PATCH /layer dilemma
+    host.querySelector('[data-test="kmc-concern-tien_bac"]').click();
+    await flushPromises();
+    await nextTick();
+    const dilemmaCall = fetchMock.mock.calls.find(
+      ([u, i]) => u === "/api/auth/my/persons/42/layer" && JSON.parse(i.body).layer === "dilemma",
+    );
+    expect(dilemmaCall).toBeTruthy();
+    expect(JSON.parse(dilemmaCall[1].body)).toEqual({
+      layer: "dilemma",
+      data: { concern: "tien_bac" },
+    });
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).toBeNull();
+
+    // 2. Chọn tỉnh sinh -> PATCH /my/persons/42 { birth_place } + PATCH /layer location (giữ living_city)
+    const select = host.querySelector('[data-test="kmc-province-select"]');
+    select.value = "Hà Nội";
+    select.dispatchEvent(new Event("change"));
+    await flushPromises();
+    await nextTick();
+    const personPatch = fetchMock.mock.calls.find(([u, i]) => u === "/api/auth/my/persons/42" && i.method === "PATCH");
+    expect(personPatch).toBeTruthy();
+    expect(JSON.parse(personPatch[1].body)).toEqual({ birth_place: "Hà Nội" });
+    const locCall = fetchMock.mock.calls.find(
+      ([u, i]) => u === "/api/auth/my/persons/42/layer" && JSON.parse(i.body).layer === "location",
+    );
+    expect(locCall).toBeTruthy();
+    expect(JSON.parse(locCall[1].body)).toEqual({
+      layer: "location",
+      data: { living_city: "Hồ Chí Minh", birth_place: "Hà Nội" },
+    });
+    expect(host.querySelector('[data-test="kmc-step-province"]')).toBeNull();
+
+    // 3. Đối chiếu ứng nghiệm -> POST ung-nghiem (Zero-PII) + PATCH /layer calibration
     const btnDung = host.querySelector('[data-test="kmc-fb-dung"]');
     btnDung.click();
     await flushPromises();
     await nextTick();
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0];
+    const fbCall = fetchMock.mock.calls.find(([u]) => u === "/api/cross-paradigm/trang-hoi-tu/ung-nghiem");
+    expect(fbCall).toBeTruthy();
+    const [url, init] = fbCall;
     expect(url).toBe("/api/cross-paradigm/trang-hoi-tu/ung-nghiem");
     expect(init.method).toBe("POST");
     expect(init.credentials).toBe("include");
@@ -299,9 +358,208 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     expect(payload).not.toHaveProperty("gender");
     expect(payload).not.toHaveProperty("name");
 
-    expect(btnDung.getAttribute("aria-pressed")).toBe("true");
+    const calCall = fetchMock.mock.calls.find(
+      ([u, i]) => u === "/api/auth/my/persons/42/layer" && JSON.parse(i.body).layer === "calibration",
+    );
+    expect(calCall).toBeTruthy();
+    expect(JSON.parse(calCall[1].body)).toEqual({
+      layer: "calibration",
+      data: { outcome: "dung" },
+    });
+
     expect(savedEvents).toEqual([{ outcome: "dung", domain: "tai_chinh" }]);
-    expect(host.querySelector('[data-test="kmc-fb-status"]').textContent).toContain("Đã ghi nhận");
+    // Đủ 3 mục đã trả lời -> ẩn cả hộp KhayMotCham
+    expect(host.querySelector(".kmc-tray")).toBeNull();
+  });
+
+  it("tải lại F5 / máy khác (localStorage trống) từ dữ liệu server: ẩn từng mục đã trả lời hoặc ẩn cả hộp", async () => {
+    mountKhay({
+      userId: 101,
+      personId: 55,
+      isLoggedIn: true,
+      activePerson: {
+        id: 55,
+        person_key: "self",
+        birth_datetime_local: "1990-02-03T08:00",
+        birth_place: "Đà Nẵng",
+        gender: "nữ",
+        layers: {
+          dilemma: { concern: "suc_khoe" },
+          location: { living_city: "Hồ Chí Minh" },
+        },
+      },
+      personKey: "self",
+    });
+    await nextTick();
+    // concern và birth_place đã có trên server -> ẩn 2 mục, giữ lại feedback
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).not.toBeNull();
+    app.unmount();
+    host.remove();
+
+    resetSoulmateStateForTest();
+    mountKhay({
+      userId: 101,
+      personId: 56,
+      isLoggedIn: true,
+      activePerson: {
+        id: 56,
+        person_key: "self",
+        birth_datetime_local: "1990-02-03T08:00",
+        birth_place: "Đà Nẵng",
+        gender: "nữ",
+        layers: {
+          dilemma: { concern: "suc_khoe" },
+          calibration: { outcome: "dung" },
+        },
+      },
+      personKey: "self",
+    });
+    await nextTick();
+    // Đủ 3 mục trên server -> ẩn hẳn cả hộp KhayMotCham ngay cả khi localStorage trống
+    expect(host.querySelector(".kmc-tray")).toBeNull();
+  });
+
+  it("lỗi HTTP 401/429/500 khi lưu concern, tỉnh sinh hoặc feedback đều KHÔNG ẩn vĩnh viễn", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 401 })
+      .mockResolvedValueOnce({ ok: false, status: 429 })
+      .mockResolvedValueOnce({ ok: false, status: 500 });
+    vi.stubGlobal("fetch", fetchMock);
+
+    mountKhay({
+      userId: 101,
+      personId: 77,
+      isLoggedIn: true,
+      personKey: "p_err",
+      activePerson: { id: 77, person_key: "p_err", birth_datetime_local: "1995-01-01T08:00", gender: "nam" },
+    });
+    await nextTick();
+
+    host.querySelector('[data-test="kmc-concern-su_nghiep"]').click();
+    await flushPromises();
+    await nextTick();
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-status"]').textContent).toContain("đăng nhập");
+
+    const select = host.querySelector('[data-test="kmc-province-select"]');
+    select.value = "Hà Nội";
+    select.dispatchEvent(new Event("change"));
+    await flushPromises();
+    await nextTick();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).not.toBeNull();
+    expect(select.value).toBe("");
+    expect(host.querySelector('[data-test="kmc-step-status"]').textContent).toContain("Chưa lưu được");
+
+    host.querySelector('[data-test="kmc-fb-dung"]').click();
+    await flushPromises();
+    await nextTick();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-fb-status"]').textContent).toContain("Chưa kết nối được");
+  });
+
+  it("P1 V2: lỗi mạng (reject) và HTTP 404/405 với requireServer KHÔNG ghi local giả và KHÔNG ẩn vĩnh viễn", async () => {
+    const fetchMock = vi
+      .fn()
+      // 1. concern -> 404
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      // 2. concern -> 405
+      .mockResolvedValueOnce({ ok: false, status: 405 })
+      // 3. concern -> network reject
+      .mockRejectedValueOnce(new Error("offline"))
+      // 4. birth_place PATCH /my/persons/88 -> 404 (không được bỏ qua!)
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      // 5. birth_place PATCH /my/persons/88 -> 405
+      .mockResolvedValueOnce({ ok: false, status: 405 })
+      // 6. birth_place PATCH /my/persons/88 -> network reject
+      .mockRejectedValueOnce(new Error("offline"))
+      // 7. feedback: POST ung-nghiem 200 nhưng PATCH /layer calibration trả 404
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ status: "ok" }) })
+      .mockResolvedValueOnce({ ok: false, status: 404 });
+    vi.stubGlobal("fetch", fetchMock);
+
+    mountKhay({
+      userId: 101,
+      personId: 88,
+      isLoggedIn: true,
+      personKey: "p_offline",
+      storageKey: "u_101_p_offline",
+      activePerson: { id: 88, person_key: "p_offline", birth_datetime_local: "1995-01-01T08:00", gender: "nam" },
+    });
+    await nextTick();
+
+    for (let i = 0; i < 3; i += 1) {
+      host.querySelector('[data-test="kmc-concern-su_nghiep"]').click();
+      await flushPromises();
+      await nextTick();
+      expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
+    }
+
+    const select = host.querySelector('[data-test="kmc-province-select"]');
+    for (let i = 0; i < 3; i += 1) {
+      select.value = "Hà Nội";
+      select.dispatchEvent(new Event("change"));
+      await flushPromises();
+      await nextTick();
+      expect(host.querySelector('[data-test="kmc-step-province"]')).not.toBeNull();
+      expect(select.value).toBe("");
+    }
+
+    host.querySelector('[data-test="kmc-fb-dung"]').click();
+    await flushPromises();
+    await nextTick();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-fb-status"]').textContent).toContain("Chưa kết nối được");
+
+    // Tuyệt đối không ghi localStorage giả khi máy chủ chưa xác nhận
+    expect(localStorage.getItem("yi.mot-cham.v1:u_101_p_offline")).toBeNull();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:101:88")).toBeNull();
+  });
+
+  it("P2 #6 V2: clearLayer xóa luôn bản serverConfirmedByScope để không rò lại giá trị cũ", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ layers: { location: { living_city: "Hồ Chí Minh", birth_place: "Huế" } } }),
+    });
+    const profile = useSoulmateProfile({
+      userId: 101,
+      personId: 91,
+      isLoggedIn: true,
+      activePerson: { id: 91, layers: { location: { living_city: "Hồ Chí Minh" } } },
+    });
+    const saved = await profile.saveLayer(
+      "location",
+      { living_city: "Hồ Chí Minh", birth_place: "Huế" },
+      { fetchFn: fetchMock, requireServer: true },
+    );
+    expect(saved.ok).toBe(true);
+    expect(profile.layers.value.location.birth_place).toBe("Huế");
+
+    expect(profile.clearLayer("location")).toBe(true);
+    expect(profile.layers.value.location.birth_place).toBeUndefined();
+  });
+
+  it("chế độ hideAnswered=false (BatTuPanel) giữ nguyên các mục để lọc liên tục", async () => {
+    const emitted = [];
+    mountKhay(
+      {
+        hideAnswered: false,
+        personKey: "battu_filter",
+        activePerson: { birth_datetime_local: "1994-06-20T09:00", gender: "nam" },
+      },
+      { "onUpdate:concern": (v) => emitted.push(v) },
+    );
+    await nextTick();
+
+    host.querySelector('[data-test="kmc-concern-suc_khoe"]').click();
+    await nextTick();
+    host.querySelector('[data-test="kmc-concern-quyet_dinh"]').click();
+    await nextTick();
+    expect(emitted).toEqual(["suc_khoe", "quyet_dinh"]);
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
   });
 
   it("xử lý êm HTTP 401, 503 và mất mạng — không lộ JSON thô, không crash", async () => {
