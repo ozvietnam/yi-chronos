@@ -8,6 +8,7 @@ các lõi đã kiểm định:
 """
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from typing import Any
@@ -74,10 +75,65 @@ def _lc_first(text: str) -> str:
     return s[0].lower() + s[1:]
 
 
-def _fmt_pct_vi(value: Any) -> str | None:
+_LINE_ORDINAL_VI: dict[int, str] = {
+    1: "thứ nhất",
+    2: "thứ hai",
+    3: "thứ ba",
+    4: "thứ tư",
+    5: "thứ năm",
+    6: "thứ sáu",
+}
+
+_THE_DUNG_PLAIN_VI: dict[str, str] = {
+    "bi_hoa": "Phần gốc và hoàn cảnh bên ngoài thuận nhau, cùng nhịp — dễ giữ ổn định khi thống nhất mục tiêu.",
+    "dung_sinh_the": "Hoàn cảnh bên ngoài đang nâng đỡ phần gốc — thuận nhịp để tiếp nhận và củng cố nền tảng.",
+    "the_sinh_dung": "Phần gốc dễ phải chi sức ra cho hoàn cảnh bên ngoài — nên chủ động phân bổ lực cho bền.",
+    "the_khac_dung": "Phần gốc giữ thế chủ động điều phối hoàn cảnh bên ngoài — nhưng cần kiên nhẫn đặt khung rõ ràng.",
+    "dung_khac_the": "Hoàn cảnh bên ngoài tạo lực cản ngược chiều với phần gốc — nên chậm nhịp kiểm chứng trước khi quyết.",
+}
+
+_THE_DUNG_FALLBACK_SUBS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"Thể\s+và\s+Dụng\s+đồng\s+hành", re.IGNORECASE), "Phần gốc và hoàn cảnh bên ngoài thuận nhau, cùng nhịp"),
+    (re.compile(r"Dụng\s+sinh\s+Thể", re.IGNORECASE), "Hoàn cảnh bên ngoài đang nâng đỡ phần gốc"),
+    (re.compile(r"Thể\s+sinh\s+Dụng", re.IGNORECASE), "Phần gốc dễ phải chi sức ra cho hoàn cảnh bên ngoài"),
+    (re.compile(r"Thể\s+khắc\s+Dụng", re.IGNORECASE), "Phần gốc giữ thế chủ động điều phối hoàn cảnh bên ngoài"),
+    (re.compile(r"Dụng\s+khắc\s+Thể", re.IGNORECASE), "Hoàn cảnh bên ngoài tạo lực cản ngược chiều với phần gốc"),
+    (re.compile(r"Thể\s+và\s+Dụng", re.IGNORECASE), "phần gốc và hoàn cảnh bên ngoài"),
+)
+
+
+def _phe_minh_tier_vi(value: Any) -> str | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    return f"{float(value):.1f}".replace(".", ",") + "%"
+    pct = float(value)
+    if not math.isfinite(pct):
+        return None
+    if pct < 20.0:
+        return "nền mềm, hợp dưỡng sức"
+    if pct < 45.0:
+        return "nền vừa nhẹ"
+    if pct < 70.0:
+        return "nền vững vừa"
+    return "nền rất vững"
+
+
+def _moving_line_plain_vi(moving: Any) -> str:
+    if isinstance(moving, bool) or not isinstance(moving, int):
+        return ""
+    ord_vi = _LINE_ORDINAL_VI.get(moving)
+    return f"điểm chuyển ở bước {ord_vi}" if ord_vi else ""
+
+
+def _plain_the_dung_summary_vi(code: Any, raw_summary: Any) -> str | None:
+    key = str(code or "").strip().lower()
+    if key in _THE_DUNG_PLAIN_VI:
+        return _THE_DUNG_PLAIN_VI[key]
+    s = unicodedata.normalize("NFC", str(raw_summary or "")).strip()
+    if not s:
+        return None
+    for pat, repl in _THE_DUNG_FALLBACK_SUBS:
+        s = pat.sub(repl, s)
+    return s or None
 
 
 def _build_battu_2027(
@@ -250,7 +306,7 @@ def _build_mai_hoa_tet_2027(tz_name: str, tet_moment_iso: str) -> dict[str, Any]
         "bien_quai": bien.get("name_vi"),
         "moving_line": mh.get("moving_line"),
         "the_dung_code": td.get("code"),
-        "the_dung_summary_vi": td.get("summary_vi"),
+        "the_dung_summary_vi": _plain_the_dung_summary_vi(td.get("code"), td.get("summary_vi")),
     }
 
 
@@ -283,8 +339,8 @@ def _compose_plain_summary_vi(
     """Dựng tóm tắt thuần Việt trung thực từ dữ liệu riêng của từng hồ sơ.
 
     - Dùng MỘT khung thống nhất cho quẻ Tết Mai Hoa (không xoay từ đồng nghĩa theo hành).
-    - Khác biệt đến hoàn toàn từ dữ liệu thật của lá số (Nhật chủ, tỷ lệ nội lực,
-      Đại vận, Thập Thần đời thường + lời điều tiết, quẻ/hào Hà Lạc + lời quẻ/lời hào,
+    - Khác biệt đến hoàn toàn từ dữ liệu thật của lá số (bản chất gốc, mức nền nội lực,
+      chu kỳ 10 năm, chủ đề đời thường + lời điều tiết, quẻ/hào Hà Lạc + lời quẻ/lời hào,
       cân bằng Ngũ Hành riêng).
     """
     day_el = bt_ctx.get("day_element") or ""
@@ -297,26 +353,28 @@ def _compose_plain_summary_vi(
     stem_el = str(bt_2027.get("stem_element") or "").strip().lower()
     branch_el = str(bt_2027.get("branch_element") or "").strip().lower()
     year_els = {stem_el, branch_el} - {""}
-    pct_txt = _fmt_pct_vi(bt_2027.get("phe_minh_pct"))
+    strength_txt = _phe_minh_tier_vi(bt_2027.get("phe_minh_pct"))
     balance_txt = _lc_first(bt_2027.get("thanh_troc_label_vi") or "")
     dv = bt_2027.get("current_dai_van") or {}
-    dv_span = (
-        f"đại vận {dv['stem']} {dv['branch']} ({dv['start_age']}–{dv['end_age']} tuổi)"
-        if dv.get("stem") and dv.get("branch") and dv.get("start_age") is not None and dv.get("end_age") is not None
-        else ""
-    )
+    dv_can_pair = thien_can_plain_pair(dv.get("stem")) if dv.get("stem") else None
+    dv_can_label = _lc_first((dv_can_pair or {}).get("plain_label") or "")
+    if dv.get("stem") and dv.get("branch") and dv.get("start_age") is not None and dv.get("end_age") is not None:
+        dv_note = f", nhịp {dv_can_label}" if dv_can_label else ""
+        dv_span = f"chu kỳ 10 năm {dv['stem']} {dv['branch']} ({dv['start_age']}–{dv['end_age']} tuổi{dv_note})"
+    else:
+        dv_span = ""
     can_label = _lc_first(can_plain.get("plain_label") or "")
     tt_label = _lc_first(tt_plain.get("plain_label") or "")
     tt_tip = _ensure_period(str(tt_plain.get("dieu_tiet") or ""))
     verdict_code = str(bt_2027.get("verdict") or "bình").strip().lower()
 
-    # Câu 1: Nhật chủ + bản chất + nội lực + tổng thể (một khung thống nhất, rõ chủ ngữ)
+    # Câu 1: Bản chất gốc + mức nền nội lực + tổng thể (một khung thống nhất, rõ chủ ngữ)
     meta_parts = [
-        f"nội lực {pct_txt}" if pct_txt else "",
+        strength_txt or "",
         f"tổng thể: {balance_txt}" if balance_txt else "",
     ]
     meta = "; ".join(x for x in meta_parts if x)
-    subject = f"Nhật chủ {day_stem} {day_el}".strip()
+    subject = f"Bản chất gốc {day_stem} {day_el}".strip()
     if can_label:
         head = f"{subject} mang nét {can_label}" if day_el == "thổ" else f"{subject}: {can_label}"
     else:
@@ -372,7 +430,8 @@ def _compose_plain_summary_vi(
     pair_mh = f"{chanh} → {bien}" if chanh and bien else chanh
     moving = mh_tet.get("moving_line")
     if pair_mh:
-        mh_head = f"Nền Tết {TARGET_YEAR} {pair_mh}" + (f" (hào {moving} động)" if moving else "")
+        moving_txt = _moving_line_plain_vi(moving)
+        mh_head = f"Nền Tết {TARGET_YEAR} {pair_mh}" + (f" ({moving_txt})" if moving_txt else "")
         mh_core = (
             f"{mh_head}: dứt khoát nhưng giữ đường giữa"
             if chanh == "Quải" and bien == "Đại Tráng"
