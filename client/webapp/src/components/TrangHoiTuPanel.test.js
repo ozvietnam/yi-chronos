@@ -118,6 +118,7 @@ vi.mock("../stores/authStore.js", async () => {
   const auth = ref(true);
   mockAuth.current = auth;
   return {
+    currentUser: ref({ user_id: 1, display_name: "Test User" }),
     sessionToken: ref("tok-test"),
     isAuthenticated: auth,
   };

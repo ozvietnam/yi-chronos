@@ -1,0 +1,356 @@
+/**
+ * integration0059_0062.test.js — Kiểm thử tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062:
+ *  1. GlobalBookSourceModal gắn trong App.vue bắt yi:open-book-source (có slug không rời tab; chỉ libSubTab vẫn sang Thư viện).
+ *  2. logout() dọn sạch cả 3 tiền tố localStorage (yi.mot-cham.v1:*, yi_soulmate_layers_v1:user:*, yi.soulmate-cadence.deferred.v1:user:*) và cờ pendingOpenSoulmate.
+ *  3. UserBadge từ tab khác bấm "🌿 Hồ sơ Tri Kỷ" vẫn đưa App.vue về trang-chu, consumeOpenSoulmateProfile(), cuộn & focus #khay-mot-cham sau khi lá số tải xong.
+ *  4. KhayMotCham tách storageKey (u_<uid>_self) khỏi personKey ("self") gửi lên POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem.
+ *  5. TrangChu nhúng TriKyContextCard + Tang8BatteryAlertCard (#layer8), TietKhiGreetingCard, và <= 2 InlineStoryBridge (beat_1_name gọi /api/than-so/cast xử lý êm 429; beat_2_career_place gọi PATCH layer khi đăng nhập).
+ *  6. TrangHoiTuPanel gắn <= 1 InlineStoryBridge cuối Tầng 1 (beat_1_name khi chưa có tên, beat_3_dilemma_check khi đã có tên) và 0 chữ "xu" / "Hermes" / "LLM".
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+
+vi.mock("./UniverseCore.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./vutru/VuTruLucNay.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+vi.mock("./SkyChartPanel.vue", () => ({ __esModule: true, __v_isVNode: false, default: { render: () => null } }));
+
+import App from "../App.vue";
+import KhayMotCham from "./KhayMotCham.vue";
+import TrangChu from "./TrangChu.vue";
+import TrangHoiTuPanel from "./TrangHoiTuPanel.vue";
+import {
+  consumeOpenSoulmateProfile,
+  currentUser,
+  logout,
+  needsProfileSetup,
+  pendingOpenSoulmate,
+  sessionToken,
+} from "../stores/authStore.js";
+import { apiActivePersonKey, apiPersons } from "../stores/userDataStore.js";
+import { resetSoulmateStateForTest } from "../composables/useSoulmateProfile.js";
+import { CADENCE_DEFER_KEY } from "../composables/useSoulmateCadence.js";
+
+const CUNG_SAMPLE = [
+  { cung: "menh", ten: "Mệnh", noi_ve: "tính cách", chi: "hoi", sao: ["Liêm Trinh"], muon_sao: false, nhac: "", dong_dang: [], cau: [], khac: [], hien: 3, tu_soi: "?" },
+  { cung: "tai_bach", ten: "Tài Bạch", noi_ve: "tiền bạc", chi: "ti", sao: ["Tử Vi"], muon_sao: false, nhac: "", dong_dang: [], cau: [], khac: [], hien: 3, tu_soi: "?" },
+];
+
+const TOM_TAT_SAMPLE = {
+  nam_am: "Canh Ngọ",
+  cuc: "Thổ Ngũ Cục",
+  bon_the: [
+    { ma: "cot_cach", tieu_de: "Tính cách", cung_goc: "menh", tom_tat: ["Tự chủ, điềm tĩnh."], tu_soi: "?", nguon: ["Toàn Thư"] },
+  ],
+};
+
+const HOI_TU_MOCK = {
+  schema_version: "2.0.0",
+  case_label: "ho_so_tham_chieu",
+  zero_pii: true,
+  snapshot_digest: "digest-int-01",
+  latency_ms: 85,
+  active_convention: { is_early_zi_window: false, requested: "auto", selected: "early" },
+  overview: {
+    schools_count: 4,
+    schools_included: ["bat_tu", "tu_vi", "ha_lac", "phong_thuy"],
+    concordance_pct: 70,
+    dominant_tempo_vi: "Nhịp cân bằng.",
+    resonant_elements: ["Mộc"],
+    axes_active: ["t_0", "t_now"],
+  },
+  domains: {
+    su_nghiep: { title_vi: "Sự nghiệp", target_tab: "bat-tu", agreeing_schools: ["bat_tu"], summary_vi: "Ổn định.", citations: [] },
+    tai_chinh: { title_vi: "Tài chính", target_tab: "tu-vi", agreeing_schools: ["tu_vi"], summary_vi: "Giữ nhịp.", citations: [] },
+    tinh_cam_gia_dao: { title_vi: "Tình cảm", target_tab: "gieo-duyen", agreeing_schools: ["tu_vi"], summary_vi: "Rõ ràng.", citations: [] },
+    suc_khoe: { title_vi: "Sức khỏe", target_tab: "health", agreeing_schools: ["bat_tu"], summary_vi: "Ngủ đều.", citations: [] },
+    thoi_diem_phuong_vi: { title_vi: "Thời điểm", target_tab: "phong-thuy", agreeing_schools: ["phong_thuy"], summary_vi: "Thuận ngày.", citations: [] },
+  },
+  divergences: [],
+  actions: [],
+  auspicious_windows: [],
+  ung_nghiem_saved: [],
+};
+
+async function flush(n = 8) {
+  for (let i = 0; i < n; i += 1) {
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+}
+
+describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () => {
+  let app, host, calls;
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    resetSoulmateStateForTest();
+    document.body.innerHTML = "";
+    currentUser.value = null;
+    sessionToken.value = null;
+    needsProfileSetup.value = false;
+    pendingOpenSoulmate.value = false;
+    apiPersons.value = [];
+    apiActivePersonKey.value = null;
+    calls = [];
+    if (!window.matchMedia) {
+      window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+    }
+    window.scrollTo = vi.fn();
+    Element.prototype.scrollIntoView = vi.fn();
+    host = document.createElement("div");
+    document.body.appendChild(host);
+
+    vi.stubGlobal("fetch", vi.fn(async (url, init = {}) => {
+      const target = String(url);
+      let body = null;
+      if (init.body && typeof init.body === "string") {
+        try { body = JSON.parse(init.body); } catch { body = init.body; }
+      }
+      calls.push({ url: target, method: init.method || "GET", body });
+
+      if (target.includes("/api/auth/me")) {
+        return new Response(JSON.stringify({ status: "guest" }), { status: 401 });
+      }
+      if (target.includes("/api/auth/logout")) {
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+      if (target.includes("/api/tu-vi/3-layer/from-birth")) {
+        return new Response(JSON.stringify({
+          muoi_hai_cung: CUNG_SAMPLE,
+          lop_1_chuyen_ve_anh: "## Chuyện\n\nNội dung đối chiếu.",
+          la_so_input: { than_palace: "ti" },
+          tom_tat_doi_thuong: TOM_TAT_SAMPLE,
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (target.includes("/api/cross-paradigm/trang-hoi-tu/ung-nghiem")) {
+        return new Response(JSON.stringify({ ok: true, saved: { id: 1, domain: body?.domain || "tong_quan", outcome: body?.outcome || "dung" } }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (target.includes("/api/cross-paradigm/trang-hoi-tu")) {
+        return new Response(JSON.stringify(HOI_TU_MOCK), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (target.includes("/api/library/restored-books/")) {
+        return new Response(JSON.stringify({
+          slug: "tu-vi-dau-so-toan-thu",
+          title: "Tử Vi Đẩu Số Toàn Thư",
+          content: "Nguyên văn cổ thư tham chiếu.",
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (target.includes("/api/than-so/cast")) {
+        return new Response(JSON.stringify({ detail: "Too many requests" }), { status: 429 });
+      }
+      if (target.includes("/api/auth/my/persons/") && target.endsWith("/layer")) {
+        return new Response(JSON.stringify({ ok: true, layers: { [body?.layer]: body?.data } }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      return new Response(JSON.stringify({}), { status: 200, headers: { "Content-Type": "application/json" } });
+    }));
+  });
+
+  afterEach(() => {
+    app?.unmount();
+    host?.remove();
+    currentUser.value = null;
+    sessionToken.value = null;
+    pendingOpenSoulmate.value = false;
+    apiPersons.value = [];
+    apiActivePersonKey.value = null;
+    vi.unstubAllGlobals();
+  });
+
+  it("App.vue gắn GlobalBookSourceModal bắt yi:open-book-source có slug, không đá khỏi tab hiện tại", async () => {
+    app = createApp(App);
+    app.config.warnHandler = () => {};
+    app.mount(host);
+    await flush();
+
+    const ev = new CustomEvent("yi:open-book-source", {
+      cancelable: true,
+      detail: { slug: "tu-vi-dau-so-toan-thu", title: "Tử Vi Đẩu Số Toàn Thư" },
+    });
+    window.dispatchEvent(ev);
+    await flush();
+
+    expect(ev.defaultPrevented).toBe(true);
+    expect(ev.detail.handledByModal).toBe(true);
+    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
+    // Vẫn đang ở Trang đầu (không nhảy sang Thư viện)
+    expect(host.textContent).toContain("Xem lá số của bạn");
+  });
+
+  it("logout() dọn sạch cả 3 tiền tố localStorage và reset pendingOpenSoulmate", async () => {
+    window.localStorage.setItem("yi.mot-cham.v1:u_101_self", JSON.stringify({ birthProvince: "Hà Nội" }));
+    window.localStorage.setItem("yi.mot-cham.v1:u_202_self", JSON.stringify({ concern: "su_nghiep" }));
+    window.localStorage.setItem("yi_soulmate_layers_v1:user:101:self", JSON.stringify({ full_name: { full_birth_name: "An" } }));
+    window.sessionStorage.setItem("yi_soulmate_postponed_v1:user:101:self", JSON.stringify(["location"]));
+    window.localStorage.setItem(`${CADENCE_DEFER_KEY}:user:101:self`, JSON.stringify(["beat_1_name"]));
+    pendingOpenSoulmate.value = true;
+
+    await logout();
+
+    expect(window.localStorage.getItem("yi.mot-cham.v1:u_101_self")).toBeNull();
+    expect(window.localStorage.getItem("yi.mot-cham.v1:u_202_self")).toBeNull();
+    expect(window.localStorage.getItem("yi_soulmate_layers_v1:user:101:self")).toBeNull();
+    expect(window.sessionStorage.getItem("yi_soulmate_postponed_v1:user:101:self")).toBeNull();
+    expect(window.localStorage.getItem(`${CADENCE_DEFER_KEY}:user:101:self`)).toBeNull();
+    expect(consumeOpenSoulmateProfile()).toBe(false);
+  });
+
+  it("UserBadge từ tab khác bấm 🌿 Hồ sơ Tri Kỷ vẫn mở đúng #khay-mot-cham trên TrangChu", async () => {
+    currentUser.value = { user_id: 101, email: "an@example.com", display_name: "An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    apiActivePersonKey.value = "self";
+
+    app = createApp(App);
+    app.config.warnHandler = () => {};
+    app.mount(host);
+    await flush();
+
+    // Chuyển sang tab khác (TrangChu unmount)
+    window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "maihoa" }));
+    await flush();
+    expect(host.querySelector("#khay-mot-cham")).toBeNull();
+
+    Element.prototype.scrollIntoView.mockClear();
+    host.querySelector(".ub-pill").click();
+    await flush(3);
+    host.querySelector(".ub-soulmate").click();
+    await flush(12);
+
+    const wrap = host.querySelector("#khay-mot-cham");
+    expect(wrap).not.toBeNull();
+    expect(pendingOpenSoulmate.value).toBe(false);
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
+    expect(wrap.contains(document.activeElement)).toBe(true);
+  });
+
+  it("KhayMotCham lưu localStorage theo u_101_self nhưng gửi person_key='self' lên POST ung-nghiem", async () => {
+    sessionToken.value = "tok-101";
+    app = createApp(KhayMotCham, {
+      personKey: "self",
+      storageKey: "u_101_self",
+      activePerson: { person_key: "self", birth_datetime_local: "1990-05-10T08:00:00", gender: "nam" },
+    });
+    app.mount(host);
+    await flush();
+
+    const sel = host.querySelector('[data-test="kmc-province-select"]');
+    sel.value = "Đà Nẵng";
+    sel.dispatchEvent(new Event("change"));
+    await flush();
+
+    expect(window.localStorage.getItem("yi.mot-cham.v1:self")).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem("yi.mot-cham.v1:u_101_self") || "{}").birthProvince).toBe("Đà Nẵng");
+
+    host.querySelector('[data-test="kmc-fb-dung"]').click();
+    await flush();
+
+    const fbCall = calls.find((c) => c.url.includes("/api/cross-paradigm/trang-hoi-tu/ung-nghiem"));
+    expect(fbCall).toBeTruthy();
+    expect(fbCall.body.person_key).toBe("self");
+    expect(fbCall.body.outcome).toBe("dung");
+  });
+
+  it("TrangChu nhúng TriKyContextCard + Tang8BatteryAlertCard, TietKhiGreetingCard và <= 2 InlineStoryBridge (xử lý êm 429)", async () => {
+    currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    apiActivePersonKey.value = "self";
+
+    app = createApp(TrangChu);
+    app.mount(host);
+    await flush(12);
+
+    // TietKhiGreetingCard nằm gọn trong khu Vận năm 2027
+    const tetBanner = host.querySelector('[data-test="tet-2027-banner"]');
+    const tkCard = tetBanner?.querySelector('[data-test="tiet-khi-greeting-card"]');
+    expect(tkCard).not.toBeNull();
+    expect(tkCard.textContent).not.toMatch(/(?:^|[^\p{L}])xu(?:$|[^\p{L}])|Hermes|LLM/iu);
+
+    // TriKyContextCard mở được tầng 8 và nhúng Tang8BatteryAlertCard
+    const triKy = host.querySelector('[data-test="tri-ky-context-card"]');
+    expect(triKy).not.toBeNull();
+    triKy.querySelector('[data-test="tk-postpone-btn"]').click(); // skip first missing ring
+    await flush();
+    // Mở trực tiếp tầng 8 qua nút "Xem lại / Bổ sung" nếu chưa tới
+    const reviewBtn = triKy.querySelector('[data-test="tk-review-btn"]');
+    if (reviewBtn) {
+      reviewBtn.click();
+      await flush();
+      triKy.querySelector('[data-test="tk-summary-item-body_mirror"]').click();
+      await flush();
+    } else {
+      for (let i = 0; i < 8 && !triKy.querySelector('[data-test="tang8-battery-card"]'); i += 1) {
+        triKy.querySelector('[data-test="tk-postpone-btn"]')?.click();
+        await flush();
+      }
+    }
+    expect(triKy.querySelector('[data-test="tang8-battery-card"]')).not.toBeNull();
+
+    // InlineStoryBridge <= 2 thẻ mỗi lượt
+    const bridgesWrap = host.querySelector('[data-test="tc-bridges-wrap"]');
+    const bridgeEls = bridgesWrap ? bridgesWrap.querySelectorAll("aside.isb-fold") : [];
+    expect(bridgeEls.length).toBeGreaterThanOrEqual(1);
+    expect(bridgeEls.length).toBeLessThanOrEqual(2);
+
+    // Gửi beat_1_name -> gọi /api/than-so/cast tất định, 429 vẫn lưu an toàn và không crash
+    const nameInput = bridgesWrap.querySelector('[data-test="isb-input-birth-name"]');
+    expect(nameInput).not.toBeNull();
+    nameInput.value = "Nguyễn Minh An";
+    nameInput.dispatchEvent(new Event("input"));
+    await flush();
+    bridgesWrap.querySelector('[data-test="isb-form-name"]').dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush(10);
+
+    expect(calls.some((c) => c.url === "/api/than-so/cast" && c.method === "POST")).toBe(true);
+    expect(bridgesWrap.textContent).toContain("Tên của bạn đã được lưu");
+
+    // Gửi beat_2_career_place -> PATCH /api/auth/my/persons/self/layer
+    const roleBtn = bridgesWrap.querySelector('[data-test="isb-role-chu_dn"]');
+    if (roleBtn) {
+      roleBtn.click();
+      await flush();
+      bridgesWrap.querySelector('[data-test="isb-submit-career"]').click();
+      await flush(10);
+      expect(calls.some((c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH")).toBe(true);
+    }
+  });
+
+  it("TrangHoiTuPanel gắn đúng 1 InlineStoryBridge cuối Tầng 1 và 0 chữ xu/Hermes/LLM", async () => {
+    currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      { person_key: "self", display_name: "Khong Co Truong Name", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    apiActivePersonKey.value = "self";
+
+    app = createApp(TrangHoiTuPanel);
+    app.mount(host);
+    await flush(10);
+
+    const tier1 = host.querySelector('section[data-tier="1"]');
+    expect(tier1).not.toBeNull();
+    const bridges = tier1.querySelectorAll("aside.isb-fold");
+    expect(bridges).toHaveLength(1);
+    expect(bridges[0].getAttribute("data-test")).toBe("isb-beat_1_name");
+    expect(bridges[0].textContent).not.toMatch(/(?:^|[^\p{L}])xu(?:$|[^\p{L}])|Hermes|LLM/iu);
+
+    // Khi hồ sơ đã có tên -> chuyển sang nhịp beat_3_dilemma_check
+    app.unmount();
+    apiPersons.value = [
+      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    app = createApp(TrangHoiTuPanel);
+    app.mount(host);
+    await flush(10);
+
+    const bridgesAfter = host.querySelectorAll('section[data-tier="1"] aside.isb-fold');
+    expect(bridgesAfter).toHaveLength(1);
+    expect(bridgesAfter[0].getAttribute("data-test")).toBe("isb-beat_3_dilemma_check");
+    expect(bridgesAfter[0].textContent).not.toMatch(/(?:^|[^\p{L}])xu(?:$|[^\p{L}])|Hermes|LLM/iu);
+  });
+});

@@ -13,7 +13,7 @@ import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from "vue"
 import {
   currentUser, currentPerson, isAuthenticated, isOwner,
   logout, changePassword, login, signup,
-  forgotPassword, resetPassword,
+  forgotPassword, resetPassword, requestOpenSoulmateProfile,
 } from "../stores/authStore.js";
 import { ghiBuoc } from "../lib/buoc.js";
 // MỘT NGUỒN hồ sơ (Anh 2026-07-18): modal chuyển hồ sơ dùng CÙNG list với tab Hồ sơ +
@@ -293,6 +293,7 @@ function pickPerson(p) {
 
 function openSoulmateProfile() {
   showMenu.value = false;
+  requestOpenSoulmateProfile();
   window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "trang-chu" }));
   window.dispatchEvent(new CustomEvent("yi:open-soulmate-profile"));
 }

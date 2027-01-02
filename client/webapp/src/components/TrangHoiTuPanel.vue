@@ -23,8 +23,11 @@ import {
   XCircle,
 } from "lucide-vue-next";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import InlineStoryBridge from "./InlineStoryBridge.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
-import { isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { useSoulmateProfile, fetchNumerologySnapshot } from "../composables/useSoulmateProfile.js";
+import { useSoulmateCadence } from "../composables/useSoulmateCadence.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
 import {
   LOCAL_MIRROR_EVENT,
@@ -132,6 +135,111 @@ const birthDatetime = computed(() => activePerson.value?.birth_datetime_local ||
 const timezone = computed(() => resolvePersonTimezone(activePerson.value, birthDatetime.value));
 const gender = computed(() => activePerson.value?.gender || "nam");
 const hasBirth = computed(() => Boolean(birthDatetime.value));
+
+const bridgeUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+const hoiTuSoulmate = useSoulmateProfile({
+  activePerson,
+  userId: bridgeUserId,
+  personId: personKey,
+  isLoggedIn: isAuthenticated,
+});
+const hoiTuCadence = useSoulmateCadence({
+  userId: bridgeUserId,
+  personKey,
+  isAuthenticated,
+  sessionLimit: 1,
+});
+const hoiTuDoneBeats = ref([]);
+const hoiTuBridgeNote = ref("");
+const CONCERN_TO_DILEMMA = Object.freeze({
+  mo_rong_lam_an: "hun_von",
+  doi_viec: "doi_viec",
+  giu_an_toan_tien: "ky_hop_dong",
+  go_khuc_mac_tinh_cam: "tinh_cam",
+  huong_di_con_cai: "tinh_cam",
+  hoi_phuc_nang_luong: "can_pin",
+});
+const hoiTuHasName = computed(() => Boolean(
+  hoiTuSoulmate.layers.value.full_name?.full_birth_name
+  || String(activePerson.value?.name || "").trim(),
+));
+const hoiTuBridgeBeatId = computed(() => {
+  const candidate = hoiTuHasName.value ? "beat_3_dilemma_check" : "beat_1_name";
+  if (
+    hoiTuCadence.deferredIds.value.includes(candidate)
+    || hoiTuDoneBeats.value.includes(candidate)
+  ) {
+    return "";
+  }
+  return candidate;
+});
+const hoiTuBridgeInitial = computed(() => {
+  if (hoiTuBridgeBeatId.value === "beat_1_name") {
+    return {
+      full_birth_name: hoiTuSoulmate.layers.value.full_name?.full_birth_name || activePerson.value?.name || "",
+      current_name: hoiTuSoulmate.layers.value.full_name?.current_name || "",
+      birth_date: birthDatetime.value.slice(0, 10),
+    };
+  }
+  return {
+    nod: hoiTuSoulmate.layers.value.calibration?.outcome === "dung"
+      ? "dung"
+      : (hoiTuSoulmate.layers.value.calibration?.outcome === "chua_khop" ? "khac" : ""),
+    concern: "",
+  };
+});
+
+async function onHoiTuBridgeSubmit({ beatId, payload }) {
+  const saveOpts = {
+    userId: bridgeUserId.value,
+    personId: personKey.value,
+    isLoggedIn: isAuthenticated.value,
+    sessionToken: sessionToken.value || "",
+  };
+  if (beatId === "beat_1_name") {
+    const birthName = String(payload?.full_birth_name || "").trim();
+    const currentName = String(payload?.current_name || "").trim();
+    if (!birthName) return;
+    await hoiTuSoulmate.saveLayer(
+      "full_name",
+      { full_birth_name: birthName, current_name: currentName },
+      saveOpts,
+    );
+    const numRes = await fetchNumerologySnapshot({
+      fullBirthName: birthName,
+      currentName,
+      birthDate: birthDatetime.value.slice(0, 10),
+    });
+    hoiTuBridgeNote.value = numRes.ok && numRes.snapshot?.personal_year_2027
+      ? `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`
+      : (numRes.message || "");
+    hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_1_name"])];
+    return;
+  }
+  if (beatId === "beat_3_dilemma_check") {
+    const mapped = CONCERN_TO_DILEMMA[payload?.concern] || "";
+    if (mapped) {
+      await hoiTuSoulmate.saveLayer("dilemma", { active_dilemma: mapped }, saveOpts);
+    }
+    if (payload?.nod === "dung" || payload?.nod === "khac") {
+      const outcome = payload.nod === "dung" ? "dung" : "chua_khop";
+      await hoiTuSoulmate.saveLayer("calibration", { outcome }, saveOpts);
+      if (isAuthenticated.value) {
+        const domain = selectedFacet.value === "all" ? "tong_quan" : selectedFacet.value;
+        await sendFeedback(domain, outcome);
+      }
+    }
+    hoiTuBridgeNote.value = "Đã ghi nhận cảm nhận cho lần đọc kế tiếp.";
+    hoiTuDoneBeats.value = [...new Set([...hoiTuDoneBeats.value, "beat_3_dilemma_check"])];
+  }
+}
+
+function onHoiTuBridgeDefer({ beatId }) {
+  hoiTuCadence.deferBeat(beatId);
+}
 
 const isEarlyZiWindow = computed(() => {
   if (report.value?.active_convention?.is_early_zi_window != null) {
@@ -777,6 +885,8 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
     lastPersonSig = pSig;
     savedList.value = [];
     pngStatus.value = "";
+    hoiTuDoneBeats.value = [];
+    hoiTuBridgeNote.value = "";
     feedbackMap.value = {};
     feedbackStatus.value = {};
     feedbackSaving.value = {};
@@ -1101,6 +1211,22 @@ onBeforeUnmount(() => {
           <span class="ht-tier1-kicker">{{ nhanTuongBridge.tieu_de }}<template v-if="nhanTuongBridge.nhan"> · {{ nhanTuongBridge.nhan }}</template></span>
           <p>{{ nhanTuongBridge.cau }}</p>
           <p v-if="nhanTuongBridge.viec" class="ht-bridge-act"><strong>Gợi ý nhỏ:</strong> {{ nhanTuongBridge.viec }}</p>
+        </div>
+
+        <div v-if="hoiTuBridgeBeatId || hoiTuBridgeNote" class="no-print" data-test="ht-story-bridge-wrap">
+          <InlineStoryBridge
+            v-if="hoiTuBridgeBeatId"
+            :beat-id="hoiTuBridgeBeatId"
+            :initial-data="hoiTuBridgeInitial"
+            @bridge-submit="onHoiTuBridgeSubmit"
+            @bridge-defer="onHoiTuBridgeDefer"
+            @bridge-open-mirror="reopenLocalMirrorStudio"
+            @bridge-open-family="jumpToTab('family')"
+            @bridge-open-tim-gio-sinh="jumpToTab('trang-chu')"
+          />
+          <p v-if="hoiTuBridgeNote" class="ht-bridge-act" role="status" aria-live="polite">
+            {{ hoiTuBridgeNote }}
+          </p>
         </div>
       </section>
 
