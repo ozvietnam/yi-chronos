@@ -190,13 +190,13 @@ def tra_kinh_lac(tang_name: str) -> KinhLacResult | None:
     cap_info = KINH_LAC_12.get(cap_kinh, {})
 
     narrative = (
-        f"Kinh **{kinh}** ({info['type']}) — hành {info['hanh'].title()}, "
+        f"Kinh {kinh} ({info['type']}) — hành {info['hanh'].title()}, "
         f"quẻ {info['que']}.\n\n"
-        f"**Giờ vượng:** {info['gio_vuong']} — đây là giờ khí huyết chảy mạnh nhất qua kinh này, "
+        f"Giờ vượng: {info['gio_vuong']} — đây là giờ khí huyết chảy mạnh nhất qua kinh này, "
         f"nên dưỡng / châm cứu / bổ sung trong giờ này.\n\n"
-        f"**Chức năng:** {info['function']}\n\n"
-        f"**Triệu chứng khi bệnh:** {', '.join(info['trieu_chung_benh'])}\n\n"
-        f"**Cặp đôi biểu-lý:** {kinh} ↔ {cap_kinh} — "
+        f"Chức năng: {info['function']}\n\n"
+        f"Triệu chứng khi bệnh: {', '.join(info['trieu_chung_benh'])}\n\n"
+        f"Cặp đôi biểu-lý: {kinh} ↔ {cap_kinh} — "
         f"cùng hành {info['hanh'].title()}, "
         + (f"giờ vượng cặp: {cap_info.get('gio_vuong', '')}" if cap_info else "")
     )

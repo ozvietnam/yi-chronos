@@ -685,9 +685,9 @@ def tim_tuong_so(chan_thuong: str) -> TuongSoResult:
     primary = matched[0] if matched else CONG_THUC_TUONG_SO[0]
 
     huong_dan = (
-        "**Cách đọc nhẩm:**\n"
+        "Cách đọc nhẩm:\n"
         f"1. Tâm tịnh, ngồi thẳng, mắt khép nhẹ hoặc nhìn xuôi\n"
-        f"2. Đọc nhẩm dãy số **{primary['tuong_so']}** trong đầu (không cần nói ra)\n"
+        f"2. Đọc nhẩm dãy số {primary['tuong_so']} trong đầu (không cần nói ra)\n"
         f"3. Mỗi lần đọc cho hơi thở 1 nhịp. Đếm 36-108 lần/buổi\n"
         f"4. 2-3 buổi/ngày, vào giờ tạng tương ứng vượng nhất\n"
         f"5. Không cần ép — đọc với tâm thoải mái, không phải 'để khỏi bệnh' mà 'để tĩnh tâm'"
