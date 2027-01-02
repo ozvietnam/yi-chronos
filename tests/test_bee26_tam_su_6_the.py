@@ -36,6 +36,17 @@ DIVERSE_PROFILES = [
     {"birth_datetime_local": "1983-09-14T18:40:00", "gender": "nam", "full_birth_name": "Đặng Quốc Bảo", "current_name": "Bảo Đặng"},
 ]
 
+DIVERSE_PROFILES_SET2 = [
+    {"birth_datetime_local": "1984-02-15T07:30:00", "gender": "nam", "full_birth_name": "Bùi Minh Tuấn", "current_name": "Tuấn Bùi"},
+    {"birth_datetime_local": "2000-01-25T19:45:00", "gender": "nữ", "full_birth_name": "Đỗ Hải Yến", "current_name": "Hải Yến"},
+    {"birth_datetime_local": "1977-06-08T10:20:00", "gender": "nữ", "full_birth_name": "Phan Thu Trang", "current_name": "Thu Trang"},
+    {"birth_datetime_local": "1994-10-02T22:15:00", "gender": "nam", "full_birth_name": "Vũ Hoàng Nam", "current_name": "Hoàng Nam"},
+    {"birth_datetime_local": "1989-04-21T05:00:00", "gender": "nữ", "full_birth_name": "Trịnh Ngọc Mai", "current_name": None},
+    {"birth_datetime_local": "1998-09-09T13:10:00", "gender": "nam", "full_birth_name": "Lý Quang Vinh", "current_name": "Vinh"},
+    {"birth_datetime_local": "1981-12-17T15:50:00", "gender": "nữ", "full_birth_name": None, "current_name": None},
+    {"birth_datetime_local": "1993-02-28T08:40:00", "gender": "nam", "full_birth_name": "Ngô Thanh Tùng", "current_name": "Ngô Thanh Tùng"},
+]
+
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _FEAR_WORDS = (
     "đại hung",
@@ -216,7 +227,31 @@ def test_graceful_degradation_without_birth_or_name() -> None:
     assert "1979" not in json.dumps(res_no_name, ensure_ascii=False)
 
 
-def test_jaccard4_diversity_across_6_cards_and_8_profiles() -> None:
+def _assert_set_jaccard4(label: str, profiles: list[dict]) -> None:
+    for cid in EXPECTED_CARD_IDS:
+        outs_8 = [
+            resolve_tam_su_card(
+                cid,
+                as_of_iso="2027-02-10T09:30:00",
+                reference_year=2027,
+                **profile,
+            )
+            for profile in profiles
+        ]
+        max_8_sum = max(_jaccard4(outs_8[i]["tom_tat_10s"], outs_8[j]["tom_tat_10s"]) for i in range(8) for j in range(i + 1, 8))
+        max_8_full = max(
+            _jaccard4(
+                outs_8[i]["tom_tat_10s"] + " " + " ".join(outs_8[i]["hanh_dong_tuan_nay"]),
+                outs_8[j]["tom_tat_10s"] + " " + " ".join(outs_8[j]["hanh_dong_tuan_nay"]),
+            )
+            for i in range(8)
+            for j in range(i + 1, 8)
+        )
+        assert max_8_sum < 0.30, f"{label} {cid} 8-profile summary Jaccard4={max_8_sum:.4f}"
+        assert max_8_full < 0.30, f"{label} {cid} 8-profile full Jaccard4={max_8_full:.4f}"
+
+
+def test_jaccard4_diversity_across_6_cards_and_two_8_profile_sets() -> None:
     # 1) 6 thẻ trên cùng 1 hồ sơ
     outs_6 = [
         resolve_tam_su_card(
@@ -239,28 +274,26 @@ def test_jaccard4_diversity_across_6_cards_and_8_profiles() -> None:
     assert max_6_sum < 0.30, f"6-card summary Jaccard4={max_6_sum:.4f}"
     assert max_6_full < 0.30, f"6-card full Jaccard4={max_6_full:.4f}"
 
-    # 2) 8 hồ sơ đa dạng cho từng thẻ (cùng as_of_iso!)
-    for cid in EXPECTED_CARD_IDS:
-        outs_8 = [
-            resolve_tam_su_card(
-                cid,
-                as_of_iso="2027-02-10T09:30:00",
-                reference_year=2027,
-                **profile,
-            )
-            for profile in DIVERSE_PROFILES
-        ]
-        max_8_sum = max(_jaccard4(outs_8[i]["tom_tat_10s"], outs_8[j]["tom_tat_10s"]) for i in range(8) for j in range(i + 1, 8))
-        max_8_full = max(
-            _jaccard4(
-                outs_8[i]["tom_tat_10s"] + " " + " ".join(outs_8[i]["hanh_dong_tuan_nay"]),
-                outs_8[j]["tom_tat_10s"] + " " + " ".join(outs_8[j]["hanh_dong_tuan_nay"]),
-            )
-            for i in range(8)
-            for j in range(i + 1, 8)
-        )
-        assert max_8_sum < 0.30, f"{cid} 8-profile summary Jaccard4={max_8_sum:.4f}"
-        assert max_8_full < 0.30, f"{cid} 8-profile full Jaccard4={max_8_full:.4f}"
+    # 2) Hai bộ 8 hồ sơ tiếng Việt độc lập (cùng as_of_iso="2027-02-10T09:30:00")
+    _assert_set_jaccard4("set1", DIVERSE_PROFILES)
+    _assert_set_jaccard4("set2", DIVERSE_PROFILES_SET2)
+
+
+def test_r2_real_signals_woven_into_output() -> None:
+    res = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        as_of_iso="2027-02-10T09:30:00",
+        reference_year=2027,
+        **DIVERSE_PROFILES_SET2[0],
+    )
+    assert res["signals"]["trach_nhat"]["best_day"]["compat_note"]
+    assert res["signals"]["trach_nhat"]["best_day"]["compat_loai"]
+    action_text = " ".join(res["hanh_dong_tuan_nay"])
+    assert "tháng cá nhân" in action_text
+    assert "gốc " in action_text
+    assert any(k in res["tom_tat_10s"] for k in ("nấc khởi đầu", "nấc nền trong", "nấc giao thời", "nấc mở ngoài", "nấc cầm trịch", "nấc khép vòng"))
+    assert "1984" not in json.dumps(res, ensure_ascii=False)
+    assert "Bùi Minh Tuấn" not in json.dumps(res, ensure_ascii=False)
 
 
 def test_warm_latency_under_20ms_and_non_pii_cache() -> None:
