@@ -83,31 +83,41 @@ _PHONG_KIEN_CAM = re.compile(
 )
 
 # Khóa lệch lứa tuổi theo trẻ em < 18 và 4 nhóm trưởng thành decisions/0060.
+_S = r"[\s\-\u2013\u2014]+"
+
+# Miễn trừ đúng các cụm danh từ chỉ thân phận học sinh/con cái, tránh lọt "bỏ học sinh con sớm"
+# hay "phụ nữ sinh con một".
+_MIEN_TRU_SINH_CON = re.compile(
+    rf"\b(?<!bỏ[\s\-\u2013\u2014])(?<!phụ[\s\-\u2013\u2014])"
+    rf"(?:học|nam|nữ){_S}sinh{_S}con{_S}(?:nhà|ngoan|một)\b",
+    re.I,
+)
+
 _LECH_TUOI: dict[str, re.Pattern[str]] = {
     "tre_em": re.compile(
         r"\b(?:"
-        r"hôn[\s-]+nhân|kết[\s-]+hôn|ngoại[\s-]+tình|l[iy][\s-]+hôn|l[iy][\s-]+dị|l[iy][\s-]+thân|"
-        r"cưới[\s-]+muộn|cưới[\s-]+sớm|từ[\s-]+hôn|tảo[\s-]+hôn|ép[\s-]+duyên|"
-        r"yên[\s-]+bề[\s-]+gia[\s-]+thất|thành[\s-]+gia[\s-]+lập[\s-]+thất|"
-        r"vợ[\s-]+ch[ồổ]ng|phu[\s-]+thê|(?:góa|goá)[\s-]+(?:chồng|vợ)|"
-        r"lấy[\s-]+vợ|lấy[\s-]+chồng|đời[\s-]+vợ|đời[\s-]+chồng|tái[\s-]+giá|tái[\s-]+hôn|bạn[\s-]+đời|"
-        r"t[ìỳ][\s-]+thiếp|thứ[\s-]+thất|thê[\s-]+thiếp|vợ[\s-]+(?:bé|lẽ|cả|hai)|"
-        r"chồng[\s-]+vũ[\s-]+phu|khắc[\s-]+phu|khắc[\s-]+thê|"
-        r"nhân[\s-]+tình|bồ[\s-]+bịch|tiểu[\s-]+tam|đào[\s-]+hoa|đa[\s-]+tình|lăng[\s-]+nhăng|trăng[\s-]+hoa|"
-        r"dâm[\s-]+dật|dâm[\s-]+loạn|dâm[\s-]+đãng|dâm[\s-]+ô|gian[\s-]+dâm|tư[\s-]+thông|"
-        r"sắc[\s-]+dục|dục[\s-]+tình|tửu[\s-]+sắc|xướng[\s-]+k[ĩỹ]|"
-        r"ân[\s-]+ái|chăn[\s-]+gối|phòng[\s-]+the|tình[\s-]+dục|chuyện[\s-]+giường[\s-]+chiếu|"
-        r"bầu[\s-]+bí|mang[\s-]+thai|có[\s-]+thai|s[ảẩ]y[\s-]+thai|phá[\s-]+thai|thai[\s-]+sản|"
-        r"hiếm[\s-]+muộn|vô[\s-]+sinh|sinh[\s-]+nở|sinh[\s-]+hạ|đẻ[\s-]+con|có[\s-]+con[\s-]+riêng|"
-        r"phụ[\s-]+nữ[\s-]+sinh[\s-]+con|"
-        r"(?<!học[\s-])(?<!nam[\s-])(?<!nữ[\s-])(?<!phát[\s-])sinh[\s-]+con(?![\s-]+số\b)|"
-        r"tự[\s-]+tử|tự[\s-]+sát|tự[\s-]+làm[\s-]+hại[\s-]+bản[\s-]+thân|nghĩ[\s-]+quẩn|"
-        r"chết[\s-]+non|chết[\s-]+yểu|yểu[\s-]+mệnh|đoản[\s-]+thọ|"
-        r"vỡ[\s-]+nợ|phá[\s-]+sản|nợ[\s-]+nần|thế[\s-]+chấp|cờ[\s-]+bạc|cá[\s-]+độ|"
-        r"tù[\s-]+tội|ngồi[\s-]+tù|hình[\s-]+ngục|"
-        r"nghỉ[\s-]+hưu|hưu[\s-]+trí|về[\s-]+già|tuổi[\s-]+già|xế[\s-]+chiều|xế[\s-]+bóng|chăm[\s-]+cháu|"
-        r"con[\s-]+cháu[\s-]+sum[\s-]+vầy|tiền[\s-]+mãn[\s-]+kinh|mãn[\s-]+kinh|"
-        r"hậu[\s-]+vận|vãn[\s-]+niên|văn[\s-]+niên|tuổi[\s-]+trung[\s-]+niên"
+        rf"hôn{_S}nhân|kết{_S}hôn|ngoại{_S}tình|l[iy]{_S}hôn|l[iy]{_S}dị|l[iy]{_S}thân|"
+        rf"cưới{_S}muộn|cưới{_S}sớm|từ{_S}hôn|tảo{_S}hôn|ép{_S}duyên|"
+        rf"yên{_S}bề{_S}gia{_S}thất|thành{_S}gia{_S}lập{_S}thất|"
+        rf"vợ{_S}ch[ồổ]ng|phu{_S}thê|người{_S}hôn{_S}phối|(?:góa|goá){_S}(?:chồng|vợ)|"
+        rf"lấy{_S}vợ|lấy{_S}chồng|đời{_S}vợ|đời{_S}chồng|tái{_S}giá|tái{_S}hôn|bạn{_S}đời|"
+        rf"t[ìỳ]{_S}thiếp|thứ{_S}thất|thê{_S}thiếp|vợ{_S}(?:bé|lẽ|cả|hai|nhỏ)|"
+        rf"chồng{_S}vũ{_S}phu|khắc{_S}phu|khắc{_S}thê|thất{_S}tiết|"
+        rf"nhân{_S}tình|tình{_S}nhân|người{_S}tình|bồ{_S}bịch|bồ{_S}nhí|tiểu{_S}tam|"
+        rf"tình{_S}một{_S}đêm|đào{_S}hoa|đa{_S}tình|lăng{_S}nhăng|trăng{_S}hoa|"
+        rf"dâm{_S}dật|dâm{_S}loạn|dâm{_S}đãng|dâm{_S}ô|gian{_S}dâm|tư{_S}thông|mại{_S}dâm|hiếp{_S}dâm|"
+        rf"sắc{_S}dục|dục{_S}tình|tửu{_S}sắc|xướng{_S}k[ĩỹ]|"
+        rf"ân{_S}ái|chăn{_S}gối|phòng{_S}the|tình{_S}dục|chuyện{_S}giường{_S}chiếu|"
+        rf"bầu{_S}bí|có{_S}bầu|mang{_S}thai|có{_S}thai|s[ảẩ]y{_S}thai|phá{_S}thai|thai{_S}sản|"
+        rf"hiếm{_S}muộn|vô{_S}sinh|sinh{_S}nở|sinh{_S}hạ|đẻ{_S}con|có{_S}con{_S}riêng|"
+        rf"sinh{_S}con(?!{_S}số\b)|"
+        rf"tự{_S}tử|tự{_S}sát|tự{_S}làm{_S}hại{_S}bản{_S}thân|nghĩ{_S}quẩn|"
+        rf"chết{_S}non|chết{_S}yểu|yểu{_S}mệnh|đoản{_S}thọ|"
+        rf"vỡ{_S}nợ|phá{_S}sản|nợ{_S}nần|thế{_S}chấp|cờ{_S}bạc|cá{_S}độ|"
+        rf"tù{_S}tội|ngồi{_S}tù|hình{_S}ngục|"
+        rf"nghỉ{_S}hưu|hưu{_S}trí|về{_S}già|tuổi{_S}già|xế{_S}chiều|xế{_S}bóng|chăm{_S}cháu|"
+        rf"con{_S}cháu{_S}sum{_S}vầy|tiền{_S}mãn{_S}kinh|mãn{_S}kinh|"
+        rf"hậu{_S}vận|vãn{_S}niên|văn{_S}niên|tuổi{_S}trung{_S}niên"
         r")\b",
         re.I,
     ),
@@ -445,7 +455,8 @@ def _la_menh_de_hop_le(cau: str, g_norm: str, nhom_tuoi: str | None) -> bool:
             return False
 
     if nhom_tuoi and nhom_tuoi in _LECH_TUOI:
-        if _LECH_TUOI[nhom_tuoi].search(cau):
+        cau_tuoi = _MIEN_TRU_SINH_CON.sub(" ", cau) if nhom_tuoi == "tre_em" else cau
+        if _LECH_TUOI[nhom_tuoi].search(cau_tuoi):
             return False
     return True
 

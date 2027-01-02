@@ -413,8 +413,10 @@ async def render_from_birth(birth: BirthInput) -> dict:
     ):
         if pub_key in result:
             result[pub_key] = sanitize_tu_vi_3layer_public(result[pub_key])
-    if isinstance(result.get("la_so_input"), dict) and "cach_sach" in result["la_so_input"]:
-        result["la_so_input"]["cach_sach"] = sanitize_tu_vi_3layer_public(result["la_so_input"]["cach_sach"])
+    if isinstance(result.get("la_so_input"), dict):
+        result["la_so_input"].pop("tuoi_duong", None)
+        if "cach_sach" in result["la_so_input"]:
+            result["la_so_input"]["cach_sach"] = sanitize_tu_vi_3layer_public(result["la_so_input"]["cach_sach"])
     return result
 
 

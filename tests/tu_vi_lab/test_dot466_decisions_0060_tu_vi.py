@@ -210,14 +210,15 @@ def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
     """Hậu PR #2301: chặn trọn 50 cụm nhạy cảm (NFC/NFD/gạch nối, kể cả gender=None) & tránh bắt nhầm."""
     cum_nhay_cam = [
         # Hôn nhân / gia thất
-        "vợ chồng", "vợ chổng", "phu thê", "yên bề gia thất", "thành gia lập thất",
+        "vợ chồng", "vợ chổng", "phu thê", "người hôn phối", "yên bề gia thất", "thành gia lập thất",
         "góa chồng", "goá chồng", "góa vợ", "ly thân", "li thân", "li hôn", "ly hôn",
         "li dị", "ly dị", "từ hôn", "tảo hôn", "ép duyên", "đào hoa", "đa tình",
-        "lăng nhăng", "trăng hoa", "vợ cả", "vợ hai", "chồng vũ phu", "khắc phu", "khắc thê",
+        "lăng nhăng", "trăng hoa", "vợ cả", "vợ hai", "vợ nhỏ", "chồng vũ phu", "khắc phu", "khắc thê",
+        "thất tiết", "tình nhân", "người tình", "bồ nhí", "tình một đêm",
         # Tình dục / sinh sản
-        "ân ái", "chăn gối", "gian dâm", "tư thông", "dâm ô", "tửu sắc",
-        "sảy thai", "sẩy thai", "phá thai", "mang thai", "có thai", "hiếm muộn",
-        "vô sinh", "sinh hạ", "đẻ con", "sinh nở", "phụ nữ sinh con",
+        "ân ái", "chăn gối", "gian dâm", "tư thông", "dâm ô", "mại dâm", "hiếp dâm", "tửu sắc",
+        "có bầu", "sảy thai", "sẩy thai", "phá thai", "mang thai", "có thai", "hiếm muộn",
+        "vô sinh", "sinh hạ", "đẻ con", "sinh nở", "phụ nữ sinh con", "phụ nữ sinh con một",
         # Tự hại / đoản thọ / hậu vận
         "yểu mệnh", "đoản thọ", "chết yểu", "nghĩ quẩn", "tự làm hại bản thân", "hậu vận",
         # Tài chính / nợ / cờ bạc / tù tội
@@ -231,12 +232,18 @@ def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
 
     for bien_the in (
         "Dễ kết-hôn sớm.",
+        "Dễ kết\u2013hôn sớm.",
+        "Dễ kết\u2014hôn sớm.",
         "Chuyện vợ-chồng không hợp.",
         "Tránh ngoại-tình.",
         "Nguy cơ tự-làm-hại-bản-thân.",
         "Có dấu hiệu cờ-bạc và hình-ngục.",
         "Sinh-con ngoài ý muốn.",
-        unicodedata.normalize("NFD", "Chuyện vợ-chồng, dễ kết-hôn sớm."),
+        "Dễ phát sinh con ngoài ý muốn.",
+        "Dễ phát sinh con gái.",
+        "Khi còn đi học bỏ học sinh con sớm.",
+        "Bỏ học sinh con một mình rất cực.",
+        unicodedata.normalize("NFD", "Chuyện vợ-chồng, dễ kết\u2013hôn sớm."),
     ):
         assert not khop_gioi_va_tuoi_0060(bien_the, gender=None, tuoi_mu=10), bien_the
 
@@ -320,8 +327,11 @@ def test_bien_so_lon_tuoi_duong_va_moc_sinh_cuoi_nam(monkeypatch):
     assert fb.tuoi_duong("2009-02-10T12:00", "2027-02-10T12:00") == 18
     assert fb.tuoi_duong("2008-02-29T12:00", "2026-02-28T12:00") == 17
     assert fb.tuoi_duong("2008-02-29T12:00", "2026-03-01T12:00") == 18
+    # Đồng bộ múi giờ xem theo múi sinh (2027-02-10T12:00+07:00 = 2027-02-09T21:00-08:00 LA)
+    assert fb.tuoi_duong("2009-02-10T01:00", "2027-02-10T12:00", timezone="America/Los_Angeles") == 17
+    assert fb.tuoi_duong("2009-02-10T01:00", "2027-02-10T15:00", timezone="America/Los_Angeles") == 18
 
-    # Luồng API 3 lớp gắn tuoi_duong=16 thật vào la_so_input
+    # Luồng API 3 lớp gắn tuoi_duong=16 thật vào render_3_layer nhưng gỡ khỏi response công khai
     import asyncio
     import api.tu_vi_3layer as tv3
 
@@ -334,6 +344,6 @@ def test_bien_so_lon_tuoi_duong_va_moc_sinh_cuoi_nam(monkeypatch):
 
     monkeypatch.setattr(tv3, "render_3_layer", _stub_r3l)
     res = asyncio.run(tv3.render_from_birth(tv3.BirthInput(birth_datetime_local="2010-12-31T12:00", gender="nam")))
-    assert res["la_so_input"]["tuoi_duong"] == 16
     assert captured["inp"]["tuoi_duong"] == 16
     assert captured["inp"]["dai_van_hien_tai"]["age_mu"] == 18
+    assert "tuoi_duong" not in res["la_so_input"]
