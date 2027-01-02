@@ -144,4 +144,34 @@ describe("Ca 396 — A11y aria-pressed, tương phản .seg-role & chuẩn bậc
     expect(vongSao).toContain(".vsl-detail h3 {");
     expect(vongSao).toContain(".vsl-detail h3 small {");
   });
+
+  it("Ca 410: 0 rule CSS font-size dưới 12px / 0.75rem trong main.css (kể cả ở SCALE_MIN của --reading-scale)", () => {
+    const css = read("../styles/main.css");
+    const prefs = read("../composables/useReadingPrefs.js");
+    const scaleMin = Number(prefs.match(/const SCALE_MIN = ([0-9.]+);/)?.[1]);
+    expect(scaleMin).toBeGreaterThan(0);
+
+    const toPx = (num, unit) => {
+      const u = unit.toLowerCase();
+      if (u === "px") return Number(num);
+      if (u === "pt") return (Number(num) * 96) / 72;
+      return Number(num) * 16; // rem / em
+    };
+
+    const hits = [];
+    for (const m of css.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\(--reading-scale[^)]*\)\s*\)$/i);
+      if (plain) {
+        if (toPx(plain[1], plain[2]) < 12) hits.push(raw);
+      } else if (scaled) {
+        if (toPx(scaled[1], scaled[2]) * scaleMin < 12) hits.push(`${raw} @ ${scaleMin}`);
+      } else {
+        hits.push(`unparsed: ${raw}`);
+      }
+    }
+    expect(hits).toEqual([]);
+    expect(css).toMatch(/\.panel-title small\s*\{[^}]*font-size:\s*12px;/s);
+  });
 });
