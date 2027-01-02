@@ -448,3 +448,41 @@ def test_luan_sau_0069_performance_under_2ms():
         compose_luan_giai(st, current_age=age)
     dt_full_ms = (time.perf_counter() - t1) * 1000 / len(states)
     assert dt_full_ms <= 5.0, f"compose_luan_giai={dt_full_ms:.3f}ms"
+
+
+def test_api_bat_tu_luan_giai_reference_year_and_bounds():
+    """POST /api/bat-tu/luan-giai phải nhận reference_year và chặn giá trị biên/sai kiểu (Ca 408)."""
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+
+    client = TestClient(app)
+    base_payload = {
+        "birth_datetime_local": "1988-06-05T23:30",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+    }
+
+    r_default = client.post("/api/bat-tu/luan-giai", json=base_payload)
+    r_2027 = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": 2027})
+    r_2028 = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": 2028})
+    assert r_default.status_code == 200
+    assert r_2027.status_code == 200
+    assert r_2028.status_code == 200
+
+    dr_default = r_default.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+    dr_2027 = r_2027.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+    dr_2028 = r_2028.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+
+    assert dr_default["reference_year"] == 2027
+    assert dr_default["can_chi_nam"] == "Đinh Mùi"
+    assert dr_2027["reference_year"] == 2027
+    assert dr_2027["can_chi_nam"] == "Đinh Mùi"
+    assert dr_2028["reference_year"] == 2028
+    assert dr_2028["can_chi_nam"] == "Mậu Thân"
+    assert "Mậu Thân" in dr_2028["tuong_tac"]
+    assert "Đinh Mùi" not in dr_2028["tuong_tac"]
+
+    for bad_year in (0, -5, 10000, True, False, 2027.5, 2027.0, "2028", "abc", None):
+        r_bad = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": bad_year})
+        assert r_bad.status_code == 422, f"reference_year={bad_year!r} trả {r_bad.status_code} thay vì 422"

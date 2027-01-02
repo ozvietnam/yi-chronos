@@ -306,7 +306,7 @@ def post_trang_hoi_tu(
     req: TrangHoiTuRequest,
     caller: dict = Depends(optional_caller),
 ) -> dict[str, Any]:
-    """Dựng Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`, 0-LLM, Zero-PII)."""
+    """Dựng Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`, thuần tất định, không dùng mô hình ngôn ngữ, không lưu định danh cá nhân)."""
     t0 = time.perf_counter()
     _require_api_enabled()
     rate_limit_caller(caller, bucket="trang-hoi-tu", limit=60, window_sec=60)
