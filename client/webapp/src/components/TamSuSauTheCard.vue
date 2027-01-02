@@ -241,6 +241,10 @@ async function syncCards() {
 
 async function persistCardSelection(cleanId, seq) {
   if (!VALID_CONCERN_IDS.has(cleanId)) return;
+  const effectiveLoggedIn = Boolean(isAuthenticated.value);
+  const effectiveUserId = soulmateUserId.value;
+  const effectivePersonId = numericPersonId.value;
+  const effectiveSessionToken = sessionToken.value || "";
   const existing = soulmateProfile.layers.value?.dilemma || {};
   savingGraceActive.value = true;
   internalSavingId = cleanId;
@@ -252,10 +256,14 @@ async function persistCardSelection(cleanId, seq) {
       existing.concern === cleanId
         ? { ok: true }
         : await soulmateProfile.saveLayer("dilemma", payload, {
-            sessionToken: sessionToken.value || "",
+            userId: effectiveUserId,
+            personId: effectivePersonId,
+            isLoggedIn: effectiveLoggedIn,
+            sessionToken: effectiveSessionToken,
+            requireServer: Boolean(effectiveLoggedIn && effectivePersonId),
           });
     if (seq !== resolveSeq) return;
-    if (saveRes?.ok) {
+    if (saveRes?.ok && saveRes.persisted !== "memory") {
       startSavedGraceWindow();
     } else {
       savingGraceActive.value = false;
