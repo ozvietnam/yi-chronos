@@ -6,11 +6,26 @@ Chỉ đọc các tín hiệu cấu trúc đã tổng hợp trong `school_detail
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from .dinh_ly_goc import doc_dinh_ly_goc
 
 MAX_THEOREMS = 3
+SUPPORTED_SCHOOL_KEYS = (
+    "tu_vi",
+    "bat_tu",
+    "ha_lac",
+    "mai_hoa",
+    "luc_hao",
+    "lien_hoa",
+    "ky_mon",
+    "thai_at",
+    "dai_luc_nham",
+    "phong_thuy",
+    "dong_y",
+    "than_so",
+)
 _SAFE_FIELDS = (
     "id",
     "ten",
@@ -33,6 +48,32 @@ def _as_num(val: Any) -> float:
     return 0.0
 
 
+def _as_finite_num(val: Any) -> float | None:
+    if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val):
+        return float(val)
+    return None
+
+
+_INT_RE = re.compile(r"[+-]?[0-9]+")
+
+
+def _as_int(val: Any) -> int | None:
+    if isinstance(val, bool) or val is None:
+        return None
+    if isinstance(val, int):
+        return val
+    if isinstance(val, float) and math.isfinite(val) and val.is_integer():
+        return int(val)
+    if isinstance(val, str):
+        s = val.strip()
+        if _INT_RE.fullmatch(s):
+            try:
+                return int(s)
+            except ValueError:
+                return None
+    return None
+
+
 def _join_lower(items: Any) -> str:
     if not isinstance(items, (list, tuple)):
         return ""
@@ -50,13 +91,19 @@ def _collect_candidates(
     school_details: dict[str, Any],
     overview: dict[str, Any],
 ) -> list[tuple[str, int, str]]:
-    """Trả danh sách `(theorem_id, score, ly_do_khop)` theo tín hiệu cấu trúc lá số."""
+    """Trả danh sách `(theorem_id, score, ly_do_khop)` theo tín hiệu cấu trúc lá số trên đủ 12 môn."""
     tv = _as_dict(school_details.get("tu_vi"))
     bt = _as_dict(school_details.get("bat_tu"))
     hl = _as_dict(school_details.get("ha_lac"))
+    mh = _as_dict(school_details.get("mai_hoa"))
+    lh = _as_dict(school_details.get("luc_hao"))
+    lho = _as_dict(school_details.get("lien_hoa"))
     km = _as_dict(school_details.get("ky_mon"))
-    ts = _as_dict(school_details.get("than_so"))
+    ta = _as_dict(school_details.get("thai_at"))
+    dln = _as_dict(school_details.get("dai_luc_nham"))
     pt = _as_dict(school_details.get("phong_thuy"))
+    dy = _as_dict(school_details.get("dong_y")) or _as_dict(school_details.get("dong_y_van_khi"))
+    ts = _as_dict(school_details.get("than_so"))
     hc = _as_dict(school_details.get("hoang_cuc"))
     tb = _as_dict(school_details.get("thiet_ban"))
     axes = overview.get("axes_active") if isinstance(overview.get("axes_active"), list) else []
@@ -139,6 +186,34 @@ def _collect_candidates(
                 74,
                 "Nhịp năng lượng tương đối cân bằng; giữ sinh hoạt đều và môi trường hài hòa giúp phát huy bền.",
             ))
+        if (
+            bt.get("has_clash") is True
+            or _as_num(bt.get("luc_xung_count")) >= 1
+            or _as_num(bt.get("clash_count")) >= 1
+        ):
+            candidates.append((
+                "bat_tu_hinh_xung_hop",
+                79,
+                "Cấu trúc có tín hiệu đối lưu rõ, hợp đón nhận góc nhìn khác để tháo chỗ đang đóng cứng.",
+            ))
+        if bt.get("month_branch") or bt.get("season"):
+            candidates.append((
+                "bat_tu_mo_kho_tich_tru",
+                72,
+                "Nhịp mùa sinh gợi ý mở phần tích lũy đúng thời điểm thay vì dồn hết sức quanh năm.",
+            ))
+        if bt.get("hidden_stems") or bt.get("tang_can"):
+            candidates.append((
+                "bat_tu_tang_can_an_sau",
+                71,
+                "Phần năng lượng ẩn bên trong nhắc chăm bồi thói quen nền bền bỉ phía sau công việc nổi.",
+            ))
+        if bt.get("dm_element") or bt.get("elements"):
+            candidates.append((
+                "bat_tu_thong_quan",
+                69,
+                "Bước đệm chuyển tiếp mượt giữa nghĩ, làm và nghỉ giúp năng lượng không kẹt ở một góc.",
+            ))
 
     # ── Liên môn & trục hành động ──
     if overview.get("concordance_tied") is True:
@@ -150,46 +225,288 @@ def _collect_candidates(
 
     if hl:
         hl_match = str(hl.get("menh_hop_cach") or "")
+        hl_line = _as_int(hl.get("moving_line") if "moving_line" in hl else hl.get("hao_dong"))
         if hl_match == "khong_hop_cach":
             candidates.append((
                 "ha_lac_so_bien_gioi_han",
                 83,
                 "Cấu trúc nền có nét lệch pha nhẹ, nên chia nhỏ mục tiêu và dừng đúng biên độ ở từng chặng.",
             ))
-        else:
+        if hl_line is not None and 1 <= hl_line <= 6:
+            candidates.append((
+                "ha_lac_diem_chuyen_tu_tu",
+                78,
+                "Điểm chuyển hiện tại nằm gọn ở một mắt xích rõ, đi chậm từng nhịp để hai pha kịp khớp nhau.",
+            ))
+        if hl.get("nguyen_duong") or hl.get("ban_the"):
+            candidates.append((
+                "ha_lac_nhip_co_gian_tu_nhien",
+                73,
+                "Vốn nền ban đầu cần cả nhịp gom rễ lắng xuống lẫn nhịp mở rộng bền bỉ mỗi ngày.",
+            ))
+        if hl.get("tieu_van"):
+            candidates.append((
+                "ha_lac_thu_tu_khong_nhay_coc",
+                72,
+                "Nhịp từng năm là từng nấc thứ tự nhỏ; đi vững từng bước bền hơn nhảy tắt nhiều khâu.",
+            ))
+        if hl_match != "khong_hop_cach":
             candidates.append((
                 "ha_lac_tien_hau_thien",
                 70,
                 "Gợi nhớ tinh thần tiên thiên gặp rèn luyện hậu thiên: nền tốt chỉ nở hoa khi giữ thói quen đều.",
             ))
 
+    if mh:
+        mh_line = _as_int(mh.get("moving_line"))
+        mh_chinh = str(mh.get("chinh_quai") or "")
+        mh_bien = str(mh.get("bien_quai") or "")
+        mh_rel = str(mh.get("the_dung_rel") or mh.get("the_dung") or "").lower()
+        if mh_line in (1, 6):
+            candidates.append((
+                "mai_hoa_do_xa_mo_khung",
+                79,
+                "Điểm động rơi ở đầu hoặc cuối mạch, nên giữ phương án mở và nhịp nhẹ tay ở hai đầu việc.",
+            ))
+        elif mh_line is not None and 1 <= mh_line <= 6:
+            if mh_chinh and mh_bien and mh_bien != mh_chinh:
+                candidates.append((
+                    "mai_hoa_dong_tinh",
+                    77,
+                    "Có chuyển biến rõ giữa phần gốc và phần biến, hợp quan sát kỹ xu hướng đổi nhịp.",
+                ))
+            else:
+                candidates.append((
+                    "mai_hoa_mot_vat_nhieu_nghia",
+                    75,
+                    "Diễn biến đang nằm ở khâu giữa, một đặc điểm đổi bối cảnh có thể mang vai trò khác.",
+                ))
+        if any(k in mh_rel for k in ("khắc", "tiết", "sinh", "tỷ")):
+            candidates.append((
+                "mai_hoa_luc_that_theo_mua",
+                76,
+                "Quan hệ thuận cản đang rõ, cân đối bước tiến theo đúng lúc thuận giúp đỡ hao sức vô ích.",
+            ))
+        if mh_chinh and (not mh_bien or mh_bien == mh_chinh):
+            candidates.append((
+                "mai_hoa_hoi_tinh_khong_roi",
+                73,
+                "Tình thế tương đối tĩnh, giữ lòng lắng dịu giúp nhìn rõ thông tin thật trước mắt.",
+            ))
+        candidates.append((
+            "mai_hoa_ngoai_ung_quan_sat",
+            67,
+            "Những tín hiệu nhỏ xung quanh nhắc quay lại kiểm sự chú tâm của mình trước khi kết luận.",
+        ))
+
+    if lh:
+        mv_raw = lh.get("moving_lines")
+        mv_list = mv_raw if isinstance(mv_raw, list) else []
+        p_hex = str(lh.get("primary_hexagram") or "")
+        t_hex = str(lh.get("transformed_hexagram") or "")
+        if lh.get("khong_vong"):
+            candidates.append((
+                "luc_hao_khong_vong_doi_ky",
+                79,
+                "Có khoảng thông tin chưa rõ ràng, chừa thêm thời gian kiểm chứng trước khi ép chốt.",
+            ))
+        if len(mv_list) >= 2:
+            candidates.append((
+                "luc_hao_nhieu_dong_kho_doan",
+                77,
+                "Nhiều điểm cùng chuyển động một lúc, gom về một việc lõi giúp dễ thấy gốc vấn đề hơn.",
+            ))
+        elif len(mv_list) == 1:
+            candidates.append((
+                "luc_hao_tinh_dong_bien",
+                76,
+                "Một tín hiệu chuyển động nổi bật gợi ý theo dõi sát điểm biến chính trước khi mở thêm việc.",
+            ))
+        if lh.get("the_ung") or lh.get("ung_yao"):
+            candidates.append((
+                "luc_hao_the_ung_hai_phia",
+                74,
+                "Soi rõ vai mình và vai đối phương trước khi cam kết giúp tránh hiểu nhầm giữa chừng.",
+            ))
+        if lh.get("month_branch") or lh.get("day_branch") or lh.get("nhat_nguyet"):
+            candidates.append((
+                "luc_hao_tien_thoai_nhip_buoc",
+                73,
+                "Kế hoạch chín mượt hơn khi rõ lúc nào nên tiến và lúc nào nên lùi chỉnh thế theo bối cảnh.",
+            ))
+        if (p_hex and t_hex and p_hex == t_hex) or (isinstance(mv_raw, list) and len(mv_list) == 0):
+            candidates.append((
+                "luc_hao_hop_xung_gan_bo",
+                72,
+                "Nhịp việc hiện ít xáo trộn, hợp đi chậm để củng cố phần bền và khép gọn việc cũ.",
+            ))
+        candidates.append((
+            "luc_hao_quan_he_nguon",
+            69,
+            "Nhìn rõ nguồn nâng đỡ và phần tiêu hao trong từng bước giúp quyết định cân bằng hơn.",
+        ))
+
+    if lho:
+        lho_dot = _as_int(lho.get("dot_count"))
+        lho_kt = _as_int(lho.get("khong_thoi_count"))
+        if lho.get("completed") is False:
+            candidates.append((
+                "lien_mon_lech_nhau_moi_dang_soi",
+                78,
+                "Chuỗi diễn biến chưa khép vòng cuối; chỗ còn lệch mở ra điểm mù đáng xem trước khi kết luận.",
+            ))
+        if (lho_kt is not None and lho_kt >= 13) or (lho_dot is not None and lho_dot >= 3):
+            candidates.append((
+                "lien_mon_tu_hanh_dong_nho",
+                76,
+                "Hành trình gồm nhiều chặng nối tiếp, chuyển thành từng việc nhỏ vừa sức giúp đi tới đích êm.",
+            ))
+        elif lho_dot == 1 or lho_kt == 5:
+            candidates.append((
+                "lien_mon_ngon_ngu_khac_cung_goc",
+                75,
+                "Phạm vi diễn biến gọn ngắn, chạm đúng điểm kẹt cốt lõi giúp xử lý dứt khoát và nhẹ đầu.",
+            ))
+        if lho.get("ta_reference_trigram") or lho.get("ta_reference_element"):
+            candidates.append((
+                "lien_mon_trung_dung_khong_chon_phe",
+                74,
+                "Giữa nhiều luồng kéo ngược nhau, giữ trục giữa rõ ràng giúp thích nghi không lệch hướng.",
+            ))
+        candidates.append((
+            "lien_mon_khong_cong_don_noi_lo",
+            66,
+            "Dùng góc nhìn tham chiếu để nhẹ lòng và sáng rõ hơn, không gom thêm lo lắng mang theo.",
+        ))
+
     if km:
         km_cnt = _as_num(km.get("cach_cuc_count"))
+        km_bc = str(km.get("bai_cuc") or "").lower()
         if km_cnt >= 1:
             candidates.append((
                 "ky_mon_mon_cua_sang",
                 85,
                 "Bối cảnh câu hỏi có dấu hiệu đa chiều — luôn còn một cửa sáng gọn nhẹ để thử bước nhỏ an toàn.",
             ))
-        else:
+        if km.get("phuc_ngam") is True or km.get("phan_ngam") is True or "phục ngâm" in km_bc or "phản ngâm" in km_bc:
             candidates.append((
-                "ky_mon_chuan_bi_hau_can",
-                68,
-                "Giữ sẵn một phương án lùi êm khi kế hoạch đổi gió giúp bạn chủ động hơn.",
+                "ky_mon_nhip_cho_dung_luc",
+                80,
+                "Tình thế mang dấu hiệu lặp lại hoặc đảo chiều; đứng yên giữ lực đúng lúc giúp giảm va đập.",
             ))
+        if "âm" in km_bc or "dương" in km_bc:
+            candidates.append((
+                "ky_mon_chu_khach_thoi_co",
+                72,
+                "Nhịp chủ động và lắng theo luân phiên đều đặn, nắm đúng pha hiện tại giúp dùng sức trúng chỗ.",
+            ))
+        if km.get("tiet_khi"):
+            candidates.append((
+                "ky_mon_phan_bo_trong_tam",
+                70,
+                "Mốc chuyển tiết khí là dịp gọn để dồn lực về một điểm tựa thay vì rải mỏng mọi hướng.",
+            ))
+        candidates.append((
+            "ky_mon_chuan_bi_hau_can",
+            68,
+            "Giữ sẵn một phương án lùi êm khi kế hoạch đổi gió giúp bạn chủ động hơn.",
+        ))
+
+    if ta:
+        chu_val = _as_num(ta.get("chu_toan"))
+        khach_val = _as_num(ta.get("khach_toan"))
+        nam_cung = _as_int(ta.get("nam_trong_cung"))
+        palace = _as_int(ta.get("thai_at_palace"))
+        if chu_val > 16 or khach_val > 16:
+            candidates.append((
+                "hoang_cuc_bon_pha_sinh_truong",
+                77,
+                "Chu kỳ rộng trải đủ bốn pha gieo, lớn, thu và cất — ưu tiên giữ sức bền đều thay vì vội gộp bước.",
+            ))
+        if nam_cung in (1, 3):
+            candidates.append((
+                "hoang_cuc_binh_do_chuyen_pha",
+                75,
+                "Đang chạm đầu hoặc cuối một nhịp ngắn, coi giai đoạn giao mùa là vùng đệm bình thường giúp bớt vội.",
+            ))
+        if chu_val > 0 and khach_val > 0:
+            candidates.append((
+                "hoang_cuc_nhat_phan_vi_nhi",
+                74,
+                "Mỗi bước mở ra đều có cả hai mặt chủ động và ứng biến đi liền, đối chiếu cả hai giúp chọn đúng nhịp.",
+            ))
+        if palace == 5:
+            candidates.append((
+                "hoang_cuc_dung_tam_trung_truc",
+                73,
+                "Giữ tâm ở trục trung tâm yên ổn giúp cân đúng tỷ lệ và thời điểm cho các hướng xung quanh.",
+            ))
+        candidates.append((
+            "hoang_cuc_nguyen_hoi_van_the",
+            65,
+            "Đặt biến động trước mắt vào khung chu kỳ nhiều năm giúp đầu óc dịu lại và bớt vội vàng.",
+        ))
+
+    if dln:
+        tm_low = str(dln.get("tong_mon") or "").lower()
+        tam_list = dln.get("tam_truyen") if isinstance(dln.get("tam_truyen"), list) else []
+        if dln.get("phuc_ngam") is True or dln.get("phan_ngam") is True or "phục ngâm" in tm_low or "phản ngâm" in tm_low:
+            candidates.append((
+                "ky_mon_tin_hieu_nhieu_thong_tin",
+                78,
+                "Có tín hiệu lặp lại hoặc đảo chiều, rất hợp tách nhiễu khỏi tín hiệu gốc trước khi đi tiếp.",
+            ))
+        elif any(k in tm_low for k in ("tặc khắc", "trọng thẩm", "tỷ dụng")):
+            candidates.append((
+                "ky_mon_nut_giao_hoa_giai",
+                76,
+                "Điểm khởi đầu lộ rõ nút nghẽn chính, tháo căng thẳng bằng điểm chung nhỏ giúp chuỗi sau nhẹ hơn.",
+            ))
+        elif any(k in tm_low for k in ("thiệp hại", "dao khắc")):
+            candidates.append((
+                "ky_mon_dia_the_va_nguon_luc",
+                75,
+                "Diễn biến đang nhấn vào chặng giữa, rà lại nền đất và nguồn lực thật giúp chỉnh hướng kịp lúc.",
+            ))
+        if len(tam_list) >= 3:
+            candidates.append((
+                "lien_mon_tu_hanh_dong_nho",
+                73,
+                "Nhìn trọn ba chặng đầu, giữa và khép rồi đổi thành một việc nhỏ giúp giảm hẳn sốt ruột giữa đường.",
+            ))
+        candidates.append((
+            "ky_mon_nhip_cho_dung_luc",
+            65,
+            "Khoảng dữ kiện chưa rõ nhắc đứng yên giữ lực đúng lúc trước khi cam kết sâu.",
+        ))
 
     if ts:
         py = ts.get("personal_year")
-        py_val = py.get("value") if isinstance(py, dict) else py
-        is_cycle_edge = (
-            not isinstance(py_val, bool)
-            and (py_val in (1, 9) or (isinstance(py_val, str) and py_val.strip() in ("1", "9")))
-        )
-        if is_cycle_edge:
+        py_raw = py.get("value") if isinstance(py, dict) else py
+        py_int = _as_int(py_raw)
+        if py_int in (1, 9):
             candidates.append((
                 "than_so_chu_ky_chin_nam",
                 81,
                 "Nhịp năm đang chạm mốc khép vòng hoặc khởi đầu mới, hợp dọn gọn việc cũ trước khi gieo hạt.",
+            ))
+        elif py_int in (4, 5, 6):
+            candidates.append((
+                "than_so_lap_lai_de_qua_tai",
+                71,
+                "Nhịp giữa chu kỳ nhắc giữ đều sức bền và tránh lặp quá tay một thói quen quen thuộc.",
+            ))
+        elif py_int in (2, 7):
+            candidates.append((
+                "than_so_mat_na_va_nhu_cau_that",
+                70,
+                "Nhịp năm gợi ý chừa khoảng lắng để phân biệt điều mình tỏ ra bên ngoài với nhu cầu thật bên trong.",
+            ))
+        elif py_int in (3, 8):
+            candidates.append((
+                "than_so_cau_noi_giua_hai_cuc",
+                69,
+                "Kết nối ý tưởng lớn với một nhịp nhỏ đều đặn giúp giao tiếp và hành động ăn khớp hơn.",
             ))
         else:
             candidates.append((
@@ -206,11 +523,64 @@ def _collect_candidates(
         ))
 
     if pt:
+        dt_info = _as_dict(pt.get("duong_trach"))
+        c_score = _as_finite_num(dt_info.get("climate_score"))
+        if c_score is not None and c_score < 60:
+            candidates.append((
+                "phong_thuy_anh_sang_thong_khi",
+                72,
+                "Môi trường đang có dấu hiệu cần thêm thoáng sáng, dọn gọn giúp đầu óc đỡ hao sức.",
+            ))
+        elif c_score is not None and c_score >= 60:
+            candidates.append((
+                "phong_thuy_dong_tinh_phan_vung",
+                69,
+                "Điều kiện khí hậu không gian khá dễ chịu, hợp phân vùng gọn giữa góc làm và góc nghỉ.",
+            ))
+        if pt.get("cung_phi") or pt.get("primary_cat_directions"):
+            candidates.append((
+                "phong_thuy_minh_duong_tam_nhin",
+                67,
+                "Giữ khoảng mở thoáng trước mặt hỗ trợ tập trung, đi song hành cùng thói quen làm việc đều.",
+            ))
+        elif pt.get("auspicious_count") or pt.get("hoang_dao_rate"):
+            candidates.append((
+                "phong_thuy_nguong_cua_chuyen_tiep",
+                67,
+                "Chừa khoảng đệm gọn khi bắt đầu việc mới giúp tâm kịp đổi vai nhẹ nhàng hơn.",
+            ))
         candidates.append((
             "phong_thuy_tang_phong_tu_khi",
             66,
             "Không gian sống và làm việc gọn thoáng có điểm tựa giúp đầu óc bớt hao sức.",
         ))
+
+    if dy:
+        tq_bc = str(dy.get("thai_qua_bat_cap") or "").lower()
+        if "thái quá" in tq_bc:
+            candidates.append((
+                "dong_y_han_nhiet",
+                76,
+                "Nhịp vận khí thiên về cường độ cao, giữ mát dịu và ngủ nghỉ đủ giúp cơ thể cân lại sớm.",
+            ))
+        elif "bất cập" in tq_bc:
+            candidates.append((
+                "dong_y_thu_sinh_tam",
+                75,
+                "Nền sinh lực gợi ý ưu tiên bồi dưỡng nhẹ nhàng và giữ ấm đều thay vì ép chạy nhanh.",
+            ))
+        if dy.get("luc_khi") or dy.get("trung_van"):
+            candidates.append((
+                "dong_y_tu_thoi_thuan_mua",
+                71,
+                "Điều chỉnh ăn ngủ nương theo mùa tiết giúp cơ thể đỡ phải gồng chống sự lệch nhịp.",
+            ))
+        candidates.append((
+            "dong_y_tinh_chi_khien_khi",
+            67,
+            "Lắng nghe sớm dấu hiệu mỏi và cảm xúc nén giúp giải tỏa nhẹ trước khi cơ thể quá tải.",
+        ))
+
     if hc:
         candidates.append((
             "hoang_cuc_nguyen_hoi_van_the",
@@ -314,4 +684,4 @@ def chon_dinh_ly_van_hanh(
     return picked
 
 
-__all__ = ["MAX_THEOREMS", "chon_dinh_ly_van_hanh"]
+__all__ = ["MAX_THEOREMS", "SUPPORTED_SCHOOL_KEYS", "chon_dinh_ly_van_hanh"]
