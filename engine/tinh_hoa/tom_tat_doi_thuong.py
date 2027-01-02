@@ -134,7 +134,7 @@ def lam_sach_cau(cau: str) -> str:
             dau = max(cat.rfind(","), cat.rfind(" "))
         s = (cat[:dau] if dau > 60 else cat).rstrip(" ,;")
         s = re.sub(
-            r"\s+(?:thì|và|nên|mà|với|hoặc|khi|của|nhưng|rồi|hay|là|để)$",
+            r"(?:\s+(?:thì|và|nên|mà|với|hoặc|khi|của|nhưng|rồi|hay|là|để))+$",
             "",
             s,
             flags=re.I,

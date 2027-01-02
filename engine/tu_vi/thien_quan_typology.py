@@ -11,6 +11,7 @@ Iron Rule #6: "Bất khả chấp nhất" (Q4 p0299 r018) — KHÔNG predict c�
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,15 +40,27 @@ _KHAC_PHU_MAU_VI: dict[str | None, str] = {
 
 
 _PUBLIC_PHRASE_SOFTEN: tuple[tuple[str, str], ...] = (
-    ("Cha mất sớm,", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của cha;"),
-    ("Cha mất sớm", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của cha"),
-    ("Mẹ mất sớm,", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của mẹ;"),
-    ("Mẹ mất sớm", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của mẹ"),
+    ("tự lập, mẹ mất sớm", "theo nếp diễn đạt cổ, sớm tự lập và xa sự chở che sớm của mẹ"),
+    ("tự lập, cha mất sớm", "theo nếp diễn đạt cổ, sớm tự lập và xa sự chở che sớm của cha"),
+    ("cha mất sớm", "theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của cha"),
+    ("mẹ mất sớm", "theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của mẹ"),
+    ("cha mất", "theo nếp diễn đạt cổ, thiên hướng sớm tự lập xa cha"),
+    ("mẹ mất", "theo nếp diễn đạt cổ, thiên hướng sớm tự lập xa mẹ"),
     ("y lộc vất vả, sự nghiệp thoái đa", "giai đoạn đầu cần tự xoay xở nhiều, đường nghề dễ đổi hướng trước khi ổn định"),
     ("lao lực cả đời", "dễ dồn nhiều sức lực nên cần giữ nhịp nghỉ ngơi cân bằng"),
     ("con đầu hư sau", "chuyện con cái cần thêm kiên nhẫn uốn nắn giai đoạn đầu"),
     ("con đầu hư", "chuyện con cái cần thêm kiên nhẫn uốn nắn giai đoạn đầu"),
+    ("con cái có tai ương", "chuyện con cái cần lưu tâm thêm về an toàn và sức khỏe"),
+    ("có tai ương", "cần lưu tâm thêm về an toàn và sức khỏe"),
+    ("tổn thê hoán tục (vợ thay đổi)", "quan hệ gắn bó cần nhiều kiên nhẫn lắng nghe"),
     ("vợ thay đổi liên tục", "đường gắn bó đòi hỏi sự bền bỉ và lắng nghe"),
+    ("hôn nhân tái nhiều lần", "chuyện gắn bó dễ qua nhiều giai đoạn điều chỉnh"),
+    ("10 thành 9 bại", "dễ gặp nhiều lần thử sai trước khi vững vàng"),
+    ("mười thành chín bại", "dễ gặp nhiều lần thử sai trước khi vững vàng"),
+    ("mệnh tăng đạo, thân lao lực", "ưa đời sống tĩnh lặng và thường tự gánh nhiều việc"),
+    ("anh em bạc tình", "quan hệ người thân đôi lúc ít đồng điệu, nên giữ ranh giới rõ"),
+    ("huynh đệ vô tình", "quan hệ anh em đôi lúc ít đồng điệu, nên giữ ranh giới rõ"),
+    ("lục thân vô tình", "quan hệ họ hàng đôi lúc ít đồng điệu, nên giữ ranh giới rõ"),
     ("sớm khắc cha", "sớm tự lập xa cha"),
     ("sớm khắc mẹ", "sớm tự lập xa mẹ"),
 )
@@ -56,10 +69,13 @@ _PUBLIC_PHRASE_SOFTEN: tuple[tuple[str, str], ...] = (
 def _soften_public_text(val: object) -> object:
     if not isinstance(val, str):
         return val
-    import re
     out = val
     for old, new in _PUBLIC_PHRASE_SOFTEN:
         out = re.sub(re.escape(old), new, out, flags=re.IGNORECASE)
+    out = re.sub(r",\s+theo nếp diễn đạt cổ", "; theo nếp diễn đạt cổ", out)
+    out = re.sub(r";\s*;", ";", out).strip()
+    if out:
+        out = out[0].upper() + out[1:]
     return out
 
 

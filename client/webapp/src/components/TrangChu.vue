@@ -137,6 +137,8 @@ watch(gioSinhCho, async (c) => {
 
 const chuyen = computed(() => renderMarkdown(String(ketQua.value?.lop_1_chuyen_ve_anh || "").replace(/^\s*##? [^\n]*\n+/, "")));
 
+const cungVuaMo = ref(null);
+watch(ketQua, () => { cungVuaMo.value = null; });
 async function docCung(cung, { cuon = true } = {}) {
   ghiBuoc("doc_cung");
   if (hopLaSoCo.value) hopLaSoCo.value.open = true;
@@ -144,8 +146,16 @@ async function docCung(cung, { cuon = true } = {}) {
   const muc = document.getElementById(`cung-${cung}`);
   if (!muc) return;
   muc.open = true;
+  const ten = muc.querySelector(".mhc-ten")?.textContent?.trim() || cung;
+  cungVuaMo.value = { id: cung, ten };
   await nextTick();
   if (cuon) muc.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+function toiCungVuaMo() {
+  const muc = cungVuaMo.value ? document.getElementById(`cung-${cungVuaMo.value.id}`) : null;
+  if (!muc) return;
+  muc.open = true;
+  muc.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc("doc_cung"); };
 </script>
@@ -278,6 +288,10 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
         />
+        <p v-if="cungVuaMo" class="tc-cung-cue" role="status">
+          Đã mở sẵn cung <b>{{ cungVuaMo.ten }}</b> ở phần chi tiết bên dưới (không tự cuộn mất chỗ đang đọc).
+          <button type="button" class="tc-cung-jump" @click="toiCungVuaMo">Đi tới cung {{ cungVuaMo.ten }} ↓</button>
+        </p>
 
         <PheuMoKhoa
           :tom-tat="ketQua.tom_tat_doi_thuong"
@@ -661,6 +675,30 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   margin: 0;
   font-size: 1rem;
   color: var(--read-text-dim);
+}
+.tc-cung-cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-text);
+  font-size: 0.9rem;
+}
+.tc-cung-jump {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--read-rule);
+  border-radius: 7px;
+  background: var(--read-surface-elevated);
+  color: var(--read-han);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 .tc-loi {
   margin: 0;

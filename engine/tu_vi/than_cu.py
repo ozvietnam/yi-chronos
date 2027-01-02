@@ -10,6 +10,7 @@ Deterministic: than_index → cung → kéo atom 'Thân cư X'.
 """
 from __future__ import annotations
 
+import re
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
@@ -107,11 +108,12 @@ def _retrieve(palace: str, limit: int) -> list[dict]:
 
 def _is_raw(text: str) -> bool:
     """Bản chép giọng nói thô (ASR) — loại hẳn khỏi giao diện người dùng (quote-or-silence)."""
-    import re
     t = (text or "").strip().lower()
-    if re.match(r"^(?:số\s*\d+|đó là\s|ok\s|rồi\s|thế thì\s)", t):
+    if re.match(r"^số\s+(?:một|hai|ba|tư|bốn|năm|sáu|\d+)\b", t):
         return True
-    if t.count(" à ") >= 2:
+    if t.count(" à ") >= 2 or t.count(" ờ ") >= 2:
+        return True
+    if re.search(r"\bnhá\b", t):
         return True
     return any(
         bad in t
@@ -121,8 +123,8 @@ def _is_raw(text: str) -> bool:
             "các bạn đừng hiểu",
             "các bạn ơi",
             "các bạn nhé",
-            "tiền nhá",
-            " nhá",
+            "người nghe một chút",
+            "cho nên là nếu như mà",
             "ở video",
             "trong video",
             "clip này",
