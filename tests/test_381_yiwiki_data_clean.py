@@ -352,10 +352,23 @@ def test_dedupe_case_studies_near_duplicates_8_pairs_and_guards() -> None:
 
     # Ưu tiên bản có output_actual mang nghĩa thực tế dù output_predicted ngắn hơn
     act_pref = dedupe_case_studies([
-        _row(601, "Sự kiện mẫu ưu tiên thực tế", "Dự đoán dài hơn nhiều nhưng không ghi kết quả thật", "Không ghi rõ kết quả thực tế."),
-        _row(602, "sự kiện mẫu ưu tiên thực tế ", "Ngắn", "Đúng thực tế."),
+        _row(
+            601,
+            "Sự kiện mẫu ưu tiên thực tế",
+            "Dự đoán việc cầu tài có kết quả tốt nhưng phải chờ thêm nhiều ngày",
+            "Không ghi rõ kết quả thực tế.",
+        ),
+        _row(602, "sự kiện mẫu ưu tiên thực tế ", "Việc cầu tài tốt", "Đúng thực tế."),
     ])
     assert [r["case_id"] for r in act_pref] == [602]
+
+    # Không gộp 2 bản cùng sự kiện khi khác nghĩa (vd chung < 2 từ hoặc đối lập)
+    diff_meaning = dedupe_case_studies([
+        _row(621, "Bói cùng sự kiện", "Đoán: tốt"),
+        _row(622, "Bói cùng sự kiện", "Đoán: xấu"),
+        _row(623, "Bói cùng sự kiện", "Đoán: tốt, thuận lợi và có quý nhân"),
+    ])
+    assert [r["case_id"] for r in diff_meaning] == [623, 622]
 
     # Câu actual bắt đầu bằng "Không rõ" nhưng có kết quả thật vẫn được tính là meaningful
     partial_unknown = dedupe_case_studies([
@@ -363,6 +376,15 @@ def test_dedupe_case_studies_near_duplicates_8_pairs_and_guards() -> None:
         _row(612, "Sự kiện kết quả một phần", "Dự đoán ngang nhau", "Không rõ ngày giờ nhưng thực tế thành công"),
     ])
     assert [r["case_id"] for r in partial_unknown] == [612]
+
+    # Chuỗi không mang nghĩa thực tế mới bổ sung không thắng bản có actual thật
+    placeholder_variants = dedupe_case_studies([
+        _row(631, "Sự kiện thử placeholder", "Việc cầu tài tốt", "Không ghi kết quả cụ thể."),
+        _row(632, "Sự kiện thử placeholder", "Việc cầu tài tốt", "Không ghi rõ kết quả cụ thể."),
+        _row(633, "Sự kiện thử placeholder", "Việc cầu tài tốt", "Không rõ kết quả thực tế."),
+        _row(634, "Sự kiện thử placeholder", "Việc cầu tài tốt", "Thành công."),
+    ])
+    assert [r["case_id"] for r in placeholder_variants] == [634]
 
     # Không gộp 2 bản khác source_book hoặc cùng source_book nhưng không rỗng
     same_or_diff_book = dedupe_case_studies([
@@ -403,9 +425,9 @@ def test_case_studies_guest_preserves_distinct_raw_inputs_after_source_mask(tmp_
                 output_predicted, output_actual, accuracy_score, source_book, created_at)
                VALUES (?,?,?,?,?,?,?,?,?)""",
             [
-                (1, 5, "Nghe tiếng chim kêu", "Chim khách kêu hướng Đông", "Tin vui", "", 0.0,
+                (1, 5, "Nghe tiếng chim kêu", "Chim khách kêu hướng Đông", "Tin vui, đỗ đạt", "", 0.0,
                  "thieu-khang-tiet-tq:p138", now),
-                (2, 5, "Nghe tiếng chim kêu", "Quạ kêu hướng Tây", "Đề phòng thị phi", "", 0.0,
+                (2, 5, "Nghe tiếng chim kêu", "Quạ kêu hướng Tây", "Hung, mất của", "", 0.0,
                  "thieu-khang-tiet-tq:p139", now),
             ],
         )
@@ -420,3 +442,4 @@ def test_case_studies_guest_preserves_distinct_raw_inputs_after_source_mask(tmp_
     cases = resp.json()["case_studies"]
     assert [c["case_id"] for c in cases] == [1, 2]
     assert [c["source_book"] for c in cases] == ["", ""]
+    assert dedupe_case_studies(cases) == cases

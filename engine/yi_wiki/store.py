@@ -639,10 +639,13 @@ _EMPTY_ACTUAL_VALUES = frozenset({
     "",
     "không ghi",
     "không ghi rõ",
+    "không ghi kết quả cụ thể",
+    "không ghi rõ kết quả cụ thể",
     "không ghi kết quả thực tế",
     "không ghi rõ kết quả thực tế",
     "không rõ",
     "không rõ kết quả cụ thể",
+    "không rõ kết quả thực tế",
     "chưa ghi",
     "chưa rõ",
 })
@@ -665,8 +668,28 @@ def _norm_case_event(event: object) -> str:
 
 
 def _is_meaningful_case_actual(val: object) -> bool:
-    s = " ".join(unicodedata.normalize("NFC", str(val or "")).lower().split()).rstrip(".,;:!?… ")
+    s = _norm_case_event(val).rstrip(".,;:!?… ")
     return s not in _EMPTY_ACTUAL_VALUES
+
+
+def _case_meaning_tokens(row: dict) -> set[str]:
+    pred = _norm_case_event(row.get("output_predicted"))
+    act_raw = _norm_case_event(row.get("output_actual"))
+    act = act_raw if act_raw.rstrip(".,;:!?… ") not in _EMPTY_ACTUAL_VALUES else ""
+    return set(re.findall(r"\w+", f"{pred} {act}"))
+
+
+def _shares_case_meaning(row_a: dict, row_b: dict) -> bool:
+    pred_a = _norm_case_event(row_a.get("output_predicted"))
+    pred_b = _norm_case_event(row_b.get("output_predicted"))
+    if pred_a and pred_a == pred_b:
+        return True
+    ta = _case_meaning_tokens(row_a)
+    tb = _case_meaning_tokens(row_b)
+    if not ta or not tb:
+        return False
+    overlap = len(ta & tb)
+    return overlap >= 2 and overlap * 5 >= 2 * min(len(ta), len(tb))
 
 
 def _case_richness_key(row: dict) -> tuple[bool, int, int]:
@@ -684,11 +707,11 @@ def dedupe_case_studies(rows: list[dict]) -> list[dict]:
     Bước 1: khử trùng giống hệt mọi trường nội dung (giữ bản đầu tiên / case_id nhỏ nhất).
     Bước 2: khi source_book rỗng và historical_event không rỗng, gom các bản cùng
     (method_id, historical_event chuẩn hóa, inputs_recorded, accuracy_score, source_book)
-    và giữ bản đầy đủ nhất tại vị trí xuất hiện đầu tiên.
+    chỉ khi cùng nghĩa (_shares_case_meaning) và giữ bản đầy đủ nhất tại vị trí đầu tiên.
     """
     out: list[dict] = []
     seen: set[tuple] = set()
-    near_idx: dict[tuple, int] = {}
+    near_slots: dict[tuple, list[int]] = {}
     for raw in rows:
         row = dict(raw)
         inputs_norm = _norm_case_inputs(row.get("inputs_recorded"))
@@ -715,12 +738,16 @@ def dedupe_case_studies(rows: list[dict]) -> list[dict]:
                 row.get("accuracy_score"),
                 source_book_norm,
             )
-            if near_key in near_idx:
-                slot = near_idx[near_key]
-                if _case_richness_key(row) > _case_richness_key(out[slot]):
-                    out[slot] = row
+            slots = near_slots.setdefault(near_key, [])
+            matched_slot = next(
+                (slot for slot in slots if _shares_case_meaning(out[slot], row)),
+                None,
+            )
+            if matched_slot is not None:
+                if _case_richness_key(row) > _case_richness_key(out[matched_slot]):
+                    out[matched_slot] = row
                 continue
-            near_idx[near_key] = len(out)
+            slots.append(len(out))
         out.append(row)
     return out
 
