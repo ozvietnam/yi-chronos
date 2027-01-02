@@ -61,8 +61,8 @@ def _load_hiep_ky_cards_cached(pack_path: Path) -> tuple[tuple[dict[str, object]
 def _get_hiep_ky_cards() -> tuple[tuple[dict[str, object], ...], dict[str, str]]:
     try:
         return _load_hiep_ky_cards_cached(_HIEP_KY_PACK_PATH)
-    except (OSError, ValueError, TypeError, KeyError):
-        _logger.warning("Không nạp được gói thẻ Hiệp Kỷ Trạch Nhật tại %s", _HIEP_KY_PACK_PATH, exc_info=True)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        _logger.warning("Không nạp được gói thẻ Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
         return (), {}
 
 
@@ -75,8 +75,8 @@ def _enrich_trach_nhat_items(items: list[dict[str, object]]) -> list[dict[str, o
     for day_payload in items:
         try:
             signals = hiep_ky_signals(day_payload)
-        except (ValueError, TypeError, KeyError):
-            _logger.warning("Lỗi tính tín hiệu Hiệp Kỷ Trạch Nhật.", exc_info=True)
+        except (ValueError, TypeError, KeyError) as exc:
+            _logger.warning("Lỗi tính tín hiệu Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
             signals = {}
         hiep_ky_cards: list[dict[str, object]] = []
         if cards and signals:
@@ -96,8 +96,8 @@ def _enrich_trach_nhat_items(items: list[dict[str, object]]) -> list[dict[str, o
                                 "source_license_label": _HIEP_KY_LICENSE_LABEL,
                             }
                         )
-            except (ValueError, TypeError, KeyError):
-                _logger.warning("Lỗi định tuyến thẻ Hiệp Kỷ Trạch Nhật.", exc_info=True)
+            except (ValueError, TypeError, KeyError) as exc:
+                _logger.warning("Lỗi định tuyến thẻ Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
                 hiep_ky_cards = []
         enriched.append(
             {

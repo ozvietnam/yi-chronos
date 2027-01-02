@@ -172,7 +172,7 @@ def test_trach_nhat_single_day_and_zero_birth_year_leak() -> None:
     assert "birth_year" not in json.dumps(xung_item["hiep_ky_cards"], ensure_ascii=False)
 
 
-def test_trach_nhat_31_day_enrichment_under_15ms() -> None:
+def test_trach_nhat_31_day_enrichment_fast() -> None:
     # Warm cache rồi đo riêng chi phí làm giàu 31 ngày.
     phong_thuy_routes._get_hiep_ky_cards()
     raw = scan_trach_nhat_range("2027-02-04", 31)
