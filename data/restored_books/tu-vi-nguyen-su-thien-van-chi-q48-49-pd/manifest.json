@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-nguyen-su-thien-van-chi-q48-49-pd",
+  "title_vi": "Nguyên Sử · Thiên Văn Chí Toàn Biên (Quyển 48–49)",
+  "title_orig": "Nguyen Su · Thien Van Chi (Quyen 48–49)",
+  "author": "Tong Liem - Vuong Y",
+  "author_vi": "Tống Liêm · Vương Y biên soạn",
+  "year": 1370,
+  "era_vi": "Minh Hồng Vũ (1369–1370)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Nguyên Sử Quyển 48–49)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7048",
+  "bytes_utf8": 41238,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang thuần Việt từ Nguyên Sử Thiên Văn Chí Quyển 48 (dòng 1–270) và Quyển 49 (dòng 271–342): tổng 342 dòng sạch, 29.797 ký tự thô và bỏ thẻ, 29.762 ký tự không khoảng trắng, 24.503 chữ Hán gồm 24.500 chữ thông dụng (973 chữ riêng biệt) và 3 lượt một chữ cổ mở rộng khối B trở lên, không chứa chữ cổ mở rộng khối A. Bao quát Giản Nghi, Ngưỡng Nghi, Đại Minh Điện Đăng Lậu, Chính Phương Án, Khuê Biểu 40 thước, Cảnh Phù, Khuy Kỷ của Quách Thủ Kính, 7 nghi tượng Tây Vực của Trát Mã Lỗ Đinh, Tứ Hải Trắc Nghiệm 27 trạm, 45 lần nhật thực cùng toàn bộ biên niên nguyệt ngũ tinh lăng phạm và tuệ tinh từ 1256 tới 1367."
+}

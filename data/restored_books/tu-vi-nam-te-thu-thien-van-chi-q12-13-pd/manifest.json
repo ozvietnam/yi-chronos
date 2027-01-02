@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-nam-te-thu-thien-van-chi-q12-13-pd",
+  "title_vi": "Nam Tề Thư · Thiên Văn Chí Thượng Hạ (Quyển 12–13)",
+  "title_orig": "Nam Te Thu · Thien Van Chi Thuong Ha (Quyen 12–13)",
+  "author": "Tieu Tu Hien",
+  "author_vi": "Tiêu Tử Hiển biên soạn",
+  "year": 537,
+  "era_vi": "Nam Triều Lương (514–537)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Nam Tề Thư Quyển 12–13)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B712",
+  "bytes_utf8": 42471,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ bộ chính sử Nam Tề Thư Quyển 12 (Thiên Văn Chí Thượng, dòng 1–345) và Quyển 13 (Thiên Văn Chí Hạ, dòng 346–777) do Tiêu Tử Hiển biên soạn: 777 dòng, 14.800 ký tự thô và bỏ thẻ, 14.759 ký tự không trắng, 12.160 chữ Hán thông dụng (0 chữ mở rộng) với 711 chữ Hán riêng. Bao quát tấu sớ Trần Văn Kiến (479), Nhật Thực, Nguyệt Thực, luận thuyết Ám Hư và Kinh Thiên, Nhật Quang Sắc, tam hắc tử, Nguyệt Vựng, Nguyệt Phạm Liệt Tinh kèm nghị luận Kiến Tinh, Ngũ Tinh tương phạm với lệ kiêng húy đổi Thuận thành Tòng, Lưu Tinh Tai, Thiên Cẩu Thái Hồ năm Vĩnh Nguyên thứ 3, Lão Nhân Tinh phương Bính, Bạch Hồng Vân Khí và bài Tán."
+}

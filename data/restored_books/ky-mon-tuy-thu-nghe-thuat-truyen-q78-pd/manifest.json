@@ -1,0 +1,30 @@
+{
+  "book_id": "ky-mon-tuy-thu-nghe-thuat-truyen-q78-pd",
+  "title_vi": "Tùy Thư · Nghệ Thuật Liệt Truyện (Quyển 78)",
+  "title_orig": "Tuy Thu · Nghe Thuat Liet Truyen (Quyen 78)",
+  "author": "Nguy Trung - Truong Ton Vo Ky",
+  "author_vi": "Ngụy Trưng · Trưởng Tôn Vô Kỵ",
+  "year": 636,
+  "era_vi": "Sơ Đường Trinh Quán (629–636)",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "school": "ky_mon",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Tùy Thư Quyển 78)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B778",
+  "bytes_utf8": 42353,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ bộ chính sử Tùy Thư Quyển 78 (Nghệ Thuật Liệt Truyện) gồm 2 phần trên 115 dòng sạch, 11.581 ký tự thô, 11.575 ký tự không trắng và 9.370 chữ Hán (9.368 chữ thông dụng trên 1.424 mặt chữ riêng biệt, 1 chữ cổ mở rộng khối A tại dòng 19 và 1 chữ cổ mở rộng khối B trở lên tại dòng 75). Bao quát bài tựa sáu ngành thuật số, truyện Dữu Quý Tài, Dữu Chất, Lư Thái Dực, Cảnh Tuân, Vi Đỉnh, Lai Hòa, Tiêu Cát (Thái Nhất Lập Thành), Dương Bá Sửu, Lâm Hiếu Cung (Độn Giáp Nguyệt Lệnh, Thái Nhất Thức Kinh), Lưu Hựu, Trương Trụ Huyền (tuế sai 83 năm và bảy phát kiến lịch pháp), Hứa Trí Tạng, Vạn Bảo Thường, Vương Lệnh Ngôn và lời bình Sử Thần Viết."
+}
