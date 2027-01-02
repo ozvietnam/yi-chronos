@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -11,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app
 from engine.yi_library import book_search_index as bsi
-from engine.yi_library import restored_books
+from engine.yi_library import restored_books, unified_catalog
 
 
 def _write_fixture_book(
@@ -270,4 +271,138 @@ def test_locate_across_bold_italic_code_adjacent_to_punctuation(tmp_path: Path, 
         assert r_bid["total_hits"] >= 1, (bid, q)
         assert r_bid["hits"][0]["page"] >= 1 and r_bid["hits"][0]["line"] >= 1
         assert dt_ms < 300.0, (bid, dt_ms)
+
+
+def test_than_so_tu_vi_bat_tu_school_index_under_300ms(monkeypatch) -> None:
+    """Chỉ mục sách gốc Thần Số / Tử Vi / Bát Tự < 300ms (kể cả cold RO attach & lọc trường phái)."""
+    # 1) Bảo toàn 8 kệ môn chính + 1 kệ tham khảo ngoài môn trên unified_catalog
+    main_subjects = set(unified_catalog.SUBJECT_SHELVES.keys()) - {unified_catalog.REFERENCE_SUBJECT_ID}
+    assert len(main_subjects) == 8
+    assert unified_catalog.resolve_subject(
+        "balliett-philosophy-of-numbers", school_hint="than_so_hoc"
+    )["subject_id"] == unified_catalog.REFERENCE_SUBJECT_ID
+
+    # 2) Khởi tạo FTS5 v5 + ép cold attach qua SQLite RO
+    restored_books.clear_list_books_cache()
+    warm_count = restored_books.warm_search_index(public_only=True)
+    assert warm_count >= 700
+    with bsi._INDEX_LOCK:
+        bsi._INDEX_CACHE.clear()
+
+    client = TestClient(app)
+
+    # Cold RO attach lần đầu phải < 300ms ngay khi lọc Thần Số
+    t_cold = time.perf_counter()
+    r_cold = client.get(
+        "/api/library/restored-books/locate",
+        params={"q": "Birth Digit", "subject_id": "than_so", "max_results": 5},
+    )
+    cold_ms = (time.perf_counter() - t_cold) * 1000.0
+    assert r_cold.status_code == 200
+    assert cold_ms < 300.0, f"Cold RO attach Thần Số chậm: {cold_ms:.2f}ms"
+    assert any(h["book_id"] == "balliett-philosophy-of-numbers" for h in r_cold.json()["hits"])
+
+    # Đủ 7 đầu sách PD Thần Số + Tử Vi + Bát Tự (gồm sách liên môn trường phái bat_tu)
+    school_cases = [
+        ("subject_id", "than_so", "balliett-philosophy-of-numbers", "Số Tên (Name Number)"),
+        ("subject_id", "than_so_hoc", "campbell-your-days-are-numbered", "Florence Campbell"),
+        ("school", "Thần Số Học", "than-so-thuc-chung-tong-hop", "thực chứng tự chủ"),
+        ("school", "numerology", "tuong-so-cham-ngon-vang-pythagoras-olivet-1917-pd", "Fabre d'Olivet"),
+        ("school", "than-so", "tuong-so-huyen-vi-con-so-westcott-1911-pd", "ấn bản thứ nhất"),
+        ("subject_id", "than_so", "tuong-so-kabala-nhung-con-so-sepharial-1920-pd", "Hình học Tư duy"),
+        ("school", "than_so_hoc", "tuong-so-ngay-tri-tue-rung-dong-con-so-1917-pd", "Mở Đầu & Tam Nguyên"),
+        ("school", "tu_vi_dau_so", None, "Tử Vi Viên"),
+        ("subject_id", "tu_vi", None, "Tử Vi Viên"),
+        ("subject_id", "bat_tu", None, "Bích Uyên Phú"),
+        ("school", "Tứ Trụ — Bát Tự", None, "Bích Uyên Phú"),
+        ("school", "tu_binh", None, "Bích Uyên Phú"),
+        ("school", "bat_tu", "tinh-duyen-lien-mon-thuc-chung-tong-hop", "Số đo thực chứng tiêu biểu"),
+    ]
+    # Kiểm nhánh fallback _entries_from_metadata khi mock thiếu school_tags
+    fallback_entries = bsi._entries_from_metadata(
+        restored_books._resolve_library_root(),
+        [
+            {
+                "book_id": "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+                "subject_id": "bat_tu",
+                "public_domain": True,
+            }
+        ],
+    )
+    assert len(fallback_entries) == 1 and "tu_binh" in fallback_entries[0].school_tags
+    # Kiểm thêm trích đoạn băng qua đánh dấu **...** với /locate
+    r_md_cross = client.get(
+        "/api/library/restored-books/locate",
+        params={"q": "Số Tên (Name Number).", "subject_id": "than_so"},
+    )
+    assert r_md_cross.status_code == 200 and any(
+        h["book_id"] == "balliett-philosophy-of-numbers" for h in r_md_cross.json()["hits"]
+    )
+    for param_key, param_val, expected_bid, query in school_cases:
+        for endpoint in ("/api/library/restored-books/locate", "/api/library/restored-books/search"):
+            t0 = time.perf_counter()
+            resp = client.get(
+                endpoint,
+                params={"q": query, param_key: param_val, "max_results": 10},
+            )
+            dt_ms = (time.perf_counter() - t0) * 1000.0
+            assert resp.status_code == 200
+            assert dt_ms < 300.0, (endpoint, param_key, param_val, dt_ms)
+            data = resp.json()
+            assert data["total_hits"] >= 1, (endpoint, param_key, param_val, query)
+            if expected_bid is not None:
+                assert any(h["book_id"] == expected_bid for h in data["hits"]), (
+                    endpoint,
+                    param_val,
+                    expected_bid,
+                    [h["book_id"] for h in data["hits"]],
+                )
+            for h in data["hits"]:
+                assert h["public_domain"] is True
+                assert h["source_license_spdx"] == "PUBLIC-DOMAIN"
+
+    # Cô lập kệ/môn: sách Thần Số trên kệ Hà Lạc không bị rò sang Kinh Dịch hay Tử Vi
+    r_iso_kd = client.get(
+        "/api/library/restored-books/locate",
+        params={"q": "ấn bản thứ nhất", "subject_id": "kinh_dich", "max_results": 10},
+    ).json()
+    assert not any(
+        h["book_id"] == "tuong-so-huyen-vi-con-so-westcott-1911-pd" for h in r_iso_kd["hits"]
+    )
+    r_iso_tv = client.get(
+        "/api/library/restored-books/search",
+        params={"q": "Birth Digit", "school": "tu_vi", "max_results": 10},
+    ).json()
+    assert r_iso_tv["total_hits"] == 0
+
+    # Khóa bản quyền fail-closed: cheiro-book-of-numbers (non-PD) bị chặn với khách dù lọc than_so
+    for param_key, param_val in (("subject_id", "than_so"), ("school", "than_so_hoc")):
+        r_guest = client.get(
+            "/api/library/restored-books/search",
+            params={"q": "cheirosbookofnumber", param_key: param_val, "max_results": 10},
+        ).json()
+        assert not any(h["book_id"] == "cheiro-book-of-numbers" for h in r_guest["hits"])
+
+    # Owner thật mới đọc được cheiro-book-of-numbers qua school=than_so (chứng minh test không rỗng)
+    try:
+        monkeypatch.setattr("api.main._is_owner_safe", lambda _req: True)
+        r_owner = client.get(
+            "/api/library/restored-books/search",
+            params={"q": "cheirosbookofnumber", "school": "than_so", "max_results": 10},
+        ).json()
+        assert any(h["book_id"] == "cheiro-book-of-numbers" for h in r_owner["hits"])
+    finally:
+        # Đợi luồng nền FTS5 (`yi-fts-build-all`) kết thúc hoàn toàn trước khi pytest sang test fork khác
+        with bsi._INDEX_LOCK:
+            cached = list(bsi._INDEX_CACHE.values())
+            bsi._INDEX_CACHE.clear()
+        for _, idx_obj in cached:
+            idx_obj.fts_ready_event.wait(timeout=30)
+            idx_obj.close()
+        for thr in list(threading.enumerate()):
+            if thr.name.startswith("yi-fts-build-") and thr.is_alive():
+                thr.join(timeout=5)
+        restored_books.clear_list_books_cache()
+    assert not any(t.name.startswith("yi-fts-build-") and t.is_alive() for t in threading.enumerate())
+
 
