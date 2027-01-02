@@ -31,8 +31,9 @@ def test_simulate_route_hides_tier_enum_from_guest() -> None:
     assert r_t1.json()["tier"] == "Bậc 1 · Đã đi đủ 12 tầng"
     assert "TIER_1_12STRATA" not in r_t1.text
 
-    r_t3 = _CLIENT.post("/api/wiki-12-tang/simulate-route", json={"school": "bat_tu", "facts": {"__none__": True}})
+    r_t3 = _CLIENT.post("/api/wiki-12-tang/simulate-route", json={"school": "ha_lac", "facts": {}})
     assert r_t3.status_code == 200, r_t3.text
+    assert r_t3.json()["tier"] == "Bậc 3 · Im lặng trung thực"
     assert "TIER_3_SILENCE" not in r_t3.text
 
 

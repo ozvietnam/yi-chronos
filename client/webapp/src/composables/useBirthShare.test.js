@@ -304,4 +304,43 @@ describe("round-trip encode → parse", () => {
       window.history.replaceState({}, "", "/");
     }
   });
+
+  it("rejects numeric offset timezones (+07:00, -05:00) unsupported by Python ZoneInfo", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    localStorage.clear();
+    try {
+      window.history.replaceState({}, "", "/");
+      for (const badTz of ["+07:00", "-05:00", " +09:00 "]) {
+        const link = buildShareLink({
+          birthDatetimeLocal: "1992-08-20T15:45",
+          gender: "nữ",
+          timezone: badTz,
+        });
+        const parsedUrl = new URL(link);
+        expect(parsedUrl.searchParams.get("tz")).toBeNull();
+        expect(parsedUrl.searchParams.get("timezone")).toBeNull();
+      }
+
+      window.history.replaceState({}, "", "/?birth=1992-08-20T15:45&gender=nu&tz=%2B07%3A00");
+      const { applyBirthFromUrlOnMount } = await import("./useBirthShare.js");
+      const { activePerson } = await import("../stores/profileStore.js");
+      const applied = applyBirthFromUrlOnMount();
+      expect(applied?.timezone).toBeUndefined();
+      expect(activePerson.value?.timezone).toBe("Asia/Ho_Chi_Minh");
+
+      window.history.replaceState({}, "", "/?birth=1992-08-20T15:45&gender=nu&tz=Asia%2FTokyo");
+      syncBirthInUrl({
+        birthDatetimeLocal: "1992-08-20T15:45:00",
+        gender: "nữ",
+        timezone: "-05:00",
+      });
+      const afterSync = new URL(window.location.href);
+      expect(afterSync.searchParams.get("tz")).toBeNull();
+      expect(afterSync.searchParams.get("timezone")).toBeNull();
+    } finally {
+      localStorage.clear();
+      window.history.replaceState({}, "", "/");
+    }
+  });
 });

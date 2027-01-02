@@ -187,7 +187,7 @@ it("khóa hồi quy 381-KM-UI-01: đọc goc_nhin, Việt hóa nhãn, sạch ghi
             cung: "(tổng thể)",
             category: "structural",
             elements: [],
-            dam_lien_quote: "Trích cổ thư.",
+            trich_dan_co_thu: "Trích cổ thư.",
             goc_nhin: "Nền nhịp thời-không lúc lập bàn.",
             life_application: "Quan sát xu hướng.",
           },
@@ -197,7 +197,7 @@ it("khóa hồi quy 381-KM-UI-01: đọc goc_nhin, Việt hóa nhãn, sạch ghi
             cung: "Khảm",
             category: "paradox",
             elements: [],
-            dam_lien_quote: "Trích cổ thư.",
+            trich_dan_co_thu: "Trích cổ thư.",
             goc_nhin: "Hai yếu tố đối lập trên cùng một cung.",
             life_application: "Kiểm soát rủi ro.",
           },
@@ -207,7 +207,7 @@ it("khóa hồi quy 381-KM-UI-01: đọc goc_nhin, Việt hóa nhãn, sạch ghi
             cung: "Khôn",
             category: "đại cát",
             elements: [],
-            dam_lien_quote: "Trích cổ thư.",
+            trich_dan_co_thu: "Trích cổ thư.",
             goc_nhin: "Trục bảo vệ bẩm sinh.",
             life_application: "Ưu tiên giữ tâm tĩnh.",
           },
@@ -652,5 +652,35 @@ it("khóa hồi quy Ca 396: ưu tiên đọc khóa trich_dan_co_thu trong person
     "Trích dẫn cổ thư chuẩn Ca 396 (Bạch Hổ, Huyền Vũ).",
   );
   const vueSrc = fs.readFileSync(path.resolve(__dirname, "KyMonPanel.vue"), "utf8");
-  expect(vueSrc).toContain("ins.trich_dan_co_thu || ins.dam_lien_quote");
+  expect(vueSrc).toContain("ins.trich_dan_co_thu");
+  expect(vueSrc).not.toContain("dam_lien_quote");
+});
+
+it("bàn Âm Cục có đủ biểu tượng cho Bạch Hổ và Huyền Vũ", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/cast") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Tiểu Thử",
+          bai_cuc: { duong_am: "Âm Cục", cuc_so: 8, nguyen: "Hạ nguyên" },
+          than: [
+            { cung_vn: "Khảm", than_vn: "Bạch Hổ", cat_hung: "hung" },
+            { cung_vn: "Ly", than_vn: "Huyền Vũ", cat_hung: "hung" },
+          ],
+          thien_ban: [],
+          dia_ban: [],
+          mon: [],
+          tinh: [],
+          cach_cuc_detected: [],
+        },
+      });
+    }
+    return tra({});
+  }));
+  await dung();
+  await lap();
+  const bhIcon = host.querySelector('img.km-row-icon[alt="Bạch Hổ"]');
+  const hvIcon = host.querySelector('img.km-row-icon[alt="Huyền Vũ"]');
+  expect(bhIcon?.getAttribute("src")).toContain("05-cau-tran.webp");
+  expect(hvIcon?.getAttribute("src")).toContain("06-chu-tuoc.webp");
 });

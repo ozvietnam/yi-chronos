@@ -179,7 +179,7 @@ def match_cases(la_so: dict, top_n: int = 3) -> dict:
             "cát": "Thuận lợi (tham chiếu)",
             "ambiguous_warning": "Hai chiều cần cân nhắc",
             "cát chí thánh": "Chí thánh (tham chiếu tích cực)",
-            "cát_dũng_mãnh": "Dũng mãnh (tham chiếu)",
+            "cát dũng mãnh": "Dũng mãnh (tham chiếu)",
         }
         results.append({
             "pattern_id": p["id"],
