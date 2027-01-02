@@ -1,6 +1,6 @@
 <script setup>
-/** Bài đọc sâu mười phần, trả bằng xu, viết ở nền (ADR-0024). Mỗi bảng Tứ Hóa một bài riêng (ADR-0032). */
-import { onUnmounted, ref, watch } from "vue";
+/** Bài đọc sâu mười phần, hồ sơ nội bộ (decisions/0062), viết ở nền (ADR-0024). Mỗi bảng Tứ Hóa một bài riêng (ADR-0032). */
+import { computed, onUnmounted, ref, watch } from "vue";
 import BaiDocSau from "../BaiDocSau.vue";
 import { useBaiDocSau } from "../../composables/useBaiDocSau.js";
 import { phaiTuHoa, tenPhaiDangChon } from "../../composables/useTuHoaPhai.js";
@@ -10,7 +10,6 @@ import { khoaNguoi } from "./useTheoLaSo.js";
 const props = defineProps({ laSo: { type: Object, required: true }, hien: { type: Boolean, default: false } });
 const emit = defineEmits(["ve-lai"]);
 
-const PHE_MENH_SAU_XU = 99;       // owner miễn · đã có bản lưu → xem lại miễn phí
 const TEN_PHAN = {                // [tên trên màn hình, tên khi sao chép]
   dinh_thoi_khac: ["1️⃣ Định thời khắc", "1. Định thời khắc"],
   khoi_bat_tu: ["2️⃣ Khởi Bát Tự (Tứ Trụ)", "2. Khởi Bát Tự"],
@@ -27,7 +26,19 @@ const TEN_PHAN = {                // [tên trên màn hình, tên khi sao chép]
 const { bai: pheMenhSau, dangViet: pheMenhSauLoading, giay: pheMenhSauGiay, bangKhac: pheMenhSauBangKhac, xem, viet, dung } = useBaiDocSau();
 onUnmounted(dung);
 
-// TỰ HIỆN bài đã mua hoặc bài đang viết: chỉ hỏi, KHÔNG sinh mới, KHÔNG trừ xu.
+const XU_NOTICE_RE = /(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)|ví\s+(?:xu|đang\s+có|trung\s+tâm|của\s+bạn|nội\s+bộ)|mở\s+ví|trong\s+ví|từ\s+ví|không\s+đủ\s+xu|chưa\s+trừ\s+xu|không\s+trừ\s+xu|\b\d+\s*xu\b/iu;
+const LOCKED_NOTICE = "Mục luận giải sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ).";
+
+function cleanBaiDocSauNotice(msg) {
+  const s = typeof msg === "string" ? msg.trim() : "";
+  if (!s) return "";
+  return XU_NOTICE_RE.test(s) ? LOCKED_NOTICE : s;
+}
+
+const pheMenhSauLuuY = computed(() => cleanBaiDocSauNotice(pheMenhSau.value?.luu_y));
+const pheMenhSauError = computed(() => cleanBaiDocSauNotice(pheMenhSau.value?.error));
+
+// TỰ HIỆN bài đã lưu hoặc bài đang viết: chỉ hỏi, KHÔNG sinh mới.
 // CEO 2026-07-31: "trước luận giải rồi thì sau không trừ phí, phải tìm được kết quả cũ, tại sao giờ vẫn phải bấm lại?"
 watch([() => props.laSo, khoaNguoi, phaiTuHoa], () => xem(isAuthenticated.value ? khoaNguoi() : null), { immediate: true });
 
@@ -58,12 +69,12 @@ async function copyPmsSection(key, content) {
 </script>
 
 <template>
-  <!-- ── Luận giải SÂU (10 phần theo 10 bước · trả bằng XU) ── -->
+  <!-- ── Luận giải SÂU (10 phần theo 10 bước · hồ sơ nội bộ) ── -->
   <section v-show="hien" class="phe-menh-sau-block">
     <header class="pms-head">
       <h4>🌟 Luận giải SÂU · 10 phần</h4>
       <div class="pms-status">
-        <span class="pms-badge pms-price">{{ PHE_MENH_SAU_XU }} xu</span>
+        <span class="pms-badge pms-price">Hồ sơ nội bộ</span>
         <small class="pms-remaining">Đã luận rồi → xem lại miễn phí</small>
       </div>
     </header>
@@ -71,22 +82,22 @@ async function copyPmsSection(key, content) {
     <p class="pms-intro">
       Đọc lá số theo <b>10 bước trong sách Toàn Thư</b>, dài hơn bản thường nhiều lần.
       Câu sách ở đầu mỗi phần là câu thật, có tên sách và số trang; phần nào không có câu hợp lá thì để trống.
-      Bài viết chừng 3 phút, có thể đóng trang, mở lại sẽ thấy · <b>{{ PHE_MENH_SAU_XU }} xu</b> mỗi lần viết mới, viết xong mới trừ.
+      Bài viết chừng 3 phút, có thể đóng trang, mở lại sẽ thấy · lưu trong <b>hồ sơ nội bộ</b>.
     </p>
 
     <template v-if="!isAuthenticated">
       <div class="pms-locked-msg">
-        <p>🔑 Bạn cần <b>đăng nhập</b> để dùng luận giải sâu (trừ xu từ ví).</p>
+        <p>🔑 Bạn cần <b>đăng nhập</b> để dùng luận giải sâu (hồ sơ nội bộ).</p>
       </div>
     </template>
 
     <template v-else>
       <div class="pms-actions">
         <button v-if="(!pheMenhSau || pheMenhSau.error) && !pheMenhSauLoading" class="pms-btn" @click="loadPheMenhSau(false)">
-          🌟 Tạo luận giải SÂU ({{ PHE_MENH_SAU_XU }} xu)
+          🌟 Tạo luận giải SÂU (hồ sơ nội bộ)
         </button>
         <button v-if="pheMenhSau && !pheMenhSau.error && !pheMenhSauLoading" class="pms-btn pms-regen" @click="loadPheMenhSau(true)">
-          🔄 Viết lại (-{{ PHE_MENH_SAU_XU }} xu)
+          🔄 Viết lại (hồ sơ nội bộ)
         </button>
       </div>
 
@@ -106,13 +117,13 @@ async function copyPmsSection(key, content) {
       <p v-if="pheMenhSau?.from_cache" class="pms-cache-note">
         ✅ Bản đã lưu — xem lại miễn phí
       </p>
-      <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSau.luu_y }}</p>
+      <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSauLuuY }}</p>
 
       <p v-if="pheMenhSau?.error" class="pms-error" role="alert">
         <template v-if="pheMenhSau.insufficientXu">
-          💰 Không đủ xu — cần {{ pheMenhSau.need }} xu, ví đang có {{ pheMenhSau.have }} xu.
+          {{ LOCKED_NOTICE }}
         </template>
-        <template v-else>⚠ {{ pheMenhSau.error }}</template>
+        <template v-else>⚠ {{ pheMenhSauError }}</template>
       </p>
 
       <div v-if="pheMenhSau?.phe_menh_sau && !pheMenhSau.error" class="pms-content">
@@ -136,7 +147,7 @@ async function copyPmsSection(key, content) {
 </template>
 
 <style scoped>
-/* ━━━━━━━━ Luận giải sâu (DeepSeek Pro — trả bằng XU) ━━━━━━━━ */
+/* ━━━━━━━━ Luận giải sâu (DeepSeek Pro — hồ sơ nội bộ) ━━━━━━━━ */
 .phe-menh-sau-block {
   margin: 24px 0;
   padding: 18px 20px;

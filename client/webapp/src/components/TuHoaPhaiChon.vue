@@ -36,7 +36,7 @@ function chon(event) {
       có can Mậu, Canh, Nhâm.
     </p>
     <p v-if="dangChon">Nguồn: {{ dangChon.nguon }}.</p>
-    <p v-if="tenPhaiDangChon">Bảng này áp cho lá số, vận hạn, bài luận theo sách, đọc theo chủ đề, chân dung, bài đọc sâu (99 xu) và mục tình duyên, hợp tuổi. Bài đọc sâu viết theo bảng nào thì lưu riêng cho bảng ấy; viết thêm một bảng khác là một bài mới, 99 xu.</p>
+    <p v-if="tenPhaiDangChon">Bảng này áp cho lá số, vận hạn, bài luận theo sách, đọc theo chủ đề, chân dung, bài đọc sâu (hồ sơ nội bộ) và mục tình duyên, hợp tuổi. Bài đọc sâu viết theo bảng nào thì lưu riêng cho bảng ấy; chọn bảng khác sẽ mở một bản đọc riêng.</p>
   </div>
 </template>
 
