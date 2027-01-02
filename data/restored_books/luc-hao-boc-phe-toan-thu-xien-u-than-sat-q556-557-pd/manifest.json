@@ -1,0 +1,25 @@
+{
+  "book_id": "luc-hao-boc-phe-toan-thu-xien-u-than-sat-q556-557-pd",
+  "title_vi": "Bốc Phệ Toàn Thư · Xiển U Tinh Yếu & Thần Sát Ca Lệ (Tích Thành · Q.556–557)",
+  "title_orig": "Boc Phe Toan Thu · Xien U Tinh Yeu & Than Sat Ca Le (Tich Thanh · Q.556–557)",
+  "author": "Tăng Tán Bốc Phệ Toàn Thư biên giả đời Minh – Thanh (Trần Mộng Lôi biên tập)",
+  "author_vi": "Bốc Phệ Toàn Thư (Trần Mộng Lôi biên tập · Cổ Kim Đồ Thư Tích Thành)",
+  "era_vi": "Minh – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Q.556 (hạ) & Q.557 (2 Phần)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Bốc Phệ Toàn Thư Tập 14 (Cổ Kim Đồ Thư Tích Thành Q.556 phần Xiển U Tinh Yếu Thượng từ dòng 276 & trọn Q.557): 715 dòng, 14.685 thô / 14.668 bỏ thẻ / 13.861 không trắng, 11.545 chữ Hán (100 phần trăm thông dụng), 1 chữ cổ, 2 khảo chứng và 0 ký tự vùng riêng. Gồm Quan Nhân, Lục Thần, Liễu Thần Kinh, Sưu Tinh Lục Hào, Yêu Nghiệt, Sưu Quỷ và hơn 60 công thức Thần Sát Lục Hào.",
+  "bytes_utf8": 17105
+}

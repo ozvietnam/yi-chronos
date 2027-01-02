@@ -1,0 +1,25 @@
+{
+  "book_id": "ky-mon-thai-at-dao-kim-ca-va-thuat-so-tong-luan-q687-745-746-pd",
+  "title_vi": "Thái Ất Đào Kim Ca & Thuật Số Bộ Tổng Luận · Danh Lưu (Tích Thành · Q.687 · 745–746)",
+  "title_orig": "Thai At Dao Kim Ca & Thuat So Bo Tong Luan · Danh Luu (Tich Thanh · Q.687 · 745–746)",
+  "author": "Lưu Dưỡng Côn (Minh · Thiên Khải 1627) & sử truyện Thuật Số (Trần Mộng Lôi biên)",
+  "author_vi": "Lưu Dưỡng Côn (Thái Ất Đào Kim Ca) & chư gia Thuật Số (Trần Mộng Lôi biên)",
+  "era_vi": "Chu – Minh · Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 687, 745 & 746 (3 Tệp Đủ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Cổ Kim Đồ Thư Tích Thành Q.687 (Thái Ất Đào Kim Ca · Lưu Dưỡng Côn 1627) và Q.745–746 (Thuật Số Bộ Tổng Luận · Danh Lưu · Nghệ Văn · Kỷ Sự): 2.061 dòng, 54.420 thô / 54.340 bỏ thẻ / 52.102 không trắng, 42.188 chữ Hán (8 Mở rộng A và 3 Mở rộng B), 1 đồ hình, 5 chữ cổ, 6 khảo chứng và 0 ký tự vùng riêng.",
+  "bytes_utf8": 17089
+}

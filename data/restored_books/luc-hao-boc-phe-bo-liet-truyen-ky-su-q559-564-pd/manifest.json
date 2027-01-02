@@ -1,0 +1,25 @@
+{
+  "book_id": "luc-hao-boc-phe-bo-liet-truyen-ky-su-q559-564-pd",
+  "title_vi": "Bốc Phệ Bộ · Danh Lưu Liệt Truyện, Kỷ Sự & Tạp Lục (Đồ Thư Tích Thành · Q.559–564)",
+  "title_orig": "Boc Phe Bo · Danh Luu Liet Truyen, Ky Su & Tap Luc (Do Thu Tich Thanh · Q.559–564)",
+  "author": "Tư Mã Thiên · Trần Thọ · Phòng Huyền Linh & sử quan nhiều triều (Trần Mộng Lôi biên)",
+  "author_vi": "Trần Mộng Lôi biên soạn · Sử truyện chư gia Chu – Minh (Tích Thành)",
+  "era_vi": "Chu – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 559–564 (6 Tệp Đủ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Bốc Phệ Bộ Danh Lưu Liệt Truyện, Kỷ Sự & Tạp Lục (Cổ Kim Đồ Thư Tích Thành Q.559–564 · 6 quyển đủ): 4.333 dòng, 103.915 thô / 103.720 bỏ thẻ / 99.299 không trắng, 78.921 chữ Hán (9 Mở rộng A và 14 Mở rộng B), 13 chữ cổ, 17 khảo chứng và 0 ký tự vùng riêng. Gồm hơn 90 danh gia Chu – Hán – Tấn – Đường – Tống – Nguyên – Minh và toàn bộ Bốc Phệ Kỷ Sự · Tạp Lục.",
+  "bytes_utf8": 19424
+}
