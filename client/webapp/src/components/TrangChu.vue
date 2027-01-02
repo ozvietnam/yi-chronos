@@ -102,6 +102,15 @@ const realPersonKey = computed(() => (
   String(activePerson.value?.person_key || activePerson.value?.id || "self").trim() || "self"
 ));
 
+// Backend #2165 nhận person_id: int (> 0) cho PATCH /api/auth/my/persons/{person_id}/layer.
+// Nếu không có ID số nguyên dương thì để "" để useSoulmateProfile lưu cục bộ an toàn (0 HTTP 422).
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
 const soulmateUserId = computed(() => {
   const raw = currentUser.value?.user_id ?? currentUser.value?.id;
   return raw !== null && raw !== undefined ? raw : "";
@@ -127,7 +136,7 @@ const khayScopeKey = computed(() => {
 const soulmateProfile = useSoulmateProfile({
   activePerson,
   userId: soulmateUserId,
-  personId: realPersonKey,
+  personId: numericPersonId,
   isLoggedIn: isAuthenticated,
 });
 
@@ -213,7 +222,7 @@ function openTimGioSinhFromBridge() {
 async function onBridgeSubmit({ beatId, payload }) {
   const saveOpts = {
     userId: soulmateUserId.value,
-    personId: realPersonKey.value,
+    personId: numericPersonId.value,
     isLoggedIn: isAuthenticated.value,
     sessionToken: sessionToken.value || "",
   };
@@ -806,7 +815,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           <TriKyContextCard
             :active-person="activePerson"
             :user-id="soulmateUserId"
-            :person-id="realPersonKey"
+            :person-id="numericPersonId"
             :is-logged-in="isAuthenticated"
             :session-token="sessionToken || ''"
             :yearly-open="Boolean(ketQua && van2027Tab === 'tong-van')"

@@ -271,7 +271,7 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
     sessionToken.value = "tok-101";
     apiPersons.value = [
-      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+      { id: 42, person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
     ];
     apiActivePersonKey.value = "self";
 
@@ -337,10 +337,12 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     await flush(10);
 
     const patchLoc = calls.find(
-      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "location",
+      (c) => c.url === "/api/auth/my/persons/42/layer" && c.method === "PATCH" && c.body?.layer === "location",
     );
     expect(patchLoc).toBeTruthy();
     expect(patchLoc.body.data.living_city).toBe("Hồ Chí Minh");
+    // Không bao giờ gửi /persons/self/layer (backend #2165 yêu cầu person_id: int)
+    expect(calls.some((c) => c.url.includes("/persons/self/layer"))).toBe(false);
     // KhayMotCham (birth_province) không bị ghi đè bởi nơi đang sống
     expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("");
     expect(window.localStorage.getItem("yi.mot-cham.v1:u_101_self")).toBeNull();
@@ -351,6 +353,7 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     sessionToken.value = "tok-101";
     apiPersons.value = [
       {
+        id: 42,
         person_key: "self",
         name: "Nguyễn Minh An",
         relationship: "self",
@@ -361,8 +364,8 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
       },
     ];
     apiActivePersonKey.value = "self";
-    // Pre-seed layer8 + full_name + career + location để mở trực tiếp beat_3_dilemma_check & kiểm initial-sleep-band
-    window.localStorage.setItem("yi_soulmate_layers_v1:user:101:self", JSON.stringify({
+    // Pre-seed layer8 + full_name + career + location theo numeric person_id=42
+    window.localStorage.setItem("yi_soulmate_layers_v1:user:101:42", JSON.stringify({
       full_name: { full_birth_name: "Nguyễn Minh An" },
       career: { role: "chu_dn" },
       location: { living_city: "Đà Nẵng", birth_place: "Hà Nội" },
@@ -424,23 +427,49 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     await flush(10);
 
     const dilemmaPatch = calls.find(
-      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
+      (c) => c.url === "/api/auth/my/persons/42/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
     );
     expect(dilemmaPatch).toBeTruthy();
     expect(dilemmaPatch.body.data.concern).toBe("giu_an_toan_tien");
     expect(dilemmaPatch.body.data.active_dilemma).toBeUndefined();
+    expect(calls.some((c) => c.url.includes("/persons/self/layer"))).toBe(false);
 
     const fbCall = calls.find((c) => c.url.includes("/api/cross-paradigm/trang-hoi-tu/ung-nghiem"));
     expect(fbCall).toBeTruthy();
     expect(fbCall.body.domain).toBe("tai_chinh");
     expect(fbCall.body.outcome).toBe("dung");
+    expect(fbCall.body.person_key).toBe("self");
+  });
+
+  it("không gửi /persons/self/layer khi activePerson không có ID số nguyên dương", async () => {
+    currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
+    sessionToken.value = "tok-101";
+    apiPersons.value = [
+      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    apiActivePersonKey.value = "self";
+
+    app = createApp(TrangChu);
+    app.mount(host);
+    await flush(12);
+
+    const bridgesWrap = host.querySelector('[data-test="tc-bridges-wrap"]');
+    const nameInput = bridgesWrap.querySelector('[data-test="isb-input-birth-name"]');
+    expect(nameInput).not.toBeNull();
+    nameInput.value = "Nguyễn Minh An";
+    nameInput.dispatchEvent(new Event("input"));
+    await flush();
+    bridgesWrap.querySelector('[data-test="isb-form-name"]').dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush(10);
+
+    expect(calls.some((c) => c.url.includes("/api/auth/my/persons/"))).toBe(false);
   });
 
   it("TrangHoiTuPanel gắn đúng 1 InlineStoryBridge cuối Tầng 1 và 0 chữ xu/Hermes/LLM", async () => {
     currentUser.value = { user_id: 101, display_name: "Minh An", role: "user" };
     sessionToken.value = "tok-101";
     apiPersons.value = [
-      { person_key: "self", display_name: "Khong Co Truong Name", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+      { id: 42, person_key: "self", display_name: "Khong Co Truong Name", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
     ];
     apiActivePersonKey.value = "self";
 
@@ -458,7 +487,7 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     // Khi hồ sơ đã có tên -> chuyển sang nhịp beat_3_dilemma_check
     app.unmount();
     apiPersons.value = [
-      { person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+      { id: 42, person_key: "self", name: "Nguyễn Minh An", relationship: "self", gender: "nam", birth_datetime_local: "1990-05-10T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
     ];
     app = createApp(TrangHoiTuPanel);
     app.mount(host);
@@ -477,9 +506,10 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     await flush(10);
     expect(host.querySelectorAll('section[data-tier="1"] aside.isb-fold')).toHaveLength(0);
     const htDilemmaPatch = calls.filter(
-      (c) => c.url === "/api/auth/my/persons/self/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
+      (c) => c.url === "/api/auth/my/persons/42/layer" && c.method === "PATCH" && c.body?.layer === "dilemma",
     ).at(-1);
     expect(htDilemmaPatch?.body?.data?.concern).toBe("huong_di_con_cai");
     expect(htDilemmaPatch?.body?.data?.active_dilemma).toBeUndefined();
+    expect(calls.some((c) => c.url.includes("/persons/self/layer"))).toBe(false);
   });
 });

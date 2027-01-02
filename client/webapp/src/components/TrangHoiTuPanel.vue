@@ -144,10 +144,18 @@ const bridgeUserId = computed(() => {
   const raw = currentUser.value?.user_id ?? currentUser.value?.id;
   return raw !== null && raw !== undefined ? raw : "";
 });
+// Backend #2165 nhận person_id: int (> 0) cho PATCH /api/auth/my/persons/{person_id}/layer.
+// Giữ personKey ("self") riêng cho POST .../ung-nghiem và useSoulmateCadence.
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
 const hoiTuSoulmate = useSoulmateProfile({
   activePerson,
   userId: bridgeUserId,
-  personId: personKey,
+  personId: numericPersonId,
   isLoggedIn: isAuthenticated,
 });
 const hoiTuCadence = useSoulmateCadence({
@@ -192,7 +200,7 @@ const hoiTuBridgeInitial = computed(() => {
 async function onHoiTuBridgeSubmit({ beatId, payload }) {
   const saveOpts = {
     userId: bridgeUserId.value,
-    personId: personKey.value,
+    personId: numericPersonId.value,
     isLoggedIn: isAuthenticated.value,
     sessionToken: sessionToken.value || "",
   };
