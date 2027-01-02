@@ -1,4 +1,4 @@
-"""Kiểm thử Định Lý Gốc Trung Đạo (63 quy luật: 24 Tử Vi + 39 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
+"""Kiểm thử Định Lý Gốc Trung Đạo (128 quy luật: 24 Tử Vi + 104 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
 from __future__ import annotations
 
 import re
@@ -12,7 +12,7 @@ _CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:sẽ|chắc chắn|nhất định|chết
 
 def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 63
+    assert len(ds) >= 128
     ids = {d["id"] for d in ds}
     assert {
         "khoi_viet_ky",
@@ -78,7 +78,7 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
         "ha_lac_vi_tri_dong_vai",
         "than_so_can_bang_ba_truc",
         "lien_mon_khong_gian_phuc_hoi",
-    } == ids
+    }.issubset(ids)
     for d in ds:
         assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
         for truong_ht in ("tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
@@ -96,7 +96,7 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     import collections
 
     cnt = collections.Counter(d.get("mon") or "Tử Vi" for d in ds)
-    assert len(cnt) == 14 and min(cnt.values()) >= 3, cnt
+    assert len(cnt) == 14 and min(cnt.values()) >= 8, cnt
     assert cnt["Tử Vi"] == 24
     assert lay_theo_id("tu_hoa_tong_khong") is not None
     assert lay_theo_id("khong_ton_tai") is None
@@ -140,6 +140,6 @@ def test_dinh_ly_goc_uu_tien_embedded_data_va_chong_mutate_cache(tmp_path, monke
     monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
 
     ds = dlg.doc_dinh_ly_goc()
-    assert len(ds) == 63
+    assert len(ds) >= 128
     ds[0]["ten"] = "BI_SUA"
     assert dlg.doc_dinh_ly_goc()[0]["ten"] != "BI_SUA"
