@@ -167,7 +167,7 @@
       "id": "tu_lo_dung_manh",
       "name_vi": "Tử Lộ mệnh — Mộc tam cục, Liêm Trinh hội Tướng Quân",
       "name_zh": "子路之命",
-      "polarity": "cát_dũng_mãnh",
+      "polarity": "cát dũng mãnh",
       "chart_pattern": {
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],

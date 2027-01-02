@@ -1,14 +1,14 @@
-"""LẬP SỐ Thiết Bản — bát tự → 先天命数/本命数/后天命数 → số điều văn.
+"""LẬP SỐ Thiết Bản — bát tự → 先天命數/本命數/後天命數 → số điều văn.
 
-PHÁI "五音 / 十二辟卦" (北派). Phương pháp = SỰ THẬT về 铁板神数 (không bản quyền);
+PHÁI "五音 / 十二辟卦" (北派). Phương pháp = SỰ THẬT về 鐵板神數 (không bản quyền);
 code này VIẾT LẠI từ phép, KHÔNG copy repo. Mọi bảng tái dựng từ tài liệu chuẩn
-(纳音歌 — sách Anh CÓ; 五音 phối số; quy tắc 考刻) + KIỂM CHÉO repo open-source
+(納音歌 — sách Anh CÓ; 五音 phối số; quy tắc 考刻) + KIỂM CHÉO repo open-source
 `xaminxan/tiebanshenshu` (không LICENSE → chỉ học phép) và **DB điều văn của ta**
 (`tabular_verses` corpus thiet-ban-than-so — đã xác nhận CÙNG kho 12 集×1000 với repo:
-子集 1001 "一树残花有枝复茂" khớp từng chữ).
+子集 1001 "一樹殘花有枝復茂" khớp từng chữ).
 
 KIỂM: ví dụ README repo — sinh 1924-06-15 16:00 nam, hỏi 2025-04-20 10:00
-→ 先天命数 11 · 五音 2 · 日命 4 · 时运 3 · 初刻 · **本命数 344** (test_lap_so).
+→ 先天命數 11 · 五音 2 · 日命 4 · 時運 3 · 初刻 · **本命數 344** (test_lap_so).
 
 Đạo: đọc cái ĐÃ ĐỊNH (THỂ) để HIỂU cái nền, không hù; 考刻 cần lục thân (gia đạo).
 """
@@ -37,10 +37,10 @@ def _tables() -> dict:
     return _TABLES
 
 
-# 2 bản 条文 đánh số NHƯ NHAU, khác câu ở chừng 10% số (đo 23/12/2026 trên 6.419 số cả hai cùng có câu). Con số «khác 38%» ghi trước đây
+# 2 bản 條文 đánh số NHƯ NHAU, khác câu ở chừng 10% số (đo 23/12/2026 trên 6.419 số cả hai cùng có câu). Con số «khác 38%» ghi trước đây
 # phần lớn là do bảng cũ bị trôi số (ADR-0013). MỖI PHÉP vẫn dùng bản GỐC của nó (Iron Rule #3):
 #  • 五音/辟卦 本命 + 流年 (repo-native, validate 108/108, tuổi khớp) → DB '邵乙'
-#  • 卦中取数 / 八卦滚 (图解-native, cặp kiểm 图解)                    → '图解'
+#  • 卦中取數 / 八卦滾 (圖解-native, cặp kiểm 圖解)                    → '圖解' (nội bộ giữ '图解' cho test cũ, biên HTTP chuẩn hóa '圖解')
 _CORPUS_DB = ("thiet-ban-than-so", "thiet-ban-than-so-tujie")
 _CORPUS_TUJIE = ("thiet-ban-than-so-tujie", "thiet-ban-than-so")
 _ZH_PUNCT_RE = re.compile(r"[\s，。、；：！？,.;:!?\-—()（）「」『』·]+")
@@ -81,8 +81,8 @@ def _can_borrow_vi(
 def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
     """Tra LỜI điều văn theo BẢN GỐC của phép gọi (tránh lệch tuổi do khác bản).
 
-    prefer_tujie=False (mặc định, phái repo) → DB trước, 图解 fallback.
-    prefer_tujie=True (phép 图解: 卦中/八卦滚) → 图解 trước, DB fallback.
+    prefer_tujie=False (mặc định, phái repo) → DB trước, 圖解 fallback.
+    prefer_tujie=True (phép 圖解: 卦中/八卦滾) → 圖解 trước, DB fallback.
     Số nào bản đứng trước để trống (zh rỗng) thì lấy bản sau, `nguon` nói rõ là bản nào.
     Nếu bản đứng trước có `zh` nhưng thiếu `vi`, chỉ mượn `vi` của bản kia khi nguyên văn
     `zh` sau chuẩn hóa dấu câu/khoảng trắng khớp tuyệt đối và không lệch số tuổi gắn sẵn
@@ -124,10 +124,10 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
 
 
 def tra_luu_nien(letter: str, age: int) -> dict | None:
-    """流年条文 theo (CHỮ CÁI lưu niên, TUỔI mụ): 14-14 (字母,岁)→ 条文 = 基数+加数 → tra DB.
+    """流年條文 theo (CHỮ CÁI lưu niên, TUỔI mụ): 14-14 (字母,歲)→ 條文 = 基數+加數 → tra DB.
 
     ⚠ Đây là bảng TRA. Cách suy CHỮ CÁI từng năm (letter-walk: 流年字母 từ
-    LIUNIAN_START/SEQ + MARKER + LETTER theo 刻/后天命数) CHƯA wire — nên hàm này
+    LIUNIAN_START/SEQ + MARKER + LETTER theo 刻/後天命數) CHƯA wire — nên hàm này
     cần đưa SẴN chữ cái. Không bịa chữ cái."""
     key = f"{letter}|{age}"
     seq = (_tables().get("luu_nien_by_letter_age") or {}).get(key)
@@ -161,7 +161,7 @@ NAP_AM = {
 }
 # 五音 → số (宫5商4角3徵2羽1)
 NGU_AM_SO = {"宫": 5, "商": 4, "角": 3, "徵": 2, "羽": 1}
-# 五音 phối: hàng theo 先天命数 (cặp), cột theo nhóm can → 五音
+# 五音 phối: hàng theo 先天命數 (cặp), cột theo nhóm can → 五音
 NGU_AM_MAP = {  # cong_num → {nhóm_can: 五音}
     (1, 2): {"甲己": "羽", "乙庚": "徵", "丙辛": "宫", "丁壬": "角", "戊癸": "商"},
     (3, 4): {"甲己": "徵", "乙庚": "宫", "丙辛": "角", "丁壬": "商", "戊癸": "羽"},
@@ -184,7 +184,7 @@ def _ngu_am(cong_num: int, year_can: str) -> tuple[str, int]:
 
 
 def _tien_thien_menh_so(thang_am: int, chi_gio: str) -> int:
-    """先天命数 = cung Mệnh đếm từ Tý (Tý 1 … Hợi 12): khởi Dần tháng Giêng đếm thuận tới tháng sinh, rồi đếm nghịch tới giờ sinh.
+    """先天命數 = cung Mệnh đếm từ Tý (Tý 1 … Hợi 12): khởi Dần tháng Giêng đếm thuận tới tháng sinh, rồi đếm nghịch tới giờ sinh.
     Vòng 12 phải gói cả hai đầu: tháng 11 giờ Tý, tháng Chạp giờ Tý và giờ Sửu ra 13, 14, tức là 1, 2."""
     return (thang_am + 1 - CHI.index(chi_gio)) % 12 + 1
 
@@ -195,7 +195,7 @@ def _nhat_menh(day_nayin: str, hour_can: str) -> int:
 
 
 def _thoi_van(hour_nayin: str) -> int:
-    """时运 = idx ngũ hành nạp-âm GIỜ SINH +1 (水1火2木3金4土5)."""
+    """時運 = idx ngũ hành nạp-âm GIỜ SINH +1 (水1火2木3金4土5)."""
     return NGU_HANH_IDX[hour_nayin] + 1
 
 
@@ -249,26 +249,26 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
         lmonth = 1
     lday = lunar["day"]
 
-    # ① 先天命数 (giờ sinh)
+    # ① 先天命數 (giờ sinh)
     cong = _tien_thien_menh_so(lmonth, hour_chi)
-    # ② 五音命数 (năm sinh)
+    # ② 五音命數 (năm sinh)
     am, am_so = _ngu_am(cong, year_can)
-    # ③ 日命 + 时运 — đều theo GIỜ SINH (không còn giờ hỏi)
+    # ③ 日命 + 時運 — đều theo GIỜ SINH (không còn giờ hỏi)
     day_life = _nhat_menh(NAP_AM[day_zh], hour_can)
     time_luck = _thoi_van(NAP_AM[hour_zh])
     s = day_life + time_luck
     # ④ 考刻 (初刻/正刻)
     yang_year = year_can in "甲丙戊庚壬"
     g = "男" if _is_male_gender(gender) else "女"
-    nhom = "阳男阴女" if (g == "男") == yang_year else "阴男阳女"
-    # 阳男阴女: >6 初刻, ≤6 正刻 | 阴男阳女: ngược lại
-    khac = ("初刻" if s > 6 else "正刻") if nhom == "阳男阴女" else ("正刻" if s > 6 else "初刻")
-    # ⑤ 本命数
+    nhom = "陽男陰女" if (g == "男") == yang_year else "陰男陽女"
+    # 陽男陰女: >6 初刻, ≤6 正刻 | 陰男陽女: ngược lại
+    khac = ("初刻" if s > 6 else "正刻") if nhom == "陽男陰女" else ("正刻" if s > 6 else "初刻")
+    # ⑤ 本命數
     fact = (am_so * 5 + day_life + time_luck) - (1 if s <= 6 else 6)
     ban_menh = fact * 30 + lday
-    # ⑥ 后天命数 (% 8)
+    # ⑥ 後天命數 (% 8)
     hau_thien = (cong + ban_menh) % 8 or 8
-    # ⑦ 十二辟卦 (theo 刻 + 本命数) + 本命条文 (基数+序数+秘数 → tra DB ta)
+    # ⑦ 十二辟卦 (theo 刻 + 本命數) + 本命條文 (基數+序數+秘數 → tra DB ta)
     T = _tables()
     pq = _resolve_tich_quai(T, khac, ban_menh)
     ban_menh_dieu_van = None
@@ -297,7 +297,7 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
         "thap_nhi_tich_quai": pq,
         "ban_menh_dieu_van": ban_menh_dieu_van,
         "ghi_chu": ("Bản luận CỐ ĐỊNH theo giờ SINH (THỂ) — để quan sát đúng/sai. " +
-                    ("秘数 cho 辟卦 này CHƯA khôi phục đủ → phần điều văn còn trống (không bịa)."
+                    ("秘數 cho 辟卦 này CHƯA khôi phục đủ → phần điều văn còn trống (không bịa)."
                      if not ban_menh_dieu_van
                      else "Muốn chốt chính xác hơn KHẮC sinh: khảo khắc (考刻) bằng lục thân (gia đạo), KHÔNG dùng giờ hỏi.")),
         "nguyen_tac": "Đọc cái ĐÃ ĐỊNH (THỂ) — cái nền từ lúc sinh — để HIỂU mình, không phán. "
@@ -332,12 +332,12 @@ def _classify_age_mark_alignment(age: int, age_marks_raw: str | None) -> str | N
 
 def luu_nien_chain(birth_dt: str, gender: str, max_age: int = 80,
                    timezone: str = "Asia/Ho_Chi_Minh") -> dict:
-    """流年条文 TỰ ĐỘNG từng tuổi (letter-walk đầy đủ) — TẤT ĐỊNH theo giờ SINH.
+    """流年條文 TỰ ĐỘNG từng tuổi (letter-walk đầy đủ) — TẤT ĐỊNH theo giờ SINH.
 
-    Phép (đúng repo tieban, viết lại): từ 先天命数 + 年干 → chuỗi 12 thanh (14-11-2),
-    xoay theo 起始数 (14-11-1, nhóm tam-hợp năm + giới). Mỗi tuổi: chi lưu niên + thanh
-    → 标记 (14-12, theo 后天命数) → chữ cái (14-13, theo 刻+chẵnlẻ+thanh+标记) →
-    条文 (14-14, base+add) → tra DB. KHÔNG dùng giờ hỏi."""
+    Phép (đúng repo tieban, viết lại): từ 先天命數 + 年干 → chuỗi 12 thanh (14-11-2),
+    xoay theo 起始數 (14-11-1, nhóm tam-hợp năm + giới). Mỗi tuổi: chi lưu niên + thanh
+    → 標記 (14-12, theo 後天命數) → chữ cái (14-13, theo 刻+chẵnlẻ+thanh+標記) →
+    條文 (14-14, base+add) → tra DB. KHÔNG dùng giờ hỏi."""
     T = _tables()
     base = lap_thiet_ban_so(birth_dt, gender, timezone)
     cong = base["tien_thien_menh_so"]

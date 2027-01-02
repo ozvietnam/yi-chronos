@@ -1,0 +1,29 @@
+{
+  "book_id": "luc-hao-dich-lam-bo-di-truong-the-bao-pd",
+  "subject_id": "mai_hoa_luc_hao",
+  "subject": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "title_vi": "Dịch Lâm Bổ Di (Trương Thế Bảo · Minh Vạn Lịch 1604 · Nguyên Tập & Khai Quyển)",
+  "title_orig": "Dịch Lâm Bổ Di (Mục lục 145 chương · Tựa 1604 · Chương 1–10 & 143, 145)",
+  "author": "Trương Thế Bảo (hiệu Tinh Nguyên Tiên Sinh, Ngô Môn)",
+  "author_vi": "Trương Thế Bảo soạn thuật · Ngô Cảnh Vi Cố Nhĩ Hành đề tựa (Giáp Thìn 1604)",
+  "era_vi": "Minh Vạn Lịch năm Giáp Thìn (1604)",
+  "source_edition": "Dịch Lâm Bổ Di (bản công sản trên thư viện cổ tịch số: trang mục lục bài tựa + 12 chương tiêu biểu đầu và cuối sách)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E6%9E%97%E8%A3%9C%E9%81%BA",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang tiếng Việt chuẩn học thuật có kiểm toán từ bản công sản Dịch Lâm Bổ Di của Trương Thế Bảo (Minh Vạn Lịch năm Giáp Thìn 1604, Cố Nhĩ Hành đề tựa): hợp nhất 13 tệp nguồn gồm Mục lục 145 chương qua 4 tập 12 quyển, bài tựa 1604, Chương 1 Tổng Đoạn và 11 chương thực hành (Chương 2–10, 143, 145), đạt 629 dòng sạch, 33.743 ký tự thô, 33.509 ký tự bỏ thẻ, 32.893 ký tự không khoảng trắng, 28.323 chữ Hán (28.321 thông dụng và 2 chữ Hán mở rộng nhóm A mã thập lục phân 3558 tại dòng 38 và dòng 160 tệp mở đầu), 26 lỗi mã hóa chữ Hán vùng dùng riêng tại Chương 5 (21 thẻ dòng 5 và 5 thẻ dòng 70), cùng 4 cụm Can Âm đứng liền Chi Dương trong phép liệt kê gộp tại Chương 1 (dòng 76, 78, 82 và 84). Tủ sách Mai Hoa và Lục Hào.",
+  "bytes_utf8": 34215
+}

@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { BookOpen, House, Link2, MessageCircle, RotateCcw, Shield } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
+import LaBanNguoiMoi from "./components/LaBanNguoiMoi.vue";
 import UserBadge from "./components/UserBadge.vue";
 import OnboardingModal from "./components/OnboardingModal.vue";
 import { rememberActiveTab, takeTabToRestore } from "./lib/chunkReload.js";
@@ -172,38 +173,38 @@ async function openLibraryStar(sao) {
 // đúng giao diện như người dùng thật; toàn bộ công cụ quản trị tách riêng sang nút "Quản trị").
 const NAV_USER_GROUPS = [
   { label: "Luận giải", tabs: [
-    { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
-    { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
-    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
-    { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
-    { id: "my-publications", icon: "my-publications", label: "Bài luận đã lưu" },
+    { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ", desc: "Gom nhiều góc nhìn về đời mình" },
+    { id: "chan-dung", icon: "chan-dung", label: "Chân dung", desc: "Nhìn rõ tính cách qua ba cách đọc" },
+    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia", desc: "Đặt câu hỏi và so nhiều góc nhìn" },
+    { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu", desc: "Đọc bài phân tích dài có sách gốc" },
+    { id: "my-publications", icon: "my-publications", label: "Bài luận đã lưu", desc: "Mở lại các bài bạn đã từng xem" },
   ] },
   { label: "Môn cổ học", tabs: [
-    { id: "tu-vi", icon: "tu-vi", label: "Tử Vi" },
-    { id: "bat-tu", icon: "bat-tu", label: "Bát Tự & Hà Lạc" },
-    { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
-    { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
-    { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
-    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy" },
-    { id: "pytago", icon: "pytago", label: "Thần số học" },
-    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
-    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
-    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản" },
-    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức" },
-    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng" },
-    { id: "western", icon: "western", label: "Chiêm tinh" },
-    { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
+    { id: "tu-vi", icon: "tu-vi", label: "Tử Vi", desc: "Xem các mặt đời sống qua ngày sinh" },
+    { id: "bat-tu", icon: "bat-tu", label: "Bát Tự & Hà Lạc", desc: "Soi nhịp đời qua năm tháng ngày giờ" },
+    { id: "maihoa", icon: "maihoa", label: "Mai Hoa", desc: "Gieo quẻ nhanh khi đang băn khoăn" },
+    { id: "luc-hao", icon: "luc-hao", label: "Lục Hào", desc: "Hỏi rõ một việc cụ thể đang chờ" },
+    { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn", desc: "Xem hoàn cảnh lúc này theo từng hướng" },
+    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy", desc: "Xem hướng nhà nắng gió và ngày hợp" },
+    { id: "pytago", icon: "pytago", label: "Thần số học", desc: "Xem nét riêng từ tên và ngày sinh" },
+    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa", desc: "Chọn hai số để xem việc đang nghĩ" },
+    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực", desc: "Đặt năm nay vào các vòng thời gian" },
+    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản", desc: "Tra câu cổ có sẵn bản dịch Việt" },
+    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức", desc: "Đối chiếu thời cuộc theo năm và giờ" },
+    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng", desc: "Tự soi nét mặt ngay trên máy bạn" },
+    { id: "western", icon: "western", label: "Chiêm tinh", desc: "Xem các chặng đời theo lịch phương Tây" },
+    { id: "universe", icon: "universe", label: "Vũ trụ hiện tại", desc: "Xem vị trí hành tinh ngay lúc này" },
   ] },
   { label: "Thư viện & Đời sống", tabs: [
-    { id: "library", icon: "library", label: "Thư viện" },
-    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên" },
-    { id: "family", icon: "family", label: "Gia đạo" },
-    { id: "gps", icon: "gps", label: "Nhịp giờ" },
-    { id: "health", icon: "health", label: "Sức khỏe" },
+    { id: "library", icon: "library", label: "Thư viện", desc: "Đọc và tìm chữ trong sách cổ gốc" },
+    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên", desc: "Gợi ý cách ứng xử chuyện đôi lứa" },
+    { id: "family", icon: "family", label: "Gia đạo", desc: "Xem sự gắn kết giữa các thành viên" },
+    { id: "gps", icon: "gps", label: "Nhịp giờ", desc: "Gợi ý việc nên làm theo từng giờ" },
+    { id: "health", icon: "health", label: "Sức khỏe", desc: "Gợi ý ăn ngủ giữ sức theo mùa" },
   ] },
   { label: "Tài khoản", tabs: [
-    { id: "profiles", icon: "profiles", label: "Hồ sơ" },
-    { id: "settings", icon: "settings", label: "Cài đặt" },
+    { id: "profiles", icon: "profiles", label: "Hồ sơ", desc: "Lưu ngày sinh của bạn và người thân" },
+    { id: "settings", icon: "settings", label: "Cài đặt", desc: "Chỉnh nền đọc và cỡ chữ dễ nhìn" },
   ] },
 ];
 const NAV_GROUPS = NAV_USER_GROUPS;
@@ -504,9 +505,30 @@ function onNavTab(e) {
   if (typeof tab === "string" && tab) activeMainTab.value = tab;
 }
 
+// Điểm nối gọn cho BookSourceModal (ADR-0059): sau khi gộp modal chỉ cần gắn component đọc ref này.
+const bookSourceRequest = ref(null);
+let isAppUnmounted = false;
+function onOpenBookSource(e) {
+  const detail = e?.detail || {};
+  bookSourceRequest.value = detail;
+  // Chờ hết lượt listener đồng bộ để modal (nếu đăng ký sau App.vue) kịp preventDefault / đặt handledByModal.
+  queueMicrotask(() => {
+    if (isAppUnmounted || e?.defaultPrevented || detail.handledByModal) return;
+    libSubTab.value = detail.libSubTab || "sach";
+    activeMainTab.value = "library";
+  });
+}
+
+function onLaBanSelect(item) {
+  if (!item?.tab || item.handledByModal) return;
+  if (item.libSubTab) libSubTab.value = item.libSubTab;
+  activeMainTab.value = item.tab;
+}
+
 onMounted(() => {
   startReadingPrefs(); // apply saved reading theme + text scale to <html>
   window.addEventListener("yi-nav-tab", onNavTab);
+  window.addEventListener("yi:open-book-source", onOpenBookSource);
   clockTimer = window.setInterval(() => {
     now.value = new Date();
   }, 1000);
@@ -527,7 +549,9 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  isAppUnmounted = true;
   window.removeEventListener("yi-nav-tab", onNavTab);
+  window.removeEventListener("yi:open-book-source", onOpenBookSource);
   window.clearInterval(clockTimer);
   window.clearInterval(universeRefreshTimer);
   document.removeEventListener("visibilitychange", refreshUniverseIfNeeded);
@@ -647,6 +671,12 @@ onBeforeUnmount(() => {
 
       <p v-if="error" class="status-message error">{{ error }}</p>
       <p v-if="feedbackStatus" class="status-message success">{{ feedbackStatus }}</p>
+
+      <LaBanNguoiMoi
+        v-if="isAuthenticated && tabHien === 'trang-chu'"
+        :active-tab="activeMainTab"
+        @select="onLaBanSelect"
+      />
 
       <template v-if="tabHien === 'trang-chu'">
         <TrangChu />
@@ -1233,6 +1263,7 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   }
   .app-shell:has(.ht-shell) .topbar-v2,
   .app-shell:has(.ht-shell) .main-tabs,
+  .app-shell:has(.ht-shell) .lbnm,
   .app-shell:has(.ht-shell) .url-birth-banner,
   .app-shell:has(.ht-shell) .rc-root,
   .app-shell:has(.ht-shell) .hermes-fab,

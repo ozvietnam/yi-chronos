@@ -4,7 +4,7 @@ import SchoolIcon from "./SchoolIcon.vue";
 import { ChevronDown } from "lucide-vue-next";
 
 const props = defineProps({
-  group: { type: Object, required: true }, // { label, tabs: [{id, icon, label}] }
+  group: { type: Object, required: true }, // { label, tabs: [{id, icon, label, desc?}] }
   active: { type: String, default: "" }
 });
 const emit = defineEmits(["select"]);
@@ -134,12 +134,15 @@ onBeforeUnmount(() => {
           :key="t.id"
           type="button"
           class="nav-dd-item"
-          :class="{ active: t.id === active }"
+          :class="{ active: t.id === active, 'has-desc': !!t.desc }"
           @click="select(t.id)"
           role="menuitem"
         >
-          <SchoolIcon :name="t.icon" :size="15" />
-          <span>{{ t.label }}</span>
+          <SchoolIcon :name="t.icon" :size="15" class="nav-dd-icon" />
+          <span class="nav-dd-body">
+            <span class="nav-dd-item-label">{{ t.label }}</span>
+            <span v-if="t.desc" class="nav-dd-desc">{{ t.desc }}</span>
+          </span>
         </button>
       </div>
     </Teleport>
@@ -250,6 +253,37 @@ onBeforeUnmount(() => {
 .nav-dd-item:hover {
   background: var(--read-overlay-hover);
   color: var(--read-heading);
+}
+.nav-dd-item:hover .nav-dd-desc,
+.nav-dd-item.active .nav-dd-desc {
+  color: var(--read-text-soft);
+}
+.nav-dd-item.has-desc {
+  align-items: flex-start;
+  white-space: normal;
+}
+.nav-dd-icon {
+  flex: 0 0 auto;
+}
+.nav-dd-item.has-desc .nav-dd-icon {
+  margin-top: 2px;
+}
+.nav-dd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.nav-dd-item-label {
+  line-height: 1.25;
+}
+.nav-dd-desc {
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--read-text-dim);
+  white-space: normal;
 }
 .nav-dd-item.active {
   background: var(--read-cite-bg);

@@ -44,7 +44,7 @@ function _normalizeGender(raw) {
 function _normalizeTimezone(raw) {
   if (!raw || typeof raw !== "string") return null;
   const tz = raw.trim();
-  if (!tz || tz.length > 64) return null;
+  if (!tz || tz.length > 64 || /^[+-]/.test(tz)) return null;
   try {
     Intl.DateTimeFormat(undefined, { timeZone: tz });
     return tz;

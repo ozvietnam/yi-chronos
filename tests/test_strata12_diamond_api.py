@@ -203,3 +203,124 @@ def test_tu_vi_grounding_keyword_va_w05_100_phan_tram_kim_cuong():
     assert any("黃帝內經・素問" in t for t in titles_zh)
     assert any("荀子・非相篇" in t for t in titles_zh)
     assert any("冰鑑" in t for t in titles_zh)
+
+
+def test_diamond_seeds_upgrade_21_ast_cards_and_real_chart_wiring(monkeypatch, tmp_path):
+    import json
+    import re
+    import unicodedata
+    from pathlib import Path
+
+    from engine.ha_lac.cast import cast_ha_lac
+    from engine.hoang_cuc.cast import cast_hoang_cuc
+    from engine.ky_mon.cast import cast as cast_ky_mon
+    from engine.thiet_ban.lap_so import lap_thiet_ban_so
+    from engine.yi_wiki.chart_facts_tnow import extract_tnow_facts
+    from engine.yi_wiki.chart_facts_tq_tnow import extract_tq_tnow_facts
+    from engine.yi_wiki.strata12 import route_progressive_reading
+    from engine.yi_wiki.strata12_grounding import _extract_facts_from_chart
+
+    packs_dir = Path(__file__).resolve().parents[1] / "engine" / "yi_wiki" / "packs"
+    dseed = json.loads((packs_dir / "diamond_seeds_upgrade.json").read_text(encoding="utf-8"))
+    monographs = dseed.get("monographs") or []
+    cards = dseed.get("rule_cards") or []
+    assert len(monographs) == 7
+    assert len(cards) == 21
+
+    def _norm(text: str) -> str:
+        return "".join(ch for ch in (text or "") if not unicodedata.category(ch).startswith(("P", "Z")))
+
+    def _collect_fields(node) -> set[str]:
+        if not isinstance(node, dict):
+            return set()
+        out = {node["field"]} if isinstance(node.get("field"), str) and node["field"] != "school_active" else set()
+        for val in node.values():
+            if isinstance(val, dict):
+                out |= _collect_fields(val)
+            elif isinstance(val, list):
+                for item in val:
+                    out |= _collect_fields(item)
+        return out
+
+    other_quotes: set[str] = set()
+    other_ids: set[str] = set()
+    for p in packs_dir.glob("*.json"):
+        if p.name == "diamond_seeds_upgrade.json":
+            continue
+        other_doc = json.loads(p.read_text(encoding="utf-8"))
+        for oc in other_doc.get("rule_cards") or []:
+            other_ids.add(oc["card_id"])
+            other_quotes.add(_norm(oc.get("source_quote_zh", "")))
+
+    cjk_re = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
+    forbidden_dev = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII", "Campbell")
+    by_slug: dict[str, int] = {}
+    seen_ids: set[str] = set()
+    seen_quotes: set[str] = set()
+
+    for c in cards:
+        cid = c["card_id"]
+        assert cid not in seen_ids and cid not in other_ids, cid
+        seen_ids.add(cid)
+        nq = _norm(c["source_quote_zh"])
+        assert nq and nq not in seen_quotes and nq not in other_quotes, cid
+        seen_quotes.add(nq)
+        by_slug[c["monograph_slug"]] = by_slug.get(c["monograph_slug"], 0) + 1
+        assert c["source_license_spdx"] == "PUBLIC-DOMAIN", cid
+        assert c["exact_span_verified"] is True, cid
+        assert c["status"] == "published", cid
+        assert c["when_ast"] != {"op": "HAS_KEY", "field": "school_active"}, cid
+        assert str(c.get("primary_source_url") or "").startswith("https://zh.wikisource.org/"), cid
+
+        prose = "\n".join(
+            [
+                c.get("primary_statement_vi", ""),
+                c.get("reversed_statement_vi", ""),
+                c.get("why_root_vi", ""),
+                c.get("source_note_vi", ""),
+            ]
+            + [s.get("label_vi", "") for s in c["demo_scenarios"]]
+        )
+        assert not cjk_re.search(prose), cid
+        for bad in forbidden_dev:
+            assert bad.lower() not in prose.lower(), (cid, bad)
+
+        if c["school"] in ("phong_thuy", "dong_y_van_khi"):
+            for fl in _collect_fields(c["when_ast"]) | _collect_fields(c.get("unless_reversal_ast")):
+                assert extract_tnow_facts(c["school"], {c["school"]: {fl: True}}).get(fl) is True, (cid, fl)
+
+        assert len(c["demo_scenarios"]) == 2
+        for sc in c["demo_scenarios"]:
+            res = route_progressive_reading(c["school"], sc["facts"], [c], is_paid_reading=True)
+            assert res["tier"] == "TIER_1_12STRATA", (cid, sc["id"])
+            assert bool(res["tier1_cards"][0]["is_reversed"]) is bool(sc["expect_reversed"]), (cid, sc["id"])
+
+    assert all(by_slug.get(m["slug"]) == 3 for m in monographs), by_slug
+
+    # Xác nhận bộ rút trích fail-closed cho các tiền tố mới của ha_lac, thiet_ban, hoang_cuc
+    for sch, pfx in (("ha_lac", "ap_dung_hl_so_vang_tri_lai"), ("thiet_ban", "ap_dung_tb_tach_the_dung_so"), ("hoang_cuc", "ap_dung_hc_phan_quan_khu_thien_kien")):
+        assert extract_tq_tnow_facts(sch, {sch: {pfx: True}}) == {pfx: True}
+        assert extract_tq_tnow_facts(sch, {sch: {pfx: "yes"}}) == {}
+
+    # Đấu nối lá số / thực thể thật phải kích hoạt các thẻ dseed tương ứng
+    hl = cast_ha_lac(birth_datetime_local="1990-03-14T08:30:00", gender="nam", timezone="Asia/Ho_Chi_Minh")
+    r_hl = route_progressive_reading("ha_lac", _extract_facts_from_chart("ha_lac", {"ha_lac": hl}), cards, is_paid_reading=True)
+    assert {"card-dseed-ha-lac-01", "card-dseed-ha-lac-02"} <= {x["card_id"] for x in r_hl["tier1_cards"]}
+
+    monkeypatch.setattr("engine.thiet_ban.lap_so._DB_PATH", tmp_path / "missing_wiki.sqlite3")
+    tb = lap_thiet_ban_so("1990-03-14T08:30:00", "nam")
+    r_tb = route_progressive_reading("thiet_ban", _extract_facts_from_chart("thiet_ban", {"thiet_ban": tb}), cards, is_paid_reading=True)
+    tb_hit = next(x for x in r_tb["tier1_cards"] if x["card_id"] == "card-dseed-thiet-ban-01")
+    assert tb_hit["is_reversed"] is True
+
+    km = cast_ky_mon(1990, 3, 14, 8, 30)
+    r_km = route_progressive_reading("ky_mon", _extract_facts_from_chart("ky_mon", {"ky_mon": km}), cards, is_paid_reading=True)
+    assert {"card-dseed-ky-mon-01", "card-dseed-ky-mon-02"} <= {x["card_id"] for x in r_km["tier1_cards"]}
+
+    hc = cast_hoang_cuc(2026, with_atoms=False)
+    r_hc = route_progressive_reading("hoang_cuc", _extract_facts_from_chart("hoang_cuc", {"hoang_cuc": hc}), cards, is_paid_reading=True)
+    assert "card-dseed-hoang-cuc-01" in {x["card_id"] for x in r_hc["tier1_cards"]}
+
+    r_dy = route_progressive_reading("dong_y_van_khi", _extract_facts_from_chart("dong_y_van_khi", {"dong_y_van_khi": {"date": "2026-04-10"}}), cards, is_paid_reading=True)
+    assert "card-dseed-dong-y-01" in {x["card_id"] for x in r_dy["tier1_cards"]}
+
