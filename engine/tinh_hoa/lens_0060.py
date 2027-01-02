@@ -81,8 +81,17 @@ _PHONG_KIEN_CAM = re.compile(
     re.I,
 )
 
-# Khóa lệch lứa tuổi theo 4 nhóm trưởng thành decisions/0060.
+# Khóa lệch lứa tuổi theo trẻ em < 18 và 4 nhóm trưởng thành decisions/0060.
 _LECH_TUOI: dict[str, re.Pattern[str]] = {
+    "tre_em": re.compile(
+        r"(hôn\s+nhân|ngoại\s+tình|ly\s+hôn|ly\s+dị|cưới\s+muộn|cưới\s+sớm|"
+        r"lấy\s+vợ|lấy\s+chồng|đời\s+vợ|đời\s+chồng|tái\s+giá|tái\s+hôn|bạn\s+đời|"
+        r"nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|xế\s+bóng|chăm\s+cháu|"
+        r"con\s+cháu\s+sum\s+vầy|tiền\s+mãn\s+kinh|mãn\s+kinh|bầu\s+bí|sinh\s+nở|"
+        r"thai\s+sản|phòng\s+the|tình\s+dục|chuyện\s+giường\s+chiếu|"
+        r"vãn\s+niên|văn\s+niên|tuổi\s+trung\s+niên)",
+        re.I,
+    ),
     "khoi_lap": re.compile(
         r"(nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|chăm\s+cháu|"
         r"con\s+cháu\s+sum\s+vầy|sống\s+thọ|trường\s+thọ|lục\s+thập|ngũ\s+thập|"
@@ -411,8 +420,12 @@ def _chuan_hoa_dau_vao(cau: str, gender: str | None, tuoi_mu: int | None) -> tup
     g_norm = norm_gender(gender, default="")
     nhom: str | None = None
     if tuoi_mu is not None and isinstance(tuoi_mu, (int, float)) and not isinstance(tuoi_mu, bool) and tuoi_mu > 0:
-        n = nhom_tuoi_0060(int(tuoi_mu))
-        nhom = n if n in _LECH_TUOI else None
+        t_int = int(tuoi_mu)
+        if t_int < 18:
+            nhom = "tre_em"
+        else:
+            n = nhom_tuoi_0060(t_int)
+            nhom = n if n in _LECH_TUOI else None
     return s, g_norm, nhom
 
 

@@ -125,9 +125,19 @@ def test_khoa_cung_lech_gioi_tuoi_nfd_va_bao_toan_cau_trung_tinh():
     )
     assert khop_gioi_va_tuoi_0060("Mệnh nữ làm việc quán xuyến hơn cả đàn ông.", gender="F", tuoi_mu=62)
 
-    # Lệch lứa tuổi
+    # Lệch lứa tuổi (gồm cả khóa an toàn trẻ em < 18)
     assert not khop_gioi_va_tuoi_0060("Sướng khổ hậu vận tuổi xế chiều nghỉ hưu yên ổn.", gender="M", tuoi_mu=22)
     assert not khop_gioi_va_tuoi_0060("Khi còn đi học ghế nhà trường, chọn ngành đại học.", gender="F", tuoi_mu=62)
+    assert not khop_gioi_va_tuoi_0060("Hôn nhân vợ chồng bất hòa, ngoại tình.", gender="M", tuoi_mu=10)
+    assert not khop_gioi_va_tuoi_0060("Nên cưới muộn và chuẩn bị kế hoạch nghỉ hưu.", gender="F", tuoi_mu=16)
+    assert (
+        loc_cau_theo_gioi_tuoi_0060(
+            "Hôn nhân vợ chồng bất hòa, ngoại tình. Bé rất sáng dạ và thích khám phá thiên nhiên.",
+            gender="M", tuoi_mu=10,
+        )
+        == "Bé rất sáng dạ và thích khám phá thiên nhiên."
+    )
+    assert khop_gioi_va_tuoi_0060("Bé thích đọc sách và chơi thể thao cùng bạn bè.", gender="M", tuoi_mu=10)
 
     # Hồi quy V2: không nhận nhầm "Người đàn ông..." hay "Người vợ hiền lành..." trên hồ sơ Nữ
     assert not khop_gioi_va_tuoi_0060("Người đàn ông có Thái Dương ở Mệnh thì nóng nảy.", gender="F", tuoi_mu=33)
