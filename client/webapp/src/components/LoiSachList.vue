@@ -67,6 +67,13 @@ function phanTram(x) {
 </template>
 
 <style scoped>
+.lg-section-title {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: var(--read-heading, inherit);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
 .sg-dem, .sg-trong { font-size: 12.5px; color: var(--read-text-soft, rgba(230, 238, 245, 0.72)); margin: 0 0 8px; }
 .sg-cau {
   border-left: 3px solid var(--read-border, rgba(148, 163, 184, 0.35));
@@ -78,8 +85,8 @@ function phanTram(x) {
 .sg-cau[data-loai="khen"] { border-left-color: rgba(90, 176, 122, 0.7); }
 .sg-cau[data-loai="dan"] { border-left-color: rgba(232, 201, 90, 0.8); }
 .sg-cau header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.sg-loai { font-size: 11.5px; font-weight: 600; color: var(--read-heading, inherit); }
-.sg-cau header small { font-size: 11px; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
+.sg-loai { font-size: 12px; font-weight: 600; color: var(--read-heading, inherit); }
+.sg-cau header small { font-size: 12px; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
 .sg-cau blockquote {
   margin: 4px 0;
   padding: 0;
@@ -89,9 +96,9 @@ function phanTram(x) {
   color: var(--read-text, inherit);
 }
 .sg-vi-sao { margin: 2px 0 0; font-size: 12.5px; color: var(--read-text-soft, rgba(230, 238, 245, 0.72)); }
-.sg-ty-le { margin: 2px 0 0; font-size: 11.5px; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
+.sg-ty-le { margin: 2px 0 0; font-size: 12px; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
 .sg-rong { margin-top: 10px; }
-.sg-mot-cach { margin: 2px 0 0; font-size: 11.5px; font-style: italic; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
+.sg-mot-cach { margin: 2px 0 0; font-size: 12px; font-style: italic; color: var(--read-text-dim, rgba(230, 238, 245, 0.55)); }
 .sg-doc-hai { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--read-border, rgba(148, 163, 184, 0.35)); }
 .sg-cau-hai { border-left-style: dashed; }
 .sg-rong summary { cursor: pointer; font-size: 12.5px; color: var(--read-text-soft, rgba(230, 238, 245, 0.72)); }

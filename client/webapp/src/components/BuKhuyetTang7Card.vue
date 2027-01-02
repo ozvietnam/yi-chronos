@@ -1126,7 +1126,7 @@ const showDrawer = computed(() => Boolean(activeSummary.value && drawerSources.v
   border: 1px solid var(--read-border-strong);
   background: var(--read-cite-bg);
   color: var(--read-accent);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -1278,7 +1278,7 @@ const showDrawer = computed(() => Boolean(activeSummary.value && drawerSources.v
 .bkt7-line-facet {
   display: block;
   margin-bottom: 0.25rem;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--read-accent);

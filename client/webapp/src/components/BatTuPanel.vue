@@ -3755,6 +3755,7 @@ const doiGio1943Note = computed(() => {
 
 <style scoped>
 .bt-panel { display: flex; flex-direction: column; gap: 14px; }
+small { font-size: 12px; }
 
 .sn-h { color: var(--read-heading); margin-top: 24px; border-top: 1px solid var(--read-border); padding-top: 16px; }
 
@@ -3787,7 +3788,7 @@ const doiGio1943Note = computed(() => {
 }
 .bt-paradigm-note b { color: var(--read-jade-soft); }
 .bt-paradigm-note em { color: var(--hanh-thuy); font-style: italic; }
-.bt-paradigm-note small { display: inline-block; margin-top: 4px; opacity: 0.7; font-size: 11px; }
+.bt-paradigm-note small { display: inline-block; margin-top: 4px; opacity: 0.7; font-size: 12px; }
 
 /* Clickable wiki concept links */
 .wiki-link {
@@ -3931,7 +3932,7 @@ const doiGio1943Note = computed(() => {
 .lg-strength-row[data-tag="strong"] .lg-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .lg-strength-row[data-tag="weak"] .lg-tag { background: var(--read-note-bg); color: var(--read-jade-soft); }
 .lg-strength-row[data-tag="balanced"] .lg-tag { background: var(--read-note-bg); color: var(--read-green); }
-.lg-strength-row small { color: var(--read-text-dim); font-size: 11px; }
+.lg-strength-row small { color: var(--read-text-dim); font-size: 12px; }
 
 .lg-can-bo {
   background: var(--read-note-bg);
@@ -3971,7 +3972,7 @@ const doiGio1943Note = computed(() => {
 .lg-ext-conf {
   display: block;
   margin-top: 6px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-family: ui-monospace, monospace;
   font-style: italic;
@@ -3995,7 +3996,7 @@ const doiGio1943Note = computed(() => {
   font-size: 14px;
 }
 .lg-tt-weight {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
   background: var(--read-overlay-subtle);
   padding: 1px 6px;
@@ -4045,7 +4046,7 @@ const doiGio1943Note = computed(() => {
   background: var(--read-overlay-subtle);
   padding: 4px 9px;
   border-radius: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -4053,7 +4054,7 @@ const doiGio1943Note = computed(() => {
 .lg-stars li[data-polarity="lành"] { color: var(--read-green); }
 .lg-stars li[data-polarity="dữ"] { color: var(--read-vermilion-text); }
 .lg-stars li[data-polarity="trung tính"] { color: var(--read-text-dim); }
-.lg-stars small { color: var(--read-text-dim); font-size: 10px; }
+.lg-stars small { color: var(--read-text-dim); font-size: 12px; }
 
 .lg-dv-current { border-left-color: var(--read-border-strong); }
 
@@ -4081,13 +4082,13 @@ const doiGio1943Note = computed(() => {
   display: flex;
   gap: 7px;
   margin: 4px 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 .lg-bo-cat small {
   min-width: 60px;
   color: var(--read-text-dim);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .lg-bo-cat span {
@@ -4099,7 +4100,7 @@ const doiGio1943Note = computed(() => {
   padding: 7px 10px;
   background: var(--read-vermilion-soft);
   border-radius: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   border-left: 2px solid var(--read-vermilion);
 }
 .lg-bo-tranh strong { color: var(--read-vermilion-text); }
@@ -4174,7 +4175,7 @@ const doiGio1943Note = computed(() => {
 .ln-overall[data-verdict="thử thách"] .ln-verdict-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .ln-overall[data-verdict="hỗn tạp"] .ln-verdict-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .ln-overall[data-verdict="trung tính"] .ln-verdict-tag { background: var(--read-overlay-hover); color: var(--read-text-dim); }
-.ln-verdict-row small { color: var(--read-text-dim); font-size: 11.5px; }
+.ln-verdict-row small { color: var(--read-text-dim); font-size: 12px; }
 
 .ln-pillars-grid {
   display: grid;
@@ -4195,18 +4196,18 @@ const doiGio1943Note = computed(() => {
   margin-bottom: 5px;
 }
 .ln-pillar-cell header strong { font-size: 12px; color: var(--read-heading); }
-.ln-pillar-cell header small { font-size: 10.5px; color: var(--read-heading); font-family: ui-monospace, monospace; }
+.ln-pillar-cell header small { font-size: 12px; color: var(--read-heading); font-family: ui-monospace, monospace; }
 .ln-inter-row {
   display: flex;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   margin: 2px 0;
   align-items: baseline;
 }
 .ln-inter-row small {
   min-width: 24px;
   color: var(--read-text-dim);
-  font-size: 10px;
+  font-size: 12px;
 }
 .ln-inter-row[data-polarity="lành"] span { color: var(--read-green); }
 .ln-inter-row[data-polarity="hung"] span { color: var(--read-vermilion-text); }
@@ -4226,7 +4227,7 @@ const doiGio1943Note = computed(() => {
 
 .ln-luu-nguyet { border-left-color: var(--read-border); }
 .ln-month-legend {
-  font-size: 11px !important;
+  font-size: 12px !important;
   color: var(--read-text-dim);
   margin: 0 0 8px 0 !important;
 }
@@ -4240,7 +4241,7 @@ const doiGio1943Note = computed(() => {
   padding: 7px 9px;
   border-radius: 4px;
   border-left: 2px solid var(--read-border-strong);
-  font-size: 11.5px;
+  font-size: 12px;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -4260,11 +4261,12 @@ const doiGio1943Note = computed(() => {
 .ln-month-cell header {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 5px;
 }
-.ln-month-cell header strong { font-size: 11px; color: var(--read-heading); }
-.ln-month-cell header small { font-size: 9.5px; color: var(--read-text-dim); font-style: italic; }
+.ln-month-cell header strong { font-size: 12px; color: var(--read-heading); }
+.ln-month-cell header small { font-size: 12px; color: var(--read-text-dim); font-style: italic; }
 .ln-month-gz {
   font-weight: 700;
   color: var(--read-heading);
@@ -4272,11 +4274,11 @@ const doiGio1943Note = computed(() => {
   font-family: ui-monospace, monospace;
 }
 .ln-month-tt {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--hanh-thuy);
 }
 .ln-month-marker {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-style: italic;
 }
@@ -4334,7 +4336,7 @@ const doiGio1943Note = computed(() => {
   border-radius: 3px;
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
 }
-.hn-tang-can small { color: var(--read-text-dim); font-size: 11px; }
+.hn-tang-can small { color: var(--read-text-dim); font-size: 12px; }
 .hn-tang-item {
   font-size: 12px;
   background: var(--read-overlay-subtle);
@@ -4365,13 +4367,13 @@ const doiGio1943Note = computed(() => {
   background: var(--read-overlay-subtle);
   padding: 4px 9px;
   border-radius: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   display: flex; gap: 5px; align-items: center;
 }
 .hn-stars li[data-polarity="lành"] strong { color: var(--read-green); }
 .hn-stars li[data-polarity="dữ"] strong { color: var(--read-vermilion-text); }
 .hn-stars li[data-polarity="trung tính"] strong { color: var(--read-text-dim); }
-.hn-stars li span { color: var(--read-text-dim); font-size: 11px; }
+.hn-stars li span { color: var(--read-text-dim); font-size: 12px; }
 
 .hn-timing { border-left-color: var(--read-vermilion); }
 .hn-fav-cycles {
@@ -4388,8 +4390,8 @@ const doiGio1943Note = computed(() => {
 }
 .hn-cycle-cell header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
 .hn-cycle-cell header strong { font-size: 12px; color: var(--read-vermilion-text); }
-.hn-cycle-cell header small { font-size: 10.5px; color: var(--read-text-dim); }
-.hn-cycle-cell ul { margin: 0 0 0 16px; padding: 0; font-size: 11px; }
+.hn-cycle-cell header small { font-size: 12px; color: var(--read-text-dim); }
+.hn-cycle-cell ul { margin: 0 0 0 16px; padding: 0; font-size: 12px; }
 .hn-cycle-cell li { color: var(--read-text-soft); margin: 1px 0; }
 
 /* ── Sự Nghiệp section ──────────────────────────────────────────────────── */
@@ -4428,7 +4430,7 @@ const doiGio1943Note = computed(() => {
   background: var(--read-bg-soft);
   padding: 4px 8px;
   border-radius: 3px;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   margin-top: 5px !important;
 }
 .sn-hint em { color: var(--read-heading); }
@@ -4468,8 +4470,8 @@ const doiGio1943Note = computed(() => {
   border-bottom: 1px dashed var(--read-border);
 }
 .sn-ind:last-child { border-bottom: 0; }
-.sn-ind strong { display: block; font-size: 11.5px; color: var(--read-heading); }
-.sn-ind small { font-size: 11px; color: var(--read-text-dim); }
+.sn-ind strong { display: block; font-size: 12px; color: var(--read-heading); }
+.sn-ind small { font-size: 12px; color: var(--read-text-dim); }
 
 .sn-cach-list {
   margin-top: 10px;
@@ -4477,7 +4479,7 @@ const doiGio1943Note = computed(() => {
   background: color-mix(in srgb, var(--hanh-thuy) 6%, transparent);
   border-radius: 4px;
 }
-.sn-cach-list h6 { margin: 0 0 4px 0; font-size: 11px; color: var(--hanh-thuy); text-transform: uppercase; letter-spacing: 0.5px; }
+.sn-cach-list h6 { margin: 0 0 4px 0; font-size: 12px; color: var(--hanh-thuy); text-transform: uppercase; letter-spacing: 0.5px; }
 .sn-cach-list ul { margin: 0 0 0 18px; padding: 0; font-size: 12px; }
 
 .sn-avoid { border-left-color: var(--read-vermilion); }
@@ -4491,7 +4493,7 @@ const doiGio1943Note = computed(() => {
   background: var(--read-vermilion-soft);
   padding: 4px 9px;
   border-radius: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--read-vermilion-text);
 }
 
@@ -4507,7 +4509,7 @@ const doiGio1943Note = computed(() => {
   padding: 6px 8px;
   border-radius: 4px;
   border-left: 2px solid var(--read-border-strong);
-  font-size: 11px;
+  font-size: 12px;
   display: flex; flex-direction: column; gap: 3px;
 }
 .sn-dv-cell[data-verdict="thuận lợi"] {
@@ -4526,11 +4528,11 @@ const doiGio1943Note = computed(() => {
   border-left-color: var(--read-border-strong);
   background: var(--read-cite-bg);
 }
-.sn-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
-.sn-dv-cell header strong { font-size: 11px; color: var(--hanh-thuy); }
-.sn-dv-cell header small { font-size: 9.5px; color: var(--read-text-dim); }
-.sn-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
-.sn-dv-mark { font-size: 10px; color: var(--read-text-dim); font-style: italic; }
+.sn-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.sn-dv-cell header strong { font-size: 12px; color: var(--hanh-thuy); }
+.sn-dv-cell header small { font-size: 12px; color: var(--read-text-dim); }
+.sn-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 12px; }
+.sn-dv-mark { font-size: 12px; color: var(--read-text-dim); font-style: italic; }
 
 /* ── Bát Tự Hà Lạc section ──────────────────────────────────────────────── */
 .hl-trigger-section {
@@ -4580,7 +4582,7 @@ const doiGio1943Note = computed(() => {
 }
 .hl-quai-cell header h5 {
   margin: 0 0 3px 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -4595,7 +4597,7 @@ const doiGio1943Note = computed(() => {
 .hl-quai-cell.hl-tien header strong { color: var(--read-heading); }
 .hl-quai-cell header small {
   color: var(--read-text-dim);
-  font-size: 11px;
+  font-size: 12px;
   font-family: ui-monospace, monospace;
 }
 .hl-quai-trigrams {
@@ -4610,20 +4612,20 @@ const doiGio1943Note = computed(() => {
   font-weight: 600;
 }
 .hl-trigram-sep { color: var(--read-text-dim); font-size: 14px; }
-.hl-quai-trigrams small { color: var(--read-text-dim); font-size: 10.5px; }
+.hl-quai-trigrams small { color: var(--read-text-dim); font-size: 12px; }
 .hl-nd {
   margin-top: 4px;
   padding: 5px 8px;
   background: var(--read-overlay-subtle);
   border-radius: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .hl-nd b { color: var(--read-heading); }
 .hl-nd small {
   display: block;
   margin-top: 2px;
   color: var(--read-text-soft);
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -4645,7 +4647,7 @@ const doiGio1943Note = computed(() => {
   padding: 3px 10px;
   border-radius: 4px;
   background: var(--read-overlay-hover);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
   margin-bottom: 6px;
@@ -4677,7 +4679,7 @@ const doiGio1943Note = computed(() => {
   padding: 4px 8px;
   background: var(--read-overlay-subtle);
   border-radius: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   border-left: 2px solid transparent;
 }
 .hl-stages li[data-hexagram="tien"] { border-left-color: var(--read-border); }
@@ -4700,11 +4702,11 @@ const doiGio1943Note = computed(() => {
 .hl-stage-meta {
   color: var(--read-text-soft);
   font-family: ui-monospace, monospace;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .hl-stage-label {
   color: var(--read-heading);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .hl-bo { border-left-color: var(--read-vermilion); }
@@ -4746,12 +4748,12 @@ const doiGio1943Note = computed(() => {
   display: flex; gap: 10px; align-items: baseline; margin-bottom: 5px;
 }
 .tv-balance-tag {
-  font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
   background: var(--read-overlay-hover); letter-spacing: 0.4px;
 }
 .tv-balance[data-polarity="lành"] .tv-balance-tag { background: var(--read-note-bg); color: var(--read-green); }
 .tv-balance[data-polarity="cảnh báo cao"] .tv-balance-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
-.tv-balance-row small { color: var(--read-text-dim); font-size: 11px; }
+.tv-balance-row small { color: var(--read-text-dim); font-size: 12px; }
 .tv-recommend {
   margin-top: 6px;
   padding: 6px 9px;
@@ -4804,7 +4806,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-han);
   padding: 1px 7px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .tv-source p { margin: 3px 0; font-size: 12.5px; }
@@ -4837,7 +4839,7 @@ const doiGio1943Note = computed(() => {
 .tv-pattern[data-polarity="warning"] strong { color: var(--read-vermilion-text); }
 .tv-pattern[data-polarity="neutral"] strong { color: var(--read-text-dim); }
 .tv-pattern-polarity {
-  font-size: 10.5px;
+  font-size: 12px;
   background: var(--read-overlay-hover);
   padding: 1px 7px;
   border-radius: 3px;
@@ -4848,13 +4850,13 @@ const doiGio1943Note = computed(() => {
   background: var(--read-bg-soft);
   padding: 5px 8px;
   border-radius: 3px;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   margin-top: 5px !important;
 }
 .tv-actionable em { color: var(--read-heading); }
 
 .tv-timing { border-left-color: var(--read-rule); }
-.tv-legend { font-size: 11px !important; color: var(--read-text-dim); margin: 0 0 8px 0 !important; }
+.tv-legend { font-size: 12px !important; color: var(--read-text-dim); margin: 0 0 8px 0 !important; }
 
 .tv-dv-grid {
   display: grid;
@@ -4866,7 +4868,7 @@ const doiGio1943Note = computed(() => {
   padding: 8px 10px;
   border-radius: 4px;
   border-left: 2px solid var(--read-border-strong);
-  font-size: 11px;
+  font-size: 12px;
   display: flex; flex-direction: column; gap: 3px;
 }
 .tv-dv-cell[data-verdict="tài lộc kích hoạt"] {
@@ -4881,15 +4883,15 @@ const doiGio1943Note = computed(() => {
   border-left-color: var(--read-border-strong);
   background: var(--read-overlay-subtle);
 }
-.tv-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
-.tv-dv-cell header strong { font-size: 11px; color: var(--read-han); }
-.tv-dv-cell header small { font-size: 9.5px; color: var(--read-text-dim); }
-.tv-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
-.tv-dv-verdict { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
+.tv-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.tv-dv-cell header strong { font-size: 12px; color: var(--read-han); }
+.tv-dv-cell header small { font-size: 12px; color: var(--read-text-dim); }
+.tv-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 12px; }
+.tv-dv-verdict { font-size: 12px; color: var(--read-text-dim); font-style: italic; }
 .tv-dv-reasons {
   margin: 4px 0 0 14px;
   padding: 0;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-soft);
 }
 
@@ -4938,14 +4940,14 @@ const doiGio1943Note = computed(() => {
 .sk-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .sk-table th {
   text-align: left;
   padding: 4px 6px;
   background: var(--read-vermilion-soft);
   color: var(--read-vermilion-text);
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
@@ -4971,7 +4973,7 @@ const doiGio1943Note = computed(() => {
 .sk-warning header { display: flex; gap: 8px; align-items: baseline; margin-bottom: 3px; }
 .sk-warning[data-type="excess"] strong { color: var(--read-vermilion-text); font-size: 12.5px; }
 .sk-warning[data-type="deficient"] strong { color: var(--read-jade-soft); font-size: 12.5px; }
-.sk-warning small { color: var(--read-text-dim); font-size: 11px; }
+.sk-warning small { color: var(--read-text-dim); font-size: 12px; }
 .sk-warning p { margin: 0; font-size: 12px; }
 
 .sk-dv-warn { border-left-color: var(--read-vermilion); }
@@ -4997,8 +4999,8 @@ const doiGio1943Note = computed(() => {
 }
 .sk-diet-cell header strong { font-size: 12px; color: var(--read-heading); }
 .sk-diet-cell[data-role="hy"] header strong { color: var(--read-jade-soft); }
-.sk-diet-cell small { display: block; font-size: 11px; color: var(--read-text-dim); margin: 3px 0; }
-.sk-diet-cell ul { margin: 4px 0 0 18px; padding: 0; font-size: 11.5px; }
+.sk-diet-cell small { display: block; font-size: 12px; color: var(--read-text-dim); margin: 3px 0; }
+.sk-diet-cell ul { margin: 4px 0 0 18px; padding: 0; font-size: 12px; }
 .sk-diet-avoid { color: var(--read-vermilion-text) !important; }
 
 .sk-lifestyle { border-left-color: var(--read-jade); }
@@ -5014,7 +5016,7 @@ const doiGio1943Note = computed(() => {
 }
 .bt-form label { display: flex; flex-direction: column; gap: 4px; }
 .bt-form label span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -5103,7 +5105,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-heading);
 }
 .pillar-head small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .pillar-stem-branch { display: flex; gap: 6px; }
@@ -5121,7 +5123,7 @@ const doiGio1943Note = computed(() => {
   font-weight: 700;
 }
 .pillar-stem small, .pillar-branch small {
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.85;
 }
 .pillar-thapthan { text-align: center; }
@@ -5130,7 +5132,7 @@ const doiGio1943Note = computed(() => {
   border: 1px solid;
   padding: 3px 9px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   background: var(--read-overlay-subtle);
 }
@@ -5145,7 +5147,7 @@ const doiGio1943Note = computed(() => {
   gap: 2px;
 }
 .pillar-hidden li {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   line-height: 1.4;
 }
@@ -5163,7 +5165,7 @@ const doiGio1943Note = computed(() => {
 }
 .dm-strength { display: flex; flex-direction: column; gap: 4px; }
 .dm-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -5176,7 +5178,7 @@ const doiGio1943Note = computed(() => {
 .dm-strength[data-tag="weak"] strong { color: var(--read-jade-soft); }
 .dm-strength[data-tag="balanced"] strong { color: var(--read-green); }
 .dm-strength small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .dm-breakdown { display: flex; flex-direction: column; gap: 4px; }
@@ -5185,7 +5187,7 @@ const doiGio1943Note = computed(() => {
   grid-template-columns: 130px 1fr 40px;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .dm-bar-label { color: var(--read-text-dim); }
 .dm-bar-track {
@@ -5264,7 +5266,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-text);
 }
 .halac-quai header small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .halac-quai-body {
@@ -5284,7 +5286,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-heading);
 }
 .halac-quai-body small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .halac-quai-body p {
@@ -5335,7 +5337,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-heading);
 }
 .traj-age small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .traj-info { display: flex; flex-direction: column; gap: 1px; }
@@ -5344,7 +5346,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-text);
 }
 .traj-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 
@@ -5403,14 +5405,14 @@ const doiGio1943Note = computed(() => {
 .tn-summary::before {
   content: "▸";
   color: var(--read-han);
-  font-size: 10px;
+  font-size: 12px;
   transition: transform 0.15s;
 }
 .tn-block[open] .tn-summary::before { transform: rotate(90deg); }
 .tn-tag {
   display: inline-block;
   padding: 2px 8px;
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 10px;
   background: var(--read-note-bg);
   color: var(--read-note-accent);
@@ -5447,7 +5449,7 @@ const doiGio1943Note = computed(() => {
 .tn-neg b { color: var(--read-vermilion-text); }
 .tn-guard {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   color: var(--read-text-soft);
   border-top: 1px dashed var(--read-border);
@@ -5517,7 +5519,7 @@ const doiGio1943Note = computed(() => {
   font-size: 16px;
 }
 .cc-polarity {
-  font-size: 11px;
+  font-size: 12px;
   padding: 3px 9px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
@@ -5532,7 +5534,7 @@ const doiGio1943Note = computed(() => {
 .cc-based-on b { color: var(--read-heading); }
 .cc-based-on em { color: var(--read-note-accent); font-style: normal; }
 .cc-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -5562,7 +5564,7 @@ const doiGio1943Note = computed(() => {
 }
 .cc-fav h6, .cc-ky h6 {
   margin: 0 0 4px 0;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -5575,7 +5577,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-text-soft);
 }
 .cc-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-style: italic;
   margin: 0;
@@ -5603,7 +5605,7 @@ const doiGio1943Note = computed(() => {
   gap: 3px;
 }
 .dt-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--read-text-dim);
@@ -5614,7 +5616,7 @@ const doiGio1943Note = computed(() => {
   font-weight: 700;
 }
 .dt-cell small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-soft);
 }
 .dt-reason {
@@ -5630,7 +5632,7 @@ const doiGio1943Note = computed(() => {
   line-height: 1.55;
 }
 .dt-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-style: italic;
   margin: 0;
@@ -5666,7 +5668,7 @@ const doiGio1943Note = computed(() => {
 }
 .ts-cell h6 {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -5772,18 +5774,18 @@ const doiGio1943Note = computed(() => {
   color: var(--read-note-accent);
   padding: 1px 6px;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .ts-polarity {
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 6px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
   color: var(--read-text-dim);
 }
 .ts-where {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--read-text-dim);
   margin-left: auto;
 }
@@ -5826,7 +5828,7 @@ const doiGio1943Note = computed(() => {
   color: var(--read-heading);
 }
 .dv-age small {
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .dv-stembr {
@@ -5849,12 +5851,12 @@ const doiGio1943Note = computed(() => {
   position: absolute;
   top: 4px;
   right: 6px;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-weight: 700;
 }
 .dv-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-style: italic;
   margin: 4px 0 0 0;
@@ -6032,7 +6034,7 @@ const doiGio1943Note = computed(() => {
 }
 .bt-plain-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -6096,7 +6098,7 @@ const doiGio1943Note = computed(() => {
 .bt-ts-plain {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   color: var(--read-text-dim);
 }
@@ -6180,7 +6182,7 @@ const doiGio1943Note = computed(() => {
 }
 .bt-plain-el-chip[data-kind="dung"] { background: var(--read-cite-bg); }
 .bt-plain-el-chip[data-kind="ky"] { background: var(--read-vermilion-soft); }
-.bt-el-role { color: var(--read-text-dim); font-size: 0.74rem; }
+.bt-el-role { color: var(--read-text-dim); font-size: 0.75rem; }
 .bt-first-glossary {
   margin: 0.65rem 0 0;
   padding: 0.45rem 0.65rem;
@@ -6232,12 +6234,12 @@ const doiGio1943Note = computed(() => {
   margin-bottom: 0.2rem;
 }
 .tt-tag-sub {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   opacity: 0.85;
 }
 .hidden-hanviet {
   color: var(--read-text-dim);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -6378,7 +6380,7 @@ const doiGio1943Note = computed(() => {
   border: 1px solid var(--read-border-strong);
   background: var(--read-surface);
   color: var(--read-note-accent);
-  font-size: calc(11.5px * var(--reading-scale, 1));
+  font-size: calc(12px * var(--reading-scale, 1));
   font-weight: 700;
 }
 .bt-priority-text {
