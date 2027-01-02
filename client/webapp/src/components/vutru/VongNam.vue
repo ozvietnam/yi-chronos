@@ -1,6 +1,6 @@
 <script setup>
 // Vòng năm: Trái đất đi quanh Mặt trời. Hai mươi bốn tiết khí là hai mươi bốn chặng 15° của Mặt trời.
-// Vòng trong là mười hai quẻ ứng mười hai tháng âm lịch (Kinh Dịch, Ngô Tất Tố dịch).
+// Vòng trong là mười hai quẻ ứng mười hai tháng âm lịch (nguyên bản Chu Dịch phạm vi công cộng).
 import { computed } from "vue";
 
 import { MAU, cung, diem, docSo, docSoNgay, gocVongNam, kinhDoCuaThangAm, oVong } from "./logic.js";

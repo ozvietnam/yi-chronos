@@ -287,9 +287,9 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <blockquote>{{ d.loi_kinh.tuong.nay }}<cite>Hình ảnh của quẻ {{ d.loi_kinh.que.ten }}</cite></blockquote>
         <blockquote>{{ d.loi_kinh.bien.nay }}<cite>Lời quẻ {{ d.loi_kinh.bien.ten }}, quẻ mà việc này đổi sang</cite></blockquote>
         <details>
-          <summary>Chữ Hán và lời dịch của Ngô Tất Tố</summary>
+          <summary>Chữ Hán và tư liệu đối chiếu</summary>
           <p v-for="[ten, m] in [['Hào động', d.loi_kinh.hao], ['Quẻ ' + d.loi_kinh.que.ten, d.loi_kinh.que], ['Quẻ ' + d.loi_kinh.bien.ten, d.loi_kinh.bien]]" :key="ten">
-            <b>{{ ten }}:</b> <span class="han">{{ m.han }}</span><br>{{ m.ngo_tat_to }} <small>(Kinh Dịch trọn bộ, tr. {{ m.trang }})</small></p>
+            <b>{{ ten }}:</b> <span class="han">{{ m.han }}</span><br>{{ m.doi_chieu }} <small>(nguyên bản Chu Dịch phạm vi công cộng)</small></p>
         </details>
       </section>
 

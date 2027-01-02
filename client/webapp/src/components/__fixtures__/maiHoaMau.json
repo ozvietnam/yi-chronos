@@ -330,7 +330,7 @@
      "ten_hao": "hào trên cùng",
      "han": "引兌。",
      "nay": "Kéo nhau vào cuộc vui.",
-     "ngo_tat_to": "Dẫn đẹp lòng",
+     "doi_chieu": "Dẫn đẹp lòng",
      "trang": 872
     },
     "que": {
@@ -340,7 +340,7 @@
      "ten_hao": null,
      "han": "亨，利貞。",
      "nay": "Hanh thông, giữ điều ngay thì lợi.",
-     "ngo_tat_to": "Quẻ Đoái hanh, lợi về chính bền",
+     "doi_chieu": "Quẻ Đoái hanh, lợi về chính bền",
      "trang": 864
     },
     "tuong": {
@@ -357,7 +357,7 @@
      "ten_hao": null,
      "han": "履虎尾，不咥人，亨。",
      "nay": "Giẫm lên đuôi cọp mà cọp không cắn: hanh thông.",
-     "ngo_tat_to": "Xéo đuôi cọp, không cắn người, hanh!",
+     "doi_chieu": "Xéo đuôi cọp, không cắn người, hanh!",
      "trang": 248
     },
     "ho": {
@@ -416,7 +416,7 @@
     "chung": [
      {
       "ma": "chung.1",
-      "han": "体用比和,则百事顺遂",
+      "han": "體用比和,則百事順遂",
       "nghia": "Thể và Dụng cùng một hành thì trăm việc thuận.",
       "trang": 286,
       "nang": false,
@@ -428,7 +428,7 @@
     "dien_tien": [
      {
       "ma": "dien_tien.4",
-      "han": "变生体及比和,则事事临终有吉利",
+      "han": "變生體及比和,則事事臨終有吉利",
       "nghia": "Biến nuôi Thể hay cùng hành với Thể: về cuối tốt lành.",
       "trang": 296,
       "nang": false,
@@ -451,7 +451,7 @@
     "khac": [
      {
       "ma": "khac.6",
-      "han": "离卦克体,主文书之忧,或失火之惊,或有南方之忧,或火姓人相害",
+      "han": "離卦克體,主文書之憂,或失火之驚,或有南方之憂,或火姓人相害",
       "nghia": "Quẻ Ly khắc Thể: lo về giấy tờ, hoặc giật mình vì lửa, lo từ phía nam, bị người mang họ có bộ hỏa làm hại.",
       "trang": 287,
       "nang": false,
@@ -469,7 +469,7 @@
     "cau": [
      {
       "ma": "benh_tat.5",
-      "han": "体用比和,疾病易安",
+      "han": "體用比和,疾病易安",
       "nghia": "Thể và Dụng cùng hành: bệnh dễ yên.",
       "trang": 289,
       "nang": false,
@@ -485,7 +485,7 @@
      "nhom": "Đất",
      "ten": "Hang, núi đá",
      "que": "Cấn",
-     "han": "岩穴之地为艮",
+     "han": "岩穴之地為艮",
      "trang": 291,
      "hanh": "Thổ",
      "voi_the": "dung_sinh_the",
@@ -496,7 +496,7 @@
     "cau": [
      {
       "ma": "khac_ung.1",
-      "han": "如闻吉说见吉兆,则吉;闻凶说见凶兆,则凶",
+      "han": "如聞吉說見吉兆,則吉;聞凶說見凶兆,則凶",
       "nghia": "Nghe lời lành, thấy điềm lành thì tốt; nghe lời dữ, thấy điềm dữ thì xấu.",
       "trang": 285,
       "nang": false,
@@ -505,7 +505,7 @@
      },
      {
       "ma": "khac_ung.2",
-      "han": "见圆物,事易成;见缺物,事终毁",
+      "han": "見圓物,事易成;見缺物,事終毀",
       "nghia": "Thấy vật tròn thì việc dễ thành; thấy vật sứt mẻ thì việc sau cùng hỏng.",
       "trang": 285,
       "nang": false,
@@ -514,7 +514,7 @@
      },
      {
       "ma": "khac_ung.5",
-      "han": "若内外卦全吉,则断然吉",
+      "han": "若內外卦全吉,則斷然吉",
       "nghia": "Trong quẻ và điều nghe thấy đều tốt thì hẳn là tốt.",
       "trang": 291,
       "nang": false,
@@ -526,7 +526,7 @@
    "dong_tinh": [
     {
      "ma": "dong_tinh.1",
-     "han": "坐则事应迟",
+     "han": "坐則事應遲",
      "nghia": "Đang ngồi thì việc ứng chậm.",
      "trang": 285,
      "nang": false,
@@ -537,7 +537,7 @@
    "loi_dan": [
     {
      "ma": "loi_dan.1",
-     "han": "必须以易卦为主,克应次之",
+     "han": "必須以易卦為主,克應次之",
      "nghia": "Phải lấy lời quẻ làm chính, điều nghe thấy là phụ.",
      "trang": 285,
      "nang": false,
@@ -546,7 +546,7 @@
     },
     {
      "ma": "loi_dan.2",
-     "han": "俱吉则大吉,俱凶则大凶,有凶有吉,则详审卦辞",
+     "han": "俱吉則大吉,俱凶則大凶,有凶有吉,則詳審卦辭",
      "nghia": "Mọi bước cùng tốt thì rất tốt, cùng xấu thì rất xấu; có tốt có xấu thì đọc kỹ lại lời quẻ.",
      "trang": 285,
      "nang": false,
@@ -555,7 +555,7 @@
     },
     {
      "ma": "loi_dan.3",
-     "han": "要在圆机,不可执",
+     "han": "要在圓機,不可執",
      "nghia": "Cốt ở chỗ linh hoạt, đừng cố chấp.",
      "trang": 285,
      "nang": false,
@@ -563,10 +563,10 @@
      "ti_le": null
     }
    ],
-   "nguon": "《梅花易数》 quyển 2 và 3, phụ lục của «图解梅花易数», tr. 285–297 của tệp số hoá"
+   "nguon": "《梅花易數》 quyển 2 và 3 (bản cổ phạm vi công cộng, tr. 285–297)"
   },
   "tuong_loai_van_vat": {
-   "source": "Thiệu Vĩ Hoa, «Chu Dịch dự đoán học», tr. 45–60",
+   "source": "Tượng loại vạn vật — nguyên bản Chu Dịch phạm vi công cộng",
    "que": {
     "Đoài": {
      "ngu_hanh": "Kim",
