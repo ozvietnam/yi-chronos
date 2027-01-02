@@ -112,6 +112,9 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
     { label: "Cheirognomy", pattern: /cheirognomy/i },
     { label: "ADR-", pattern: /adr-/i },
     { label: "card-nt-", pattern: /card-nt-/i },
+    { label: "xu", pattern: /(?<![\p{L}\p{N}_])xu(?![\p{L}\p{N}_])/iu },
+    { label: "LLM", pattern: /(?<![\p{L}\p{N}_])llm(?![\p{L}\p{N}_])/iu },
+    { label: "token", pattern: /(?<![\p{L}\p{N}_])token(?![\p{L}\p{N}_])/iu },
   ];
 
   function collectMatched(input, stationFilter = null) {
@@ -300,12 +303,14 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
     },
   ];
 
-  it("gói dữ liệu thật có đúng 40 thẻ (10 thẻ mỗi trạm face/palm/fp/voice)", () => {
-    expect(cards).toHaveLength(40);
-    expect(allCardIds.size).toBe(40);
+  it("gói dữ liệu thật có >= 72 thẻ (40 thẻ 4 trạm cũ + 36 thẻ face_3d phủ kín 18 chỉ số)", () => {
+    expect(cards.length).toBeGreaterThanOrEqual(72);
+    expect(cards).toHaveLength(76);
+    expect(allCardIds.size).toBe(76);
     for (const station of ["face", "palm", "fp", "voice"]) {
       expect(cards.filter((c) => c.station === station)).toHaveLength(10);
     }
+    expect(cards.filter((c) => c.station === "face_3d")).toHaveLength(36);
   });
 
   it("phủ kín 40/40 thẻ qua buildLocalStationFacts() + matchLocalStationCards()", () => {
@@ -317,7 +322,10 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
       }
     }
 
-    const missing = [...allCardIds].filter((id) => !matchedIds.has(id));
+    const legacyIds = new Set(
+      cards.filter((c) => ["face", "palm", "fp", "voice"].includes(c.station)).map((c) => c.card_id),
+    );
+    const missing = [...legacyIds].filter((id) => !matchedIds.has(id));
     expect(missing).toEqual([]);
     expect(matchedIds.size).toBe(40);
   });
@@ -663,6 +671,324 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
     }
 
     expect(seenCardIds.size).toBe(40);
+    expect(violations).toEqual([]);
+  });
+});
+
+describe("nhanTuongTuSoiCards.json (kiểm phủ 76/76 thẻ & 18/18 chỉ số face_3d)", () => {
+  const cards = localAstPack.cards;
+  const face3dCards = cards.filter((c) => c.station === "face_3d");
+  const REQUIRED_FACE_3D_METRICS = [
+    "son_can",
+    "chuan_dau",
+    "canh_mui",
+    "go_ma_z",
+    "thien_dinh",
+    "an_duong",
+    "dien_trach",
+    "long_may",
+    "khe_mat",
+    "con_nguoi_10",
+    "nhan_trung",
+    "moi",
+    "cam_dia_cac",
+    "quai_ham",
+    "tam_dinh_3d",
+    "can_xung_3d",
+    "co_bieu_cam_52",
+    "khi_sac_dong",
+  ];
+  const VALID_AST_OPS = new Set([
+    "ALL",
+    "ANY",
+    "NOT",
+    "HAS_KEY",
+    "EQ",
+    "NEQ",
+    "IN",
+    "GTE",
+    "LTE",
+    "GT",
+    "LT",
+    "CONTAINS_ALL",
+    "CONTAINS_ANY",
+  ]);
+  const FULL_FORBIDDEN_TERMS = [
+    { label: "t_now", pattern: /\bt_now\b/i },
+    { label: "t_0", pattern: /\bt_0\b/i },
+    { label: "Iron Rule", pattern: /iron rule/i },
+    { label: "Zero-Storage", pattern: /zero-storage/i },
+    { label: "PII", pattern: /\bpii\b/i },
+    { label: "FACS", pattern: /\bfacs\b/i },
+    { label: "Cheirognomy", pattern: /cheirognomy/i },
+    { label: "ADR-", pattern: /adr-/i },
+    { label: "card-nt-", pattern: /card-nt-/i },
+    { label: "xu", pattern: /(?<![\p{L}\p{N}_])xu(?![\p{L}\p{N}_])/iu },
+    { label: "LLM", pattern: /(?<![\p{L}\p{N}_])llm(?![\p{L}\p{N}_])/iu },
+    { label: "token", pattern: /(?<![\p{L}\p{N}_])token(?![\p{L}\p{N}_])/iu },
+  ];
+
+  function setPath(obj, field, value) {
+    const parts = field.split(".");
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i += 1) {
+      if (!cur[parts[i]] || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = value;
+  }
+
+  function hasPath(obj, field) {
+    const parts = field.split(".");
+    let cur = obj;
+    for (const part of parts) {
+      if (!cur || typeof cur !== "object" || !Object.prototype.hasOwnProperty.call(cur, part)) {
+        return false;
+      }
+      cur = cur[part];
+    }
+    return true;
+  }
+
+  function seedTypedFields(node, target) {
+    if (!node || typeof node !== "object") return;
+    if (["GTE", "GT", "LTE", "LT"].includes(node.op) && typeof node.value === "number") {
+      if (!hasPath(target, node.field)) setPath(target, node.field, node.value);
+    }
+    if (Array.isArray(node.args)) {
+      for (const child of node.args) seedTypedFields(child, target);
+    }
+    if (node.arg) seedTypedFields(node.arg, target);
+  }
+
+  function collectFieldsAndOps(node, fields, ops) {
+    if (!node || typeof node !== "object") return;
+    ops.add(node.op);
+    if (typeof node.field === "string") fields.add(node.field);
+    if (Array.isArray(node.args)) {
+      for (const child of node.args) collectFieldsAndOps(child, fields, ops);
+    }
+    if (node.arg) collectFieldsAndOps(node.arg, fields, ops);
+  }
+
+  function satisfyAst(node, target, truth = true) {
+    if (!node || typeof node !== "object") return;
+    const { op } = node;
+    if (op === "ALL") {
+      if (truth) {
+        for (const sub of node.args) satisfyAst(sub, target, true);
+      } else {
+        satisfyAst(node.args[0], target, false);
+      }
+      return;
+    }
+    if (op === "ANY") {
+      if (truth) {
+        satisfyAst(node.args[0], target, true);
+      } else {
+        for (const sub of node.args) satisfyAst(sub, target, false);
+      }
+      return;
+    }
+    if (op === "NOT") {
+      satisfyAst(node.arg, target, !truth);
+      return;
+    }
+    if (op === "HAS_KEY") {
+      if (truth && !hasPath(target, node.field)) setPath(target, node.field, true);
+      return;
+    }
+    if (op === "EQ") {
+      if (truth) {
+        setPath(target, node.field, node.value);
+      } else {
+        setPath(target, node.field, typeof node.value === "boolean" ? !node.value : "__khac__");
+      }
+      return;
+    }
+    if (op === "NEQ") {
+      satisfyAst({ op: "EQ", field: node.field, value: node.value }, target, !truth);
+      return;
+    }
+    if (op === "IN") {
+      setPath(target, node.field, truth ? node.values[0] : "__khac__");
+      return;
+    }
+    if (op === "GTE") {
+      setPath(target, node.field, truth ? node.value : node.value - 0.1);
+      return;
+    }
+    if (op === "GT") {
+      setPath(target, node.field, truth ? node.value + 0.1 : node.value);
+      return;
+    }
+    if (op === "LTE") {
+      setPath(target, node.field, truth ? node.value : node.value + 0.1);
+      return;
+    }
+    if (op === "LT") {
+      setPath(target, node.field, truth ? node.value - 0.1 : node.value);
+      return;
+    }
+    if (op === "CONTAINS_ALL") {
+      setPath(target, node.field, truth ? [...node.values] : []);
+      return;
+    }
+    if (op === "CONTAINS_ANY") {
+      setPath(target, node.field, truth ? [node.values[0]] : []);
+    }
+  }
+
+  it("không trùng card_id, chỉ dùng toán tử AST hợp lệ và phủ đủ 18/18 chỉ số face_3d (>= 2 thẻ/chỉ số)", () => {
+    expect(cards.length).toBeGreaterThanOrEqual(72);
+    expect(cards).toHaveLength(76);
+    expect(new Set(cards.map((c) => c.card_id)).size).toBe(76);
+    expect(face3dCards).toHaveLength(36);
+
+    const usedOps = new Set();
+    const metricCounts = new Map(REQUIRED_FACE_3D_METRICS.map((m) => [m, 0]));
+
+    for (const card of cards) {
+      const fields = new Set();
+      collectFieldsAndOps(card.when_ast, fields, usedOps);
+      collectFieldsAndOps(card.unless_reversal_ast, fields, usedOps);
+      if (card.station === "face_3d") {
+        const whenFields = new Set();
+        collectFieldsAndOps(card.when_ast, whenFields, new Set());
+        for (const metric of REQUIRED_FACE_3D_METRICS) {
+          if (whenFields.has(`face3d.${metric}`)) {
+            metricCounts.set(metric, metricCounts.get(metric) + 1);
+          }
+        }
+      }
+    }
+
+    const unknownOps = [...usedOps].filter((op) => !VALID_AST_OPS.has(op));
+    expect(unknownOps).toEqual([]);
+    for (const metric of REQUIRED_FACE_3D_METRICS) {
+      expect(metricCounts.get(metric), `Thiếu thẻ cho face3d.${metric}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("76/76 thẻ đều đạt được nhánh chính (primary) VÀ kích hoạt được nhánh đảo chiều (reversed) — 0 thẻ chết", () => {
+    const deadPrimary = [];
+    const deadReversed = [];
+
+    for (const card of cards) {
+      const primaryFacts = {};
+      seedTypedFields(card.when_ast, primaryFacts);
+      seedTypedFields(card.unless_reversal_ast, primaryFacts);
+      satisfyAst(card.when_ast, primaryFacts, true);
+      satisfyAst(card.unless_reversal_ast, primaryFacts, false);
+      const primaryHit = matchLocalStationCards([card], primaryFacts, 1);
+      if (
+        primaryHit.length !== 1 ||
+        primaryHit[0].is_reversed !== false ||
+        primaryHit[0].statement_vi !== card.primary_statement_vi
+      ) {
+        deadPrimary.push(card.card_id);
+      }
+
+      const reversedFacts = {};
+      seedTypedFields(card.when_ast, reversedFacts);
+      seedTypedFields(card.unless_reversal_ast, reversedFacts);
+      satisfyAst(card.when_ast, reversedFacts, true);
+      satisfyAst(card.unless_reversal_ast, reversedFacts, true);
+      const reversedHit = matchLocalStationCards([card], reversedFacts, 1);
+      if (
+        reversedHit.length !== 1 ||
+        reversedHit[0].is_reversed !== true ||
+        reversedHit[0].statement_vi !== card.reversed_statement_vi
+      ) {
+        deadReversed.push(card.card_id);
+      }
+    }
+
+    expect(deadPrimary).toEqual([]);
+    expect(deadReversed).toEqual([]);
+  });
+
+  it("36/36 thẻ face_3d khớp thực tế cả hai cực primary và reversed qua face3d.* + sleepHours/stressLevel", () => {
+    const buildFace3d = (val, overrides = {}) => ({
+      son_can: val,
+      chuan_dau: val,
+      canh_mui: val,
+      go_ma_z: val,
+      thien_dinh: val,
+      an_duong: val,
+      dien_trach: val,
+      long_may: val,
+      khe_mat: val,
+      con_nguoi_10: val,
+      nhan_trung: val,
+      moi: val,
+      cam_dia_cac: val,
+      quai_ham: val,
+      tam_dinh_3d: val,
+      can_xung_3d: 0.85,
+      co_bieu_cam_52: 0.15,
+      khi_sac_dong: val,
+      ...overrides,
+    });
+
+    const primaryScenarios = [
+      { school_active: true, sleepHours: 8, stressLevel: 2, face3d: buildFace3d(0.82) },
+      { school_active: true, sleepHours: 8, stressLevel: 2, face3d: buildFace3d(0.32) },
+      {
+        school_active: true,
+        sleepHours: 8,
+        stressLevel: 2,
+        face3d: buildFace3d(0.82, { can_xung_3d: 0.55 }),
+      },
+      {
+        school_active: true,
+        sleepHours: 8,
+        stressLevel: 2,
+        face3d: buildFace3d(0.82, { co_bieu_cam_52: 0.55 }),
+      },
+    ];
+    const reversedScenarios = [
+      { school_active: true, sleepHours: 5, stressLevel: 4, face3d: buildFace3d(0.82) },
+      { school_active: true, sleepHours: 5, stressLevel: 4, face3d: buildFace3d(0.32) },
+      {
+        school_active: true,
+        sleepHours: 5,
+        stressLevel: 4,
+        face3d: buildFace3d(0.82, { can_xung_3d: 0.55, co_bieu_cam_52: 0.55 }),
+      },
+    ];
+
+    const seenPrimary = new Set();
+    const seenReversed = new Set();
+
+    for (const facts of primaryScenarios) {
+      for (const hit of matchLocalStationCards(face3dCards, facts, face3dCards.length)) {
+        if (!hit.is_reversed) seenPrimary.add(hit.card_id);
+      }
+    }
+    for (const facts of reversedScenarios) {
+      for (const hit of matchLocalStationCards(face3dCards, facts, face3dCards.length)) {
+        if (hit.is_reversed) seenReversed.add(hit.card_id);
+      }
+    }
+
+    expect(seenPrimary.size).toBe(36);
+    expect(seenReversed.size).toBe(36);
+  });
+
+  it("0 từ cấm UI trên toàn bộ 76 thẻ (primary_statement_vi, reversed_statement_vi, why_root_vi)", () => {
+    const violations = [];
+    for (const card of cards) {
+      for (const field of ["primary_statement_vi", "reversed_statement_vi", "why_root_vi"]) {
+        const text = String(card[field] || "");
+        expect(text.trim().length, `Rỗng ${card.card_id}.${field}`).toBeGreaterThan(0);
+        for (const rule of FULL_FORBIDDEN_TERMS) {
+          if (rule.pattern.test(text)) {
+            violations.push({ card_id: card.card_id, field, term: rule.label });
+          }
+        }
+      }
+    }
     expect(violations).toEqual([]);
   });
 });
