@@ -49,7 +49,8 @@ ALLOWED_FIELDS = frozenset(
 
 FORBIDDEN_UI_RE = re.compile(
     r"t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|ADR-[\w-]+|card-nt-[\w-]+|PUBLIC-DOMAIN|Cheirognomy|FACS"
-    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case)\b",
+    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case)\b"
+    r"|stress|camera|tiêu hóa|thị giác|dung tích|suy nhược|áp lực thần kinh|mệt mỏi thần kinh|thần kinh|tuần hoàn|hệ thống tự hạ trọng số",
     re.I,
 )
 
@@ -124,6 +125,8 @@ def test_pack_dau_3d_ast_has_36_calibrated_cards_and_76_total() -> None:
         assert len(scenarios) >= 2, cid
         assert {s["expect_reversed"] for s in scenarios} == {False, True}, cid
         for sc in scenarios:
+            if sc.get("label_vi"):
+                assert FORBIDDEN_UI_RE.search(sc["label_vi"]) is None, f"{cid}.{sc.get('id')}"
             assert evaluate_rule_ast(card["when_ast"], sc["facts"]) is True, f"{cid}/{sc['id']}"
             assert (
                 evaluate_rule_ast(card["unless_reversal_ast"], sc["facts"])

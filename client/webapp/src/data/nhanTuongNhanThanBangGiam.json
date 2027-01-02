@@ -9,7 +9,7 @@
       "classic_axis_vi": "Băng Giám · Thần Cốt & Động Tĩnh",
       "mode_requirement": "multi_frame_dynamic",
       "available_in_single_image": false,
-      "honest_limit_vi": "Một tấm ảnh tĩnh khóa hoàn toàn trụ Định Quang động; chỉ mở khi quay camera 4–5 giây đo phương sai vi dao động và đồng pha mắt–đầu.",
+      "honest_limit_vi": "Một tấm ảnh tĩnh khóa hoàn toàn trụ Định Quang động; chỉ mở khi quay ống kính máy 4–5 giây đo phương sai vi dao động và đồng pha mắt–đầu.",
       "weight_note_vi": "Thuộc tầng Thần (30%) · đặt dưới Tâm & Ngôn hành (40%)."
     },
     {
@@ -18,7 +18,7 @@
       "classic_axis_vi": "Ma Y Thần Tướng · Quan Mục Pháp",
       "mode_requirement": "static_and_dynamic",
       "available_in_single_image": true,
-      "honest_limit_vi": "Đo được trên ảnh tĩnh lẫn camera sau khi đã khử góc cúi/ngước, nhưng phải loại trừ cận thị phải nheo mắt, mỏi mí hay thiếu ngủ.",
+      "honest_limit_vi": "Đo được trên ảnh tĩnh lẫn ống kính sau khi đã khử góc cúi/ngước, nhưng phải loại trừ cận thị phải nheo mắt, mỏi mí hay thiếu ngủ.",
       "weight_note_vi": "Giao thoa Hình (10%) và Thần (30%) · không tách rời ngữ cảnh ánh sáng."
     },
     {
@@ -217,7 +217,7 @@
       "primary_statement_vi": "Khi đầu xoay nhẹ rồi dừng lại, ánh mắt nhanh chóng thu về một điểm tĩnh mà không kéo vệt đảo gắt. Nét trầm lắng này phản ánh khả năng chuyển trạng thái chú ý mạch lạc: bước vào cuộc họp mới hay đổi chủ đề khó, bạn thường giữ được khoảng lặng đủ dài để lọc dữ kiện trước khi đáp lời thay vì phản ứng theo quán tính nóng vội. Trong gia đình và phối hợp nhóm, nhịp dừng ấy giúp làm dịu bầu không khí căng, miễn là bạn nhớ bật tiếng nói phản hồi để người nghe không tưởng mình lạnh nhạt.",
       "reversed_statement_vi": "Lúc áp lực tâm lý cao hoặc gặp đèn rọi chói thẳng vào tròng kính, phản xạ nheo bảo vệ mắt sẽ phá vỡ nhịp phối hợp đầu–mắt, khiến ánh nhìn trễ hoặc giật nhẹ khi dừng quay. Đây thuần túy là phản ứng sinh lý phòng vệ ánh sáng và căng cơ cổ, không phản ánh năng lực tư duy; hãy chỉnh nguồn sáng tán đều phía trước và thở chậm cho vai cổ buông xuống.",
       "why_root_vi": "Băng Giám Chương 1 dùng cặp ảnh 'tĩnh như nửa giấc ngủ, động tựa hươu giật mình' để tách người suy tư sâu sắc khỏi phản ứng bồn chồn bề mặt. Nhân quả nằm ở chỗ người làm chủ được khoảng chuyển giữa động và tĩnh thì ít đưa ra quyết định vội vàng trong tình huống bất ngờ.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: áp nhẹ hai lòng bàn tay ấm lên hốc mắt trong 30 giây, kết hợp hít vào 4 giây và thở ra chậm 6 giây để làm dịu hệ thần kinh thị giác."
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: áp nhẹ hai lòng bàn tay ấm lên hốc mắt trong 30 giây, kết hợp hít vào 4 giây và thở ra chậm 6 giây để làm dịu vùng cơ mắt và đôi mắt."
     },
     {
       "card_id": "card-nt-nhanthan-03",
@@ -308,9 +308,9 @@
         ]
       },
       "primary_statement_vi": "Ở một tấm ảnh tĩnh, hệ thống mở ba trụ tĩnh gồm Tàng Thần, Thanh Minh và Hòa Khí (giữ trần tin cậy tối đa 65%) và chủ động khóa hẳn trụ Định Quang động. Nguyên nhân là ánh nhìn thật trong đời sống bộc lộ qua cách bạn dõi theo câu chuyện và chớp mắt theo nhịp nghĩ — điều mà một khoảnh khắc đứng yên không thể nắm bắt. Nhận rõ ranh giới này giúp bạn tránh thói quen đánh giá vội ai đó chỉ qua một bức chân dung hay ảnh hồ sơ tĩnh, thay vào đó luôn quan sát cách họ tương tác xuyên suốt cuộc trò chuyện.",
-      "reversed_statement_vi": "Nếu ảnh tĩnh gửi vào bị lóa tròng kính hoặc hai vùng mắt bị khuất bởi tóc mái và bóng sụp quá 20%, ngay cả ba trụ tĩnh cũng mất dữ kiện cơ bản và dễ đoán nhầm hướng ngước hoặc độ mở mí. Hãy tháo kính chống chói trong giây lát, quay mặt đón sáng ban ngày dịu và mở camera quét 4–5 giây để đo đủ 4 trụ.",
+      "reversed_statement_vi": "Nếu ảnh tĩnh gửi vào bị lóa tròng kính hoặc hai vùng mắt bị khuất bởi tóc mái và bóng sụp quá 20%, ngay cả ba trụ tĩnh cũng mất dữ kiện cơ bản và dễ đoán nhầm hướng ngước hoặc độ mở mí. Hãy tháo kính chống chói trong giây lát, quay mặt đón sáng ban ngày dịu và mở máy quay quét 4–5 giây để đo đủ 4 trụ.",
       "why_root_vi": "Ma Y Thần Tướng quy câu 'nhãn thị thượng kỳ tâm tất cao, nhãn thị hạ tâm hữu cảm tư' vào quan sát vận động có ngữ cảnh theo thời gian. Do một ảnh đơn lẻ chỉ lưu vết tư thế ngẫu nhiên, cổ học nghiêm túc đòi hỏi tách rạch ròi tĩnh với động để khỏi biến ảnh chụp thành phán xét.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: rời mắt khỏi ảnh tĩnh, xoay nhẹ cổ vai ba vòng cho máu lưu thông đều rồi quét camera 4 giây ở tầm ngang mắt nếu muốn đo đủ động thần."
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: rời mắt khỏi ảnh tĩnh, xoay nhẹ cổ vai ba vòng cho máu lưu thông đều rồi quét máy quay 4 giây ở tầm ngang mắt nếu muốn đo đủ động thần."
     },
     {
       "card_id": "card-nt-nhanthan-05",
@@ -921,7 +921,7 @@
           }
         ]
       },
-      "primary_statement_vi": "Quy luật tổng quát của toàn bộ Nhãn Thần đặt thứ bậc rõ rệt: đường nét tĩnh trên khuôn mặt chỉ chiếm 10%, sắc khí tuần hoàn 20%, thần thái ánh mắt 30%, và phần quyết định lớn nhất tới 40% chính là Tâm niệm cùng hành xử thực tế mỗi ngày. Khi bạn rèn được thói quen giữ lời hứa, không nói lời gây tổn thương lúc nóng giận và biết thu xếp giấc ngủ đủ, ánh mắt và thần sắc tự khắc chuyển biến ấm áp qua từng tháng năm bất chấp cấu trúc bẩm sinh thế nào.",
+      "primary_statement_vi": "Quy luật tổng quát của toàn bộ Nhãn Thần đặt thứ bậc rõ rệt: đường nét tĩnh trên khuôn mặt chỉ chiếm 10%, sắc khí lưu thông 20%, thần thái ánh mắt 30%, và phần quyết định lớn nhất tới 40% chính là Tâm niệm cùng hành xử thực tế mỗi ngày. Khi bạn rèn được thói quen giữ lời hứa, không nói lời gây tổn thương lúc nóng giận và biết thu xếp giấc ngủ đủ, ánh mắt và thần sắc tự khắc chuyển biến ấm áp qua từng tháng năm bất chấp cấu trúc bẩm sinh thế nào.",
       "reversed_statement_vi": "Ngay lúc bạn đang thiếu ngủ dưới sáu tiếng, chịu áp lực công việc lớn hoặc phải nheo mắt chống chói đèn, mọi chỉ số tầng dưới sẽ biến động mạnh và không đại diện cho đường dài. Hãy cất nhẹ các con số phụ sang một bên, ưu tiên giải quyết nguyên nhân gốc là nghỉ ngơi và chăm chút cách đối nhân xử thế hàng ngày.",
       "why_root_vi": "Câu danh ngôn nổi tiếng của Ma Y Thần Tướng 'vị quan tướng mạo tiên khán tâm điền; hữu tướng vô tâm tướng tùng tâm diệt, hữu tâm vô tướng tướng tùng tâm sinh' vạch rõ định luật nhân quả tối cao: chính tâm tính và hành động tạo ra diện mạo sống động của đời người chứ không phải chiều ngược lại.",
       "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: làm ngay một việc tử tế cụ thể hôm nay — một lời hỏi thăm ấm áp gửi người thân hoặc chủ động tháo gỡ giúp đồng đội một vướng mắc nhỏ."
@@ -966,7 +966,7 @@
         ]
       },
       "primary_statement_vi": "Nguyên tắc Tri Kỷ Chống Đoạn Kiến khẳng định không ai có quyền lấy một bức ảnh đôi mắt tĩnh hay một giây lơ đễnh mệt mỏi để gán nhãn hay dở cho cuộc đời người khác. Đọc Nhãn Thần đúng tinh thần cổ học là để tự soi mức độ tĩnh tâm của chính mình trong các thời điểm áp lực, biết lúc nào cần lùi lại nghỉ mắt trước khi ký kết hay tranh luận, và rèn thói quen đối xử công bằng, nhất quán giữa lời nói với việc làm dài lâu.",
-      "reversed_statement_vi": "Điều kiện ánh sáng phòng kém, góc nhìn camera lệch, tật khúc xạ cận viễn hay mệt mỏi cơ thể dễ làm sai lệch ấn tượng thị giác chỉ trong tích tắc. Bởi vậy, chuẩn đo đáng tin duy nhất về phẩm chất một con người luôn là chuỗi hành vi thực tế kiên định qua nhiều biến cố.",
+      "reversed_statement_vi": "Điều kiện ánh sáng phòng kém, góc đặt ống kính lệch, tật khúc xạ cận viễn hay mệt mỏi cơ thể dễ làm sai lệch ấn tượng nhìn nhận chỉ trong tích tắc. Bởi vậy, chuẩn đo đáng tin duy nhất về phẩm chất một con người luôn là chuỗi hành vi thực tế kiên định qua nhiều biến cố.",
       "why_root_vi": "Tuân Tử trong thiên Phi Tướng tổng kết bất hủ 'cố tướng hình bất như luận tâm, luận tâm bất như trạch thuật': xem hình dáng không bằng xét lòng dạ, xét lòng dạ tốt thôi vẫn chưa bằng chọn đúng phương pháp hành động hợp đạo và có kỷ luật thực thi mỗi ngày.",
       "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: viết xuống một việc làm có kỷ luật mà bạn đã giữ tốt trong tuần này để củng cố niềm tin tự chủ vào hành động thực tế."
     }
