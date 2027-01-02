@@ -1,0 +1,95 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { DEEP_PORTRAIT_SECTION_IDS, buildDeepPortrait0069 } from "./nhanTuongDeepPortrait0069.js";
+import { buildThreeLayer2027Report } from "./nhanTuongLocalAnalyzer.js";
+
+describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
+  it("dựng đủ 6 phần sâu sắc nối metrics18 + eyeShen + posRppg + hand3d + voiceMetrics + T0 (0 cắt 210 ký tự)", () => {
+    const portrait = buildDeepPortrait0069({
+      metrics18: {
+        son_can: { depthRatio: 0.042 },
+        chuan_dau: { protrusionRatio: 0.11 },
+        canh_mui: { widthRatio: 0.25 },
+        go_ma_z: { prominenceRatio: 0.082 },
+        thien_dinh: { widthRatio: 0.72, curvatureRatio: 0.08 },
+        an_duong: { widthRatio: 0.16 },
+        dien_trach: { meanRatio: 0.085 },
+        long_may: { lengthRatio: 0.31, archHeightRatio: 0.12 },
+        khe_mat: { meanOpenRatio: 0.29, asymRatio: 0.02 },
+        con_nguoi_10: { symmetryScore: 91, gazeCenterScore: 88 },
+        nhan_trung: { lengthRatio: 0.21 },
+        moi: { fullnessRatio: 0.2, widthRatio: 0.34 },
+        cam_dia_cac: { lengthRatio: 0.21 },
+        quai_ham: { widthRatio: 0.76, jawAngleDeg: 121 },
+        tam_dinh_3d: { thuong: 0.34, trung: 0.34, ha: 0.32, spread: 0.02 },
+        can_xung_3d: { score: 87, pairCount: 16 },
+        co_bieu_cam_52: { available: true, tensionScore: 28, balanceScore: 92 },
+        khi_sac_dong: { available: true, brightness: 148, evennessScore: 84, stabilityScore: 86, summaryVi: "Ánh sáng đều và ổn định." },
+      },
+      eyeShen: {
+        mode: "single_image_static",
+        confidenceCapPct: 65,
+        overallScore: 64,
+        pillars: [
+          { key: "dinh_quang", titleVi: "Định Quang động", measured: false, score: null, statusLabelVi: "Cần đa khung", observationVi: "Ảnh tĩnh chưa đo nhịp chớp.", careTipVi: "Soi thêm 3 nhịp khi đủ sáng." },
+          { key: "tang_than", titleVi: "Tàng Thần", measured: true, score: 80, statusLabelVi: "Thư thái", observationVi: "Hai mí cân đối.", careTipVi: "Ngủ đúng giờ." },
+        ],
+      },
+      posRppg: {
+        ok: true,
+        bpmEstimate: 71,
+        rhythmBandVi: "Nhịp êm ổn định",
+        disclaimerVi: "Chỉ số tham khảo thư giãn phi y tế tại máy.",
+      },
+      hand3d: {
+        ratio2d4d: 0.962,
+        tamTai: { dominantTier: "nhan", mean: { thienRatio: 0.3, nhanRatio: 0.38, diaRatio: 0.32 } },
+      },
+      voiceMetrics: { thanhScore: 82, amScore: 79 },
+      breathRatePerMin: 14,
+      sleepHours: 7.5,
+      stressLevel: 2,
+      postureSteady: true,
+      manualFpPattern: "whorl",
+    });
+
+    expect(portrait.schema).toBe("nt-deep-portrait-0069");
+    expect(portrait.sectionCount).toBe(6);
+    expect(portrait.sections.map((s) => s.id)).toEqual(DEEP_PORTRAIT_SECTION_IDS);
+    expect(portrait.has3dMetrics).toBe(true);
+    expect(portrait.plainTextSummary.length).toBeGreaterThan(900);
+    expect(portrait.sections[0].paragraphs.join(" ")).toContain("Tam Đình");
+    expect(portrait.sections[0].paragraphs.join(" ")).toContain("Sơn Căn");
+    expect(portrait.sections[1].cues.join(" ")).toContain("65%");
+    expect(portrait.sections[2].paragraphs.join(" ")).toContain("phi y tế");
+    expect(portrait.sections[3].paragraphs.join(" ")).toContain("0.962");
+    expect(portrait.sections[3].paragraphs.join(" ")).toContain("(Thanh) 82/100");
+  });
+
+  it("buildThreeLayer2027Report không còn cắt cụt .slice(0, 210)", () => {
+    const rep = buildThreeLayer2027Report({
+      faceResult: {
+        tamDinh: {
+          thuong: 0.33,
+          trung: 0.34,
+          ha: 0.33,
+          noteVi: "A".repeat(260),
+        },
+        nguNhac: { selfieDistorted: true },
+        lighting: { lightNoteVi: "B".repeat(250), isLowLight: false },
+      },
+      sleepHours: 7,
+      stressLevel: 2,
+      postureSteady: true,
+    });
+    expect(rep.tier2.layers[0].detail.length).toBeGreaterThan(260);
+    expect(rep.tier2.layers[1].detail.length).toBeGreaterThan(240);
+  });
+
+  it("0 từ cấm UI, 0 nhãn miệt thị và 0 gọi mạng trong nhanTuongDeepPortrait0069.js", () => {
+    const src = readFileSync(resolve(__dirname, "nhanTuongDeepPortrait0069.js"), "utf8");
+    expect(src).not.toMatch(/fetch\s*\(|https?:\/\/|localStorage|sessionStorage/i);
+    expect(src).not.toMatch(/t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|FACS|Cheirognomy|ADR-|card-nt-|tiểu nhân|gian tà|đoản mệnh|hung tướng|mệnh xấu/i);
+  });
+});
