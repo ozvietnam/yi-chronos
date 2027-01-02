@@ -82,6 +82,26 @@ def test_van_nien_ocr_typo_sanitized() -> None:
     assert time.perf_counter() - t0 < 0.25
 
 
+def test_tinh_nh_ocr_typo_sanitized() -> None:
+    """Hồi quy Ca 409: sửa lỗi OCR rụng 'tĩ' trong '"nh"' / '“nh”' -> '"tĩnh"' / '“tĩnh”'."""
+    cases = [
+        (
+            "Thái Dương nên “động” mà không nên “nh”, nên “phát tán” mà không nên “hướng nội”.",
+            "Thái Dương nên “động” mà không nên “tĩnh”, nên “phát tán” mà không nên “hướng nội”.",
+        ),
+        (
+            'Tham Lang cũng có tính chất nghệ thuật, nhưng Liêm Trinh là "nh", còn Tham Lang là "động".',
+            'Tham Lang cũng có tính chất nghệ thuật, nhưng Liêm Trinh là "tĩnh", còn Tham Lang là "động".',
+        ),
+        ("mã vùng viết tắt là 'NH'", "mã vùng viết tắt là 'NH'"),
+        ('ký hiệu "nh" trong bảng mã', 'ký hiệu "nh" trong bảng mã'),
+    ]
+    for raw, expected in cases:
+        got = clean_tu_vi_3layer_text(raw, is_source_field=False)
+        assert got == expected
+        assert clean_tu_vi_3layer_text(got, is_source_field=False) == got
+
+
 def test_no_boc_label_sanitized_at_public_boundary() -> None:
     """Biên HTTP 3-layer đổi nhãn 'Nô Bộc' sang 'Cộng sự', giữ khóa 'no_boc', không đụng chuỗi dính chữ."""
     cases = [

@@ -13,6 +13,7 @@ và việc modal nguồn sách lặp lại `tom_tat`:
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from engine.bat_tu.lay_cung import nap_am
@@ -173,6 +174,110 @@ def _lower_lead(s: str) -> str:
     if len(s) >= 2 and s[0].isupper() and s[1].isupper():
         return s
     return s[0].lower() + s[1:]
+
+
+def _upper_lead(s: str) -> str:
+    """Viết hoa chữ cái đầu câu tiếng Việt."""
+    if not s:
+        return ""
+    return s[0].upper() + s[1:] if s[0].islower() else s
+
+
+_DAU_BA_CHAM_RE = re.compile(r"\s*(?:\[\s*(?:…|\.{3,})\s*\]|…|\.{3,})\s*")
+_VV_BA_CHAM_RE = re.compile(r"(?<!\w)(v\.v)\.?(?:\s*(?:…|\.{3,}))+[ \t]*", re.IGNORECASE)
+_NGUON_HIEN_DAI_RE = re.compile(
+    r"(?:tổng\s+hợp\s+thực\s+hành|tổng\s+hợp\s+cách\s+cục|"
+    r"bôn\s+ba|nguyệt\s+đồ|huy\s+tuấn|tư\s+liệu\s+tổng\s+hợp|"
+    r"tuvi[-_]bon[-_]ba|nguyet[-_]do|huy[-_]tuan|-tiktok|"
+    r"khung\s+12\s+cung\s+tử\s+vi)",
+    re.IGNORECASE,
+)
+_PUNCT_SO_SANH_RE = re.compile(r"[^\w\s]+", re.UNICODE)
+
+
+def co_dau_ba_cham(text: str) -> bool:
+    """Kiểm tra chuỗi có chứa dấu lửng biên tập ('…', '[…]', '[...]', '...') hay không."""
+    return bool(text and _DAU_BA_CHAM_RE.search(text))
+
+
+def lam_sach_dau_ba_cham(text: str) -> str:
+    """Khử dấu lửng biên tập đầu/giữa/cuối câu mà vẫn giữ mạch ngữ pháp, tuyến tính O(n)."""
+    s = (text or "").strip()
+    if not s or not _DAU_BA_CHAM_RE.search(s):
+        return s
+
+    def _vv_repl(m: re.Match[str]) -> str:
+        tail = m.string[m.end() :]
+        if not tail:
+            return f"{m.group(1)}."
+        if tail[0].isupper() or tail[0] in '"\'“‘(':
+            return f"{m.group(1)}. "
+        return f"{m.group(1)}, "
+
+    s = _VV_BA_CHAM_RE.sub(_vv_repl, s)
+    if not _DAU_BA_CHAM_RE.search(s):
+        return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+    parts = _DAU_BA_CHAM_RE.split(s)
+    had_leading = not parts[0].strip()
+    out = ""
+    for part in parts:
+        seg = part.strip()
+        if not seg:
+            continue
+        if not out:
+            out = _upper_lead(seg) if had_leading else seg
+            continue
+        prev_ch = out[-1]
+        if prev_ch in ".!?":
+            out = f"{out} {_upper_lead(seg)}"
+        elif prev_ch in ",;:":
+            out = f"{out} {seg}"
+        else:
+            lead = seg.lstrip('"\'“‘(')[:1]
+            out = f"{out}. {seg}" if (lead and lead.isupper()) else f"{out}; {seg}"
+    return re.sub(r"[ \t]{2,}", " ", out).strip()
+
+
+def _chuan_so_sanh(text: str) -> str:
+    s = unicodedata.normalize("NFC", text or "").lower()
+    s = _PUNCT_SO_SANH_RE.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _trung_tom_tat(cand: str, tom_tat_da_hien: list[str] | None) -> bool:
+    if not cand or not tom_tat_da_hien:
+        return False
+    nc = _chuan_so_sanh(cand)
+    if not nc:
+        return False
+    sc = set(nc.split())
+    for tt in tom_tat_da_hien:
+        nt = _chuan_so_sanh(tt)
+        if not nt:
+            continue
+        if nc == nt or (len(nc) >= 25 and nc in nt) or (len(nt) >= 25 and nt in nc):
+            return True
+        st = set(nt.split())
+        denom = min(len(sc), len(st))
+        if denom >= 6 and (len(sc & st) / denom) >= 0.72:
+            return True
+    return False
+
+
+def _la_nguon_co_dien(nguon_raw: str, nguon_sach: str, item: dict) -> bool:
+    """Chỉ cho phép gắn `la_nguyen_van=True` khi thực sự là trích dẫn sách cổ (không phải tổng hợp hiện đại)."""
+    if item.get("la_loi_sach") is False:
+        return False
+    raw_s = (nguon_raw or "").strip()
+    sach_s = (nguon_sach or "").strip()
+    if not raw_s and not sach_s:
+        return False
+    if _NGUON_HIEN_DAI_RE.search(raw_s) or _NGUON_HIEN_DAI_RE.search(sach_s):
+        return False
+    if sach_s in ("Tư liệu cổ truyền", "Tư liệu Tử Vi đối chiếu"):
+        return False
+    return True
 
 
 _HANH_TITLE: dict[str, str] = {
@@ -345,69 +450,151 @@ def _hinh_tuong_cho_sao(ds_sao: list[dict[str, str]], muon: bool) -> dict[str, s
     }
 
 
+def _format_nguon_trich(ng_raw: Any) -> tuple[str, str]:
+    if isinstance(ng_raw, list):
+        raw_parts = [str(x).strip() for x in ng_raw if str(x).strip()]
+        raw_str = " · ".join(raw_parts[:2])
+        clean_str = " · ".join(
+            clean_tu_vi_3layer_text(x, is_source_field=True)
+            for x in raw_parts[:2]
+        ).strip(" ·")
+        return raw_str, clean_str
+    raw_str = str(ng_raw or "").strip()
+    clean_str = clean_tu_vi_3layer_text(raw_str, is_source_field=True) if raw_str else ""
+    return raw_str, clean_str
+
+
 def _rut_trich_dan_goc(
     o_cung: dict | None,
     ds_sao: list[dict[str, str]],
     *,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tom_tat_da_hien: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Rút trích dẫn nguồn gốc THẬT (khác `tom_tat`, đã lọc giới/tuổi) cho `TuViBookSourceModal`."""
+    """Rút trích dẫn nguồn gốc THẬT (khác `tom_tat`, sạch dấu `…`, trung thực `la_nguyen_van`)."""
     from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
 
+    tier1: dict[str, Any] | None = None  # cổ thư, nguyên văn liền mạch, khác tom_tat
+    tier2: dict[str, Any] | None = None  # không nguyên văn / nguồn hiện đại, liền mạch, khác tom_tat
+    tier3: dict[str, Any] | None = None  # phải khử dấu `…` biên tập, khác tom_tat (luôn la_nguyen_van=False)
+
+    def _xet(
+        raw_text: str,
+        *,
+        la_field_nv: bool,
+        min_len: int,
+        nguon_raw: str,
+        nguon_sach: str,
+        item: dict,
+        fallback_nguon: str,
+    ) -> None:
+        nonlocal tier1, tier2, tier3
+        cleaned = clean_tu_vi_3layer_text(raw_text, is_source_field=False)
+        filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
+        if not filtered or la_cau_nuoc_doi(filtered):
+            return
+        co_ellipsis = co_dau_ba_cham(filtered)
+        no_ellipsis = lam_sach_dau_ba_cham(filtered) if co_ellipsis else filtered
+        if len(no_ellipsis) < min_len or la_cau_nuoc_doi(no_ellipsis):
+            return
+        if _trung_tom_tat(no_ellipsis, tom_tat_da_hien) or _trung_tom_tat(filtered, tom_tat_da_hien):
+            return
+        ng_hien_thi = nguon_sach or fallback_nguon
+        if la_field_nv and not co_ellipsis and _la_nguon_co_dien(nguon_raw, nguon_sach, item):
+            if tier1 is None:
+                tier1 = {"trich": no_ellipsis, "nguon": ng_hien_thi, "la_nguyen_van": True}
+        elif not co_ellipsis:
+            if tier2 is None:
+                tier2 = {"trich": no_ellipsis, "nguon": ng_hien_thi, "la_nguyen_van": False}
+        elif tier3 is None:
+            tier3 = {"trich": no_ellipsis, "nguon": ng_hien_thi, "la_nguyen_van": False}
+
     if o_cung:
-        # 1. Ưu tiên trích dẫn trong `dong_dang[].trich` (chỉ gắn la_nguyen_van=True khi thực sự có nguyen_van)
+        # 1. Ưu tiên trích dẫn trong `dong_dang[].trich`
         for d in sorted(o_cung.get("dong_dang") or [], key=lambda x: -len(x.get("phai") or [])):
             for tr in d.get("trich") or []:
+                ng_raw_str, ng_clean = _format_nguon_trich(tr.get("nguon"))
                 nv_raw = str(tr.get("nguyen_van") or "").strip()
-                raw = nv_raw or str(tr.get("loi") or "").strip()
-                cleaned = clean_tu_vi_3layer_text(raw, is_source_field=False)
-                filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
-                if len(filtered) >= 35 and not la_cau_nuoc_doi(filtered):
-                    nguon = clean_tu_vi_3layer_text(str(tr.get("nguon") or "Tư liệu cổ truyền"), is_source_field=True)
-                    return {
-                        "trich": filtered,
-                        "nguon": nguon or "Tư liệu cổ truyền",
-                        "la_nguyen_van": bool(nv_raw),
-                    }
+                loi_raw = str(tr.get("loi") or "").strip()
+                if nv_raw:
+                    _xet(
+                        nv_raw,
+                        la_field_nv=True,
+                        min_len=35,
+                        nguon_raw=ng_raw_str,
+                        nguon_sach=ng_clean,
+                        item=tr,
+                        fallback_nguon="Tư liệu cổ truyền",
+                    )
+                if loi_raw:
+                    _xet(
+                        loi_raw,
+                        la_field_nv=False,
+                        min_len=35,
+                        nguon_raw=ng_raw_str,
+                        nguon_sach=ng_clean,
+                        item=tr,
+                        fallback_nguon="Tư liệu cổ truyền",
+                    )
 
-        # 2. Tiếp theo lấy `nguyen_van` hoặc `loi` đầy đủ từ `cau[]` (trung thực la_nguyen_van theo đúng field lấy ra)
+        # 2. Tiếp theo lấy từ `cau[]` (bỏ qua chính câu đã hiển thị ở `tom_tat`)
         for c in o_cung.get("cau") or []:
             if c.get("benh_nang") or c.get("chua_chac"):
                 continue
-            for field in ("nguyen_van", "loi"):
-                raw = str(c.get(field) or "").strip()
-                cleaned = clean_tu_vi_3layer_text(raw, is_source_field=False)
-                filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
-                if len(filtered) >= 40 and not la_cau_nuoc_doi(filtered):
-                    ng_raw = c.get("nguon")
-                    if isinstance(ng_raw, list):
-                        nguon = " · ".join(
-                            clean_tu_vi_3layer_text(str(x), is_source_field=True)
-                            for x in ng_raw[:2] if str(x).strip()
-                        )
-                    else:
-                        nguon = clean_tu_vi_3layer_text(str(ng_raw or ""), is_source_field=True)
-                    return {
-                        "trich": filtered,
-                        "nguon": nguon or "Tư liệu Tử Vi đối chiếu",
-                        "la_nguyen_van": field == "nguyen_van",
-                    }
+            loi_raw = str(c.get("loi") or "").strip()
+            if loi_raw:
+                loi_check = lam_sach_dau_ba_cham(clean_tu_vi_3layer_text(loi_raw, is_source_field=False))
+                if _trung_tom_tat(loi_check, tom_tat_da_hien):
+                    continue
+            ng_raw_str, ng_clean = _format_nguon_trich(c.get("nguon"))
+            nv_raw = str(c.get("nguyen_van") or "").strip()
+            if nv_raw:
+                _xet(
+                    nv_raw,
+                    la_field_nv=True,
+                    min_len=40,
+                    nguon_raw=ng_raw_str,
+                    nguon_sach=ng_clean,
+                    item=c,
+                    fallback_nguon="Tư liệu Tử Vi đối chiếu",
+                )
+            if loi_raw:
+                _xet(
+                    loi_raw,
+                    la_field_nv=False,
+                    min_len=40,
+                    nguon_raw=ng_raw_str,
+                    nguon_sach=ng_clean,
+                    item=c,
+                    fallback_nguon="Tư liệu Tử Vi đối chiếu",
+                )
+            if tier1 is not None:
+                break
 
-    # 3. Dự phòng trung thực từ bản đồ sao gốc `goc_khi.json` (không bịa trích dẫn)
+    if tier1 is not None:
+        return tier1
+    if tier2 is not None:
+        return tier2
+    if tier3 is not None:
+        return tier3
+
+    # 3. Dự phòng trung thực từ bản đồ sao gốc `goc_khi.json` (không bịa trích dẫn, không lặp tom_tat)
     goc = bang_goc_khi()
     for s in ds_sao[:1]:
         hit = goc.get(s["ma"])
         if hit and hit.get("nghia"):
-            nghia = clean_tu_vi_3layer_text(str(hit["nghia"]), is_source_field=False)
+            nghia = lam_sach_dau_ba_cham(clean_tu_vi_3layer_text(str(hit["nghia"]), is_source_field=False))
             nghia = re.sub(r",?\s*thuộc\s+về\s+phái\s+(?:nữ|nam)\b", "", nghia, flags=re.I).strip(" ,;")
             if nghia:
-                trang = hit.get("trang", "?")
-                return {
-                    "trich": f"{s['ten']} — {_lower_lead(nghia)}",
-                    "nguon": f"Toàn Thư quyển 1, tr. {trang}",
-                    "la_nguyen_van": False,
-                }
+                cand_goc = f"{s['ten']} — {_lower_lead(nghia)}"
+                if not _trung_tom_tat(cand_goc, tom_tat_da_hien):
+                    trang = hit.get("trang", "?")
+                    return {
+                        "trich": cand_goc,
+                        "nguon": f"Toàn Thư quyển 1, tr. {trang}",
+                        "la_nguyen_van": False,
+                    }
 
     return {
         "trich": "Mảng này hiện dựa trên vị trí cung và sự phối hợp các sao chính trên lá số.",
@@ -487,6 +674,7 @@ def dung_luan_sau_0069(
     gender: str | None = None,
     tuoi_mu: int | None = None,
     la_tre_em: bool = False,
+    tom_tat_da_hien: list[str] | None = None,
 ) -> dict[str, Any]:
     """Sinh khối `luan_sau_0069` tất định, bám dữ kiện lá số thật cho 1 thẻ trong `bon_the`."""
     ds_sao, muon = _chinh_tinh_va_do_sang(la_so, cung_chinh, o_cung)
@@ -585,7 +773,13 @@ def dung_luan_sau_0069(
     diem_roi = _diem_roi_dinh_mui_2027(
         la_so, cung_chinh, cung_phu, ds_sao, dai_van_info, la_tre_em=la_tre_em
     )
-    trich_dan_goc = _rut_trich_dan_goc(o_cung, ds_sao, gender=gender, tuoi_mu=tuoi_mu)
+    trich_dan_goc = _rut_trich_dan_goc(
+        o_cung,
+        ds_sao,
+        gender=gender,
+        tuoi_mu=tuoi_mu,
+        tom_tat_da_hien=tom_tat_da_hien,
+    )
 
     return {
         "nen_tang_la_so": clean_tu_vi_3layer_text(nen_tang_la_so, is_source_field=False),
