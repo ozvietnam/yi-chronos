@@ -422,3 +422,65 @@ def test_decisions_0069_nhan_tuong_6d_validation_and_synthesis(monkeypatch):
     assert "Tử Vi" in s6["tong_hop_6d_vi"]
     assert "Bát Tự" in s6["tong_hop_6d_vi"]
     assert "Thần Số" in s6["tong_hop_6d_vi"]
+
+
+def test_decisions_0069_fail_closed_when_nhan_than_4d_missing():
+    from engine.cross_paradigm.nhan_tuong_6d import (
+        NhanTuong6dPayload,
+        build_nhan_tuong_6d_synthesis,
+    )
+
+    # 1. Thiếu, null, hoặc multi_frame_dynamic rỗng 0 trụ % -> kẹp sáng <= 65% và bỏ rppg_calm_pct
+    for raw in (
+        {"khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80}},
+        {"nhan_than_4d": None, "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80}},
+        {
+            "nhan_than_4d": {"input_mode": "multi_frame_dynamic"},
+            "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80},
+        },
+    ):
+        model = NhanTuong6dPayload.model_validate(raw)
+        assert model.khi_sac_tiet_khi.an_duong_bright_pct == 65.0
+        assert model.khi_sac_tiet_khi.rppg_calm_pct is None
+
+        syn = build_nhan_tuong_6d_synthesis(raw)
+        ks_dim = next(d for d in syn["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+        assert ks_dim["badge_vi"] == "Phi y tế · Khóa trần 65%"
+        assert "65%" in ks_dim["reading_vi"]
+        assert "90%" not in ks_dim["reading_vi"]
+        assert "80%" not in ks_dim["reading_vi"]
+        assert "khi chưa xác nhận đa khung động" in ks_dim["reading_vi"].lower()
+        assert "trên ảnh tĩnh một khung" not in ks_dim["reading_vi"].lower()
+
+    # 2. Chỉ có solar_term (không có an_duong_bright_pct lẫn rppg_calm_pct) -> không ghi thừa khóa trần 65%
+    solar_only_syn = build_nhan_tuong_6d_synthesis({"khi_sac_tiet_khi": {"solar_term": "Tiểu Hàn"}})
+    ks_solar = next(d for d in solar_only_syn["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+    assert ks_solar["badge_vi"] == "Phi y tế"
+    assert "65%" not in ks_solar["reading_vi"]
+    assert "khi chưa xác nhận đa khung động" in ks_solar["reading_vi"].lower()
+
+    assert build_nhan_tuong_6d_synthesis({"khi_sac_tiet_khi": {"rppg_calm_pct": 80}}) is None
+
+    rppg_with_cot = build_nhan_tuong_6d_synthesis({
+        "cot_cach_3d": "Tam Đình cân đối",
+        "khi_sac_tiet_khi": {"rppg_calm_pct": 80},
+    })
+    ks_rppg_only = next(d for d in rppg_with_cot["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+    assert ks_rppg_only["has_signal"] is False
+    assert "khi chưa xác nhận đa khung động" in ks_rppg_only["reading_vi"].lower()
+    assert "trên ảnh tĩnh một khung" not in ks_rppg_only["reading_vi"].lower()
+
+    # 3. Xác nhận rõ multi_frame_dynamic kèm trụ % -> giữ nguyên an_duong_bright_pct=90 và rppg_calm_pct=80
+    dyn_raw = {
+        "nhan_than_4d": {"input_mode": "multi_frame_dynamic", "dinh_quang_pct": 82},
+        "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80},
+    }
+    dyn_model = NhanTuong6dPayload.model_validate(dyn_raw)
+    assert dyn_model.khi_sac_tiet_khi.an_duong_bright_pct == 90.0
+    assert dyn_model.khi_sac_tiet_khi.rppg_calm_pct == 80.0
+
+    dyn_syn = build_nhan_tuong_6d_synthesis(dyn_raw)
+    dyn_ks = next(d for d in dyn_syn["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+    assert dyn_ks["badge_vi"] == "Phi y tế"
+    assert "90%" in dyn_ks["reading_vi"]
+    assert "80%" in dyn_ks["reading_vi"]
