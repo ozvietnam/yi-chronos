@@ -15,6 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from engine.yi_wiki.strata12 import (
+    COSMOLOGY_ROOT_SEEDS,
+    EPISTEMIC_TIERS,
+    KHI_VECTORS,
+    ROOT_RELATIONS,
     SCHOOL_PROJECTION_REGISTRY,
     _eval_ast,
     is_commercial_clean_license,
@@ -30,6 +34,8 @@ from engine.yi_wiki.strata12_packs import (
 )
 
 _FORBIDDEN_PURPLE = ("#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd")
+_VALID_ROOT_IDS: frozenset[str] = frozenset(str(r["root_id"]) for r in COSMOLOGY_ROOT_SEEDS)
+_VALID_CARD_STATUSES: frozenset[str] = frozenset({"draft", "reviewed", "published"})
 EXTRA_PACK_MONOGRAPH_SCHOOLS: frozenset[str] = frozenset({"dai_luc_nham", "thai_at", "than_so", "trach_nhat"})
 
 BASELINE_METRICS: dict[str, float] = {
@@ -143,6 +149,20 @@ def audit_strata12_packs(packs_dir: Path | None = None) -> dict[str, Any]:
             # Cửa 3: xác minh nguyên văn
             if card.get("exact_span_verified") is not True:
                 violations.append(f"[{src}:{cid}] exact_span_verified phải là True")
+            # Cửa 3b: khớp enum & khóa ngoại SQLite (chống lỗi sync_all_to_sqlite ở CI)
+            if card.get("root_principle_id") not in _VALID_ROOT_IDS:
+                violations.append(
+                    f"[{src}:{cid}] root_principle_id không nằm trong COSMOLOGY_ROOT_SEEDS: "
+                    f"{card.get('root_principle_id')!r}"
+                )
+            if card.get("root_relation") is not None and card.get("root_relation") not in ROOT_RELATIONS:
+                violations.append(f"[{src}:{cid}] root_relation không hợp lệ: {card.get('root_relation')!r}")
+            if card.get("khi_vector") is not None and card.get("khi_vector") not in KHI_VECTORS:
+                violations.append(f"[{src}:{cid}] khi_vector không hợp lệ: {card.get('khi_vector')!r}")
+            if card.get("epistemic_tier") not in EPISTEMIC_TIERS:
+                violations.append(f"[{src}:{cid}] epistemic_tier không hợp lệ: {card.get('epistemic_tier')!r}")
+            if card.get("status", "draft") not in _VALID_CARD_STATUSES:
+                violations.append(f"[{src}:{cid}] status không hợp lệ: {card.get('status')!r}")
             # Cửa 4: AST chạy thử trên demo_scenarios không lỗi & khớp kỳ vọng
             scenarios = card.get("demo_scenarios") or ()
             if not scenarios:
