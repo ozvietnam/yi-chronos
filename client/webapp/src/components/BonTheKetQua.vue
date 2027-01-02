@@ -1,7 +1,9 @@
 <script setup>
 /**
- * 4 thẻ kết quả đời thường tức thì (Đợt 2) — nâng cấp biên tập theo gemini-frontend-design
- * và biểu đồ trục 8 chặng đại vận SVG trừ giản theo research-visuals (0đ LLM).
+ * 4 thẻ kết quả đời thường tức thì (decisions/0060 + 0059):
+ * - Mặt tiền (0–5 giây đầu): Cái Tôi & Lợi ích năm 2027 theo 4 tuổi × 2 giới, cỡ chữ thoáng +15% cho 56+.
+ * - Hậu trường (đóng mặc định): 2 ngăn kéo phía sau mỗi thẻ cho
+ *   [Định Lý Trung Đạo & Nguyên lý vận hành] và [Thuật ngữ & Nguồn sách gốc].
  */
 import { computed, reactive, ref, watch } from "vue";
 import { BookOpen, ChevronDown, Compass } from "lucide-vue-next";
@@ -19,6 +21,17 @@ const props = defineProps({
 const emit = defineEmits(["xem-cung", "xem-tranh"]);
 
 const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
+
+const thauKinh = computed(() => {
+  const tk = props.tomTat?.thau_kinh_0060;
+  if (tk && typeof tk === "object") return tk;
+  const tmRaw = props.tomTat?.dai_van?.tuoi_mu;
+  const tm = tmRaw !== null && tmRaw !== undefined && tmRaw !== "" && typeof tmRaw !== "boolean" ? Number(tmRaw) : NaN;
+  if (Number.isFinite(tm) && tm >= 56) {
+    return { nhan_ngan: "56+ tuổi · An hòa & Dưỡng sinh", tu_dong_phong_chu: true, ba_diem_cham: [] };
+  }
+  return null;
+});
 
 const dongThongTin = computed(() => {
   const phan = [];
@@ -43,7 +56,7 @@ const activeX = computed(() => {
 });
 
 function hienTenCung(s) {
-  return String(s ?? "").replaceAll("Nô Bộc", "Cộng sự");
+  return String(s ?? "").replace(/nô bộc/gi, "Cộng sự");
 }
 
 function tachDam(text) {
@@ -72,6 +85,12 @@ function tachY(text) {
 }
 
 const moNguyenLy = reactive({});
+const moNguon = reactive({});
+const ungNghiem = reactive({});
+const lechLyDo = reactive({});
+const roleChon = ref("");
+const nganhChon = ref("");
+const anCauNoiNghe = ref(false);
 const modalSach = ref({
   open: false,
   title: "",
@@ -83,13 +102,68 @@ const modalSach = ref({
   isPd: true,
 });
 
+const LY_DO_HOI_KHAC = Object.freeze([
+  {
+    id: "gio_sinh",
+    label: "Chưa chắc giờ sinh",
+    phan_hoi: "Chỉ lệch 1 khung giờ sinh là 12 cung đổi vị trí rõ; bạn có thể rà lại ở mục Tìm giờ sinh.",
+  },
+  {
+    id: "tu_ren",
+    label: "Mình đã khác xưa",
+    phan_hoi: "Lá số chỉ là nền gốc; thói quen và lựa chọn mỗi ngày hoàn toàn có thể chuyển nhịp sống (Trung Đạo).",
+  },
+  {
+    id: "boi_canh",
+    label: "Bối cảnh sống khác",
+    phan_hoi: "Hoàn cảnh nghề nghiệp và gia đình thời nay khác sách cổ; hãy chỉ giữ ý chạm đúng hiện tại.",
+  },
+]);
+
+function chonUngNghiem(ma, muc) {
+  if (ungNghiem[ma] === muc) {
+    delete ungNghiem[ma];
+    delete lechLyDo[ma];
+    return;
+  }
+  ungNghiem[ma] = muc;
+  if (muc !== "khac") delete lechLyDo[ma];
+}
+
+function phanHoiLech(ma) {
+  const id = lechLyDo[ma];
+  return LY_DO_HOI_KHAC.find((x) => x.id === id)?.phan_hoi || "";
+}
+
+const laTreEm = computed(() => thauKinh.value?.khoang_tuoi === "Dưới 18 tuổi");
+const cauNoiNghe = computed(() => {
+  if (laTreEm.value) return null;
+  const cn = props.tomTat?.cau_noi_nghe_6x6;
+  if (!cn || typeof cn !== "object" || !cn.theo_cap) return null;
+  return cn;
+});
+const loiDichNghe = computed(() => {
+  if (!cauNoiNghe.value || !roleChon.value || !nganhChon.value) return null;
+  return cauNoiNghe.value.theo_cap[`${roleChon.value}__${nganhChon.value}`] || null;
+});
+
 watch(() => props.tomTat, () => {
   Object.keys(moNguyenLy).forEach((k) => delete moNguyenLy[k]);
+  Object.keys(moNguon).forEach((k) => delete moNguon[k]);
+  Object.keys(ungNghiem).forEach((k) => delete ungNghiem[k]);
+  Object.keys(lechLyDo).forEach((k) => delete lechLyDo[k]);
+  roleChon.value = "";
+  nganhChon.value = "";
+  anCauNoiNghe.value = false;
   modalSach.value.open = false;
 });
 
-function batTatNguyenLy(ma) {
-  moNguyenLy[ma] = !moNguyenLy[ma];
+function khiBatTatNguyenLy(ma, ev) {
+  moNguyenLy[ma] = Boolean(ev?.target?.open);
+}
+
+function khiBatTatNguon(ma, ev) {
+  moNguon[ma] = Boolean(ev?.target?.open);
 }
 
 function moNguonThe(the) {
@@ -110,8 +184,29 @@ function moNguonThe(the) {
 </script>
 
 <template>
-  <section class="btk" aria-label="Bức tranh lá số bằng lời thường">
+  <section
+    class="btk"
+    :class="{ 'btk-comfort': Boolean(thauKinh?.tu_dong_phong_chu) }"
+    aria-label="Bức tranh lá số bằng lời thường"
+  >
     <div class="btk-head">
+      <div v-if="thauKinh" class="btk-lens">
+        <div class="btk-lens-top">
+          <span v-if="thauKinh.nhan_ngan" class="btk-stage-pill">{{ hienTenCung(thauKinh.nhan_ngan) }}</span>
+          <span v-if="thauKinh.tu_dong_phong_chu" class="btk-comfort-note">Cỡ chữ thoáng (+15%)</span>
+        </div>
+        <ul v-if="thauKinh.ba_diem_cham?.length" class="btk-lens-points">
+          <li v-for="(d, idx) in thauKinh.ba_diem_cham" :key="idx">{{ hienTenCung(d) }}</li>
+        </ul>
+        <p v-if="thauKinh.loi_ich_2027" class="btk-lens-year">
+          <strong>Năm {{ thauKinh.nam_am_xem || "Đinh Mùi" }} {{ thauKinh.nam_xem || 2027 }}:</strong>
+          {{ hienTenCung(thauKinh.loi_ich_2027) }}
+        </p>
+        <p v-if="thauKinh.nuoc_di_tuan_nay" class="btk-lens-move">
+          <strong>Một việc tuần này:</strong> {{ hienTenCung(thauKinh.nuoc_di_tuan_nay) }}
+        </p>
+      </div>
+
       <p v-if="dongThongTin" class="btk-meta">{{ dongThongTin }}</p>
       <p v-if="tomTat.dai_van" class="btk-van">
         <strong>Chặng {{ tomTat.dai_van.khoang_tuoi }}</strong>
@@ -170,39 +265,137 @@ function moNguonThe(the) {
 
         <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
-        <div class="btk-actions" role="group" aria-label="Truy xuất tại chỗ">
-          <button
-            type="button"
-            class="btk-pill"
-            :aria-expanded="Boolean(moNguyenLy[the.ma])"
-            @click="batTatNguyenLy(the.ma)"
-          >
-            <Compass :size="15" aria-hidden="true" />
-            Nguyên lý vận hành
-          </button>
-          <button
-            type="button"
-            class="btk-pill btk-pill-src"
-            @click="moNguonThe(the)"
-          >
-            <BookOpen :size="15" aria-hidden="true" />
-            Nguồn sách &amp; Trích dẫn gốc
+        <div
+          v-if="the.ma === 'viec_tien' && cauNoiNghe"
+          class="btk-career-bridge"
+          data-career-bridge
+        >
+          <template v-if="!anCauNoiNghe">
+            <div class="btk-cb-head">
+              <span class="btk-cb-title">Đổi giọng theo đúng việc đang làm</span>
+              <button type="button" class="btk-cb-skip" @click="anCauNoiNghe = true">Để lúc khác</button>
+            </div>
+            <div class="btk-cb-chips" role="group" aria-label="Chọn vị thế công việc">
+              <button
+                v-for="r in cauNoiNghe.roles"
+                :key="r.id"
+                type="button"
+                class="btk-cb-chip"
+                :class="{ active: roleChon === r.id }"
+                :aria-pressed="roleChon === r.id"
+                @click="roleChon = roleChon === r.id ? '' : r.id"
+              >{{ r.label }}</button>
+            </div>
+            <div class="btk-cb-chips" role="group" aria-label="Chọn nhóm ngành">
+              <button
+                v-for="ind in cauNoiNghe.industries"
+                :key="ind.id"
+                type="button"
+                class="btk-cb-chip"
+                :class="{ active: nganhChon === ind.id }"
+                :aria-pressed="nganhChon === ind.id"
+                @click="nganhChon = nganhChon === ind.id ? '' : ind.id"
+              >{{ ind.label }}</button>
+            </div>
+            <div v-if="loiDichNghe" class="btk-cb-out" role="status" aria-live="polite">
+              <p class="btk-cb-badge">
+                <strong>{{ loiDichNghe.wealth_role_label }}</strong>
+                <span v-if="loiDichNghe.element_pair"> · {{ loiDichNghe.element_pair }}</span>
+              </p>
+              <p class="btk-cb-text">{{ hienTenCung(loiDichNghe.loi_dich_lop_1) }}</p>
+              <p class="btk-cb-warn"><b>Dấu hiệu quá tải:</b> {{ hienTenCung(loiDichNghe.tin_hieu_qua_tai) }}</p>
+              <p class="btk-cb-move"><b>Việc nghề tuần này:</b> {{ hienTenCung(loiDichNghe.nuoc_di_nghe_tuan_nay) }}</p>
+            </div>
+            <p v-else-if="roleChon || nganhChon" class="btk-cb-hint">
+              Chọn thêm {{ roleChon ? "nhóm ngành" : "vị thế" }} để đổi giọng ngay tại chỗ.
+            </p>
+          </template>
+          <button v-else type="button" class="btk-cb-skip" @click="anCauNoiNghe = false">
+            Chỉnh theo nghề đang làm
           </button>
         </div>
 
-        <DinhLyInlineDrawer :open="Boolean(moNguyenLy[the.ma])" :context-key="the.ma" :toi-da="2" />
+        <div class="btk-un" :data-ung-nghiem="the.ma" role="group" aria-label="Phản hồi độ khớp tại chỗ">
+          <button
+            type="button"
+            class="btk-un-btn"
+            :class="{ active: ungNghiem[the.ma] === 'dung' }"
+            :aria-pressed="ungNghiem[the.ma] === 'dung'"
+            @click="chonUngNghiem(the.ma, 'dung')"
+          >Đúng với mình</button>
+          <button
+            type="button"
+            class="btk-un-btn"
+            :class="{ active: ungNghiem[the.ma] === 'khac' }"
+            :aria-pressed="ungNghiem[the.ma] === 'khac'"
+            @click="chonUngNghiem(the.ma, 'khac')"
+          >Hơi khác</button>
+        </div>
+        <p v-if="ungNghiem[the.ma] === 'dung'" class="btk-un-msg" role="status" aria-live="polite">
+          Ghi nhận điểm chạm này — bạn có thể mở 2 ngăn kéo bên dưới để xem nguyên lý và trang sách gốc.
+        </p>
+        <div v-else-if="ungNghiem[the.ma] === 'khac'" class="btk-un-khac">
+          <div class="btk-cb-chips" role="group" aria-label="Lý do thấy hơi khác">
+            <button
+              v-for="ld in LY_DO_HOI_KHAC"
+              :key="ld.id"
+              type="button"
+              class="btk-cb-chip"
+              :class="{ active: lechLyDo[the.ma] === ld.id }"
+              :aria-pressed="lechLyDo[the.ma] === ld.id"
+              @click="lechLyDo[the.ma] = lechLyDo[the.ma] === ld.id ? '' : ld.id"
+            >{{ ld.label }}</button>
+          </div>
+          <p v-if="phanHoiLech(the.ma)" class="btk-un-msg" role="status" aria-live="polite">
+            {{ phanHoiLech(the.ma) }}
+          </p>
+        </div>
 
-        <footer class="btk-foot">
-          <span class="btk-src">{{ the.nguon?.length ? `${the.nguon.length} căn cứ sách` : "Khung lá số" }}</span>
-          <button type="button" class="btk-link" @click="emit('xem-cung', the.cung_goc)">
-            Xem căn cứ cung này
-            <ChevronDown :size="16" class="btk-link-ic" />
-          </button>
-        </footer>
+        <div class="btk-drawers" role="group" aria-label="Khám phá học thuật và nguồn sách">
+          <details
+            class="btk-drawer btk-drawer-dlg"
+            :open="Boolean(moNguyenLy[the.ma])"
+            @toggle="khiBatTatNguyenLy(the.ma, $event)"
+          >
+            <summary class="btk-drawer-sum">
+              <Compass :size="15" aria-hidden="true" />
+              <span>Định Lý Trung Đạo &amp; Nguyên lý vận hành</span>
+            </summary>
+            <div class="btk-drawer-body">
+              <DinhLyInlineDrawer :open="Boolean(moNguyenLy[the.ma])" :context-key="the.ma" :toi-da="2" />
+            </div>
+          </details>
+
+          <details
+            class="btk-drawer btk-drawer-src"
+            :open="Boolean(moNguon[the.ma])"
+            @toggle="khiBatTatNguon(the.ma, $event)"
+          >
+            <summary class="btk-drawer-sum">
+              <BookOpen :size="15" aria-hidden="true" />
+              <span>Thuật ngữ &amp; Nguồn sách gốc</span>
+              <span class="btk-src-badge">{{ the.nguon?.length ? `${the.nguon.length} căn cứ` : "Khung lá số" }}</span>
+            </summary>
+            <div class="btk-drawer-body btk-drawer-actions">
+              <button
+                type="button"
+                class="btk-pill btk-pill-src"
+                @click="moNguonThe(the)"
+              >
+                <BookOpen :size="15" aria-hidden="true" />
+                Mở nguồn sách &amp; trích dẫn gốc
+              </button>
+              <button type="button" class="btk-link" @click="emit('xem-cung', the.cung_goc)">
+                Xem căn cứ cung này
+                <ChevronDown :size="16" class="btk-link-ic" />
+              </button>
+            </div>
+          </details>
+        </div>
       </article>
     </div>
 
-    <p v-if="tomTat.loi_nhac" class="btk-note">{{ tomTat.loi_nhac }}</p>
+    <p v-if="tomTat.loi_nhac" class="btk-note">{{ hienTenCung(tomTat.loi_nhac) }}</p>
 
     <TuViBookSourceModal
       :open="modalSach.open"
@@ -214,6 +407,7 @@ function moNguonThe(the) {
       :page-hint="modalSach.pageHint"
       :source-note="modalSach.sourceNote"
       :is-pd="modalSach.isPd"
+      :comfort="Boolean(thauKinh?.tu_dong_phong_chu)"
       @close="modalSach.open = false"
     />
   </section>
@@ -230,14 +424,18 @@ function moNguonThe(the) {
 }
 
 .btk {
+  --btk-scale: 1;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
+.btk-comfort {
+  --btk-scale: 1.15;
+}
 .btk-head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   padding: 20px 24px 18px;
   border-radius: 10px;
   border: 1px solid var(--read-border-strong);
@@ -247,16 +445,72 @@ function moNguonThe(the) {
     linear-gradient(180deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
 }
+.btk-lens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--read-border);
+}
+.btk-lens-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btk-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--read-rule);
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+  font-size: calc(0.84rem * var(--btk-scale, 1));
+  font-weight: 700;
+}
+.btk-comfort-note {
+  font-size: calc(0.8rem * var(--btk-scale, 1));
+  color: var(--read-text-dim);
+}
+.btk-lens-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: calc(0.96rem * var(--btk-scale, 1));
+  color: var(--read-heading);
+  line-height: 1.48;
+}
+.btk-lens-points li::marker {
+  color: var(--read-vermilion);
+}
+.btk-lens-year,
+.btk-lens-move {
+  margin: 0;
+  font-size: calc(0.94rem * var(--btk-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text-soft);
+  max-width: 68ch;
+}
+.btk-lens-move {
+  padding: 8px 12px;
+  border-left: 3px solid var(--read-vermilion);
+  background: var(--read-cite-bg);
+  border-radius: 0 8px 8px 0;
+  color: var(--read-heading);
+}
 .btk-meta {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   font-weight: 600;
   color: var(--read-text-dim);
   font-variant-numeric: tabular-nums;
 }
 .btk-van {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: calc(1.05rem * var(--btk-scale, 1));
   color: var(--read-text-soft);
   line-height: 1.55;
   max-width: 65ch;
@@ -270,7 +524,7 @@ function moNguonThe(the) {
   font-weight: 700;
 }
 .btk-timeline-wrap {
-  margin-top: 10px;
+  margin-top: 8px;
   padding-top: 14px;
   border-top: 1px solid var(--read-border);
   width: 100%;
@@ -294,13 +548,13 @@ function moNguonThe(the) {
 }
 .btk-svg-age {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: calc(13px * var(--btk-scale, 1));
   fill: var(--read-text-dim);
   font-variant-numeric: tabular-nums;
 }
 .btk-svg-label {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: calc(13px * var(--btk-scale, 1));
   fill: var(--read-text-soft);
 }
 .btk-svg-dot {
@@ -389,7 +643,8 @@ g.active .btk-svg-label {
 .btk-cameo:focus-visible {
   transform: scale(1.04);
   border-color: var(--read-han);
-  outline: none;
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
 }
 .btk-cameo img {
   display: block;
@@ -407,7 +662,7 @@ g.active .btk-svg-label {
 .btk-card-head h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: calc(1.22rem * var(--btk-scale, 1));
   font-weight: 700;
   color: var(--read-heading);
   line-height: 1.28;
@@ -418,7 +673,7 @@ g.active .btk-svg-label {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: 0.98rem;
+  font-size: calc(0.98rem * var(--btk-scale, 1));
   line-height: 1.58;
   color: var(--read-text-soft);
 }
@@ -435,16 +690,191 @@ g.active .btk-svg-label {
   border-left: 3px solid var(--read-rule);
   background: var(--read-cite-bg);
   border-radius: 0 8px 8px 0;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   color: var(--read-text-soft);
   line-height: 1.55;
 }
 .btk-soi b {
   color: var(--read-han);
 }
-.btk-actions {
+.btk-career-bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+}
+.btk-cb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.btk-cb-title {
+  font-size: calc(0.84rem * var(--btk-scale, 1));
+  font-weight: 700;
+  color: var(--read-heading);
+}
+.btk-cb-skip {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--read-text-dim);
+  font: inherit;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btk-cb-skip:focus-visible {
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.btk-cb-chips {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+}
+.btk-cb-chip {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface-elevated);
+  color: var(--read-text-soft);
+  font: inherit;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.btk-cb-chip.active {
+  border-color: var(--read-vermilion);
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+}
+.btk-cb-chip:focus-visible {
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+}
+.btk-cb-out {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--read-vermilion);
+  background: var(--read-cite-bg);
+  border-radius: 0 8px 8px 0;
+}
+.btk-cb-badge,
+.btk-cb-text,
+.btk-cb-warn,
+.btk-cb-move,
+.btk-cb-hint {
+  margin: 0;
+  font-size: calc(0.86rem * var(--btk-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.btk-cb-badge,
+.btk-cb-move {
+  color: var(--read-heading);
+}
+.btk-cb-hint {
+  color: var(--read-text-dim);
+}
+.btk-un {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btk-un-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface-elevated);
+  color: var(--read-text-soft);
+  font: inherit;
+  font-size: calc(0.82rem * var(--btk-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.btk-un-btn.active {
+  border-color: var(--read-rule);
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+}
+.btk-un-btn:focus-visible {
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+}
+.btk-un-khac {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.btk-un-msg {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+  border-radius: 0 8px 8px 0;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
+  line-height: 1.48;
+  color: var(--read-text-soft);
+}
+.btk-drawers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btk-drawer {
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+}
+.btk-drawer-src {
+  background: var(--read-cite-bg);
+}
+.btk-drawer-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: calc(0.86rem * var(--btk-scale, 1));
+  font-weight: 600;
+  color: var(--read-heading);
+}
+.btk-drawer-sum::-webkit-details-marker {
+  display: none;
+}
+.btk-drawer-sum:focus-visible {
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.btk-src-badge {
+  margin-left: auto;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
+  color: var(--read-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.btk-drawer-body {
+  padding: 0 12px 12px;
+}
+.btk-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 .btk-pill {
@@ -455,16 +885,12 @@ g.active .btk-svg-label {
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--read-border-strong);
-  background: var(--read-bg-soft, #f7f1e5);
-  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+  color: var(--read-han);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   font-weight: 600;
   cursor: pointer;
-}
-.btk-pill-src {
-  background: var(--read-cite-bg);
-  color: var(--read-han);
 }
 .btk-pill:hover,
 .btk-pill:focus-visible {
@@ -472,29 +898,17 @@ g.active .btk-svg-label {
   outline: 2px solid var(--read-rule);
   outline-offset: 1px;
 }
-.btk-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 6px;
-}
-.btk-src {
-  font-size: 0.84rem;
-  color: var(--read-text-dim);
-  font-variant-numeric: tabular-nums;
-}
 .btk-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
   background: transparent;
   color: var(--read-han);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   font-weight: 700;
   cursor: pointer;
   transition: color 160ms var(--ease-out-quart);
@@ -507,14 +921,16 @@ g.active .btk-svg-label {
   color: var(--read-heading);
   text-decoration: underline;
   text-underline-offset: 4px;
-  outline: none;
+  outline: 2px solid var(--read-rule);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .btk-card:hover .btk-link-ic {
   transform: translateY(2px);
 }
 .btk-note {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
 }
 @media (max-width: 560px) {
@@ -527,11 +943,14 @@ g.active .btk-svg-label {
     animation: none;
   }
   .btk-card,
+  .btk-cameo,
   .btk-link,
   .btk-link-ic {
     transition: none;
   }
   .btk-card:hover,
+  .btk-cameo:hover,
+  .btk-cameo:focus-visible,
   .btk-card:hover .btk-link-ic {
     transform: none;
   }

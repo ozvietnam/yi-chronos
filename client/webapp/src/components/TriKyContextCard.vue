@@ -234,7 +234,7 @@ async function handleSave() {
   const payload = buildPayload(ring.id);
   const res = await saveLayer(ring.id, payload, {
     userId: props.userId,
-    personId: props.personId || props.activePerson?.id || props.activePerson?.person_key || "",
+    personId: props.personId !== "" ? props.personId : (props.activePerson?.id ?? ""),
     isLoggedIn: props.isLoggedIn,
     sessionToken: props.sessionToken,
   });
@@ -294,7 +294,7 @@ async function handleExternalLayer8(layer8Payload) {
   editingRingId.value = "body_mirror";
   const res = await saveLayer("body_mirror", layer8Payload, {
     userId: props.userId,
-    personId: props.personId || props.activePerson?.id || props.activePerson?.person_key || "",
+    personId: props.personId !== "" ? props.personId : (props.activePerson?.id ?? ""),
     isLoggedIn: props.isLoggedIn,
     sessionToken: props.sessionToken,
   });

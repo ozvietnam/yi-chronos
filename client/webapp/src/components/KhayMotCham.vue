@@ -56,6 +56,7 @@ const CHIP_BY_ID = Object.freeze(Object.fromEntries(CONCERN_CHIPS.map((c) => [c.
 const props = defineProps({
   activePerson: { type: Object, default: null },
   personKey: { type: String, default: "" },
+  storageKey: { type: String, default: "" },
   concern: { type: String, default: "" },
   birthProvince: { type: String, default: "" },
   domain: { type: String, default: "tong_quan" },
@@ -87,7 +88,15 @@ const safePersonKey = computed(() => {
   return SAFE_KEY_RE.test(raw) && !raw.includes("..") ? raw : "";
 });
 
-const storageKey = computed(() => `${STORAGE_PREFIX}${safePersonKey.value || "default"}`);
+const safeStorageKey = computed(() => {
+  const raw = String(props.storageKey || "").trim();
+  if (raw) {
+    return SAFE_KEY_RE.test(raw) && !raw.includes("..") ? raw : "";
+  }
+  return safePersonKey.value;
+});
+
+const storageKey = computed(() => `${STORAGE_PREFIX}${safeStorageKey.value || "default"}`);
 
 const normalizedProvinces = computed(() => {
   const src = Array.isArray(props.provinces) && props.provinces.length
@@ -296,7 +305,7 @@ const feedbackMessage = computed(() => {
 });
 
 const provinceSelectId = computed(
-  () => `khay-mot-cham-tinh-${safePersonKey.value || "default"}`,
+  () => `khay-mot-cham-tinh-${safeStorageKey.value || "default"}`,
 );
 
 watch(

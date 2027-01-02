@@ -246,7 +246,7 @@ app = FastAPI(title="YI-CHRONOS MVP", version=ALGORITHM_VERSION, lifespan=lifesp
 
 
 def _sanitize_validation_json(obj: Any, *, _depth: int = 0) -> Any:
-    """Chuyển float không hữu hạn (NaN/Inf) hoặc bytes sang chuỗi để HTTP 422 không nổ ValueError 500."""
+    """Chuyển float không hữu hạn (NaN/Inf) hoặc bytes sang chuỗi và bỏ khóa 'input' để HTTP 422 không nổ 500 hay phản chiếu dữ liệu người dùng."""
     if _depth > 64:
         return "<nested>"
     if isinstance(obj, float):
@@ -254,10 +254,17 @@ def _sanitize_validation_json(obj: Any, *, _depth: int = 0) -> Any:
     if isinstance(obj, (bytes, bytearray)):
         return obj.decode("utf-8", errors="replace")
     if isinstance(obj, dict):
-        return {
-            (str(k) if isinstance(k, float) and not math.isfinite(k) else k): _sanitize_validation_json(v, _depth=_depth + 1)
-            for k, v in obj.items()
-        }
+        out: dict[Any, Any] = {}
+        for k, v in obj.items():
+            safe_k = (
+                str(k)
+                if isinstance(k, float) and not math.isfinite(k)
+                else (k.decode("utf-8", errors="replace") if isinstance(k, (bytes, bytearray)) else k)
+            )
+            if safe_k == "input":
+                continue
+            out[safe_k] = _sanitize_validation_json(v, _depth=_depth + 1)
+        return out
     if isinstance(obj, (list, tuple)):
         return [_sanitize_validation_json(v, _depth=_depth + 1) for v in obj]
     return obj

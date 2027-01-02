@@ -143,21 +143,31 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
   expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
-it("tương thích API cũ không có reading_3_layers: không render khối 3 tầng ở cả hai tab", async () => {
+it("tương thích API cũ không có reading_3_layers: chỉ render 1 ngăn kéo 3 lớp duy nhất không kèm khung .tt-3l-wrap cũ", async () => {
   await mountPanel();
   host.querySelector(".tt-dln-run").click();
   await cho();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
   expect(host.querySelector('[data-test="dln-3layer-t1"]')).toBeNull();
   expect(host.querySelector('[data-test="dln-3layer-t2"]')).toBeNull();
   expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
+  const dlnResult = host.querySelector(".tt-result");
+  expect(dlnResult.querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+  expect(dlnResult.querySelectorAll('[data-tier="2"]')).toHaveLength(1);
+  expect(dlnResult.querySelectorAll('[data-tier="3"]')).toHaveLength(1);
 
   host.querySelectorAll(".tt-tabs button")[1].click();
   await cho();
   host.querySelector(".tt-ta-run").click();
   await cho();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
   expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
   expect(host.querySelector('[data-test="thai-at-3layer-t2"]')).toBeNull();
   expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
+  const taResult = host.querySelector(".tt-result");
+  expect(taResult.querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+  expect(taResult.querySelectorAll('[data-tier="2"]')).toHaveLength(1);
+  expect(taResult.querySelectorAll('[data-tier="3"]')).toHaveLength(1);
 });
 
 it("hiển thị 3 tầng Đại Lục Nhâm: Tầng 1 mở sẵn, Tầng 2/3 đóng mặc định và lọc PUBLIC-DOMAIN", async () => {
@@ -232,25 +242,31 @@ it("hiển thị 3 tầng Đại Lục Nhâm: Tầng 1 mở sẵn, Tầng 2/3 đ
   host.querySelector(".tt-dln-run").click();
   await cho();
 
-  const t1 = host.querySelector('[data-test="dln-3layer-t1"]');
-  const t2 = host.querySelector('[data-test="dln-3layer-t2"]');
-  const t3 = host.querySelector('[data-test="dln-3layer-t3"]');
+  const drawer = host.querySelector('[data-test="dln-tx3l-drawer"]');
+  expect(drawer).toBeTruthy();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  expect(host.querySelector(".tt-result").querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+  const t1 = drawer.querySelector('[data-tier="1"]');
+  const t2 = drawer.querySelector('[data-tier="2"]');
+  const t3 = drawer.querySelector('[data-tier="3"]');
   expect(t1).toBeTruthy();
   expect(t1.getAttribute("data-tier")).toBe("1");
   expect(t1.tagName).toBe("SECTION");
   expect(t1.textContent).toContain("Nhịp giờ Tý");
-  expect(t1.textContent).toContain("Mở đầu");
-  expect(t1.textContent).toContain("Chuyển tiếp");
-  expect(t1.textContent).toContain("Thu hoạch");
-  expect(t1.textContent).toContain("Mạch vận hành:");
-  expect(t1.textContent).toContain("Nhịp chính 2027:");
-  expect(t1.textContent).toContain("Điểm dừng kiểm tra:");
+  expect(t1.textContent).toContain("Khung giờ yên tĩnh");
+  expect(t1.textContent).toContain("Mạch đi qua ba nhịp rõ ràng.");
+  expect(t1.textContent).toContain("Ưu tiên chắc từng bước nhỏ.");
   expect(t1.textContent).not.toMatch(/[\u4e00-\u9fff]/);
   expect(t1.textContent).not.toContain("[object Object]");
 
   expect(t2?.tagName).toBe("DETAILS");
   expect(t2?.getAttribute("data-tier")).toBe("2");
   expect(t2?.open).toBe(false);
+  expect(t2?.textContent).toContain("Mở đầu");
+  expect(t2?.textContent).toContain("Chuyển tiếp");
+  expect(t2?.textContent).toContain("Thu hoạch");
+  expect(t2?.textContent).toContain("Mạch vận hành:");
+  expect(t2?.textContent).toContain("Điểm dừng kiểm tra:");
   expect(t2?.textContent).toContain("4 khóa phân biệt");
   expect(t2?.textContent).toContain("Hỏa: 1 · Thổ: 2");
   expect(t2?.textContent).not.toContain("[object Object]");
@@ -318,24 +334,28 @@ it("hiển thị 3 tầng Thái Ất: Tầng 1 mở sẵn, Tầng 2/3 đóng m�
   host.querySelector(".tt-ta-run").click();
   await cho();
 
-  const t1 = host.querySelector('[data-test="thai-at-3layer-t1"]');
-  const t2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
-  const t3 = host.querySelector('[data-test="thai-at-3layer-t3"]');
+  const drawer = host.querySelector('[data-test="thai-at-tx3l-drawer"]');
+  expect(drawer).toBeTruthy();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  expect(host.querySelector(".tt-result").querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+  const t1 = drawer.querySelector('[data-tier="1"]');
+  const t2 = drawer.querySelector('[data-tier="2"]');
+  const t3 = drawer.querySelector('[data-tier="3"]');
   expect(t1?.tagName).toBe("SECTION");
   expect(t1?.getAttribute("data-tier")).toBe("1");
   expect(t1?.textContent).toContain("Năm 2027 (Đinh Mùi)");
   expect(t1?.textContent).toContain("Nhịp ổn định");
-  expect(t1?.textContent).toContain("Việc nên làm:");
-  expect(t1?.textContent).toContain("Điều nên giảm:");
-  expect(t1?.textContent).toContain("Gợi ý 2027:");
+  expect(t1?.textContent).toContain("Chọn một trọng tâm theo từng quý.");
   expect(t1?.textContent).not.toMatch(/[\u4e00-\u9fff]/);
   expect(t1?.textContent).not.toContain("[object Object]");
 
   expect(t2?.tagName).toBe("DETAILS");
   expect(t2?.getAttribute("data-tier")).toBe("2");
   expect(t2?.open).toBe(false);
+  expect(t2?.textContent).toContain("Việc nên làm:");
+  expect(t2?.textContent).toContain("Điều nên giảm:");
+  expect(t2?.textContent).toContain("Nhịp hành động:");
   expect(t2?.textContent).toContain("Niên Gia");
-  expect(t2?.textContent).toContain("56");
   expect(t2?.textContent).toContain("Dương Độn");
   expect(t2?.textContent).toContain("Thái Ất cư cung 3");
 
@@ -399,9 +419,11 @@ it("payload reading_3_layers rác hoặc thiếu khóa con không sập và khô
   await mountPanel();
   host.querySelector(".tt-dln-run").click();
   await cho();
-  expect(host.querySelector('[data-test="dln-3layer-t1"]')?.textContent).toContain("Tiêu đề hợp lệ");
-  expect(host.querySelector('[data-test="dln-3layer-t2"]')).toBeNull();
-  expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  const dlnDrawerEl = host.querySelector('[data-test="dln-tx3l-drawer"]');
+  expect(dlnDrawerEl?.querySelector('[data-tier="1"]')?.textContent).toContain("Tiêu đề hợp lệ");
+  expect(dlnDrawerEl?.querySelector('[data-tier="2"]')?.textContent).not.toContain("undefined");
+  expect(dlnDrawerEl?.querySelector('[data-tier="3"]')?.querySelectorAll(".tx3l-open-btn")).toHaveLength(2);
   expect(host.textContent).not.toContain("[object Object]");
   expect(host.textContent).not.toContain("undefined");
   expect(host.textContent).not.toContain("null");
@@ -410,9 +432,11 @@ it("payload reading_3_layers rác hoặc thiếu khóa con không sập và khô
   await cho();
   host.querySelector(".tt-ta-run").click();
   await cho();
-  expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
-  expect(host.querySelector('[data-test="thai-at-3layer-t2"]')).toBeNull();
-  expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  const taDrawerEl = host.querySelector('[data-test="thai-at-tx3l-drawer"]');
+  expect(taDrawerEl?.querySelector('[data-tier="1"]')).toBeTruthy();
+  expect(taDrawerEl?.querySelector('[data-tier="2"]')).toBeTruthy();
+  expect(taDrawerEl?.querySelector('[data-tier="3"]')?.querySelectorAll(".tx3l-open-btn")).toHaveLength(2);
   expect(host.textContent).not.toContain("[object Object]");
   expect(host.textContent).not.toContain("undefined");
 });
@@ -516,9 +540,13 @@ it("chế độ Thái Ất Thời Gia gửi đúng /thai-at/thoi-gia kèm múi g
   expect(host.textContent).not.toContain("Thượng Nguyên Tích Niên");
   expect(host.querySelector('[data-test="thai-at-dual-imagery"]')?.textContent).toContain("Cung Thái Ất · Quẻ Đoài");
 
-  const t1 = host.querySelector('[data-test="thai-at-3layer-t1"]');
-  const t2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
-  const t3 = host.querySelector('[data-test="thai-at-3layer-t3"]');
+  const taDrawer = host.querySelector('[data-test="thai-at-tx3l-drawer"]');
+  expect(taDrawer).toBeTruthy();
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  expect(host.querySelector(".tt-result").querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+  const t1 = taDrawer.querySelector('[data-tier="1"]');
+  const t2 = taDrawer.querySelector('[data-tier="2"]');
+  const t3 = taDrawer.querySelector('[data-tier="3"]');
   expect(t1?.tagName).toBe("SECTION");
   expect(t1?.textContent).toContain("Giờ Bính Thìn, ngày Mậu Thân");
   expect(t1?.textContent).not.toMatch(/[\u4e00-\u9fff]/);
@@ -681,13 +709,12 @@ it("chỉ có layer_2_cau_truc vẫn hiển thị details data-tier=2 đóng m�
   await mountPanel();
   host.querySelector(".tt-dln-run").click();
   await cho();
-  expect(host.querySelector('[data-test="dln-3layer-t1"]')).toBeNull();
-  const dlnT2 = host.querySelector('[data-test="dln-3layer-t2"]');
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  const dlnT2 = host.querySelector('[data-test="dln-tx3l-drawer"] [data-tier="2"]');
   expect(dlnT2?.tagName).toBe("DETAILS");
   expect(dlnT2?.getAttribute("data-tier")).toBe("2");
   expect(dlnT2?.open).toBe(false);
   expect(dlnT2?.textContent).toContain("Cấu trúc chỉ có tầng 2 DLN");
-  expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
 
   host.querySelectorAll(".tt-tabs button")[1].click();
   await cho();
@@ -697,11 +724,10 @@ it("chỉ có layer_2_cau_truc vẫn hiển thị details data-tier=2 đóng m�
   await cho();
   host.querySelector(".tt-ta-run").click();
   await cho();
-  expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
-  const taT2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
+  expect(host.querySelector(".tt-3l-wrap")).toBeNull();
+  const taT2 = host.querySelector('[data-test="thai-at-tx3l-drawer"] [data-tier="2"]');
   expect(taT2?.tagName).toBe("DETAILS");
   expect(taT2?.getAttribute("data-tier")).toBe("2");
   expect(taT2?.open).toBe(false);
   expect(taT2?.textContent).toContain("Cấu trúc chỉ có tầng 2 Thái Ất");
-  expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
 });
