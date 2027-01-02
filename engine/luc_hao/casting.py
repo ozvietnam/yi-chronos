@@ -53,12 +53,12 @@ def _sha256_coin_face(seed_material: str, line_pos: int, coin_idx: int) -> int:
 
 def _line_from_coin_sum(total: int) -> dict[str, Any]:
     if total == 6:
-        return {"polarity": "yin", "moving": True, "symbol": "老陰"}
+        return {"polarity": "yin", "moving": True, "symbol": "Lão Âm", "symbol_han": "老陰"}
     if total == 7:
-        return {"polarity": "yang", "moving": False, "symbol": "少陽"}
+        return {"polarity": "yang", "moving": False, "symbol": "Thiếu Dương", "symbol_han": "少陽"}
     if total == 8:
-        return {"polarity": "yin", "moving": False, "symbol": "少陰"}
-    return {"polarity": "yang", "moving": True, "symbol": "老陽"}
+        return {"polarity": "yin", "moving": False, "symbol": "Thiếu Âm", "symbol_han": "少陰"}
+    return {"polarity": "yang", "moving": True, "symbol": "Lão Dương", "symbol_han": "老陽"}
 
 
 def _line_branch(line_position: int, day_branch: str) -> str:

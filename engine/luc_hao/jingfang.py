@@ -203,25 +203,19 @@ def najia_of(binary_top_down: str) -> list[tuple[str, str]]:
 
 # ─── 5. 六親 (Lục thân) classifier ─────────────────────────────────────────────
 #
-# Rule:
-#   - yao_element == palace_element     → Huynh Đệ (兄弟)
-#   - yao generates palace               → Tử Tôn (子孫) [palace was born from yao]
-#   - palace generates yao               → Phụ Mẫu (父母) [palace nurtures yao]
-#   - yao controls palace                → Thê Tài (妻財) [palace is dominated by yao]
-#   - palace controls yao                → Quan Quỷ (官鬼) [palace overpowers yao]
+# Canonical 京房 Lục Thân convention (relative to palace element):
+#   - yao_element == palace_element → Huynh Đệ (兄弟)
+#   - yao 生 palace                 → Phụ Mẫu (父母) [hào sinh bản cung]
+#   - palace 生 yao                 → Tử Tôn (子孫)  [bản cung sinh hào]
+#   - yao 剋 palace                 → Quan Quỷ (官鬼) [hào khắc bản cung]
+#   - palace 剋 yao                 → Thê Tài (妻財) [bản cung khắc hào]
 
 _GENERATES = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
 _CONTROLS = {"mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim", "kim": "mộc"}
 
 
-# Standard 京房 Lục thân convention with palace = TA reference:
-#   - yao 生 palace = "yao nuôi palace" → yao = Phụ Mẫu (parent of palace)
-#   - palace 生 yao = "palace sinh yao" → yao = Tử Tôn (child of palace)
-#   - yao 尅 palace = "yao khắc palace" → yao = Quan Quỷ (oppresses TA)
-#   - palace 尅 yao = "palace khắc yao" → yao = Thê Tài (TA conquers)
-
 def luc_than_of(yao_element: str, palace_element: str) -> str:
-    """Classify the yáo's relation to TA (= palace element)."""
+    """Classify the yáo's relation to the reference palace element (hành bản cung)."""
     if yao_element == palace_element:
         return "Huynh Đệ"
     if _GENERATES.get(yao_element) == palace_element:
@@ -229,9 +223,9 @@ def luc_than_of(yao_element: str, palace_element: str) -> str:
     if _GENERATES.get(palace_element) == yao_element:
         return "Tử Tôn"        # palace 生 yao → yao là sản phẩm (Tử Tôn)
     if _CONTROLS.get(yao_element) == palace_element:
-        return "Quan Quỷ"      # yao 尅 palace → yao là Quan Quỷ
+        return "Quan Quỷ"      # yao 剋 palace → yao là Quan Quỷ
     if _CONTROLS.get(palace_element) == yao_element:
-        return "Thê Tài"       # palace 尅 yao → yao là Thê Tài
+        return "Thê Tài"       # palace 剋 yao → yao là Thê Tài
     raise ValueError(f"Cannot classify: yao={yao_element}, palace={palace_element}")
 
 
@@ -309,14 +303,29 @@ class PhucThan:
         }
 
 
-def luc_than_per_yao(binary_top_down: str) -> list[dict]:
-    """Return 6 dicts (one per yáo, bottom-up) with full Najia + Lục thân info."""
-    _, _, palace_element = palace_of(binary_top_down)
+def luc_than_per_yao(
+    binary_top_down: str,
+    *,
+    palace_element_override: str | None = None,
+) -> list[dict]:
+    """Return 6 dicts (one per yáo, bottom-up) with full Najia + Lục thân info.
+
+    When `palace_element_override` is passed (classical Kinh Phòng rule for Quẻ Biến
+    in *Hỏa Châu Lâm*, *Tăng San Bốc Dịch*, *Bốc Phệ Chính Tông*), this hexagram keeps
+    its own Nạp Giáp stems/branches/elements while `luc_than` is derived from the
+    primary hexagram's palace element.
+    """
+    _, _, own_palace_element = palace_of(binary_top_down)
+    ref_element = (
+        palace_element_override if palace_element_override is not None else own_palace_element
+    )
+    if ref_element not in _GENERATES:
+        raise ValueError(f"Unknown palace element: {ref_element!r}")
     najia = najia_of(binary_top_down)
     out: list[dict] = []
     for i, (stem, branch) in enumerate(najia):
         element = BRANCH_ELEMENT[branch]
-        relation = luc_than_of(element, palace_element)
+        relation = luc_than_of(element, ref_element)
         out.append({
             "yao_position": i + 1,        # bottom-up
             "stem": stem,
@@ -392,6 +401,7 @@ class JingFangScaffold:
     shen_yao_position: int               # 1..6
     hidden_lines: list[PhucThan]         # 伏神
     primary_xiu: dict | None = None      # 28-tú primary mansion
+    luc_than_palace_element: str | None = None  # Ngũ hành bản cung dùng định Lục Thân
 
     def to_dict(self) -> dict:
         return {
@@ -400,6 +410,7 @@ class JingFangScaffold:
             "palace_position": self.palace_position,
             "palace_position_name": self.palace_position_name,
             "palace_element": self.palace_element,
+            "luc_than_palace_element": self.luc_than_palace_element or self.palace_element,
             "najia_per_yao": self.najia_per_yao,
             "shih_yao_position": self.shih_yao_position,
             "ying_yao_position": self.ying_yao_position,
@@ -409,15 +420,31 @@ class JingFangScaffold:
         }
 
 
-def build_jingfang_scaffold(binary_top_down: str, king_wen_index: int | None = None) -> JingFangScaffold:
-    """Construct full 京房 scaffold for a hexagram from its binary.
+def build_jingfang_scaffold(
+    binary_top_down: str,
+    king_wen_index: int | None = None,
+    *,
+    reference_palace_element: str | None = None,
+) -> JingFangScaffold:
+    """Construct full Kinh Phòng scaffold for a hexagram from its binary.
 
     `king_wen_index` is optional — if provided, attach the primary 28-tú mansion.
+    `reference_palace_element` is optional — for Quẻ Biến (transformed hexagram),
+    pass the primary hexagram's `palace_element` so `luc_than` follows the classical
+    *Hỏa Châu Lâm* / *Tăng San Bốc Dịch* / *Bốc Phệ Chính Tông* rule: keep the
+    transformed hexagram's own Nạp Giáp, but assign Lục Thân relative to the primary
+    hexagram's Bản Cung element.
     """
     if len(binary_top_down) != 6 or set(binary_top_down) - {"0", "1"}:
         raise ValueError(f"Expected 6-bit binary, got: {binary_top_down!r}")
     palace_trigram, palace_pos, palace_element = palace_of(binary_top_down)
-    najia = luc_than_per_yao(binary_top_down)
+    luc_than_ref = (
+        reference_palace_element if reference_palace_element is not None else palace_element
+    )
+    najia = luc_than_per_yao(
+        binary_top_down,
+        palace_element_override=reference_palace_element,
+    )
     shih = shih_yao_position(binary_top_down)
     shih_branch = najia[shih - 1]["branch"]
     xiu = primary_xiu_dict(king_wen_index) if king_wen_index is not None else None
@@ -433,4 +460,5 @@ def build_jingfang_scaffold(binary_top_down: str, king_wen_index: int | None = N
         shen_yao_position=shen_yao_position(shih_branch),
         hidden_lines=hidden_lines(binary_top_down),
         primary_xiu=xiu,
+        luc_than_palace_element=luc_than_ref,
     )

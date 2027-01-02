@@ -1,7 +1,7 @@
 """Thần sát cho quẻ Lục Hào — tra theo can/chi NGÀY gieo, đánh dấu hào trúng sao.
 
-Nguồn: seed `data/seeds/than_sat_7_sao.json` (Thiệu Vĩ Hoa p99-103) — nối
-2026-07-16 (audit "hút mà chưa nối": seed tồn tại, engine Lục Hào 0-ref).
+Nguồn: bảng tra Thần Sát cổ truyền (*Tăng San Bốc Dịch*, *Bốc Phệ Chính Tông*,
+*Hỏa Châu Lâm*); tệp dữ liệu tại `data/seeds/than_sat_7_sao.json`.
 
 Quy ước:
 - Quý Nhân / Kình Dương / Lộc: tra theo CAN ngày.
