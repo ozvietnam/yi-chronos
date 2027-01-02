@@ -632,6 +632,39 @@ watch(batTuData, async (val) => {
 const luanGiaiData = ref(null);
 const luanGiaiLoading = ref(false);
 const luanGiaiError = ref("");
+let luanGiaiSeq = 0;
+
+function hasCausalText(raw) {
+  if (typeof raw !== "string") return false;
+  return raw
+    .replace(/\*{2,}/g, "")
+    .replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g, "")
+    .replace(/\(\s*\)/g, "")
+    .trim().length > 0;
+}
+
+const luanSau0069 = computed(() => {
+  const raw = luanGiaiData.value?.luan_sau_0069;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  if (hasCausalText(raw.hinh_tuong_doi_song)) return raw;
+  const chain = Array.isArray(raw.mach_nhan_qua) ? raw.mach_nhan_qua : [];
+  return chain.some(
+    (step) =>
+      step &&
+      typeof step === "object" &&
+      !Array.isArray(step) &&
+      hasCausalText(step.noi_dung),
+  )
+    ? raw
+    : null;
+});
+
+watch(() => activePerson.value?.person_key || "", () => {
+  luanGiaiSeq += 1;
+  luanGiaiData.value = null;
+  luanGiaiLoading.value = false;
+  luanGiaiError.value = "";
+});
 const luuNienData = ref(null);
 const luuNienLoading = ref(false);
 const luuNienError = ref("");
@@ -727,8 +760,12 @@ async function castAll() {
   tang7Open.value = false;
   haLacData.value = null;
   holisticData.value = null;
+  luanGiaiData.value = null;
+  luanGiaiLoading.value = false;
+  luanGiaiError.value = "";
   copyTuTruStatus.value = "";
   const seq = (holisticSeq += 1);
+  const lgSeq = (luanGiaiSeq += 1);
   const { birthProvince, birthLongitude } = activeBirthLocation();
   try {
     const [bt, hl, hol] = await Promise.all([
@@ -755,6 +792,9 @@ async function castAll() {
     batTuData.value = bt.bat_tu_state;
     haLacData.value = hl.ha_lac_state;
     if (seq === holisticSeq) holisticData.value = hol?.holistic || null;
+    if (lgSeq === luanGiaiSeq && bt.bat_tu_state) {
+      void loadLuanGiai({ silent: true });
+    }
 
     // Auto-save to user_castings (silent — only if logged in)
     if (isAuthenticated.value && bt.bat_tu_state) {
@@ -787,7 +827,9 @@ function reset() {
   haLacData.value = null;
   holisticData.value = null;
   holisticSeq += 1;
+  luanGiaiSeq += 1;
   luanGiaiData.value = null;
+  luanGiaiLoading.value = false;
   luanGiaiError.value = "";
   luuNienData.value = null;
   luuNienError.value = "";
@@ -806,8 +848,9 @@ function reset() {
   copyTuTruStatus.value = "";
 }
 
-async function loadLuanGiai() {
+async function loadLuanGiai({ silent = false } = {}) {
   if (!inputBirth.value) return;
+  const seq = (luanGiaiSeq += 1);
   luanGiaiLoading.value = true;
   luanGiaiError.value = "";
   try {
@@ -816,11 +859,13 @@ async function loadLuanGiai() {
       timezone: inputTimezone.value,
       gender: inputGender.value,
     });
-    luanGiaiData.value = r.luan_giai;
+    if (seq !== luanGiaiSeq) return;
+    luanGiaiData.value = r?.luan_giai || null;
   } catch (err) {
-    luanGiaiError.value = err?.message || String(err);
+    if (seq !== luanGiaiSeq) return;
+    if (!silent) luanGiaiError.value = err?.message || String(err);
   } finally {
-    luanGiaiLoading.value = false;
+    if (seq === luanGiaiSeq) luanGiaiLoading.value = false;
   }
 }
 
@@ -1871,6 +1916,10 @@ const doiGio1943Note = computed(() => {
           {{ khaySaveNotice }}
         </p>
 
+        <div v-if="luanSau0069" data-test="battu-deep-causal-slot">
+          <BatTuDeepCausalCard :luan-sau="luanSau0069" />
+        </div>
+
         <TamSuSauTheCard
           :birth-datetime-local="inputBirth"
           :gender="inputGender"
@@ -2645,7 +2694,7 @@ const doiGio1943Note = computed(() => {
     -->
     <div v-if="batTuData" class="luan-giai-trigger">
       <button v-if="!luanGiaiData" class="apply-btn lg-trigger-btn"
-        @click="loadLuanGiai" :disabled="luanGiaiLoading">
+        @click="loadLuanGiai()" :disabled="luanGiaiLoading">
         {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận tổng hợp Tứ Trụ" }}
       </button>
       <p v-if="luanGiaiError" class="status-message error" role="alert">{{ luanGiaiError }}</p>
@@ -2657,11 +2706,6 @@ const doiGio1943Note = computed(() => {
 
       <!-- Overview -->
       <SafeMd tag="div" class="lg-block lg-overview" :source="luanGiaiData.overview" />
-
-      <BatTuDeepCausalCard
-        class="lg-btdc"
-        :luan-sau="luanGiaiData?.luan_sau_0069 || null"
-      />
 
       <!-- Cường độ Nhật Chủ -->
       <div class="lg-block">
@@ -3671,10 +3715,6 @@ const doiGio1943Note = computed(() => {
 .lg-overview {
   background: var(--read-overlay-subtle);
   border-left-color: var(--read-border);
-}
-
-.lg-btdc {
-  margin: 14px 0;
 }
 
 .lg-section-title {
