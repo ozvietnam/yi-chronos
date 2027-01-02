@@ -162,6 +162,64 @@ describe("BeforeAfterCompareSlider (két ảnh cục bộ & so sánh Trước/Sa
     host.remove();
   });
 
+  it("tự giải mã ảnh từ két mã hóa (metadata không có blobOrDataUrl), chống đua async & chặn URL ngoài", async () => {
+    const flush = async () => {
+      await nextTick();
+      await Promise.resolve();
+      await Promise.resolve();
+      await nextTick();
+    };
+
+    const resolvers = new Map();
+    const calls = [];
+    const loader = (id) => {
+      calls.push(id);
+      return new Promise((res) => {
+        resolvers.set(`${id}#${calls.length}`, res);
+      });
+    };
+
+    const { host, app } = mountSlider({
+      entries: [
+        { id: "v1", solarTerm: "Lập Xuân", capturedAt: "2027-02-04T07:00:00.000Z" },
+        { id: "v2", solarTerm: "Xuân Phân", capturedAt: "2027-03-21T07:00:00.000Z" },
+        { id: "v3", solarTerm: "Thanh Minh", capturedAt: "2027-04-05T07:00:00.000Z" },
+      ],
+      snapshotLoader: loader,
+    });
+    await flush();
+    expect(calls).toEqual(["v1", "v3"]);
+    expect(host.querySelector('[data-test="before-placeholder"]').textContent).toContain("Đang giải mã");
+
+    // Chuyển nhanh mốc Trước từ v1 -> v2 trước khi v1 kịp trả về (kiểm chống đua async)
+    const selectBefore = host.querySelector('[data-test="select-before"]');
+    selectBefore.value = "v2";
+    selectBefore.dispatchEvent(new Event("change"));
+    await flush();
+    expect(calls).toEqual(["v1", "v3", "v2"]);
+
+    // Giải mã v2 trước, rồi v1 trễ trả về URL khác -> v2 phải thắng
+    resolvers.get("v2#3")({ blobOrDataUrl: PNG_B });
+    resolvers.get("v1#1")({ blobOrDataUrl: PNG_A });
+    // v3 trả về URL ngoài -> phải bị chặn
+    resolvers.get("v3#2")({ blobOrDataUrl: "https://external.example/evil.jpg" });
+    await flush();
+
+    const imgs = [...host.querySelectorAll("img.ba-img")];
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0].getAttribute("src")).toBe(PNG_B);
+    expect(host.querySelector('[data-test="after-placeholder"]').textContent).toContain("Đã chặn");
+
+    // Xóa sạch két -> ảnh giải mã phải biến mất ngay lập tức
+    host.querySelector('[data-test="wipe-vault-btn"]').click();
+    await flush();
+    expect(host.querySelectorAll("img.ba-img")).toHaveLength(0);
+    expect(host.querySelector('[data-test="vault-counter"]').textContent.trim()).toBe("0/12 mốc tiết khí");
+
+    app.unmount();
+    host.remove();
+  });
+
   it("đạt chuẩn biến màu 3 nền, touch-action, min-height 44px, cỡ chữ, focus-visible, giảm chuyển động, sạch màu tím & từ cấm", () => {
     const src = readFileSync(resolve(__dirname, "BeforeAfterCompareSlider.vue"), "utf8");
 

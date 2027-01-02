@@ -487,4 +487,44 @@ describe("BonTheKetQua", () => {
       vi.useRealTimers();
     }
   });
+
+  it("0069: hiện nền tảng lá số, hình tượng đời sống, mạch nhân quả 3 mắt xích, điểm rơi 2027 và mở trích dẫn gốc thật trong modal", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0].luan_sau_0069 = {
+      nen_tang_la_so: "Cự Môn (Vượng) · Hóa Quyền · Cục sinh Mệnh (Kim → Thủy)",
+      hinh_tuong_doi_song: {
+        thien_nhien: "Ngọn hải đăng giữa vịnh sâu",
+        hien_dai_thuan: "Chuyên gia phân tích rành mạch",
+        hien_dai_qua_tai: "Nói thẳng quá nhanh",
+        cach_cam_lai: "Lắng nghe trước khi phản biện",
+      },
+      mach_nhan_qua: {
+        goc_khi: "Cự Môn ở Tý mang mức Vượng và Hóa Quyền.",
+        phan_xa: "Bật nhanh, lập luận sắc gọn khi vào đúng guồng.",
+        diem_vap_va_chuyen_hoa: "Lắng nghe một nhịp trước khi chốt lời.",
+      },
+      diem_roi_2027: "Năm Đinh Mùi 2027: Cự Môn gặp Lưu Hóa Kỵ 2027.",
+      trich_dan_goc: {
+        trich: "Đứng một mình ở cung Tý có Hóa Quyền: nhờ lời nói mà có uy tín, hợp nghề phân tích.",
+        nguon: "Hệ phái cổ truyền",
+        la_nguyen_van: true,
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    expect(host.querySelector("[data-0069-meta]")?.textContent).toContain("Cự Môn (Vượng)");
+    expect(host.querySelector("[data-0069-imagery]")?.textContent).toContain("Ngọn hải đăng giữa vịnh sâu");
+    expect(host.querySelectorAll("[data-0069-chain] li")).toHaveLength(3);
+    expect(host.querySelector("[data-0069-2027]")?.textContent).toContain("Lưu Hóa Kỵ 2027");
+
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    const modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Trích dẫn nguồn sách cổ đối chiếu");
+    expect(modalText).toContain("nhờ lời nói mà có uy tín");
+    expect(modalText).not.toContain("Tóm tắt đang xem (không phải nguyên văn cổ thư)");
+  });
 });

@@ -243,6 +243,7 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
   it("KhayMotCham lưu localStorage theo u_101_self nhưng gửi person_key='self' lên POST ung-nghiem", async () => {
     sessionToken.value = "tok-101";
     app = createApp(KhayMotCham, {
+      isLoggedIn: true,
       personKey: "self",
       storageKey: "u_101_self",
       activePerson: { person_key: "self", birth_datetime_local: "1990-05-10T08:00:00", gender: "nam" },

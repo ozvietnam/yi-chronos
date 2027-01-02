@@ -227,6 +227,7 @@ const modalSach = ref({
   open: false,
   title: "",
   citation: "",
+  quoteLabel: "Trích dẫn nguồn sách cổ đối chiếu",
   quoteText: "",
   bookId: "",
   pageHint: null,
@@ -426,13 +427,26 @@ function khiBatTatNguon(ma, ev) {
 
 function moNguonThe(the) {
   const nguonArr = Array.isArray(the?.nguon) ? the.nguon.filter(Boolean) : [];
-  const dau = nguonArr[0] || "Tử Vi Đẩu Số Toàn Thư";
+  const tdg = the?.luan_sau_0069?.trich_dan_goc;
+  const trichThat = typeof tdg?.trich === "string" ? tdg.trich.trim() : "";
+  const nguonTrich = typeof tdg?.nguon === "string" ? tdg.nguon.trim() : "";
+  const dau = nguonTrich || nguonArr[0] || "Tử Vi Đẩu Số Toàn Thư";
   const info = giaiMaNguonSach(dau);
+  const allNguon = nguonTrich && !nguonArr.includes(nguonTrich)
+    ? [nguonTrich, ...nguonArr]
+    : nguonArr;
+  const quoteText = trichThat
+    ? hienTenCung(trichThat).replace(/\*\*([^\n]+?)\*\*/g, "$1")
+    : (Array.isArray(the?.tom_tat) ? the.tom_tat.map((y) => hienTenCung(y).replace(/\*\*([^\n]+?)\*\*/g, "$1")).join(" ") : "");
+  const quoteLabel = trichThat
+    ? (tdg.la_nguyen_van ? "Trích dẫn nguồn sách cổ đối chiếu" : "Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)")
+    : "Tóm tắt đang xem (không phải nguyên văn cổ thư)";
   modalSach.value = {
     open: true,
     title: info.title,
-    citation: nguonArr.join(" · ") || "Đối chiếu từ khung lá số và sách gốc",
-    quoteText: Array.isArray(the?.tom_tat) ? the.tom_tat.map((y) => hienTenCung(y).replace(/\*\*([^\n]+?)\*\*/g, "$1")).join(" ") : "",
+    citation: allNguon.map(hienTenCung).join(" · ") || "Đối chiếu từ khung lá số và sách gốc",
+    quoteLabel,
+    quoteText,
     bookId: info.bookId,
     pageHint: info.pageHint,
     sourceNote: `Mảng đang xem: ${hienTenCung(the?.tieu_de || "")}.`,
@@ -512,14 +526,33 @@ function moNguonThe(the) {
           </button>
           <div class="btk-head-text">
             <h3>{{ hienTenCung(the.tieu_de) }}</h3>
+            <p v-if="the.luan_sau_0069?.nen_tang_la_so" class="btk-0069-meta" data-0069-meta>
+              {{ hienTenCung(the.luan_sau_0069.nen_tang_la_so) }}
+            </p>
           </div>
         </header>
+
+        <div v-if="the.luan_sau_0069?.hinh_tuong_doi_song" class="btk-0069-imagery" data-0069-imagery>
+          <p class="btk-0069-kicker">Hình tượng đời sống</p>
+          <p v-if="the.luan_sau_0069.hinh_tuong_doi_song.thien_nhien" class="btk-0069-im-line"><b>Thiên nhiên:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.thien_nhien) }}.</p>
+          <p v-if="the.luan_sau_0069.hinh_tuong_doi_song.hien_dai_thuan" class="btk-0069-im-line"><b>Đời thường khi thuận:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.hien_dai_thuan) }}.</p>
+        </div>
 
         <ul class="btk-list">
           <li v-for="(y, idx) in the.tom_tat" :key="idx">
             <strong v-if="tachY(y).dau" class="btk-lead">{{ tachY(y).dau }}</strong><span><template v-for="(seg, si) in tachDam(tachY(y).sau)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></span>
           </li>
         </ul>
+
+        <ol v-if="the.luan_sau_0069?.mach_nhan_qua" class="btk-0069-chain" data-0069-chain aria-label="Mạch nhân quả 3 mắt xích">
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.goc_khi"><strong>Gốc khí:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.goc_khi) }}</li>
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.phan_xa"><strong>Phản xạ:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.phan_xa) }}</li>
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.diem_vap_va_chuyen_hoa"><strong>Chuyển hóa:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.diem_vap_va_chuyen_hoa) }}</li>
+        </ol>
+
+        <p v-if="the.luan_sau_0069?.diem_roi_2027" class="btk-0069-2027" data-0069-2027>
+          <strong>Điểm rơi năm nay:</strong> {{ hienTenCung(the.luan_sau_0069.diem_roi_2027) }}
+        </p>
 
         <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
@@ -686,7 +719,7 @@ function moNguonThe(the) {
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
-      quote-label="Tóm tắt đang xem (không phải nguyên văn cổ thư)"
+      :quote-label="modalSach.quoteLabel"
       :quote-text="modalSach.quoteText"
       :book-id="modalSach.bookId"
       :page-hint="modalSach.pageHint"
@@ -1228,6 +1261,67 @@ g.active .btk-svg-label {
   margin: 0;
   font-size: calc(0.875rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
+}
+.btk-0069-meta {
+  margin: 4px 0 0;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
+  line-height: 1.4;
+  color: var(--read-text-dim);
+}
+.btk-0069-imagery {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.btk-0069-kicker {
+  margin: 0;
+  font-size: calc(0.75rem * var(--btk-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.btk-0069-im-line {
+  margin: 0;
+  font-size: calc(0.86rem * var(--btk-scale, 1));
+  line-height: 1.48;
+  color: var(--read-text-soft);
+}
+.btk-0069-im-line b {
+  color: var(--read-heading);
+}
+.btk-0069-chain {
+  margin: 0;
+  padding: 10px 12px 10px 28px;
+  border-radius: 8px;
+  border-left: 3px solid var(--read-jade-soft);
+  background: var(--read-bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.btk-0069-chain strong {
+  color: var(--read-heading);
+}
+.btk-0069-2027 {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface-elevated);
+  font-size: calc(0.86rem * var(--btk-scale, 1));
+  line-height: 1.48;
+  color: var(--read-text);
+}
+.btk-0069-2027 strong {
+  color: var(--read-han);
 }
 @media (max-width: 560px) {
   .btk-head { padding: 16px 18px; }

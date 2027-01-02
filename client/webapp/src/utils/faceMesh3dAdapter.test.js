@@ -361,6 +361,59 @@ describe("faceMesh3dAdapter", () => {
     adapter.close();
   });
 
+  it("chế độ runningMode='IMAGE' gọi đúng landmarker.detect(source) và không yêu cầu timestampMs", async () => {
+    const matrix = buildYxzMatrix4x4(10, -5, 3);
+    const landmarks = buildLandmarks(LANDMARK_COUNT);
+    const blendshapes = buildBlendshapes52();
+    const detectFn = vi.fn(() => ({
+      faceLandmarks: [landmarks],
+      facialTransformationMatrixes: [{ rows: 4, columns: 4, data: matrix }],
+      faceBlendshapes: [{ categories: blendshapes }],
+    }));
+    const closeFn = vi.fn();
+    const createFromOptionsFn = vi.fn(async () => ({
+      detect: detectFn,
+      close: closeFn,
+    }));
+
+    const result = await createFaceMesh3dAdapter({
+      detectWebGL: () => true,
+      runningMode: "IMAGE",
+      visionLoader: async () => ({
+        FilesetResolver: { forVisionTasks: async () => ({ marker: "local-wasm" }) },
+        FaceLandmarker: { createFromOptions: createFromOptionsFn },
+      }),
+    });
+
+    expect(result.ok).toBe(true);
+    expect(createFromOptionsFn).toHaveBeenCalledWith(
+      { marker: "local-wasm" },
+      expect.objectContaining({ runningMode: "IMAGE" }),
+    );
+
+    const imageSource = { width: 320, height: 240 };
+    const frame = result.adapter.detectFrame(imageSource);
+    expect(detectFn).toHaveBeenCalledTimes(1);
+    expect(detectFn).toHaveBeenCalledWith(imageSource);
+    expect(frame.ok).toBe(true);
+    expect(frame.landmarks478).toBeInstanceOf(Float32Array);
+    expect(frame.landmarks478.length).toBe(LANDMARK_BUFFER_LENGTH);
+    expect(frame.yawDeg).toBeCloseTo(10, 4);
+    expect(frame.pitchDeg).toBeCloseTo(-5, 4);
+    expect(frame.rollDeg).toBeCloseTo(3, 4);
+
+    // Nếu vẫn truyền timestampMs ở chế độ IMAGE, detect vẫn chỉ nhận source
+    const frameWithTs = result.adapter.detectFrame(imageSource, 500);
+    expect(detectFn).toHaveBeenCalledTimes(2);
+    expect(detectFn).toHaveBeenLastCalledWith(imageSource);
+    expect(frameWithTs.ok).toBe(true);
+
+    zeroizeMeshFrame(frame);
+    zeroizeMeshFrame(frameWithTs);
+    result.adapter.close();
+    expect(closeFn).toHaveBeenCalledTimes(1);
+  });
+
   it("trả fallback_2d êm khi thiếu WebGL, lỗi nạp mô hình hoặc đường dẫn ngoài", async () => {
     const noWebGl = await createFaceMesh3dAdapter({
       detectWebGL: () => false,
