@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick, ref } from "vue";
 import { nhoMui } from "../lib/dongHo.js";
+import * as cardPng from "../utils/tongVan2027CardPng.js";
 import TongVan2027Card from "./TongVan2027Card.vue";
 
 describe("TongVan2027Card", () => {
@@ -223,5 +224,49 @@ describe("TongVan2027Card", () => {
     det.dispatchEvent(new Event("toggle"));
     await cho();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).timezone).toBe("Etc/GMT-8");
+  });
+
+  it("bấm 'Xuất thẻ ảnh 2027 (PNG)' gọi downloadTongVan2027CardPng và hiện thông báo rõ ràng", async () => {
+    const spy = vi
+      .spyOn(cardPng, "downloadTongVan2027CardPng")
+      .mockResolvedValueOnce({ ok: true, method: "download", filename: "yi-tong-van-dinh-mui-2027.png" });
+    app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nữ" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    const btn = host.querySelector('[data-test="tv27-export-png"]');
+    expect(btn).not.toBeNull();
+    expect(btn.textContent.trim()).toBe("Xuất thẻ ảnh 2027 (PNG)");
+    expect(host.textContent).toContain("Vẽ 100% tại máy · Không kèm ngày sinh");
+
+    btn.click();
+    await cho();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0]).toMatchObject({
+      target_year: 2027,
+      bat_tu: { year_can_chi: "Đinh Mùi" },
+    });
+    expect(host.querySelector('[data-test="tv27-export-status"]').textContent).toContain("Đã tải thẻ ảnh 2027 (PNG)");
+    spy.mockRestore();
+  });
+
+  it("hiện phản hồi phù hợp khi trình duyệt chưa hỗ trợ xuất PNG", async () => {
+    const spy = vi
+      .spyOn(cardPng, "downloadTongVan2027CardPng")
+      .mockResolvedValueOnce({ ok: false, method: "unsupported", filename: "yi-tong-van-dinh-mui-2027.png" });
+    app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nam" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    host.querySelector('[data-test="tv27-export-png"]').click();
+    await cho();
+    expect(host.querySelector('[data-test="tv27-export-status"]').textContent).toContain("chưa hỗ trợ xuất ảnh PNG");
+    spy.mockRestore();
   });
 });

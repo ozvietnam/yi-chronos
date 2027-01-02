@@ -514,3 +514,48 @@ it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ), m
   expect(host.querySelector('[data-test="ht-local-mirror-bridge"]')).toBeNull();
   clearLocalMirrorSummary();
 });
+
+it("decisions/0054: hiển thị nút Xuất thẻ ảnh Hội Tụ (PNG) kèm chú thích Zero-PII và vẽ cục bộ khi bấm", async () => {
+  const hoiTuCardMod = await import("../utils/hoiTuCardPng.js");
+  const spy = vi.spyOn(hoiTuCardMod, "downloadHoiTuCardPng").mockResolvedValue({
+    ok: true,
+    method: "download",
+    filename: "yi-hoi-tu-dinh-mui-2027.png",
+  });
+
+  await mountPanel();
+  const btn = host.querySelector('[data-test="ht-export-png-btn"]');
+  expect(btn).not.toBeNull();
+  expect(btn.textContent).toContain("Xuất thẻ ảnh Hội Tụ (PNG)");
+  expect(host.textContent).toContain("Vẽ 100% tại máy · Không kèm ngày sinh");
+
+  btn.click();
+  await flush();
+  expect(spy).toHaveBeenCalledTimes(1);
+  const [payload, opts] = spy.mock.calls[0];
+  expect(payload.headline_vi).toBeTruthy();
+  expect(payload.imagery_vi).toBeTruthy();
+  expect(payload.tempo_vi).toBeTruthy();
+  expect(payload.action_now_vi).toBeTruthy();
+  expect(opts.blockedTerms).toContain("1988-06-05T23:30:00");
+  expect(opts.blockedTerms).toContain("05/06/1988");
+  expect(opts.blockedTerms).toContain("1988");
+  expect(opts.blockedTerms).toContain("23:30");
+  expect(opts.blockedTerms).toContain("Ca 23:30");
+  const built = hoiTuCardMod.buildHoiTuCardLines(
+    {
+      ...payload,
+      headline_vi: `${payload.headline_vi} (1988, 23:30)`,
+    },
+    opts,
+  );
+  const cardText = built.lines.join(" ");
+  expect(cardText).not.toContain("1988");
+  expect(cardText).not.toContain("23:30");
+  expect(host.querySelector(".ht-share-status")?.textContent).toContain("1080×1350");
+
+  const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
+  expect(src).toMatch(/\.ht-share-png-btn\s*\{[^}]*min-height:\s*44px/);
+  expect(src).not.toMatch(/transition:\s*all\b/);
+  spy.mockRestore();
+});

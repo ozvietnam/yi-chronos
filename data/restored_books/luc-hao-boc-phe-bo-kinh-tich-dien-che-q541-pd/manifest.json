@@ -1,0 +1,29 @@
+{
+  "book_id": "luc-hao-boc-phe-bo-kinh-tich-dien-che-q541-pd",
+  "title_vi": "Bốc Phệ Bộ · Tiên Tần Kinh Tịch Điển Chế (Cổ Kim Đồ Thư Tập Thành · Q.541)",
+  "title_orig": "Bốc Phệ Bộ Hối Khảo Nhất (Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Q.541)",
+  "author": "Kinh Dịch · Thư Kinh · Lễ Ký · Chu Lễ · Nghi Lễ (Tần Lĩnh / Khâm Định Cổ Kim Đồ Thư Tập Thành tổng toản)",
+  "author_vi": "Ngũ Kinh Tiên Tần · Chu Hy · Sái Trầm · Trần Hao · Vương Dữ Chi sớ giải",
+  "era_vi": "Tiên Tần – Tống – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Bốc Phệ Bộ · Quyển 541)",
+  "school": "luc_hao",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Bốc Phệ Bộ Hối Khảo Nhất · Quyển 541",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC541%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 541 Bốc Phệ Bộ Hối Khảo Nhất (bổ khuyết trọn mảnh đầu tiên đứng trước Quyển 542 Sử Ký Quy Sách): 270 dòng sạch, 24.987 ký tự thô / 24.974 bỏ thẻ / 24.629 không trắng, 19.334 chữ Hán gốc (19.330 thông dụng · 4 mở rộng B–G), 1 mã cổ tự số 2675 tại mục Phệ Nhân dòng 219, 1 mục Khảo Chứng tại Quy Nhân dòng 182 (kèm 4 chữ hiếm mở rộng B tại dòng 183) và 0 ký tự vùng dùng riêng. Kết hợp năm kinh điển Tiên Tần gồm Chu Dịch Hệ Từ Thượng & Thuyết Quái, Thư Kinh Hồng Phạm Kê Nghi, Lễ Ký 7 thiên, Chu Lễ Xuân Quan 6 chức và Nghi Lễ 3 nghi thức phệ quẻ.",
+  "bytes_utf8": 25631
+}

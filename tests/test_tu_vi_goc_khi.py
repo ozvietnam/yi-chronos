@@ -29,7 +29,11 @@ def test_bang_dung_khuon():
             nguoc = next((e for e in v["dan"] if (e["cung"], e["y"]) == (d["cung"], trai.get((d["cung"], d["y"])))), None)
             assert not nguoc or (d.get("dk") and nguoc.get("dk") and d["dk"] != nguoc["dk"]), (s, d)      # hai điều trái nhau: phải nói rõ mỗi điều thuộc thế nào
             assert bool(d.get("khi")) == bool(d.get("dk")), (s, d)
-            assert ("loi" in d and 21 <= d["trang"] <= 44) if d["bac"] == "sach" else (d["bac"] == "suy" and d["ly"] and "loi" not in d), (s, d)
+            if d["bac"] == "sach":
+                lo_p, hi_p = (130, 145) if d.get("quyen", 1) == 3 else (21, 44)
+                assert d.get("quyen", 1) in (1, 3) and "loi" in d and lo_p <= d["trang"] <= hi_p, (s, d)
+            else:
+                assert d["bac"] == "suy" and d["ly"] and "loi" not in d, (s, d)
             assert d.get("theo") in (None, "hanh", "dau") and (not d.get("theo") or v.get(d["theo"])), (s, d)
             assert not re.search(r"(?<!\w)(?:sẽ|chắc chắn|nhất định)(?!\w)", d.get("ly", "")), (s, d)       # lời của mình không đoán chắc
 

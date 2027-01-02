@@ -1,0 +1,29 @@
+{
+  "book_id": "ky-mon-don-giap-thap-bat-cuc-duong-am-q709-712-pd",
+  "title_vi": "Kỳ Môn Độn Giáp Thập Bát Cục Toàn Đồ — Dương Độn & Âm Độn Cửu Cục (Cổ Kim Đồ Thư Tập Thành · Q.709–712)",
+  "title_orig": "Kỳ Môn Độn Giáp Dương Độn Cửu Cục & Âm Độn Cửu Cục (Cổ Kim Đồ Thư Tập Thành · Q.709–712)",
+  "author": "Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh) · Thuật Số Bộ Hối Khảo 23–26",
+  "author_vi": "Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Triều Thanh)",
+  "era_vi": "Thanh · Ung Chính (1726) — Cổ Kim Đồ Thư Tập Thành · Thuật Số Bộ · Quyển 709–712",
+  "school": "ky_mon",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Thuật Số Bộ Hối Khảo 23–26 · Quyển 709–712",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC709%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 709–712 Kỳ Môn Độn Giáp (toàn bộ 9 cục Dương Độn và 9 cục Âm Độn với 90 khối Lục Giáp tuần và đủ 1.080 Can Chi thời cục): 3.094 dòng sạch, 94.433 ký tự thô / 94.429 bỏ thẻ / 81.304 không trắng, 64.708 chữ Hán (64.685 thông dụng · 23 mở rộng A là chữ cổ Tốn), 1 mục Khảo Chứng (Q.710 dòng 488), 6 điểm khuyết chữ bản khắc gốc và 0 ký tự vùng dùng riêng. Kết hợp rành mạch Lục Nghi Tam Kỳ, Trực Phù – Trực Sử, Bát Thần, Tam Cát Môn, Ngũ Bất Ngộ Thời và cách cục Độn Giáp.",
+  "bytes_utf8": 22195
+}

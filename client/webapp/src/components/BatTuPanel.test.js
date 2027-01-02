@@ -2069,7 +2069,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(first.hasAttribute("open")).toBe(false);
       expect(first.textContent).toContain("Lời hào Kinh Dịch");
       expect(first.textContent).toContain("Nghĩa dễ hiểu:");
-      expect(first.textContent).toContain("Chu Dịch cổ truyền (tham khảo)");
+      expect(first.textContent).toContain("Chu Dịch (nguyên bản chữ Hán cổ, phạm vi công cộng)");
       expect(first.textContent).not.toMatch(/Xuân\s*Cang|Nguyễn\s*Hiến\s*Lê|Bát\s*Tự\s*Hà\s*Lạc/i);
       expect(first.textContent).not.toMatch(/[\u4e00-\u9fff]/);
       expect(boxes[1].textContent).toContain("Ngô Tất Tố");

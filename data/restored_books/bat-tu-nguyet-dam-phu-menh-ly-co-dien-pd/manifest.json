@@ -1,0 +1,29 @@
+{
+  "book_id": "bat-tu-nguyet-dam-phu-menh-ly-co-dien-pd",
+  "title_vi": "Nguyệt Đàm Phú — Mệnh Lý Tử Bình Cổ Điển Toàn Biên (14 Trường Đoạn)",
+  "title_orig": "Nguyệt Đàm Phú (Bản cổ thư mệnh lý Tử Bình công cộng trên Wikisource)",
+  "author": "Vô danh thị (Minh – Thanh truyền bản · Bản Wikisource công cộng trên 100 năm)",
+  "author_vi": "Vô danh thị (Truyền bản cổ điển Minh – Thanh)",
+  "era_vi": "Minh – Thanh (Công cộng trên 100 năm)",
+  "school": "bat_tu",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Nguyệt Đàm Phú (Toàn văn 14 trường đoạn biền ngẫu Tứ Trụ Tử Bình · Nguồn Wikisource công cộng)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%9C%88%E8%AB%87%E8%B3%A6",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ toàn văn cổ bản Nguyệt Đàm Phú (1 tệp nguồn, 15 dòng sạch gồm tiêu đề và 14 trường đoạn phú văn, 3.822 ký tự thô / 3.822 bỏ thẻ / 3.807 không trắng, 3.169 chữ Hán thông dụng hoàn toàn, 0 mở rộng, 0 ký tự vùng dùng riêng và 0 ô vuông). Hệ thống hóa trọn vẹn 14 đoạn biền ngẫu Tứ Trụ Tử Bình về Phò Ức Tài Quan Sát Ấn, Lục Thân cha mẹ vợ con, điển cố lịch sử nhân vật, hung tai tật bệnh, tính tình ngũ hành, nghề nghiệp quý tiện và mật quyết Can Chi nhật thời.",
+  "bytes_utf8": 21352
+}

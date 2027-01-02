@@ -10,7 +10,7 @@ DATA = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "dinh_ly_goc_tru
 def test_all_63_dinh_ly_t1_titles_plain_vietnamese() -> None:
     d = json.loads(DATA.read_text(encoding="utf-8"))
     items = d["dinh_ly"]
-    assert len(items) >= 63
+    assert len(items) >= 128
     for item in items:
         ten = item["ten"]
         assert ten == ten.strip() and len(ten) >= 12

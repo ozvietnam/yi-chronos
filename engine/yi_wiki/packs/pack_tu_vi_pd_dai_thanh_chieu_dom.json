@@ -1,0 +1,4048 @@
+{
+  "schema_version": "strata12.pack.v1",
+  "pack_id": "pack_tu_vi_pd_dai_thanh_chieu_dom",
+  "work_package_id": "W-STRATA-TU-VI-PD-DT",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Tinh Học Đại Thành (30 quyển), Trương Quả Tinh Tông và Chiếu Đởm Kinh Đạo Tạng",
+  "monographs": [
+    {
+      "slug": "tu-vi-dt-tam-ban-va-khong-hu-dien-thuc",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Tam Bàn lập Mệnh và cặp đối lập Điền Thực – Không Hư trong Quyển 1",
+      "title_zh": "三盤立命與填空虛",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L7-L34",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "CA_QUYET_KHOA_VAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Khâm Định Tinh Học Đại Thành Quyển 1 phân biệt ba lớp bàn Thiên – Địa – Nhân: Thiên Bàn thuận truyền định Mệnh qua Mặt Trời tới Mão, Địa Bàn nghịch truyền xét đối xung Lậu Quan, còn Nhân Bàn lấy bốn chi năm – tháng – ngày – giờ làm Điền Thực và các cung trống làm Không Hư để phân bổ lực sao.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 1–3 (Vạn Dân Anh, đời Minh), mục I–II (dòng 7–34).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (Dục Ngô Sơn Nhân)",
+        "foundational_axioms_vi": "Ba tầng bàn đặt bối cảnh thiên văn (Thiên), đối trục không gian (Địa) và mật độ thời khắc sinh (Nhân); cung trống Không Hư không xấu mặc định mà giúp giảm lực của sao cản.",
+        "polemical_target_vi": "Tránh đánh đồng mọi cung trống hay Không Vong là kém lợi thế mà bỏ qua việc sao gây cản rơi vào chỗ trống cũng giảm mạnh sức tác động."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "天盤",
+          "han_thuong": "順傳定命宮",
+          "viet_han_viet": "Thiên Bàn",
+          "viet_giai_nghia": "Lớp bàn xoay thuận theo chiều biểu kiến để an Mệnh từ vị trí Mặt Trời tới Mão."
+        },
+        {
+          "han_co": "地盤",
+          "han_thuong": "逆傳六對宮",
+          "viet_han_viet": "Địa Bàn",
+          "viet_giai_nghia": "Lớp bàn xoay nghịch lập sáu cặp đối lập để kiểm tra lực xung chiếu."
+        },
+        {
+          "han_co": "填實",
+          "han_thuong": "四柱落宮位",
+          "viet_han_viet": "Điền Thực",
+          "viet_giai_nghia": "Bốn cung có địa chi của năm – tháng – ngày – giờ sinh, thích hợp nâng đỡ cát tinh."
+        },
+        {
+          "han_co": "空虛",
+          "han_thuong": "無柱空位宮",
+          "viet_han_viet": "Không Hư",
+          "viet_giai_nghia": "Cung không có địa chi tứ trụ lấp vào, thường hợp khi sao cản đóng để tiêu giảm sức ép."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Điền Thực đối ứng Không Hư",
+          "implicit_premise_vi": "Ghép hai cực đầy – rỗng để chỉ ra rằng chỗ trống vẫn có chức năng đệm đỡ trong cấu trúc tổng thể.",
+          "modern_meaning_vi": "Trong lá số, cung vắng chính tinh hoặc chạm khoảng trống cần xét kèm sự hiện diện của sao cản hay cát tinh hội chiếu."
+        },
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "Thiên bàn chuyển xuất Địa bàn thượng, Mão thượng phân minh thị Mệnh cung",
+          "implicit_premise_vi": "Gói phép quay góc giờ sinh từ Mặt Trời tới cung Mão thành câu thơ dễ nhớ.",
+          "modern_meaning_vi": "Nhấn mạnh tọa độ gốc khởi từ chu kỳ biểu kiến của Mặt Trời theo tiết khí."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Mô hình ba bàn và chu kỳ 11 diệu trong sách Minh phản ánh lịch thiên văn cổ điển trước hiệu chỉnh Tuế Sai hiện đại; chỉ dùng như khung biểu tượng đọc cấu trúc 12 cung, không thay thế dữ liệu thiên văn đo thực.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-01-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Quyển 1 Tinh Học Đại Thành phải tách ba lớp Thiên – Địa – Nhân bàn và coi Không Hư là vị trí trung tính thay vì xấu mặc định?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-01-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Điền Thực (bốn cung có chi tứ trụ) nâng đỡ sao lành và cung trọng yếu, còn Không Hư làm giảm lực phát tác của cả sao lành lẫn sao cản rơi vào đó.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-01-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Mục I–II Quyển 1 (dòng 7–34) trình bày chu thiên 365 độ 20 phân 50 giây, sáu cặp đối lập Địa Bàn, cơ chế Điền Thực – Không Hư của Nhân Bàn và chu kỳ quay 11 diệu.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L7-L34",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-01-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Cung trống khi thiếu hoàn toàn nguồn hỗ trợ từ tam phương và đối cung dễ khiến định hướng ban đầu phân tán, thiếu điểm tựa ổn định.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-01-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi cung trống hoặc Không Vong hội đủ cát tinh tam phương hoặc có Lộc Tồn giữ nền, khoảng trống chuyển thành không gian linh hoạt để tiếp nhận nguồn lực bên ngoài.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-01-e",
+          "to_claim_id": "clm-dt-01-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn trực tiếp từ mục Tam Bàn và chu kỳ 11 diệu ở dòng 7–34."
+        },
+        {
+          "from_claim_id": "clm-dt-01-c",
+          "to_claim_id": "clm-dt-01-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Làm rõ nguyên lý tách tầng khi phân tích cung trống."
+        },
+        {
+          "from_claim_id": "clm-dt-01-ctr",
+          "to_claim_id": "clm-dt-01-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Bổ sung điều kiện nếu thiếu nguồn lực nâng đỡ."
+        },
+        {
+          "from_claim_id": "clm-dt-01-rev",
+          "to_claim_id": "clm-dt-01-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định điểm đảo chiều nhờ cát tinh hoặc Lộc Tồn giữ nền."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Ba lớp bàn và vùng đệm Không Hư",
+        "source_image_vi": "Thiên Bàn thuận · Địa Bàn nghịch · Nhân Bàn thực/hư",
+        "nodes": [
+          {
+            "label_vi": "Thiên Bàn",
+            "role": "định Mệnh theo Nhật"
+          },
+          {
+            "label_vi": "Địa Bàn",
+            "role": "xét sáu cặp đối"
+          },
+          {
+            "label_vi": "Điền Thực",
+            "role": "bốn chi tứ trụ"
+          },
+          {
+            "label_vi": "Không Hư",
+            "role": "vùng đệm giảm lực"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "đối chiếu trục"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "cân đầy và rỗng"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "giảm lực cản"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Cung Điền Thực",
+            "modern": "Lĩnh vực đã có sẵn nguồn lực và nhân sự thực tế"
+          },
+          {
+            "ancient": "Cung Không Hư",
+            "modern": "Khoảng trống giúp giảm áp lực va chạm trực tiếp"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-thap-can-bien-dieu-ngu-no",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Thập Can Biến Diệu và cảnh báo Ngũ Nộ Cung trước khi gán nhãn cát hung",
+      "title_zh": "十干變曜與五怒宮",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L40-L66",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 1 nối mười Thiên Can vào mười thần Biến Diệu (Lộc – Ám – Phúc – Hao – Ấm – Quý – Hình – Ấn – Tù – Quyền) không qua Mặt Trời, đồng thời cảnh báo năm cung Nộ nơi cả cát tinh truyền thống vẫn suy giảm nếu mất điều kiện phù hợp.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 1–3, mục Thập Can Biến Diệu và Ngũ Nộ Cung (dòng 40–66).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (Dục Ngô Sơn Nhân)",
+        "foundational_axioms_vi": "Danh hiệu cát hay hung của một ngôi sao không bất biến mà biến thiên theo vai trò hóa khí theo Can năm sinh và trạng thái miếu – vượng – hỷ – nộ tại từng cung.",
+        "polemical_target_vi": "Chống thói quen nghe tên cát tinh là kết luận tốt tuyệt đối hay thấy sao mang tiếng khắc là vội gán xấu mà quên xét vị trí đắc địa hay thất độ."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "十干變曜",
+          "han_thuong": "化氣十神表",
+          "viet_han_viet": "Thập Can Biến Diệu",
+          "viet_giai_nghia": "Mười vai trò chức năng gán lần lượt lên mười sao theo Thiên Can năm sinh."
+        },
+        {
+          "han_co": "五怒宮",
+          "han_thuong": "吉星失地警",
+          "viet_han_viet": "Ngũ Nộ Cung",
+          "viet_giai_nghia": "Năm thế cung – sao nghịch tính khiến cả sao lành truyền thống cũng dễ gây vướng mắc."
+        },
+        {
+          "han_co": "天權",
+          "han_thuong": "陰干比肩權",
+          "viet_han_viet": "Thiên Quyền",
+          "viet_giai_nghia": "Can âm dùng Tỷ Kiên làm Quyền, hàm ý sức mềm cần bạn đồng hành mới phát huy điều phối."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Cát tinh vào cung Nộ lại giảm lực, Nguyệt Bột vào cung Hỷ vẫn thành quý",
+          "implicit_premise_vi": "Đảo ngược kỳ vọng dựa trên tên gọi cố định để đưa vị trí và chức năng lên trước.",
+          "modern_meaning_vi": "Cần đọc độ sáng và bối cảnh phối hợp thay vì dán nhãn cố định cho từng sao."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Lộc – Ám – Phúc – Hao – Ấm – Quý – Hình – Ấn – Tù – Quyền",
+          "implicit_premise_vi": "Sắp mười vai trò theo từng cặp nâng đỡ và kiềm chế luân phiên.",
+          "modern_meaning_vi": "Phản ánh tư duy cân bằng hai mặt của mọi nguồn lực."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Thập Can Biến Diệu là tiền thân lịch sử của Tứ Hóa trong Tử Vi Đẩu Số nhưng chạy trên hệ 11 diệu riêng; chỉ tham chiếu nguyên lý biến vai theo bối cảnh, không trộn bảng an sao giữa hai môn.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-02-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Vạn Dân Anh xếp cả Mộc Tinh lẫn Kim Tinh vào danh sách cảnh báo Ngũ Nộ Cung dù chúng vẫn mang danh cát tinh?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-02-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Mỗi sao mang chức năng kép theo Can năm sinh (Thập Can Biến Diệu) và vị trí cung độ (Hỷ – Nộ); sao lành thất độ giảm lực rõ, còn sao mạnh đặt đúng chỗ vẫn tạo lợi ích.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-02-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 40–66 Quyển 1 lập đủ bảng 10 Biến Diệu (lưu ý năm can âm dùng Chính Tài làm Hao và Tỷ Kiên làm Quyền), đối chiếu bảy điểm vượng tối thượng với khẩu quyết Ngũ Nộ Cung.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L40-L66",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-02-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Nếu chỉ học thuộc tên gọi mà bỏ qua biến hóa Can năm và vị trí hãm địa, người đọc rất dễ đánh giá quá cao những giai đoạn thực chất đang thiếu lực.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-02-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi có cát hóa hoặc các sao Đế – Phúc sáng rõ nâng đỡ trong tam phương tứ chính, điểm thất độ hoặc phản bối được bù đắp và chuyển hướng ổn định hơn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-02-e",
+          "to_claim_id": "clm-dt-02-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Khẳng định từ bảng 10 Biến Diệu và Ngũ Nộ Cung ở dòng 40–66."
+        },
+        {
+          "from_claim_id": "clm-dt-02-c",
+          "to_claim_id": "clm-dt-02-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời câu hỏi vì sao tên sao không cố định cát hung."
+        },
+        {
+          "from_claim_id": "clm-dt-02-ctr",
+          "to_claim_id": "clm-dt-02-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Nêu rủi ro đọc máy móc theo nhãn danh."
+        },
+        {
+          "from_claim_id": "clm-dt-02-rev",
+          "to_claim_id": "clm-dt-02-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Định vị chốt bù đắp bằng cát hóa và Đế – Phúc."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Trục biến vai theo Can và cung vị",
+        "source_image_vi": "10 Biến Diệu · Đắc độ vs Ngũ Nộ Cung",
+        "nodes": [
+          {
+            "label_vi": "Tên sao gốc",
+            "role": "chỉ là nhãn ban đầu"
+          },
+          {
+            "label_vi": "Thập Can hóa",
+            "role": "gán vai trò mới"
+          },
+          {
+            "label_vi": "Ngũ Nộ Cung",
+            "role": "cảnh báo thất độ"
+          },
+          {
+            "label_vi": "Cát hóa hỗ trợ",
+            "role": "cân bằng lại trục"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "biến vai theo Can"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "soi vị trí cung"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "bù đắp điểm yếu"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Can âm lấy Tỷ Kiên làm Quyền",
+            "modern": "Vai trò mềm cần liên minh đồng hành mới tạo hiệu quả"
+          },
+          {
+            "ancient": "Ngũ Nộ Cung",
+            "modern": "Năng lực mạnh đặt lệch môi trường vẫn hao sức"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-can-than-tam-nguyen-dac-thoi",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Mười hai Can Thần ranh giới, Tam Nguyên và nguyên tắc Đắc Thời thắng Cường Cung",
+      "title_zh": "干神界限與得時訣",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L92-L127",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 2–3 Tinh Học Đại Thành nhấn mạnh ba yếu tố hay bị bỏ sót: ranh giới 12 Can Thần & Tứ Duy kẹp giữa 12 cung, bộ ba Tam Nguyên (Ấn – Lộc – Thọ) và nguyên tắc Đắc Thời bất luận cư cung yếu, Thất Thời chẳng màng cung mạnh.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 1–3, mục Quyển 2–3 (dòng 92–127).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (Dục Ngô Sơn Nhân)",
+        "foundational_axioms_vi": "Thời điểm vận hành (mùa sinh, tiết khí, lưu – thuận – phục – nghịch) có quyền điều chỉnh cường độ mạnh hơn nhãn cung mạnh hay cung yếu tĩnh.",
+        "polemical_target_vi": "Sửa sai lầm chỉ nhìn 12 địa chi chẵn cung mà quên ranh giới giao tiếp, cũng như định kiến chỉ xem bảy cung mạnh mà bỏ qua sức bật khi đắc thời."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "干神界限",
+          "han_thuong": "十二干神四維",
+          "viet_han_viet": "Can Thần ranh giới",
+          "viet_giai_nghia": "Tám can và bốn duy nằm kẹp vùng tiếp giáp giữa 12 cung địa chi."
+        },
+        {
+          "han_co": "神藏煞沒",
+          "han_thuong": "邊界斂氣理",
+          "viet_han_viet": "Thần tàng sát một",
+          "viet_giai_nghia": "Hiện tượng áp lực khắc chế giảm lộ khi tọa độ lùi về rìa hòa khí."
+        },
+        {
+          "han_co": "得時勝強",
+          "han_thuong": "強弱折中訣",
+          "viet_han_viet": "Đắc thời thắng cường",
+          "viet_giai_nghia": "Cát tinh hợp thời ở cung yếu vẫn hữu dụng hơn sao thất thời ở cung mạnh."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Đắc thời bất luận cư Hãm Nhược, Thất thời hà vấn tại Cao Cường",
+          "implicit_premise_vi": "Đặt động lực thời vận cao hơn thứ bậc cung vị tĩnh.",
+          "modern_meaning_vi": "Nền tảng mạnh vẫn cần chọn đúng thời điểm; vị thế khiêm tốn nhưng hợp thời vẫn tiến vững."
+        },
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "Lậu Quan có hai nghĩa ở Quyển 1 và Quyển 2",
+          "implicit_premise_vi": "Cùng một thuật ngữ mang nghĩa trục đối lập ở quyển đầu và sao đi trước hai cung ở quyển sau.",
+          "modern_meaning_vi": "Phải xác định ngữ cảnh quyển trước khi quy chiếu thuật ngữ cổ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khái niệm Thọ Nguyên và Bát Sát Cung trong văn bản cổ mang tính phân loại biểu tượng lịch pháp; không được suy diễn thành tiên đoán tuổi thọ hay bệnh tật cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-03-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Khi một bản đồ có chính tinh miếu vượng mạnh ở cung trọng yếu, vì sao vẫn cần kiểm tra yếu tố Đắc Thời và sức ép vận hạn?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-03-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Theo Quyển 2–3, vị thế cung mạnh hay nội lực sao sáng vẫn chịu chi phối của điều kiện thời vận (thuận – lưu – phục – nghịch) và vùng giao biên Can Thần.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-03-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 92–127 trình bày phép phân ranh 12 Can Thần & Tứ Duy, sửa cách hiểu Dịch Mã tại đất Bệnh (tài tinh thay vì tử mộc), bảng Tam Nguyên và năm thế Lưu – Thuận – Phục – Nghịch.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L92-L127",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-03-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Nội lực chính tinh mạnh trong cung tĩnh nếu gặp thời điểm thất thời hoặc vùng phục dưới ánh sáng chói có thể suy giảm rõ hiệu quả phát huy.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-03-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi bước vào vận hạn có sát tinh chồng lấn (đáo hạn sát), ngay cả nền tảng mạnh cũng cần giảm tốc, rà soát ranh giới và giữ nhịp bền thay vì chủ quan.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-03-e",
+          "to_claim_id": "clm-dt-03-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát dòng 92–127 về Can Thần, Tam Nguyên và Ngũ Pháp Chính Khí."
+        },
+        {
+          "from_claim_id": "clm-dt-03-c",
+          "to_claim_id": "clm-dt-03-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Chứng minh ưu thế của yếu tố thời điểm so với vị trí tĩnh."
+        },
+        {
+          "from_claim_id": "clm-dt-03-ctr",
+          "to_claim_id": "clm-dt-03-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Chỉ ra tình huống sao mạnh bị giảm hiệu lực do thất thời."
+        },
+        {
+          "from_claim_id": "clm-dt-03-rev",
+          "to_claim_id": "clm-dt-03-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Gắn điều kiện đổi nhịp khi vận hạn gặp sát tinh chồng lấn."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Vị trí tĩnh vs Sóng thời vận",
+        "source_image_vi": "Can Thần ranh giới · Tam Nguyên · Đắc Thời",
+        "nodes": [
+          {
+            "label_vi": "Nội lực tĩnh",
+            "role": "miếu vượng bản cung"
+          },
+          {
+            "label_vi": "Ranh Can Thần",
+            "role": "vùng giảm xung đột"
+          },
+          {
+            "label_vi": "Đắc Thời",
+            "role": "thuận pha phát đủ"
+          },
+          {
+            "label_vi": "Đáo hạn sát",
+            "role": "nhịp cần giảm tốc"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xét vùng giao biên"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "đo pha thời vận"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "kiểm soát lúc áp lực"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Mặt Trời làm Vua, Phục giảm lực",
+            "modern": "Ở quá sát lực chi phối lớn làm giảm tính tự chủ"
+          },
+          {
+            "ancient": "Đắc thời ở cung yếu",
+            "modern": "Đúng nhịp giúp nguồn lực nhỏ tạo kết quả thực tế"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-luu-nien-dong-chi-gia-tien-hau",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Vòng Giá Tiền – Giá Hậu và quy tắc Lưu Niên Biến Diệu khởi từ Đông Chí",
+      "title_zh": "冬至換歲與駕前後",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L203-L247",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Cuối Quyển 3 Tinh Học Đại Thành nêu rõ mốc đổi Lưu Niên Biến Diệu từ tiết Đông Chí (tháng 11 âm lịch) thay vì chờ Mồng 1 Tết hay Lập Xuân, đồng thời phối hợp hai vòng Giá Tiền (thuận) và Giá Hậu (nghịch) cùng năm nguyên tắc chống phán bừa.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 1–3, phần 9–10 (dòng 203–247).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (Dục Ngô Sơn Nhân) · dẫn lời Tứ Khố Tổng Toản Kỷ Quân",
+        "foundational_axioms_vi": "Ranh giới năm lưu niên ở hệ Tinh Học cổ gắn với tiết Đông Chí (cực trị độ dài ban ngày); mọi dự báo đều phải tách rạch ròi bàn tĩnh với vận động và hiệu chỉnh Tuế Sai.",
+        "polemical_target_vi": "Phản đối việc tính nhầm hai tháng cuối năm âm lịch theo một mốc duy nhất và bác bỏ thói xem thần sát rời rạc bất chấp ngũ hành sinh khắc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "冬至易歲",
+          "han_thuong": "節氣起流年",
+          "viet_han_viet": "Đông Chí đổi vận",
+          "viet_giai_nghia": "Mốc khởi vòng Lưu Niên Biến Diệu ngay từ tiết Đông Chí (tháng 11 âm lịch)."
+        },
+        {
+          "han_co": "駕前十二",
+          "han_thuong": "順行歲神環",
+          "viet_han_viet": "Giá Tiền 12 thần",
+          "viet_giai_nghia": "Vòng mười hai thần lưu niên quay thuận một cung mỗi năm từ Thái Tuế."
+        },
+        {
+          "han_co": "駕後六神",
+          "han_thuong": "逆行對照環",
+          "viet_han_viet": "Giá Hậu 6 thần",
+          "viet_giai_nghia": "Sáu thần phụ xoay nghịch mỗi năm một cung để cân bằng góc đọc thời vận."
+        },
+        {
+          "han_co": "歲差",
+          "han_thuong": "春分點推移",
+          "viet_han_viet": "Tuế Sai",
+          "viet_giai_nghia": "Sự trôi chậm của điểm Xuân Phân theo chu kỳ tiến động trục Trái Đất."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "Mười hai lưu niên xoay thuận từ Thái Tuế, sáu thần Giá Hậu đi nghịch",
+          "implicit_premise_vi": "Cấu trúc hai bánh răng ngược chiều giúp định vị đồng thời động lực tiến và lùi của năm.",
+          "modern_meaning_vi": "Gợi nhắc việc đánh giá một giai đoạn luôn phải nhìn cả cơ hội đi lên lẫn chi phí phòng vệ."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Chỗ ứng là do xét tương quan thời thế, chỗ chẳng ứng là giới hạn không thể đóng khung",
+          "implicit_premise_vi": "Dẫn bình luận Chương Thế Thuần ở đầu Đề Yếu để giữ thái độ thận trọng.",
+          "modern_meaning_vi": "Mọi mô hình biểu tượng chỉ mang tính tham chiếu hỗ trợ ra quyết định tự chủ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các tên thần sát lưu niên như Tang Môn, Bạch Hổ, Quan Phù, Bệnh Phù trong bản gốc chỉ là thuật ngữ phân loại áp lực thời vận cổ; không được diễn giải như biến cố cố định hay chẩn đoán sức khỏe.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-04-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Tại sao Quyển 3 Tinh Học Đại Thành nhấn mạnh đổi Lưu Niên Biến Diệu từ Đông Chí và tách hai vòng thuận – nghịch thay vì chờ tới Giao Thừa?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-04-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Mốc Đông Chí đánh dấu điểm đổi pha ánh sáng thiên văn trong năm; giữ song song vòng Giá Tiền (thuận), Giá Hậu (nghịch) và bảng Phúc – Âm cứu giải giúp đọc trọn áp lực chuyển giao.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-04-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 203–247 liệt kê đầy đủ 12 thần Giá Tiền, 6 thần Giá Hậu, bảng 12 năm Tý–Hợi và 5 nguyên tắc đối chiếu với Tứ Khố Đề Yếu về Tuế Sai và sinh khắc.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L203-L247",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-04-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi bước vào vùng vận hạn chồng lấn nhiều sát tinh, hai tháng cận Đông Chí sang Lập Xuân dễ gây lệch nhịp nếu không rà soát đúng mốc chuyển năm.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-04-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi có nhóm Phúc – Âm lâm chiếu hoặc các sao giải hóa đồng cung trong bàn tĩnh lẫn tầng hạn, áp lực lưu niên được tiết chế và chuyển thành giai đoạn củng cố.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-04-e",
+          "to_claim_id": "clm-dt-04-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Chứng thực từ bảng Giá Tiền – Giá Hậu và 5 nguyên tắc dòng 203–247."
+        },
+        {
+          "from_claim_id": "clm-dt-04-c",
+          "to_claim_id": "clm-dt-04-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải thích lý do lịch pháp của mốc Đông Chí."
+        },
+        {
+          "from_claim_id": "clm-dt-04-ctr",
+          "to_claim_id": "clm-dt-04-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ghi nhận rủi ro lệch mốc chuyển năm khi sát tinh dồn tụ."
+        },
+        {
+          "from_claim_id": "clm-dt-04-rev",
+          "to_claim_id": "clm-dt-04-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Chỉ ra vai trò tiết chế của Phúc – Âm lâm chiếu."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Mốc Đông Chí và hai vòng lưu niên",
+        "source_image_vi": "Giá Tiền thuận (12) · Giá Hậu nghịch (6)",
+        "nodes": [
+          {
+            "label_vi": "Đông Chí",
+            "role": "mốc đổi pha năm"
+          },
+          {
+            "label_vi": "Giá Tiền (thuận)",
+            "role": "12 thần lưu niên"
+          },
+          {
+            "label_vi": "Giá Hậu (nghịch)",
+            "role": "6 thần đối chiếu"
+          },
+          {
+            "label_vi": "Phúc Âm cứu giải",
+            "role": "giảm chấn áp lực"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "khởi thuận 1 cung"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "khởi nghịch 1 cung"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "cân bằng áp lực"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Lưu niên đổi ở Đông Chí",
+            "modern": "Nhận diện xu hướng năm mới ngay khi chu kỳ khí hậu bắt đầu xoay pha"
+          },
+          {
+            "ancient": "Năm nguyên tắc Tứ Khố",
+            "modern": "Không gán nhãn tuyệt đối, luôn tách bàn tĩnh và thời vận động"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-quat-thuong-nhi-thap-tu-le",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Quát Thương Nhị Thập Tự Lệ và Đậu Đào Thị Thập Vấn (Quyển 4)",
+      "title_zh": "括蒼二十字例與十問",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L9-L28",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "HO_VAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 4 Tinh Học Đại Thành dựng khung đọc bàn 20 chữ (Ân · Sát · Chế · Hóa · Khí · Thể · Dụng · Tinh · Diệu · Nguyên · Lưu · Cường · Nhược · Không · Thực · Củng · Giáp · Xung · Hợp · Thiếp) cùng 10 câu hỏi thực chiến chống phán xét một chiều.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 4–10, mục I (dòng 9–28).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (tổng hợp Quát Thương Quý Tông Thư và Đậu Đào Thị)",
+        "foundational_axioms_vi": "Mệnh và Thân vốn nằm trên một trục đối ứng; mọi phân tích tinh bàn phải đi qua bốn cặp lực Không – Thực, Cường – Nhược, Củng – Giáp, Xung – Mạch trước khi kết luận.",
+        "polemical_target_vi": "Bác bỏ lối xem riêng một hai thần sát lẻ như Cô Thần – Quả Tú hoặc một chữ Thủy kỵ Thổ mà bỏ qua bốn mùa, cung vị và lực hỗ trợ tam phương."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "括蒼二十字",
+          "han_thuong": "星盤總綱訣",
+          "viet_han_viet": "Quát Thương 20 chữ",
+          "viet_giai_nghia": "Bảng hai mươi khái niệm lõi bao quát sinh khắc, hình học và trạng thái động tĩnh."
+        },
+        {
+          "han_co": "拱夾沖脈",
+          "han_thuong": "四組對重力",
+          "viet_han_viet": "Củng – Giáp – Xung – Mạch",
+          "viet_giai_nghia": "Bốn cơ chế tác động không gian gồm tam phương chầu về, hai bên kẹp, đối cung chiếu và mạch nối."
+        },
+        {
+          "han_co": "體用動靜",
+          "han_thuong": "原盤與流運",
+          "viet_han_viet": "Thể – Dụng",
+          "viet_giai_nghia": "Phân biệt khung cấu trúc nguyên bản (Thể) với yếu tố điều hành chuyển biến (Dụng)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "HO_VAN",
+          "han_snippet": "Đậu Đào Thị Thập Vấn (10 hỏi – đáp về Thái Tuế, Không Vong, Cô Quả, bốn mùa)",
+          "implicit_premise_vi": "Dùng cấu trúc vấn đáp để bóc tách từng điểm dễ hiểu sai trong thực hành.",
+          "modern_meaning_vi": "Khuyến khích kiểm tra giả thuyết bằng các điều kiện phản chứng trước khi đưa ra nhận định."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Không – Thực, Cường – Nhược, Củng – Giáp, Xung – Mạch",
+          "implicit_premise_vi": "Ghép từng cặp khái niệm đối trọng để không thiên lệch về một phía.",
+          "modern_meaning_vi": "Một đặc điểm mạnh hay yếu chỉ có nghĩa khi đặt cạnh lực đối ứng của nó."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các quy ước cổ trong mục Quan Sát trẻ nhỏ hay thần sát lục thân ở bảng hỏi đáp chỉ mang giá trị lịch sử văn bản; tuyệt đối không dùng để gán định kiến hay lo âu cho gia đình hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-05-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Quát Thương Nhị Thập Tự Lệ ghép đủ cả quan hệ sinh khắc lẫn hình học củng – giáp – xung – hợp thay vì chỉ xét đồng cung?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-05-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Một cung đơn lẻ không tự vận hành khép kín: khi thiếu trợ lực trực tiếp như Tả – Hữu, người đọc phải kiểm tra thêm ba trục tam phương, đối cung và bốn mùa.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-05-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 9–28 Quyển 4 ghi trọn 20 chữ Quát Thương, khẳng định Mệnh – Thân cùng một trục và trình bày bảng 10 câu hỏi – đáp của Đậu Đào Thị.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L9-L28",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-05-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Thiếu bộ trợ tinh trực tiếp (Tả Phù – Hữu Bật) hoặc rơi vào thế chủ yếu – khách mạnh khiến nguồn lực nội tại phải tự gánh nhiều việc hơn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-05-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Nếu tam phương vẫn hội đủ các sao phụ trợ như Phủ – Tướng – Xương – Khúc – Khôi – Việt hoặc bước vào vận hạn nâng đỡ, điểm thiếu hụt đơn lẻ được bù trừ rõ rệt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-05-e",
+          "to_claim_id": "clm-dt-05-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Tổng hợp từ danh mục 20 chữ và bảng 10 câu hỏi ở dòng 9–28."
+        },
+        {
+          "from_claim_id": "clm-dt-05-c",
+          "to_claim_id": "clm-dt-05-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhấn mạnh tính hệ thống thay cho đọc cô lập từng cung."
+        },
+        {
+          "from_claim_id": "clm-dt-05-ctr",
+          "to_claim_id": "clm-dt-05-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Xác định mặt hạn chế khi thiếu trợ tinh song hành."
+        },
+        {
+          "from_claim_id": "clm-dt-05-rev",
+          "to_claim_id": "clm-dt-05-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Chỉ rõ cơ chế bù lực qua nhóm phụ trợ và vận hạn."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Bốn cặp lực đối trọng trên bàn sao",
+        "source_image_vi": "Quát Thương 20 chữ · Mệnh – Thân một trục",
+        "nodes": [
+          {
+            "label_vi": "Thể (nền tĩnh)",
+            "role": "Mệnh – Độ gốc"
+          },
+          {
+            "label_vi": "Củng – Giáp",
+            "role": "lực bao bọc tam/giáp"
+          },
+          {
+            "label_vi": "Xung – Mạch",
+            "role": "chiếu đối và nối khí"
+          },
+          {
+            "label_vi": "Dụng (biến vận)",
+            "role": "nhịp điều hành"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 1,
+            "to": 0,
+            "label_vi": "chầu về bản cung"
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "label_vi": "chiếu thẳng trục"
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "label_vi": "chuyển sang hành động"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hỏi đáp Đậu Đào Thị",
+            "modern": "Phản biện từng định kiến cô lập sao lẻ"
+          },
+          {
+            "ancient": "Thiếu Tả – Hữu vẫn có Phủ – Tướng – Khôi – Việt",
+            "modern": "Thiếu một kênh hỗ trợ có thể bù bằng hệ thống trợ lực khác"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-cung-do-chu-dung-va-du-khi",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Cung Độ Chủ Dụng, thanh trọc Tứ Dư và 28 Tú Huyết Mạch (Quyển 4–5)",
+      "title_zh": "宮度主用與血脈經",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L32-L71",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 4–5 đi sâu vào quy tắc song chủ giữa Cung Chủ và Độ Chủ, phân biệt tính chất thanh – trọc của bốn dư tinh (Tử Khí, Nguyệt Bột, La Hầu, Kế Đô) và đọc hình tượng ngũ hành thực thể của 28 Tú theo Huyết Mạch Kinh.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 4–10, mục II–IV (dòng 32–71).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh · trích Trần Đô Hiến và Trịnh Ấu Học",
+        "foundational_axioms_vi": "Hai tầng tọa độ Cung (khung lớn) và Độ (chỗ ở chi tiết) phải tương thông; sức cản chỉ thật sự gãy mạch khi thiếu sao thông quan đứng giữa hóa giải.",
+        "polemical_target_vi": "Khắc phục thói chỉ nhìn tên cung chung chung (Tý, Ngọ, Dần...) mà bỏ qua độ số nội bộ và cơ chế thông quan của Ân Tinh khi gặp sát tinh đồng cung."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "雙主法則",
+          "han_thuong": "宮主與度主",
+          "viet_han_viet": "Quy tắc song chủ",
+          "viet_giai_nghia": "Phối hợp đồng thời lớp Cung Chủ bao quát và lớp Độ Chủ chi tiết bên trong cung."
+        },
+        {
+          "han_co": "餘氣清濁",
+          "han_thuong": "炁孛羅計性",
+          "viet_han_viet": "Dư khí thanh trọc",
+          "viet_giai_nghia": "Phân biệt tính hòa nhã (Tử Khí), sắc sảo (Nguyệt Bột) và tính cắt đoạn (La – Kế)."
+        },
+        {
+          "han_co": "血脈通關",
+          "han_thuong": "象物生尅理",
+          "viet_han_viet": "Huyết mạch thông quan",
+          "viet_giai_nghia": "Cách mượn hành trung gian nối mạch khi hai yếu tố xung khắc đứng kề nhau."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "Giác là gỗ đầu đao, Cang là kiếm rèn, Đê đất nâng Phòng hỏa, Bích thủy dưỡng mộc",
+          "implicit_premise_vi": "Mượn hình tượng đồ vật tự nhiên để mã hóa quan hệ cần tôi luyện, nâng đỡ hay điều hòa.",
+          "modern_meaning_vi": "Mỗi nhóm năng lực đều cần đúng môi trường để thành dụng cụ hữu ích thay vì xung đột."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Cung tốt mà Độ gãy / Khách phạm Độ nhưng có Ân Tinh thông quan",
+          "implicit_premise_vi": "So sánh mặt hình thức bên ngoài với cấu trúc chi tiết bên trong.",
+          "modern_meaning_vi": "Sự hòa hợp ở cấp vi mô mới quyết định tính bền vững của một hệ thống."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Hệ 28 Tú Huyết Mạch là phép ẩn dụ văn hóa – thiên văn cổ đại của dòng Thất Chính Tứ Dư; không trộn lẫn thành phép tính cung độ chính tinh hiện đại hay suy luận cứng về tính cách người khác.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-06-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Khi sát tinh đồng cung tạo lực xung khắc trực tiếp vào tầng nền, vì sao Quyển 4–5 vẫn giữ cơ chế Ân Tinh thông quan và hai lớp Cung – Độ?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-06-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Cấu trúc song chủ cho thấy xung lực khắc chế ngay trong một cung vẫn có thể được hóa giải nếu tồn tại sao cát giải đứng giữa làm cầu nối hoặc chủ thể đủ vững.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-06-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 32–71 kết nối Cung Độ Chủ Dụng (mục II), phân đoạn tú trong Trần Đô Hiến (mục III) và bảng hình tượng 28 Tú của Trịnh Ấu Học Huyết Mạch Kinh (mục IV).",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L32-L71",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-06-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi sát tinh đóng chặt đồng cung mà không có yếu tố hòa giải trung gian, mạch phối hợp dễ rơi vào căng thẳng và phản ứng gay gắt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-06-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi xuất hiện các sao cát tinh giải hóa trực tiếp trên trục đối ứng (như Khoa, Lộc, Thiên Giải, Giải Thần hoặc cát phụ tụ trục), lực khắc được chuyển dòng thông suốt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-06-e",
+          "to_claim_id": "clm-dt-06-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Gắn trực tiếp vào mục Cung Độ Chủ Dụng và Huyết Mạch Kinh dòng 32–71."
+        },
+        {
+          "from_claim_id": "clm-dt-06-c",
+          "to_claim_id": "clm-dt-06-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Phân rõ vai trò cầu nối thông quan của Ân Tinh."
+        },
+        {
+          "from_claim_id": "clm-dt-06-ctr",
+          "to_claim_id": "clm-dt-06-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản ánh rủi ro xung đột trực tiếp không bộ đệm."
+        },
+        {
+          "from_claim_id": "clm-dt-06-rev",
+          "to_claim_id": "clm-dt-06-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Nêu điều kiện đảo chiều nhờ cát tinh giải trên trục."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Song chủ Cung – Độ và mạch thông quan",
+        "source_image_vi": "Khung Cung lớn · Độ chi tiết · Ân Tinh cầu nối",
+        "nodes": [
+          {
+            "label_vi": "Cung Chủ (khung)",
+            "role": "bối cảnh 12 cung"
+          },
+          {
+            "label_vi": "Độ Chủ (lõi)",
+            "role": "chi tiết 28 tú"
+          },
+          {
+            "label_vi": "Xung lực đồng cung",
+            "role": "ma sát trực tiếp"
+          },
+          {
+            "label_vi": "Cát giải cầu nối",
+            "role": "dẫn dòng hòa giải"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "đi sâu vào chi tiết"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "gây sức ép tại độ"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "hòa giải xung khắc"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Sắt gặp lửa vừa độ thành kiếm",
+            "modern": "Áp lực được điều tiết đúng mức giúp rèn năng lực"
+          },
+          {
+            "ancient": "Thông quan giữa hai hành đối lập",
+            "modern": "Vai trò trung gian giúp tháo gỡ thế giằng co trực tiếp"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-gia-ban-thong-quan-luc-cap",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Chỉ Kim Hư Thực Phú, Gia Bàn Lệ và sáu cặp Thông Quan Địa Chi (Quyển 9–10)",
+      "title_zh": "加盤例與通關六對",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L127-L173",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "CU_DAU_DA_NGHIA"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 9–10 kết hợp học thuyết Dương Không Thiên – Âm Không Địa với kỹ thuật Gia Bàn Lệ (chồng Mão Thiên Bàn lên Mệnh Địa Bàn) và sáu cặp Thông Quan Địa Chi (Tý–Mão, Sửu–Dần, Thìn–Hợi, Tỵ–Tuất, Ngọ–Dậu, Mùi–Thân) để kiểm đường thông khí ngầm.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 4–10, mục VIII–X (dòng 127–173).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (tổng hợp Chỉ Kim Phú, Giáo Ngoại Biệt Ý và Bộ Thiên Kinh)",
+        "foundational_axioms_vi": "Thước đo sau cùng của tinh bàn là Thông – Tắc: nguồn hỗ trợ cần đường dẫn tới Mệnh – Quan – Tài, còn lực cản cần đường tắt hoặc cơ chế chặn lọc.",
+        "polemical_target_vi": "Phá vỡ sự hạn hẹp khi chỉ nhìn Tam Hợp – Lục Hợp – Đối Xung mà quên kiểm tra trục Thông Quan giữa hai tầng bàn và định kiến về năm hung cách nổi tiếng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "加盤例",
+          "han_thuong": "天盤疊地盤",
+          "viet_han_viet": "Gia Bàn Lệ",
+          "viet_giai_nghia": "Phép đặt cung Mão Thiên Bàn chồng lên cung Mệnh Địa Bàn để soi hai lớp sao trùng vị."
+        },
+        {
+          "han_co": "通關例",
+          "han_thuong": "六對暗通軸",
+          "viet_han_viet": "Thông Quan Lệ",
+          "viet_giai_nghia": "Sáu cặp đối xứng gương qua trục Mão – Tý: Tý↔Mão, Sửu↔Dần, Thìn↔Hợi, Tỵ↔Tuất, Ngọ↔Dậu, Mùi↔Thân."
+        },
+        {
+          "han_co": "通塞律",
+          "han_thuong": "恩通難無路",
+          "viet_han_viet": "Thước đo Thông – Tắc",
+          "viet_giai_nghia": "Nguyên tắc cốt lõi: sao nâng đỡ cần có đường tiếp khí, sao cản cần có cửa giải tỏa."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Không xứ bất không phân Củng Giáp · Dụng túc nhược không xung đắc thực",
+          "implicit_premise_vi": "Đặt trạng thái trống và lực xung cạnh nhau để chỉ ra tác động hai chiều.",
+          "modern_meaning_vi": "Cú xung chiếu không luôn xấu: với nguồn lực đang bế tắc, lực đẩy đúng hướng giúp mở lối."
+        },
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "Thiên Tinh (11 diệu) tách biệt khỏi Địa Diệu (thần sát địa bàn)",
+          "implicit_premise_vi": "Hai tầng sao khác nhau về nguồn gốc nên không gộp chung khi xét Không Vong.",
+          "modern_meaning_vi": "Phân lớp rõ dữ liệu gốc và chỉ báo phụ để tránh kết luận lẫn lộn."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Sáu cặp Thông Quan là phép đối xứng hình học gương của cổ pháp Thất Chính Tứ Dư, dùng để mở rộng góc quan sát cấu trúc chứ không thay thế quy tắc tam phương tứ chính của Tử Vi.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-07-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Ngoài Tam Hợp, Lục Hợp và Đối Xung, Quyển 9–10 bổ sung Gia Bàn Lệ và sáu cặp Thông Quan nhằm giải quyết bài toán gì khi đọc Lộc xung phá hoặc Hóa Kỵ xung?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-07-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Phép chồng hai bàn và sáu trục Thông Quan giúp kiểm tra xem dòng hỗ trợ có còn đường vòng tiếp khí hay lực cản từ đối cung đã có cơ chế giải tỏa hay chưa.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-07-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 127–173 phân tách Thiên Tinh với Địa Diệu, dẫn Giáo Ngoại Biệt Ý 26 thủ, Bộ Thiên Kinh (lấy Thông – Tắc làm chuẩn) và liệt kê đúng sáu cặp Thông Quan.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L127-L173",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-07-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi Lộc gặp xung phá hoặc Hóa Kỵ chiếu thẳng đối cung mà thiếu mạch tiếp khí phụ, kế hoạch tài chính hoặc phối hợp dễ chững lại do thất thoát và hiểu lầm.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-07-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi xuất hiện Phúc – Âm lâm chiếu hoặc cát hóa nâng đỡ trong tam phương, mạch khí được thông quan trở lại giúp biến cú va chạm thành động lực điều chỉnh thực tế.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-07-e",
+          "to_claim_id": "clm-dt-07-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát dòng 127–173 về Gia Bàn Lệ và sáu cặp đối xứng."
+        },
+        {
+          "from_claim_id": "clm-dt-07-c",
+          "to_claim_id": "clm-dt-07-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Bổ sung lăng kính Thông – Tắc khi gặp xung phá."
+        },
+        {
+          "from_claim_id": "clm-dt-07-ctr",
+          "to_claim_id": "clm-dt-07-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ghi rõ kịch bản nghẽn mạch khi thiếu nguồn tiếp khí."
+        },
+        {
+          "from_claim_id": "clm-dt-07-rev",
+          "to_claim_id": "clm-dt-07-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Định vị chốt thông quan bằng Phúc – Âm và cát hóa."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Đối xứng gương sáu cặp Thông Quan",
+        "source_image_vi": "Tý↔Mão · Sửu↔Dần · Thìn↔Hợi · Tỵ↔Tuất · Ngọ↔Dậu · Mùi↔Thân",
+        "nodes": [
+          {
+            "label_vi": "Thiên Bàn (Mão)",
+            "role": "chồng lên Mệnh"
+          },
+          {
+            "label_vi": "Trục Thông Quan",
+            "role": "6 cặp nối ngầm"
+          },
+          {
+            "label_vi": "Xung phá / Kỵ",
+            "role": "điểm dễ nghẽn mạch"
+          },
+          {
+            "label_vi": "Cát hóa tiếp khí",
+            "role": "mở lại đường thông"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "khớp vị trí hai bàn"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "kiểm tra điểm nghẽn"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "dẫn dòng hóa giải"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Dụng tinh rơi Không nhờ Xung thành Thực",
+            "modern": "Ý tưởng bị treo cần phản biện thực tế để đi vào hành động"
+          },
+          {
+            "ancient": "Ân hữu lộ, Nạn vô lộ",
+            "modern": "Ưu tiên mở kênh hỗ trợ rõ ràng và khóa điểm rò rỉ rủi ro"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-vong-dau-hop-lai-boi-khu",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Vọng Đẩu Kinh Quyển 13: phân biệt Hợp Lai (2–3 độ) và Bối Khứ (trên 14 độ)",
+      "title_zh": "望斗經合來與背去",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L25-L31",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "CU_DAU_DA_NGHIA"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 13 Nhập Cốt Tiên Cơ Vọng Đẩu Kinh (hiệu đính Đỗ Dĩ Tín và Hà Kỳ Tuấn) đặt ranh giới định lượng rõ ràng cho lực giao hội: chỉ khi áp sát phạm vi 2–3 độ mới gọi Hợp Lai gây sức ép, còn tách xa trên 14–15 độ là Bối Khứ quay lưng vô hại.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 11–30, mục Quyển 13 (dòng 25–31).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (nhuận sắc qua hiệu đính của Đỗ Dĩ Tín, Hà Kỳ Tuấn)",
+        "foundational_axioms_vi": "Cường độ xung lực phụ thuộc mạnh vào khoảng cách góc thật; đồng cung hay cùng tên sao nhưng đứng xa rời nhau không tạo ra áp lực giao thoa như khi ép sát.",
+        "polemical_target_vi": "Tránh báo động giả khi thấy hai sao đối lập cùng xuất hiện trên một trục rộng mà không kiểm tra độ gần thực sự và sự hiện diện của cơ chế giải hóa."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "合來",
+          "han_thuong": "二三度緊逼",
+          "viet_han_viet": "Hợp Lai",
+          "viet_giai_nghia": "Trạng thái hai lực ép sát trong phạm vi 2–3 độ, tạo độ ma sát và va chạm cao nhất."
+        },
+        {
+          "han_co": "背去",
+          "han_thuong": "十五度背離",
+          "viet_han_viet": "Bối Khứ",
+          "viet_giai_nghia": "Trạng thái đã tách xa khoảng 14–15 độ theo hướng quay lưng, không còn tác động trực tiếp."
+        },
+        {
+          "han_co": "食神",
+          "han_thuong": "日月食星曜",
+          "viet_han_viet": "Thực Thần (thiên văn)",
+          "viet_giai_nghia": "Tên gọi sao gây nhật – nguyệt thực trong Tinh Học, khác nghĩa với Thực Thần trong Bát Tự."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Hợp Lai 2–3 độ đối chiếu Bối Khứ 14–15 độ",
+          "implicit_premise_vi": "Dùng chính khoảng cách số học để phân biệt vùng có tác động thật với vùng đã tách rời.",
+          "modern_meaning_vi": "Đánh giá áp lực phải dựa trên mức chồng lấn gần thay vì đếm số lượng yếu tố đứng rải rác."
+        },
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "Thực Thần trong Vọng Đẩu khác Thực Thần trong Bát Tự",
+          "implicit_premise_vi": "Cảnh báo đồng âm khác nghĩa giữa hai trường phái dùng chung Hán tự cổ.",
+          "modern_meaning_vi": "Luôn khóa hệ thuật ngữ theo đúng môn học đang đọc."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Vọng Đẩu Kinh là tư liệu lịch pháp cổ dùng độ số thiên văn thực thời Minh; trong Tử Vi không có tọa độ góc độ lẻ nên chỉ mượn nguyên tắc phân biệt chồng lấn chặt với đứng xa rời.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-08-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Quyển 13 phải đưa mốc 2–3 độ (Hợp Lai) đối lập với 14–15 độ (Bối Khứ) khi xét ảnh hưởng của các sao gây trở ngại?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-08-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Áp lực thực sự chỉ bùng lên mạnh khi hai tác nhân ép sát chồng lấn (Hợp Lai) hoặc giáp kẹp chặt hai bên; khi đứng tách rời hoặc có sao giải hóa thì sức ép giảm hẳn.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-08-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 25–31 dẫn minh họa trực tiếp: Nhật ở 13 Tỉnh với La ở 15 và Hỏa ở 11 là Hợp Lai, còn Nhật ở 15 với La sơ 1 và Hỏa 29 là Bối Khứ quay lưng.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L25-L31",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-08-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi sát tinh và Hóa Kỵ chồng lấn chặt hoặc hai cặp sát tinh kẹp sát từ hai phía liền kề, áp lực tinh thần và quyết định dồn lên cao hơn nhiều so với vị trí rời rạc.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-08-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi có cát tinh giải hóa ngay trên trục hoặc nội lực chính tinh bản cung vững mạnh (miếu vượng), tác động ép sát được hạ nhiệt và kiểm soát gọn hơn.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-08-e",
+          "to_claim_id": "clm-dt-08-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Ghi nhận đúng số đo độ trong ví dụ Quyển 13 dòng 25–31."
+        },
+        {
+          "from_claim_id": "clm-dt-08-c",
+          "to_claim_id": "clm-dt-08-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Làm rõ nguyên lý khoảng cách giảm thiểu báo động giả."
+        },
+        {
+          "from_claim_id": "clm-dt-08-ctr",
+          "to_claim_id": "clm-dt-08-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đối chiếu tình huống chồng lấn chặt và giáp kẹp."
+        },
+        {
+          "from_claim_id": "clm-dt-08-rev",
+          "to_claim_id": "clm-dt-08-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định chốt hạ nhiệt nhờ cát tinh giải và nội lực bản cung."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Hợp Lai ép sát vs Bối Khứ quay lưng",
+        "source_image_vi": "Ngưỡng góc 2–3° (áp lực cao) · 14–15° (tách xa)",
+        "nodes": [
+          {
+            "label_vi": "Hợp Lai (2–3°)",
+            "role": "chồng lấn sát góc"
+          },
+          {
+            "label_vi": "Giáp kẹp đôi",
+            "role": "sức ép hai sườn"
+          },
+          {
+            "label_vi": "Bối Khứ (>14°)",
+            "role": "tách xa vô hại"
+          },
+          {
+            "label_vi": "Cát giải / Nội lực",
+            "role": "hạ nhiệt xung lực"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "ép sát tăng ma sát"
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "label_vi": "đổi hướng giảm lực"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "tạo vùng an toàn"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Nhật 13 · La 15 · Hỏa 11",
+            "modern": "Vấn đề chồng sát cùng lúc mới cần xử lý khẩn"
+          },
+          {
+            "ancient": "Nhật 15 · La 1 · Hỏa 29",
+            "modern": "Rủi ro đứng xa không nên phản ứng thái quá"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-luu-nien-an-nan-khong-dinh-kien",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Bích Ngọc Bản Nguyên và luật phá bỏ định kiến Thiện – Ác tinh (Quyển 26–28)",
+      "title_zh": "本原與破善惡偏見",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L74-L80",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 26–28 Tinh Học Đại Thành đưa ra tuyên ngôn đanh thép: tuyệt đối cấm gắn nhãn cố định Hỏa – La – Kế – Bột luôn xấu và Mộc – Khí – Kim – Thủy – Thổ luôn tốt; phải lấy quan hệ Ân – Dụng – Cừu – Nạn với Bản Nguyên từng bàn làm gốc.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 11–30, mục Quyển 26–28 (dòng 74–80).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh (tổng hợp Bích Ngọc Chân Kinh, Trích Kim Toái Ngọc, Lưu Niên Luận)",
+        "foundational_axioms_vi": "Cùng một vận trình và cùng một sao lưu niên nhưng kết quả khác nhau vì Bản Nguyên từng người khác nhau; một sao mang tiếng cứng rắn vẫn thành Ân Tinh nếu hợp cấu trúc.",
+        "polemical_target_vi": "Chấm dứt lối đọc nhị nguyên thiện – ác đóng khung, đồng thời nhắc giữ vững gốc Bản Nguyên thay vì chạy theo số lượng sao phụ rải rác."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "殿駕本原",
+          "han_thuong": "立局第一義",
+          "viet_han_viet": "Điện Giá – Bản Nguyên",
+          "viet_giai_nghia": "Lấy gốc mệnh (Bản Nguyên) làm chuẩn trên cùng và vị trí vượng (Điện Giá) làm đầu cách cục."
+        },
+        {
+          "han_co": "恩用仇難",
+          "han_thuong": "相對功能表",
+          "viet_han_viet": "Ân – Dụng – Cừu – Nạn",
+          "viet_giai_nghia": "Phân loại chức năng tương đối của sao theo quan hệ sinh – khắc với chủ mệnh, không theo tên gọi."
+        },
+        {
+          "han_co": "同運異應",
+          "han_thuong": "根基決定律",
+          "viet_han_viet": "Đồng vận dị ứng",
+          "viet_giai_nghia": "Cùng đi qua một giai đoạn nhưng người có nền gốc khác nhau sẽ nhận kết quả trái ngược."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Mệnh ở Tý thì Mộc – Khí thành Nạn tinh, còn Hỏa – La lại là Ân tinh",
+          "implicit_premise_vi": "Đảo ngược hoàn toàn danh sách thiện – ác phổ biến để nhấn mạnh tính tương đối theo gốc.",
+          "modern_meaning_vi": "Kỹ năng hay tính cách quyết liệt có thể là điểm mạnh lớn khi đặt đúng vai trò phù hợp."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Bản Nguyên làm gốc đối ứng Lưu Niên làm ngọn",
+          "implicit_premise_vi": "Đặt tỷ trọng gốc luôn cao hơn yếu tố nhất thời đi ngang qua.",
+          "modern_meaning_vi": "Gốc không vững thì cơ hội bên ngoài khó tích tụ bền; gốc vững thì thách thức lại giúp rèn bản lĩnh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Lập luận về Bản Nguyên và tính tương đối thiện – ác là triết lý phân tích cấu trúc cổ truyền; không sử dụng để đánh giá đạo đức hay phân tầng con người.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-09-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Quyển 28 khẳng định không thể gọi Hỏa – La luôn xấu và Mộc – Khí luôn tốt ngay cả khi gặp cùng một năm lưu niên?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-09-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Phải đặt ngôi sao vào quan hệ với gốc Bản Nguyên của lá số: ngay cả nhóm sao khai phá quyết liệt như Thất Sát hay trạng thái đất bại vẫn có thể chuyển hóa thành năng lực dựng nền.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-09-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 74–80 trích Bích Ngọc Chân Kinh (Bản Nguyên làm thượng, Điện Giá làm tiên) cùng ví dụ Mệnh cung Tý đảo chiều vai trò Mộc – Khí và Hỏa – La ở Quyển 28.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L74-L80",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-09-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Áp đặt nhãn tốt – xấu cố định làm bỏ lỡ tiềm năng khai phá của những bộ sao mạnh cũng như lơ là rủi ro do sao hiền gây trì trệ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-09-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi Thất Sát hội đủ cát tinh đồng đạo hoặc đất bại gặp Lộc Tồn giữ nền, sức bật và sự liều lĩnh chuyển hóa thành khả năng tổ chức và dựng nghiệp chắc chắn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-09-e",
+          "to_claim_id": "clm-dt-09-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát ví dụ Mệnh Tý ở Quyển 28 dòng 74–80."
+        },
+        {
+          "from_claim_id": "clm-dt-09-c",
+          "to_claim_id": "clm-dt-09-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khẳng định tính tương đối chức năng thay cho nhãn cố định."
+        },
+        {
+          "from_claim_id": "clm-dt-09-ctr",
+          "to_claim_id": "clm-dt-09-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản ánh rủi ro gán nhãn thiện – ác máy móc."
+        },
+        {
+          "from_claim_id": "clm-dt-09-rev",
+          "to_claim_id": "clm-dt-09-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Chỉ rõ hai chốt chuyển hóa bằng cát tinh đồng đạo và Lộc Tồn."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Đảo chiều vai trò theo gốc Bản Nguyên",
+        "source_image_vi": "Không có sao cố định tốt hay xấu ngoài ngữ cảnh",
+        "nodes": [
+          {
+            "label_vi": "Bản Nguyên gốc",
+            "role": "định danh Ân/Nạn"
+          },
+          {
+            "label_vi": "Sao khai phá mạnh",
+            "role": "vốn mang sức bật cao"
+          },
+          {
+            "label_vi": "Nhãn cứng nhắc",
+            "role": "dễ đánh giá sai lệch"
+          },
+          {
+            "label_vi": "Cát tinh / Lộc Tồn",
+            "role": "chuyển hóa thành nền"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "định lại vai trò"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "gây hiểu nhầm cố định"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "ổn định sức bật"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Đồng vận dị ứng",
+            "modern": "Cùng biến động thị trường nhưng mỗi tổ chức chịu tác động khác nhau"
+          },
+          {
+            "ancient": "Bại địa gặp Lộc Tồn",
+            "modern": "Giai đoạn đổi mới vẫn giữ được chân kiềng tài chính"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-kieu-ao-cuong-nhu-tam-minh",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Kiều Ao Kinh Quyển 29 và Định Quang Duật Cương – Nhu (Quyển 30)",
+      "title_zh": "嶠奧經與剛柔分類",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L87-L96",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Hai quyển khép bộ (29–30) mở rộng ngoài khuôn miếu – hãm thông thường bằng phép Kiều Ao (đảo chiều chế hóa) và phân loại Định Quang Duật chia 11 diệu làm hai phe tính chất Cương – Nhu vượt lên trên danh nghĩa âm dương bề mặt.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Khâm Định Tinh Học Đại Thành Quyển 11–30, mục Quyển 29–30 (dòng 87–96).",
+      "author_context": {
+        "era_vi": "Minh (biên soạn 1563 · hiệu đính Tứ Khố 1781)",
+        "authors_vi": "Vạn Dân Anh · trích Đặng Thái Sử Kiều Ao Kinh và Định Quang Duật Thiên Cơ Uyên Vi",
+        "foundational_axioms_vi": "Phải phân biệt hình thức bề mặt với thực chất bên trong: sao mang danh Dương nhưng tính Nhu (Thủy, Mộc) khác hẳn sao mang danh Âm nhưng tính Cương (Kim, Hỏa); nghịch cảnh có thể rèn chất liệu mới.",
+        "polemical_target_vi": "Nhắc người đọc thận trọng trước cả hai cực đoan: vừa tránh lệ thuộc khuôn miếu – hãm cứng nhắc, vừa lưu ý chính Vạn Dân Anh xếp thuyết Nhị Minh Tam Ám vào mục biệt quyết vì quá khắt khe."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "嶠奧",
+          "han_thuong": "逆而合道",
+          "viet_han_viet": "Kiều Ao",
+          "viet_giai_nghia": "Phép đọc biến cách nghịch chiều thông thường nhờ cơ chế chế hóa sâu bên trong."
+        },
+        {
+          "han_co": "三明一暗",
+          "han_thuong": "柔派四曜",
+          "viet_han_viet": "Tam Minh Nhất Ám",
+          "viet_giai_nghia": "Nhóm sao thiên về tính Nhu gồm Kim, Thủy, Mộc (3 sáng) và Tử Khí (1 dịu) theo bài ca cổ."
+        },
+        {
+          "han_co": "陽中陰",
+          "han_thuong": "名實二分",
+          "viet_han_viet": "Dương trung Âm",
+          "viet_giai_nghia": "Phân biệt danh gọi bên ngoài với tính chất ứng xử thực tế bên trong (như Thủy – Mộc mềm, Kim – Hỏa cứng)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "Kim lạc không như rìu gỉ kim thêu cần lửa nung thành dụng",
+          "implicit_premise_vi": "Dùng ẩn dụ nghề rèn để chỉ ra khoảng trống hay điểm nghẽn có thể là nguyên liệu cho bước tái tạo.",
+          "modern_meaning_vi": "Biết tận dụng lực điều tiết giúp chuyển đổi chất liệu chưa hoàn chỉnh thành công cụ giá trị."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Bài ca xếp Kim vào Tam Minh nhưng văn xuôi bổ chính Kim tính Cương (Âm trung Dương)",
+          "implicit_premise_vi": "Tự hiệu đính ngay trong cùng quyển sách giữa cách xếp theo ca quyết và theo bản chất ngũ hành.",
+          "modern_meaning_vi": "Không bao giờ tin một bảng phân loại duy nhất mà bỏ qua chú thích bổ chính."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Danh sách 16 sự việc cực đoan ở cuối Quyển 30 chỉ là ghi chép văn bản học cổ khi luận Tứ Chính phá đãng; tuyệt đối không trích ra để hù dọa hay gắn nhãn định mệnh. Kiều Ao chỉ là góc đọc phản biện bổ sung, không phải quy luật thay thế tiêu chuẩn.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-10-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Định Quang Duật Quyển 30 bổ sung điều gì khi người đọc đã quen phân loại cát – hung theo miếu – hãm truyền thống?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-10-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Tách danh xưng bên ngoài khỏi tính chất Cương – Nhu thực sự giúp nhận ra khi nào khoảng trống cộng thêm sát lực trở thành lò rèn sáng tạo thay vì chỉ là trở ngại.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-10-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 87–96 ghi lại phép Kiều Ao (rìu gỉ kim thêu cần lửa nung), dẫn song song bài ca Tam Minh Nhất Ám với đoạn văn xuôi bổ chính tính Cương của Kim – Hỏa và lời dè dặt của Vạn Dân Anh.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L87-L96",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-10-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi khoảng trống Không Vong đi cùng sát tinh dễ gây biến động mạnh và đòi hỏi thích nghi liên tục nếu thiếu khung điều phối.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-10-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi có nhóm Đế – Phúc sáng rõ chế ngự và giữ định hướng, xung lực đảo chiều của Kiều Ao trở thành chất xúc tác đổi mới và tái cấu trúc hiệu quả.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-10-e",
+          "to_claim_id": "clm-dt-10-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Ghi nhận trung thực cả bài ca lẫn văn xuôi bổ chính ở dòng 87–96."
+        },
+        {
+          "from_claim_id": "clm-dt-10-c",
+          "to_claim_id": "clm-dt-10-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Cho thấy giá trị của phân loại Cương – Nhu vượt danh nghĩa bề mặt."
+        },
+        {
+          "from_claim_id": "clm-dt-10-ctr",
+          "to_claim_id": "clm-dt-10-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Lưu ý độ khắt khe của thuyết biệt quyết."
+        },
+        {
+          "from_claim_id": "clm-dt-10-rev",
+          "to_claim_id": "clm-dt-10-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Chỉ ra chốt cân bằng nhờ nhóm Đế – Phúc chế ngự."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Lò rèn Kiều Ao và hai phe Cương – Nhu",
+        "source_image_vi": "Danh nghĩa bề mặt vs Bản chất thực tế",
+        "nodes": [
+          {
+            "label_vi": "Dương tính Nhu",
+            "role": "Thủy · Mộc · Tử Khí"
+          },
+          {
+            "label_vi": "Âm tính Cương",
+            "role": "Hỏa · Kim · Thổ"
+          },
+          {
+            "label_vi": "Biến cách Kiều Ao",
+            "role": "nghịch để tái tạo"
+          },
+          {
+            "label_vi": "Đế Phúc điều tiết",
+            "role": "giữ vững cân bằng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "linh hoạt dẫn dắt"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "cương nghị đột phá"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "kiểm soát quá mức"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Rìu gỉ kim thêu cần lửa nung",
+            "modern": "Khó khăn đặt đúng ngưỡng giúp tinh luyện kỹ năng"
+          },
+          {
+            "ancient": "Thuyết biệt quyết cần đọc có chọn lọc",
+            "modern": "Luôn đặt lời cảnh báo của biên tập viên bên cạnh ca quyết"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-qualo-44-chu-va-cung-do-chu",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Bốn mươi bốn chữ Khán Pháp và phân tầng Cung Chủ (Châu) – Độ Chủ (Huyện)",
+      "title_zh": "四十四字與宮度主",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L28-L90",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Trương Quả Tinh Tông đặt 44 chữ vàng nhập môn khán pháp (Thể – Dụng, Sinh – Khắc – Chế – Hóa, Hướng – Bối, Tiền – Hậu, Nghênh – Tống, Minh – Hối, Thăng – Trầm, Yểm – Thực, Kỳ Giới) cạnh ẩn dụ nổi tiếng ví Cung Chủ là Quan Tri Châu và Độ Chủ là Quan Huyện Lệnh.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Trương Quả Tinh Tông Toàn Tập, phần 1–3 (dòng 28–90).",
+      "author_context": {
+        "era_vi": "Đường (tương truyền Trương Quả khởi tông) · bản biên tập mở rộng đời sau",
+        "authors_vi": "Dòng Tinh Mệnh Tố Nguyên (Trương Quả Lão)",
+        "foundational_axioms_vi": "Một cấu trúc phức tạp luôn có hai cấp quản trị: khung vĩ mô (Cung Chủ / khu phố) và đơn vị vi mô (Độ Chủ / ngôi nhà ở thực); đánh giá bền vững phải nhìn từ trong ra ngoài.",
+        "polemical_target_vi": "Ngăn lối đọc hời hợt chỉ nhìn cung lớn hoặc một sao giữ nền (như Lộc Tồn) mà bỏ qua thứ tự trước – sau, hướng quay mặt hay quay lưng và ranh giới Kỳ Giới."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "四十四字訣",
+          "han_thuong": "入門觀法綱",
+          "viet_han_viet": "44 chữ khán pháp",
+          "viet_giai_nghia": "Hệ từ vựng cốt lõi đo quan hệ, vị trí tương đối, độ sáng và vùng giao biên."
+        },
+        {
+          "han_co": "正垣偏垣",
+          "han_thuong": "州縣雙層主",
+          "viet_han_viet": "Chính Viên – Thiên Viên",
+          "viet_giai_nghia": "Cặp thuật ngữ ví Cung Chủ như cấp châu (rộng) và Độ Chủ như cấp huyện (trực tiếp)."
+        },
+        {
+          "han_co": "奇界",
+          "han_thuong": "雙宮交界處",
+          "viet_han_viet": "Kỳ Giới",
+          "viet_giai_nghia": "Vùng ranh giới chuyển tiếp giữa hai cung hoặc hai tú khiến nền tảng dễ dao động."
+        },
+        {
+          "han_co": "向背",
+          "han_thuong": "趨避相對角",
+          "viet_han_viet": "Hướng – Bối",
+          "viet_giai_nghia": "Sao tốt quay về hướng ta tăng ích, sao gây cản quay lưng lại bớt xung đột."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "Cung Chủ là Quan Tri Châu hay cái nhà lớn, Độ Chủ là Quan Huyện Lệnh hay người chủ nhà",
+          "implicit_premise_vi": "Ví von hành chính – cư trú làm rõ ngay tầng nào sát thân và quyết định trực tiếp hơn.",
+          "modern_meaning_vi": "Môi trường ngành nghề thuận lợi chưa đủ nếu quy trình vận hành trực tiếp bị lỏng lẻo."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Hướng – Bối, Tiền – Hậu, Nghênh – Tống, Minh – Hối, Thăng – Trầm",
+          "implicit_premise_vi": "Mỗi khái niệm đi liền cặp nghịch hướng để bắt buộc xem xét hai chiều tác động.",
+          "modern_meaning_vi": "Bắt buộc kiểm tra cả yếu tố đến trước, đi sau và góc chiếu thuận – nghịch."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Trương Quả Tinh Tông dùng kinh độ 28 Tú thực trên Hoàng Đạo kèm Tuế Sai khoảng 70 năm 1 độ; không chép bảng tiết khí cổ thẳng cho thế kỷ XXI mà phải dùng lịch thiên văn thực nếu tính toán Tinh Tông.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-11-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Trương Quả Tinh Tông ví Cung Chủ như Tri Châu còn Độ Chủ như Huyện Lệnh và đòi hỏi kiểm tra thêm Tiền – Hậu, Hướng – Bối?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-11-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Cung vị rộng và sao giữ nền (như Lộc Tồn) chỉ là bước đầu; hiệu quả thực tế phụ thuộc sát vào bộ trợ lực trực tiếp, trật tự trước – sau và việc tránh bị chồng lấn sát – Kỵ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-11-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 28–90 hệ thống 44 chữ vàng khán pháp (gồm Thể – Dụng, Hướng – Bối, Kỳ Giới), tốc độ 11 diệu, Thập Can Biến Diệu và bảng đối chiếu Chính Viên – Thiên Viên ở Quyển 10.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L28-L90",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-11-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Có Lộc Tồn hay cung tốt nhưng đi vào vùng giao biên thiếu ổn định hoặc gặp sát tinh – Hóa Kỵ chồng lấn thì sức giữ nền bị bào mòn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-11-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi hội đủ bộ phụ trợ mạnh (Phủ – Tướng – Xương – Khúc – Khôi – Việt) mà không bị Hóa Kỵ xung phá đối cung, cả khung lớn lẫn tầng trực tiếp đều vận hành trơn tru.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-11-e",
+          "to_claim_id": "clm-dt-11-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Tổng hợp từ phần 1–3 Trương Quả Tinh Tông dòng 28–90."
+        },
+        {
+          "from_claim_id": "clm-dt-11-c",
+          "to_claim_id": "clm-dt-11-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhấn mạnh quy tắc đọc hai tầng từ vi mô đến vĩ mô."
+        },
+        {
+          "from_claim_id": "clm-dt-11-ctr",
+          "to_claim_id": "clm-dt-11-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ghi rõ ranh giới hao tổn khi gặp chồng lấn sát – Kỵ."
+        },
+        {
+          "from_claim_id": "clm-dt-11-rev",
+          "to_claim_id": "clm-dt-11-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định chốt bền vững bằng phụ trợ đồng bộ và trục sạch Kỵ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Hai tầng Cung Chủ và Độ Chủ",
+        "source_image_vi": "Tri Châu (khung lớn) · Huyện Lệnh (trực tiếp)",
+        "nodes": [
+          {
+            "label_vi": "Cung Chủ (Châu)",
+            "role": "khung rộng 12 cung"
+          },
+          {
+            "label_vi": "Độ Chủ (Huyện)",
+            "role": "điểm tựa trực tiếp"
+          },
+          {
+            "label_vi": "Hướng – Tiền",
+            "role": "chiều thuận hỗ trợ"
+          },
+          {
+            "label_vi": "Kỳ Giới / Sát Kỵ",
+            "role": "vùng cần cảnh giác"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "khoanh vùng chi tiết"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "trợ lực đúng hướng"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "bào mòn nền tảng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Độ Chủ như người chủ nhà",
+            "modern": "Chất lượng đội ngũ và thói quen hằng ngày quyết định hiệu quả thật"
+          },
+          {
+            "ancient": "Hướng – Bối của sao",
+            "modern": "Đọc hướng tác động thay vì chỉ đếm tên sao trong khung"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-dam-tinh-ao-luan-thuc-nghiem",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Chí Bảo Luận và tiếng nói thực nghiệm 20 năm trong Đàm Tinh Áo Luận",
+      "title_zh": "至寶論與談星奧論",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L115-L171",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "HO_VAN",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Quyển 4 (Chí Bảo Luận) và Quyển 9 (Đàm Tinh Áo Luận) giữ tinh thần thực chứng hiếm thấy trong cổ học: tự đặt câu hỏi phản ví dụ để bác công thức cứng nhắc và ghi thẳng những quy tắc sách cũ đem nghiệm suốt 20 năm không ứng.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Trương Quả Tinh Tông Toàn Tập, phần 4 và 6 (dòng 115–171).",
+      "author_context": {
+        "era_vi": "Đường – Tống – Minh (lớp bình biên thực nghiệm 20 năm)",
+        "authors_vi": "Dòng Trương Quả Tinh Tông · người bình biên Đàm Tinh Áo Luận (Quyển 9)",
+        "foundational_axioms_vi": "Quy tắc cổ chỉ đáng giữ khi vượt qua phép thử phản ví dụ; thấy một yếu tố mang danh khó khăn đứng gần mặt trăng hay lộc tinh chưa đủ để phán xấu nếu nền gốc vẫn vững.",
+        "polemical_target_vi": "Công khai phê bình thói trích dẫn sách cũ mù quáng mà không đối chiếu ca thực tế, đặc biệt là thói hù dọa dựa vào một sao phụ đứng lẻ."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "至寶論",
+          "han_thuong": "反例破執說",
+          "viet_han_viet": "Chí Bảo Luận",
+          "viet_giai_nghia": "Thiên hỏi đáp dùng ba tình huống phản ví dụ để phá bỏ cách học thuộc máy móc."
+        },
+        {
+          "han_co": "談星奧論",
+          "han_thuong": "廿年實證記",
+          "viet_han_viet": "Đàm Tinh Áo Luận",
+          "viet_giai_nghia": "Lời ghi chép kiểm chứng 20 năm tự loại bỏ các câu phú cổ không còn ứng nghiệm."
+        },
+        {
+          "han_co": "兩岐斷纏",
+          "han_thuong": "交度不穩點",
+          "viet_han_viet": "Lưỡng Kỳ Đoạn Triền",
+          "viet_giai_nghia": "Điểm chuyển ranh giữa hai tú kế tiếp đòi hỏi xác định giờ – khắc sinh chuẩn xác."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "HO_VAN",
+          "han_snippet": "Đủ Đường Phù – Quốc Ấn nhưng sao vẫn thiếu ổn định? Vì rơi vào tuần Không Vong!",
+          "implicit_premise_vi": "Đưa phản ví dụ cụ thể để ép người đọc kiểm tra điều kiện ẩn trước khi kết luận.",
+          "modern_meaning_vi": "Mọi tín hiệu tích cực đều cần kiểm chứng lại các điều kiện ràng buộc chìm bên dưới."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Nguyệt Bột đồng triền Lộc nhiều lần không hề nghiệm hung",
+          "implicit_premise_vi": "Đối chiếu trực tiếp giữa câu phú lý thuyết và ghi chép kiểm chứng thực địa 20 năm.",
+          "modern_meaning_vi": "Tôn trọng bằng chứng thực tế hơn nỗi sợ truyền miệng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Đàm Tinh Áo Luận là bằng chứng lịch sử về tinh thần hoài nghi lành mạnh thời cổ chứ không phải nghiên cứu thống kê hiện đại; mọi ca ví dụ cổ về tai nạn hay tuổi thọ đều được lọc bỏ khỏi kết luận ứng dụng.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-12-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Tinh thần tự kiểm chứng 20 năm của Đàm Tinh Áo Luận nhắc người đọc hiện đại điều gì khi cả mệnh cung lẫn vận hạn đều có vẻ thiếu trợ lực?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-dt-12-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Ngay cả khi cả nền gốc lẫn vận hạn đều ít sao nâng đỡ, không được kết luận bi quan tuyệt đối: phải kiểm tra kỹ ranh giới giờ khắc, các điều kiện ẩn và sự hiện diện của Phúc – Âm cứu giải.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-dt-12-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 115–171 chép phần Chí Bảo Luận (3 câu hỏi phản ví dụ tại Quyển 4) và bốn kết luận thực nghiệm của Quyển 9 tự phủ nhận một số lời cảnh báo máy móc sách cũ.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L115-L171",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-dt-12-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Giai đoạn cả mệnh lẫn vận đều thiếu cát tinh dễ tạo cảm giác phải tự gánh áp lực và khó bứt tốc nếu không chuẩn bị phương án dự phòng.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-dt-12-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi có Phúc – Âm lâm chiếu hoặc điều chỉnh giờ – khắc và kế hoạch hành động thực tế, nhận định bi quan bị bác bỏ và mạch đi lại ổn định hơn.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-12-e",
+          "to_claim_id": "clm-dt-12-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn trực tiếp từ Quyển 4 và lời mở đầu Quyển 9 dòng 115–171."
+        },
+        {
+          "from_claim_id": "clm-dt-12-c",
+          "to_claim_id": "clm-dt-12-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Khẳng định kỷ luật kiểm chứng phản ví dụ."
+        },
+        {
+          "from_claim_id": "clm-dt-12-ctr",
+          "to_claim_id": "clm-dt-12-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Chỉ ra cảm giác thiếu trợ lực khi cả nền lẫn vận đều ít sao cát."
+        },
+        {
+          "from_claim_id": "clm-dt-12-rev",
+          "to_claim_id": "clm-dt-12-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Mở chốt cứu giải bằng Phúc – Âm và kiểm tra lại giả định gốc."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Vòng tự phản biện thực nghiệm 20 năm",
+        "source_image_vi": "Câu phú cổ → Phản ví dụ → Ghi chép thực tế",
+        "nodes": [
+          {
+            "label_vi": "Quy tắc sách cũ",
+            "role": "giả thuyết ban đầu"
+          },
+          {
+            "label_vi": "Phản ví dụ",
+            "role": "Chí Bảo Luận Q.4"
+          },
+          {
+            "label_vi": "Thực nghiệm 20 năm",
+            "role": "lọc câu không ứng"
+          },
+          {
+            "label_vi": "Phúc Âm cứu giải",
+            "role": "điều chỉnh kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "kiểm tra điều kiện ẩn"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "đối chiếu ca thực"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "gỡ bỏ phán một chiều"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Chủ nghĩa hoài nghi cổ điển",
+            "modern": "Tư duy kiểm thử thực nghiệm trước khi tin câu khẩu quyết"
+          },
+          {
+            "ancient": "Lưỡng Kỳ Đoạn Triền",
+            "modern": "Luôn kiểm tra độ chính xác của dữ liệu đầu vào quanh ranh giới"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-thai-am-cuu-dao-va-bach-luc",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Thái Âm Cửu Đạo và Động Vi Bách Lục Hạn 100,5 năm (Quyển 10–11, 16–17)",
+      "title_zh": "太陰九道與洞微百六",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L204-L256",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Phần cuối Trương Quả Tinh Tông kết hợp hai hệ thời gian tinh vi: chín đường đi của Thái Âm theo mùa sinh (Hoàng – Thanh – Bạch – Xích – Hắc Đạo, giải thích độ lệch khi sinh sát giờ) và đại hạn Động Vi Bách Lục 100,5 năm chia theo tỷ trọng Lạc Thư (45,5) + Hà Đồ (55).",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Trương Quả Tinh Tông Toàn Tập, phần 8–9 (dòng 204–256).",
+      "author_context": {
+        "era_vi": "Đường – Tống – Minh (tổng hợp Quyển 10–11 và 16–17)",
+        "authors_vi": "Dòng Trương Quả Tinh Tông · Chu Nhược Thủy (Thái Âm Luận)",
+        "foundational_axioms_vi": "Mặt Trăng di chuyển 12–14 độ mỗi ngày nhanh gấp chục lần Mặt Trời nên độ phân giải vận hành theo thời gian mịn hơn; trong hành hạn, Sinh Xuất (tiết khí rút sức) đáng ngại hơn cả va chạm trực tiếp.",
+        "polemical_target_vi": "Tránh hiểu lầm đại hạn luôn đều nhau 10 năm bất kể cung độ và cảnh báo người đang gặp giai đoạn thuận lợi quên giữ sức vì tiêu hao ngầm (Tiết Khí)."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "太陰九道",
+          "han_thuong": "五色月行道",
+          "viet_han_viet": "Thái Âm Cửu Đạo",
+          "viet_giai_nghia": "Chia quỹ đạo Mặt Trăng theo ngũ hành tương quan với mùa sinh thành Hoàng, Thanh, Bạch, Xích, Hắc Đạo."
+        },
+        {
+          "han_co": "洞微百六",
+          "han_thuong": "百歲半大限",
+          "viet_han_viet": "Động Vi Bách Lục",
+          "viet_giai_nghia": "Chu kỳ hạn 100,5 năm (bốn cung chính 45,5 năm cộng tám cung còn lại 55 năm) phân độ theo cung."
+        },
+        {
+          "han_co": "泄氣",
+          "han_thuong": "生出耗元氣",
+          "viet_han_viet": "Tiết Khí (Sinh Xuất)",
+          "viet_giai_nghia": "Tình trạng phải liên tục xuất sức nuôi dưỡng bên ngoài làm cạn năng lượng dự trữ nhanh hơn bị khắc."
+        },
+        {
+          "han_co": "凶迎凶送",
+          "han_thuong": "前後限交界",
+          "viet_han_viet": "Hung Nghênh – Hung Tống",
+          "viet_giai_nghia": "Phân biệt áp lực chờ sẵn trước mặt bước hạn với áp lực đã lùi về phía sau."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Thượng Huyền tiến khí đối chiếu Hạ Huyền thoái khí; Hung Nghênh đối chiếu Hung Tống",
+          "implicit_premise_vi": "Lập cặp pha tăng – giảm theo quỹ đạo ánh sáng trăng và hướng bước vào hay đi ra của hạn.",
+          "modern_meaning_vi": "Cùng một thách thức nhưng bước vào (đang tăng áp) đòi hỏi chuẩn bị khác hẳn khi đã đi qua."
+        },
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "Sợ khắc nhưng sợ nhất Tiết Khí; bốn cung 45,5 cộng tám cung 55 tròn 100,5 năm",
+          "implicit_premise_vi": "Kết hợp quy luật hao năng lượng với phép chia Hà Đồ – Lạc Thư.",
+          "modern_meaning_vi": "Giữ nhịp sức bền quan trọng ngang việc đối phó với biến động bất ngờ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Hệ Động Vi Bách Lục 100,5 năm là thang thời gian biểu tượng cổ đại dựa trên Hà Đồ – Lạc Thư; không phải ước lượng tuổi thọ y khoa và không thay thế đại hạn 10 năm trong Tử Vi.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-13-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Quyển 16 cảnh báo hành hạn gặp Tiết Khí (hao lực ngầm) còn cần thận trọng hơn cả va chạm và phân biệt Hung Nghênh với Hung Tống?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-13-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Giai đoạn vận hạn bấp bênh (gặp sát đồng cung hoặc trùng lớp hạn) dễ bào mòn nội lực nhanh nếu người đi trước không có điểm tựa nâng đỡ; ngược lại vận hạn nâng đỡ vẫn cần dè chừng khi áp sát giao giới hạn sát.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-13-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 204–256 trình bày bảng 5 nhóm Cửu Đạo của Thái Âm, Thượng – Hạ Huyền, bảng niên số 12 cung Bách Lục cộng tròn 100,5 năm và năm định luật Đảo Hạn Trực Chỉ.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L204-L256",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-13-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Trong giai đoạn vận hạn bấp bênh hoặc trùng điểm giao hạn có sát lực, việc dồn quá nhiều nguồn lực ra ngoài dễ dẫn tới quá tải và hụt hơi.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-dt-13-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi vận hạn có cát hóa nâng đỡ mà không bị sát tinh đồng cung cản trở, năng lượng phục hồi nhanh và người hành hạn chủ động phân bổ lại được nhịp công việc.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-13-e",
+          "to_claim_id": "clm-dt-13-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát dòng 204–256 về Cửu Đạo Thái Âm và bảng 100,5 năm."
+        },
+        {
+          "from_claim_id": "clm-dt-13-c",
+          "to_claim_id": "clm-dt-13-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải thích cơ chế hao hụt ngầm (Tiết Khí) trong hành hạn."
+        },
+        {
+          "from_claim_id": "clm-dt-13-ctr",
+          "to_claim_id": "clm-dt-13-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Nhận diện áp lực khi vận hạn bấp bênh hoặc chạm giao giới."
+        },
+        {
+          "from_claim_id": "clm-dt-13-rev",
+          "to_claim_id": "clm-dt-13-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Chốt cân bằng bằng nhịp vận hạn nâng đỡ ít sát."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Pha Mặt Trăng và nhịp 100,5 năm",
+        "source_image_vi": "Cửu Đạo theo mùa · Bách Lục Lạc Thư + Hà Đồ",
+        "nodes": [
+          {
+            "label_vi": "Thái Âm 13°/ngày",
+            "role": "đổi pha cực nhanh"
+          },
+          {
+            "label_vi": "Bách Lục (100,5)",
+            "role": "chia độ không đều"
+          },
+          {
+            "label_vi": "Vận hạn bấp bênh",
+            "role": "nguy cơ Tiết Khí"
+          },
+          {
+            "label_vi": "Vận hạn nâng đỡ",
+            "role": "giữ nhịp phục hồi"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "định nhịp chi tiết"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "cảnh báo giao biên"
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "bồi lại năng lượng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Tiết Khí nặng hơn bị khắc",
+            "modern": "Làm quá sức liên tục kiệt lực hơn một lần va chạm ngắn"
+          },
+          {
+            "ancient": "Hung Nghênh vs Hung Tống",
+            "modern": "Lo phòng bị trước ngưỡng chuyển hạn thay vì nhìn lại chuyện đã qua"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-dao-tang-luan-thu-tu-muoi-buoc",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Đạo Tạng Tử Vi Đẩu Số Quyển 1: Luận Thứ Tự mười bước và Tam Khán Mệnh Cung",
+      "title_zh": "道藏論次序十步",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L6-L67",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/dao-tang-tu-vi-dau-so/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Bản song ngữ Hán – Hán Việt Đạo Tạng Tử Vi Đẩu Số (thuộc phạm vi công cộng) mở đầu Quyển 1 bằng thiên Luận Thứ Tự: quy trình đọc nghiêm ngặt từ định giờ khắc, lập khung nền, xem cường nhược và tam phương tứ chính, rồi mới đi tới hành vận và lưu niên — tuyệt đối không nhảy cóc.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Đạo Tạng Tử Vi Đẩu Số (bản hiếm song ngữ Hán – Hán Việt), Quyển 1, mục Luận Thứ Tự (dòng 6–67).",
+      "author_context": {
+        "era_vi": "Tư liệu cổ tịch Đạo Tạng (bản song ngữ lưu hành công cộng)",
+        "authors_vi": "Vô danh cổ tịch (Đạo Tạng Tử Vi Đẩu Số Quyển 1)",
+        "foundational_axioms_vi": "Đọc một bản đồ cổ đòi hỏi đúng thứ tự từ gốc đến ngọn: khóa giờ sinh và khung tĩnh trước (bước 1–4), đối chiếu hành vận và lưu niên sau (bước 5–8), kèm kiểm tra có hay không sự cứu trợ.",
+        "polemical_target_vi": "Chấm dứt thói bỏ qua kiểm tra khung giờ và sức bền tổng thể (tam phương tứ chính, độ cường nhược) để nhảy thẳng vào một sao lẻ hay lời đoán rời rạc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "論次序",
+          "han_thuong": "十步讀盤綱",
+          "viet_han_viet": "Luận thứ tự",
+          "viet_giai_nghia": "Quy trình chuẩn mười bước sắp xếp trình tự từ định thì khắc đến lưu niên."
+        },
+        {
+          "han_co": "三看命宮",
+          "han_thuong": "空貴與三方",
+          "viet_han_viet": "Tam khán Mệnh cung",
+          "viet_giai_nghia": "Bước ba xét sao thủ mệnh, tam phương tứ chính và độ sinh khắc vận hạn cùng trục."
+        },
+        {
+          "han_co": "加盤通關",
+          "han_thuong": "疊盤察脈法",
+          "viet_han_viet": "Gia bàn thông quan",
+          "viet_giai_nghia": "Kỹ thuật chồng bàn và kiểm tra đường nối thông khí giữa các cung liên quan."
+        },
+        {
+          "han_co": "有無救助",
+          "han_thuong": "救應先行律",
+          "viet_han_viet": "Hữu vô cứu trợ",
+          "viet_giai_nghia": "Bước tám luôn kiểm tra sự tồn tại của yếu tố cứu đỡ trước khi đánh giá khó khăn."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "Nhất định thì khắc, nhị khởi bát tự, tam lập cách cục, tứ bài tinh thần, ngũ lập tọa mệnh",
+          "implicit_premise_vi": "Xâu chuỗi mười bước thành vần bốn chữ giúp giữ kỷ luật quy trình.",
+          "modern_meaning_vi": "Mọi bài phân tích đều phải qua bước kiểm tra độ chuẩn dữ liệu đầu vào trước."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Cường nhược đi trước cát hung; Hữu vô cứu trợ đi kèm thần sát",
+          "implicit_premise_vi": "Luôn ghép lực cản bên cạnh khả năng chống đỡ.",
+          "modern_meaning_vi": "Không đánh giá rủi ro mà bỏ sót nguồn lực dự phòng."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Hai mục cuối (9–10) của thiên Luận Thứ Tự cổ văn chép theo lối đe dọa nặng của thời xưa và được lược bỏ hoàn toàn khỏi diễn giải hiện đại; chỉ giữ phương pháp luận trình tự bước 1–8 để tham chiếu học thuật.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-14-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao Đạo Tạng Quyển 1 đặt việc xem tam phương tứ chính, cường nhược và có hay không sự cứu trợ trước mọi phán đoán về lưu niên?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-14-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Nếu khung nền tam phương hội đủ cát tinh và các sao Đế – Phúc sáng rõ nâng đỡ, hệ thống đã có vùng đệm ổn định để xử lý thách thức từng năm.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-14-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 6–67 Đạo Tạng ghi rõ trình tự 10 bước, nhắc đến tam phương tứ chính, gia bàn thông quan, phản ngâm phục ngâm và nguyên tắc hữu vô cứu trợ ở bước 8.",
+          "source_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L6-L67",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-14-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi nền tảng tam phương hội cát nhưng chính dòng Lộc lại gặp xung phá, hoặc lực khách mạnh lấn lực chủ, sự chủ quan theo cảm tính dễ gây hao hụt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-14-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi Đế – Phúc giữ thế sáng chế ngự cân bằng mà không để khách lấn chủ, khung nền mười bước xác nhận nội lực đủ vững để đi qua biến động lưu niên.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-14-e",
+          "to_claim_id": "clm-dt-14-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát trình tự bước 1–8 ở dòng 6–67 bản Đạo Tạng."
+        },
+        {
+          "from_claim_id": "clm-dt-14-c",
+          "to_claim_id": "clm-dt-14-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Làm rõ kỷ luật đọc từ dữ liệu gốc tới lưu niên."
+        },
+        {
+          "from_claim_id": "clm-dt-14-ctr",
+          "to_claim_id": "clm-dt-14-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Lưu ý rủi ro Lộc gặp xung phá hoặc khách lấn chủ."
+        },
+        {
+          "from_claim_id": "clm-dt-14-rev",
+          "to_claim_id": "clm-dt-14-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác nhận điều kiện vững nền bằng Đế – Phúc và tam phương."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Quy trình mười bước từ gốc tới ngọn",
+        "source_image_vi": "Khóa giờ → Lập khung → Tam phương → Lưu niên",
+        "nodes": [
+          {
+            "label_vi": "Định thì khắc",
+            "role": "chuẩn hóa đầu vào"
+          },
+          {
+            "label_vi": "Lập khung nền",
+            "role": "cường nhược cách cục"
+          },
+          {
+            "label_vi": "Tam phương / Lộc",
+            "role": "đo nguồn lực hỗ trợ"
+          },
+          {
+            "label_vi": "Hữu vô cứu trợ",
+            "role": "kiểm đệm an toàn"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xây nền vững trước"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "phối hội cát tổng lực"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "soát rủi ro & cứu đỡ"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Nhất định thì khắc",
+            "modern": "Dữ liệu thời gian sai khiến toàn bộ bước sau mất ý nghĩa"
+          },
+          {
+            "ancient": "Hữu vô cứu trợ",
+            "modern": "Mọi đánh giá áp lực phải đi kèm kiểm kê nguồn dự phòng"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-chieu-dom-thap-bat-phi-tinh",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Chiếu Đởm Kinh: Thập Bát Phi Tinh Trực Chỉ và nhịp khởi cung Đạo Tạng",
+      "title_zh": "照膽經十八飛星序",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L270-L361",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/dao-tang-tu-vi-dau-so/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Ngay sau phần tổng luận thì khắc, Đạo Tạng Tử Vi Đẩu Số bảo lưu trọn vẹn bài tựa Chiếu Đởm Kinh Tứ Ngôn Thập Bát Phi Tinh Trực Chỉ — hệ thống tiền thân dùng 18 sao chính/phụ cùng Thiên Khốc hợp Thái Tuế (12 sao từ Tử Vi tới Thiên Lộc cùng 6 sao tháng/chi Thiên Trượng, Dị, Mao, Nhận, Hình, Diêu và sao Khốc) trước khi định hình 14 chính tinh Tử Vi Toàn Thư.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Đạo Tạng Tử Vi Đẩu Số, mục Chiếu Đởm Kinh (dòng 270–361).",
+      "author_context": {
+        "era_vi": "Tư liệu cổ tịch Đạo Tạng (bản song ngữ lưu hành công cộng)",
+        "authors_vi": "Vô danh cổ tịch (hệ Thập Bát Phi Tinh cổ truyền)",
+        "foundational_axioms_vi": "Chiếu Đởm Kinh an nhóm 12 sao ngược chiều từ vị trí khởi theo năm sinh (mỗi cung một sao), an Thiên Trượng – Dị – Mao – Nhận theo tháng sinh và an Thân bằng tốc độ hai ngày rưỡi qua một cung.",
+        "polemical_target_vi": "Giữ ranh giới trường phái rạch ròi: tuyệt đối không trộn phép an sao 18 Phi Tinh cổ của Đạo Tạng (như Mệnh từ Trượng tới Mão) vào bảng 14 chính tinh Tử Vi Toàn Thư hay Tân Biên."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "十八飛星",
+          "han_thuong": "紫微古星系",
+          "viet_han_viet": "Thập Bát Phi Tinh",
+          "viet_giai_nghia": "Hệ cổ mười tám sao khởi bằng năm – tháng – giờ sinh, tiền thân lịch sử của Tử Vi."
+        },
+        {
+          "han_co": "天杖",
+          "han_thuong": "定命定身樞",
+          "viet_han_viet": "Thiên Trượng",
+          "viet_giai_nghia": "Ngôi sao mốc khởi từ cung Tý đi nghịch theo tháng sinh để từ đó an Mệnh và Thân."
+        },
+        {
+          "han_co": "兩日半一宮",
+          "han_thuong": "安身逆行律",
+          "viet_han_viet": "2,5 ngày một cung",
+          "viet_giai_nghia": "Tốc độ bước cung khi đếm nghịch từ Thiên Trượng tới ngày sinh để định cung Thân."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "Tử khởi Mùi đếm thuận tới năm rồi nghịch bố; Trượng khởi Tý tháng Giêng đi nghịch",
+          "implicit_premise_vi": "Nén toàn bộ thuật toán 18 sao thành bài ca bảy chữ để truyền miệng chính xác.",
+          "modern_meaning_vi": "Minh họa tính tất định hình học của vòng lặp 12 cung cổ truyền."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "Dòng 276 bản Đạo Tạng bị khuyết chữ cuối (Thiên ...), đối chiếu dòng 316 và 327 bổ sung đúng là Thiên Lộc",
+          "implicit_premise_vi": "Rút gọn và tự kiểm tra văn bản học giữa ba đoạn cùng thiên.",
+          "modern_meaning_vi": "Mọi trích dẫn cổ thư đều cần đối chiếu nội bộ để không chép sai do khuyết khắc."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Ghi chú văn bản học: dòng 354 in nhầm chữ Dần thành chữ Ấn (ấn thì) và dòng 276 khuyết chữ Lộc sau Thiên; đây là tư liệu lịch sử về sự tiến hóa của Tử Vi, không dùng thay thuật toán an sao chuẩn hiện hành.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-15-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Chiếu Đởm Kinh trong Đạo Tạng khác gì hệ 14 chính tinh Tử Vi phổ biến và vì sao bài ca vẫn giữ tinh thần trọng nhẹ tùy phối hợp?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-15-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Thập Bát Phi Tinh xếp mỗi cung một sao theo vòng lặp nghịch từ năm sinh rồi chốt trọng nhẹ tùy hội cát hóa; khi cát hóa nâng đỡ gặp sao thất độ vẫn phải cân đo kỹ hai vế.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-15-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 270–361 ghi bài tựa Chiếu Đởm Kinh, bài ca an 18 sao, lệ khởi Tử Vi, Thiên Trượng, Thiên Hình (khởi Dậu thuận), Thiên Diêu (khởi Sửu thuận), Thiên Khốc (hợp Thái Tuế) và an Thân 2,5 ngày/cung.",
+          "source_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L270-L361",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-15-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi có cát hóa nâng đỡ nhưng nền tảng rơi vào trạng thái thất độ, hiệu quả chỉ giữ được một phần và không nên đánh giá quá lạc quan.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-15-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Câu kết bài ca nhấn mạnh: sau khi xếp đủ quần tinh, nặng hay nhẹ đều phải luận từ đầu trên toàn cục chứ không dựa vào một sao riêng lẻ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-15-e",
+          "to_claim_id": "clm-dt-15-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Ghi trung thực dị bản chữ khuyết dòng 276 và chữ Ấn dòng 354."
+        },
+        {
+          "from_claim_id": "clm-dt-15-c",
+          "to_claim_id": "clm-dt-15-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Tách bạch rõ hệ 18 Phi Tinh cổ với hệ 14 chính tinh."
+        },
+        {
+          "from_claim_id": "clm-dt-15-ctr",
+          "to_claim_id": "clm-dt-15-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ghi nhận điều kiện giảm lực khi gặp thất độ."
+        },
+        {
+          "from_claim_id": "clm-dt-15-rev",
+          "to_claim_id": "clm-dt-15-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Khẳng định nguyên tắc luận nặng nhẹ trên toàn cục."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Vòng an 18 sao Chiếu Đởm Kinh",
+        "source_image_vi": "12 sao theo năm · 4 sao theo tháng · Thân 2,5 ngày/cung",
+        "nodes": [
+          {
+            "label_vi": "Khởi theo năm",
+            "role": "Tử Vi nghịch 12 cung"
+          },
+          {
+            "label_vi": "Khởi theo tháng",
+            "role": "Trượng · Dị · Nhận"
+          },
+          {
+            "label_vi": "Định Thân 2,5 ngày",
+            "role": "nhịp sóng tháng sinh"
+          },
+          {
+            "label_vi": "Luận trọng khinh",
+            "role": "cân toàn cục trước"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 3,
+            "label_vi": "xếp nhóm sao chính"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "mở mốc an Thân"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "tổng hợp nặng nhẹ"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hệ 18 Phi Tinh tiền thân",
+            "modern": "Chứng tích lịch sử cho thấy quy tắc an sao đã tiến hóa qua nhiều thế kỷ"
+          },
+          {
+            "ancient": "Tự đối chiếu nội bộ dòng 276–327",
+            "modern": "Kiểm chứng khuyết tự trước khi chuyển thành quy tắc đọc"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-dt-dao-tang-that-cuong-cuu-duong-am",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Thất Cường – Ngũ Nhược, Cửu Cát/Hung nhập miếu và Cửu Dương – Cửu Âm tinh",
+      "title_zh": "七強五弱與九陽陰",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L411-L484",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/dao-tang-tu-vi-dau-so/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TIEN_HAU_TUONG_PHAN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Đoạn kết Quyển 1 Đạo Tạng Tử Vi Đẩu Số thiết lập ba nguyên lý cân đối: phân vùng Thất Cường – Ngũ Nhược trên 12 cung, chia 18 sao thành chín sao Dương (ưa cung Dương) và chín sao Âm (ưa cung Âm), đồng thời khẳng định cả sao cứng lẫn sao mềm ở nơi miếu vượng đều chuyển thành phúc.",
+      "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Đạo Tạng Tử Vi Đẩu Số, Quyển 1 (dòng 411–484).",
+      "author_context": {
+        "era_vi": "Tư liệu cổ tịch Đạo Tạng (bản song ngữ lưu hành công cộng)",
+        "authors_vi": "Vô danh cổ tịch (Đạo Tạng Tử Vi Đẩu Số Quyển 1)",
+        "foundational_axioms_vi": "Tương thích âm – dương giữa tính chất sao và tính chất cung tăng tính ổn định; nhưng hễ sao đạt miếu – vượng – nhạc thì vượt khỏi ràng buộc âm – dương cứng nhắc và biến áp lực thành học vấn hay năng lực tích lũy.",
+        "polemical_target_vi": "Phản đối định kiến chỉ đếm sao lành mà quên trạng thái miếu – vượng, đồng thời giữ ranh giới văn bản học minh bạch trước các lỗi khắc chữ cổ trong bản Đạo Tạng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "九陽九陰",
+          "han_thuong": "星宮配對律",
+          "viet_han_viet": "Cửu Dương – Cửu Âm",
+          "viet_giai_nghia": "Cách chia 18 sao thành hai nhóm chín sao khớp tính cung Dương hay cung Âm để cân độ thuận nghịch."
+        },
+        {
+          "han_co": "七強五弱",
+          "han_thuong": "十二宮強弱",
+          "viet_han_viet": "Thất Cường – Ngũ Nhược",
+          "viet_giai_nghia": "Bảy cung trọng tâm cao cường – thứ cường – cận cường đối lập năm cung phụ ít lực."
+        },
+        {
+          "han_co": "居廟為奇",
+          "han_thuong": "剛星轉用理",
+          "viet_han_viet": "Cư miếu vi kỳ",
+          "viet_giai_nghia": "Nguyên tắc sao cứng đặt đúng vị trí miếu vượng vẫn hóa thành năng lực quản trị và học thuật."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "Chín sao Dương ưa cung Dương, chín sao Âm ưa cung Âm; Thất Cường đối chiếu Ngũ Nhược",
+          "implicit_premise_vi": "Tạo ma trận tương thích hai chiều thay cho phán xét đơn tuyến.",
+          "modern_meaning_vi": "Năng lực đặt đúng môi trường tương thích thì phát huy bền và ít ma sát."
+        },
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "Nhập miếu nhạc vượng chẳng cần câu nệ âm dương; sao cứng cư miếu hóa văn tài",
+          "implicit_premise_vi": "Phá vỡ ngoại lệ cứng khi nội lực đạt đỉnh cân bằng.",
+          "modern_meaning_vi": "Trạng thái thuần thục vượt qua giới hạn phân loại ban đầu."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Ghi chú văn bản học trung thực: dòng 411–412 in nhầm chữ Dương thành chữ Tràng (Cửu Tràng Tinh), dòng 465 in tiêu đề Ngũ Cường Cung dù nội dung mô tả năm cung yếu, và dòng 480 dưới mục Cửu Hung Tinh chỉ liệt kê 8 tên sao. Không trích các lời dọa thời cổ vào tư vấn hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-dt-16-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Đạo Tạng Quyển 1 phân định Cửu Dương – Cửu Âm, Thất Cường – Ngũ Nhược và quy tắc cư miếu nhập nhạc để tránh kết luận lệch thế nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-16-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Phối hợp tính tương thích sao – cung với trạng thái miếu vượng cho phép nhận ra lúc nào lực Phúc – Âm lâm chiếu hoặc sao cứng đắc địa mang lại giá trị học thuật và tích lũy bền vững.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-16-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Dòng 411–484 nêu danh sách 9 sao Dương, 9 sao Âm (nhắc ngoại lệ miếu đường nhạc vượng), phân nhóm Thất Cường – Ngũ Nhược và lệ Cửu Cát / Cửu Hung nhập miếu.",
+          "source_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L411-L484",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-16-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Khi sát tinh đồng cung xuất hiện ở vị trí hãm hoặc thiếu sự cân xứng âm – dương giữa sao và cung, hiệu quả giảm và đòi hỏi cân nhắc kỹ tỷ lệ thuận – nghịch.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-dt-16-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Nguyên tắc cuối đoạn dòng 484 nhắc rõ: hễ luận mặt khó khăn luôn phải đặt lên bàn cân nhiều – ít, thuận – nghịch (châm chước) thay vì phán tuyệt đối.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-dt-16-e",
+          "to_claim_id": "clm-dt-16-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bám sát dòng 411–484 và nêu rõ ba lỗi khắc chữ trong bản gốc."
+        },
+        {
+          "from_claim_id": "clm-dt-16-c",
+          "to_claim_id": "clm-dt-16-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nhấn mạnh tính tương thích sao – cung và ngoại lệ miếu vượng."
+        },
+        {
+          "from_claim_id": "clm-dt-16-ctr",
+          "to_claim_id": "clm-dt-16-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Cảnh báo mất cân đối khi sát tinh đồng cung tại vị trí yếu."
+        },
+        {
+          "from_claim_id": "clm-dt-16-rev",
+          "to_claim_id": "clm-dt-16-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Khẳng định nguyên tắc cân nhắc hai vế thay vì phán cứng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Cân xứng sao – cung và ngoại lệ miếu vượng",
+        "source_image_vi": "Cửu Dương/Âm · Thất Cường/Ngũ Nhược · Châm chước",
+        "nodes": [
+          {
+            "label_vi": "Cửu Dương / Âm",
+            "role": "độ tương thích cung"
+          },
+          {
+            "label_vi": "Thất Cường",
+            "role": "bảy cung trọng điểm"
+          },
+          {
+            "label_vi": "Ngũ Nhược",
+            "role": "năm cung thứ yếu"
+          },
+          {
+            "label_vi": "Châm chước miếu",
+            "role": "cân vế thuận nghịch"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "tăng lực khi hợp vị"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "giảm lực khi lệch vị"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "label_vi": "vượt khung khi đắc địa"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Dương cư Dương, Âm cư Âm",
+            "modern": "Con người và môi trường đồng pha giảm hao tổn năng lượng"
+          },
+          {
+            "ancient": "Nhập miếu chẳng câu âm dương",
+            "modern": "Năng lực thực chất vượt qua phân loại hình thức bên ngoài"
+          }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-tv-dt-01",
+      "monograph_slug": "tu-vi-dt-tam-ban-va-khong-hu-dien-thuc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L7-L34",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "khong_vong_hien_dien",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_loc_ton_giu_nen",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Nhân Bàn ở Quyển 1 Tinh Học Đại Thành, vùng Không Hư hay Không Vong làm rỗng lực bám nhưng đồng thời đóng vai trò vùng đệm giúp sao gây cản giảm sức tác động trực tiếp.",
+      "reversed_statement_vi": "Khi có Lộc Tồn giữ nền trong tam phương tứ chính, khoảng trống không còn buông lỏng mà trở thành không gian dự phòng vừa linh hoạt vừa có điểm neo tài chính.",
+      "why_root_vi": "Sự tương phản Điền Thực – Không Hư chỉ rõ cả đầy lẫn rỗng đều có chức năng điều tiết trong cấu trúc 12 cung.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-01-nen",
+          "label_vi": "Cung Mệnh chạm khoảng trống Không Vong, chưa có Lộc Tồn giữ nền",
+          "facts": {
+            "khong_vong_hien_dien": true,
+            "co_loc_ton_giu_nen": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-01-dao",
+          "label_vi": "Cung Mệnh chạm Không Vong nhưng có Lộc Tồn giữ nền tam phương",
+          "facts": {
+            "khong_vong_hien_dien": true,
+            "co_loc_ton_giu_nen": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-02",
+      "monograph_slug": "tu-vi-dt-tam-ban-va-khong-hu-dien-thuc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L7-L34",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "vo_chinh_dieu",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tam_phuong_hoi_cat",
+        "value": true
+      },
+      "primary_statement_vi": "Khi bản cung vắng chính tinh (ứng với cấu trúc Không Hư của Nhân Bàn Quyển 1), trục đọc chuyển sang sáu cặp đối lập Địa Bàn và tránh vội dán nhãn yếu thế.",
+      "reversed_statement_vi": "Khi tam phương hội đủ cát tinh nâng đỡ, cung trống tiếp nhận trọn vẹn lực chiếu từ xung quanh và xoay trở linh hoạt theo thời điểm.",
+      "why_root_vi": "Thiếu sao cố định tại bản cung buộc phải đọc cấu trúc qua đối cung và tam phương đúng tinh thần Tam Bàn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-02-nen",
+          "label_vi": "Cung Mệnh không có chính tinh và chưa hội đủ cát tinh tam phương",
+          "facts": {
+            "vo_chinh_dieu": true,
+            "tam_phuong_hoi_cat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-02-dao",
+          "label_vi": "Cung Mệnh không có chính tinh nhưng tam phương hội đủ cát tinh",
+          "facts": {
+            "vo_chinh_dieu": true,
+            "tam_phuong_hoi_cat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-03",
+      "monograph_slug": "tu-vi-dt-thap-can-bien-dieu-ngu-no",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L40-L66",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "nhat_nguyet_phan_boi",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cat_hoa_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Cảnh báo Ngũ Nộ Cung ở Quyển 1 nhắc rằng ngay cả sao sáng truyền thống khi rơi vào thế phản bối hay nghịch vị đều giảm độ trợ lực rõ rệt.",
+      "reversed_statement_vi": "Khi có cát hóa hoặc cụm cát phụ sáng rõ nâng đỡ trong tam phương, thế nghịch vị được bù đắp để phát huy năng lực theo cách bền hơn.",
+      "why_root_vi": "Biến hóa theo Thiên Can và độ sáng tại cung quyết định hiệu lực thật thay vì tên gọi cố định của sao.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-03-nen",
+          "label_vi": "Thái Dương hoặc Thái Âm ở vị trí hãm/lạc, chưa có cát hóa nâng đỡ",
+          "facts": {
+            "nhat_nguyet_phan_boi": true,
+            "co_cat_hoa_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-03-dao",
+          "label_vi": "Thái Dương hoặc Thái Âm hãm/lạc nhưng có cát hóa nâng đỡ tam phương",
+          "facts": {
+            "nhat_nguyet_phan_boi": true,
+            "co_cat_hoa_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-04",
+      "monograph_slug": "tu-vi-dt-thap-can-bien-dieu-ngu-no",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L40-L66",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "that_do",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_de_phuc_che_ngu",
+        "value": true
+      },
+      "primary_statement_vi": "Theo tinh thần Thập Can Biến Diệu và Ngũ Nộ Cung, chính tinh thất độ cho thấy nguồn lực đặt lệch thế thuận nên cần giảm kỳ vọng tuyến tính.",
+      "reversed_statement_vi": "Khi tam phương xuất hiện nhóm Đế – Phúc sáng rõ (Tử Vi, Thiên Phủ, Thiên Lương, Thiên Đồng) giữ trục, điểm thất độ được ổn định và điều phối lại.",
+      "why_root_vi": "Vị trí hãm địa không cố định vĩnh viễn khi có hệ thống dẫn dắt cân bằng trong cùng khung tam phương.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-04-nen",
+          "label_vi": "Chính tinh tham chiếu ở thế hãm/lạc, thiếu nhóm Đế – Phúc giữ trục",
+          "facts": {
+            "that_do": true,
+            "co_de_phuc_che_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-04-dao",
+          "label_vi": "Chính tinh thất độ nhưng tam phương có nhóm Đế – Phúc sáng rõ",
+          "facts": {
+            "that_do": true,
+            "co_de_phuc_che_ngu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-05",
+      "monograph_slug": "tu-vi-dt-can-than-tam-nguyen-dac-thoi",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L92-L127",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "noi_luc_chinh_tinh_manh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dao_han_sat",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Quyển 2–3, chính tinh miếu vượng tạo nền vững như cung mạnh; nếu kết hợp đúng pha thời vận và ranh Can Thần hòa khí thì phát huy đủ sức.",
+      "reversed_statement_vi": "Khi bước vào vận hạn gặp sát tinh chồng lấn (đáo hạn sát), nguyên tắc Đắc Thời thắng Cường Cung nhắc không nên chủ quan vào nền tĩnh mà cần hạ nhịp.",
+      "why_root_vi": "Cấu trúc mạnh ở bàn tĩnh vẫn chịu sự điều tiết trực tiếp từ pha thời vận động.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-05-nen",
+          "label_vi": "Chính tinh bản cung miếu/vượng và vận hạn không gặp sát tinh chồng lấn",
+          "facts": {
+            "noi_luc_chinh_tinh_manh": true,
+            "dao_han_sat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-05-dao",
+          "label_vi": "Chính tinh miếu/vượng nhưng đang gặp đáo hạn sát chồng lấn",
+          "facts": {
+            "noi_luc_chinh_tinh_manh": true,
+            "dao_han_sat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-06",
+      "monograph_slug": "tu-vi-dt-luu-nien-dong-chi-gia-tien-hau",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd/content.md:L203-L247",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "dao_han_sat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_phuc_am_lam_chieu",
+        "value": true
+      },
+      "primary_statement_vi": "Quyển 3 lưu ý vòng Lưu Niên Biến Diệu đổi ngay từ tiết Đông Chí; khi nhiều tầng hạn cùng gặp sát lực thì áp lực chuyển pha dồn sớm hơn mốc Tết.",
+      "reversed_statement_vi": "Khi có Phúc – Âm lâm chiếu hoặc các sao giải hóa đồng cung, lực cản từ vòng Giá Tiền – Giá Hậu được tiết chế để chuyển sang củng cố nền tảng.",
+      "why_root_vi": "Cân đối hai vòng thuận – nghịch và ranh giới Đông Chí giúp tránh đánh giá lệch thời điểm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-06-nen",
+          "label_vi": "Tầng hạn gặp sát lực chồng lấn, chưa có Phúc – Âm lâm chiếu",
+          "facts": {
+            "dao_han_sat": true,
+            "co_phuc_am_lam_chieu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-06-dao",
+          "label_vi": "Tầng hạn gặp sát lực nhưng có Phúc – Âm lâm chiếu tiết chế",
+          "facts": {
+            "dao_han_sat": true,
+            "co_phuc_am_lam_chieu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-07",
+      "monograph_slug": "tu-vi-dt-quat-thuong-nhi-thap-tu-le",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L9-L28",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "thieu_ta_huu",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_phu_tuong_xuong_khuc_khoi_viet",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Quát Thương 20 chữ và Đậu Đào Thị Thập Vấn, thiếu cặp phụ tá trực tiếp như Tả – Hữu đòi hỏi tự chủ cao hơn thay vì trông cậy kênh hỗ trợ sẵn.",
+      "reversed_statement_vi": "Khi tam phương vẫn hội đủ từ hai sao Phủ – Tướng – Xương – Khúc – Khôi – Việt trở lên, mạng lưới củng chiếu vẫn thay thế hiệu quả khoảng thiếu song hành.",
+      "why_root_vi": "Thiếu một cặp trợ tinh không đóng khung kết cục khi bốn cặp lực Củng – Giáp – Xung – Mạch còn đủ đường bù.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-07-nen",
+          "label_vi": "Tam phương thiếu cả Tả Phù lẫn Hữu Bật, chưa hội nhóm phụ trợ thay thế",
+          "facts": {
+            "thieu_ta_huu": true,
+            "hoi_phu_tuong_xuong_khuc_khoi_viet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-07-dao",
+          "label_vi": "Thiếu Tả – Hữu nhưng tam phương hội đủ nhóm Phủ/Tướng/Xương/Khúc/Khôi/Việt",
+          "facts": {
+            "thieu_ta_huu": true,
+            "hoi_phu_tuong_xuong_khuc_khoi_viet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-08",
+      "monograph_slug": "tu-vi-dt-quat-thuong-nhi-thap-tu-le",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L9-L28",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "chu_yeu_khach_manh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "van_han_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Khi lực khách từ sát tinh và Kỵ vượt lực chủ bản cung, Quyển 4 nhắc ưu tiên giữ chắc gốc Thể thay vì chạy đua đối đầu trực diện.",
+      "reversed_statement_vi": "Nếu vận hạn hiện hành đang có cát hóa nâng đỡ và không sát đồng cung, thế cân bằng Thể – Dụng xoay lại có lợi cho việc từng bước lấy lại chủ động.",
+      "why_root_vi": "Khung 20 chữ phân tách rõ bàn tĩnh (Thể) với nhịp điều hành theo thời điểm (Dụng).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-08-nen",
+          "label_vi": "Lực chủ bản cung yếu hơn áp lực khách và vận hạn chưa nâng đỡ",
+          "facts": {
+            "chu_yeu_khach_manh": true,
+            "van_han_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-08-dao",
+          "label_vi": "Lực chủ yếu hơn khách nhưng vận hạn đang có cát hóa nâng đỡ",
+          "facts": {
+            "chu_yeu_khach_manh": true,
+            "van_han_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-09",
+      "monograph_slug": "tu-vi-dt-cung-do-chu-dung-va-du-khi",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L32-L71",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "sat_tinh_dong_cung",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cat_tinh_giai",
+        "value": true
+      },
+      "primary_statement_vi": "Theo Cung Độ Chủ Dụng và Huyết Mạch Kinh Quyển 4–5, sát tinh đóng sát đồng cung tạo ma sát trực tiếp vào tầng lõi nên dễ gây phản ứng gắt.",
+      "reversed_statement_vi": "Khi có cát tinh giải hóa ngay trên trục đối ứng (như Khoa, Lộc, Thiên Giải, Giải Thần hoặc cát phụ tụ trục), vai trò thông quan nối lại mạch cân bằng.",
+      "why_root_vi": "Hóa giải theo nguyên tắc thông quan giảm áp lực hiệu quả hơn né tránh cực đoan.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-09-nen",
+          "label_vi": "Có sát tinh đồng cung bản cung mà chưa có cát tinh giải trên trục",
+          "facts": {
+            "sat_tinh_dong_cung": true,
+            "co_cat_tinh_giai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-09-dao",
+          "label_vi": "Sát tinh đồng cung nhưng có cát tinh giải đứng trục thông quan",
+          "facts": {
+            "sat_tinh_dong_cung": true,
+            "co_cat_tinh_giai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-10",
+      "monograph_slug": "tu-vi-dt-gia-ban-thong-quan-luc-cap",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L127-L173",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "loc_phung_xung_pha",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_phuc_am_lam_chieu",
+        "value": true
+      },
+      "primary_statement_vi": "Áp dụng thước đo Thông – Tắc của Quyển 10, khi Lộc gặp xung phá bởi sát, Kỵ hay Không Vong thì mạch tích lũy có điểm rò rỉ cần khóa chặt.",
+      "reversed_statement_vi": "Khi có Phúc – Âm lâm chiếu giúp tiếp khí thông quan, áp lực xung phá chuyển thành nhịp kiểm tra và cơ cấu lại nguồn lực bền hơn.",
+      "why_root_vi": "Phép chồng Gia Bàn và sáu cặp Thông Quan hướng tới tìm đường nối tiếp khí thay vì chỉ dừng ở điểm nghẽn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-10-nen",
+          "label_vi": "Nguồn Lộc trong tam phương bị xung phá, chưa có Phúc – Âm tiếp khí",
+          "facts": {
+            "loc_phung_xung_pha": true,
+            "co_phuc_am_lam_chieu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-10-dao",
+          "label_vi": "Lộc gặp xung phá nhưng có Phúc – Âm lâm chiếu giúp thông quan",
+          "facts": {
+            "loc_phung_xung_pha": true,
+            "co_phuc_am_lam_chieu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-11",
+      "monograph_slug": "tu-vi-dt-gia-ban-thong-quan-luc-cap",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd/content.md:L127-L173",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "hoa_ky_xung",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cat_hoa_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Khi Hóa Kỵ chiếu thẳng từ đối cung, trục đối xứng của bàn sao phát tín hiệu dễ phát sinh hiểu lầm hay lệch nhịp trong tương tác bên ngoài.",
+      "reversed_statement_vi": "Nếu tam phương vẫn hội cát hóa nâng đỡ, cú xung chiếu có thể đóng vai trò phản biện giúp biến ý tưởng treo thành kế hoạch thực tế.",
+      "why_root_vi": "Cặp khái niệm Giáo Ngoại Biệt Ý nhấn mạnh xung chiếu có cả mặt cản trở lẫn mặt kích hoạt rõ ràng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-11-nen",
+          "label_vi": "Hóa Kỵ chiếu thẳng từ đối cung, thiếu cát hóa nâng đỡ tam phương",
+          "facts": {
+            "hoa_ky_xung": true,
+            "co_cat_hoa_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-11-dao",
+          "label_vi": "Hóa Kỵ xung đối cung nhưng tam phương có cát hóa nâng đỡ",
+          "facts": {
+            "hoa_ky_xung": true,
+            "co_cat_hoa_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-12",
+      "monograph_slug": "tu-vi-dt-vong-dau-hop-lai-boi-khu",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L25-L31",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "sat_ky_chong_lan",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cat_tinh_giai",
+        "value": true
+      },
+      "primary_statement_vi": "Theo ranh giới Hợp Lai (áp sát 2–3 độ) của Vọng Đẩu Kinh Quyển 13, khi sát tinh và Hóa Kỵ chồng lấn chặt thì mới tạo sức ép va chạm thật sự.",
+      "reversed_statement_vi": "Khi có cát tinh giải trực tiếp trên trục, độ ép sát giảm hẳn sức va đập tương tự hiệu ứng tách rời Bối Khứ.",
+      "why_root_vi": "Cường độ cản trở tỷ lệ với độ gần chồng lấn chứ không chỉ từ số lượng sao đứng rải rác.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-12-nen",
+          "label_vi": "Sát tinh và Hóa Kỵ chồng lấn chặt, thiếu cát tinh giải trên trục",
+          "facts": {
+            "sat_ky_chong_lan": true,
+            "co_cat_tinh_giai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-12-dao",
+          "label_vi": "Sát – Kỵ chồng lấn nhưng có cát tinh giải hóa trực tiếp trên trục",
+          "facts": {
+            "sat_ky_chong_lan": true,
+            "co_cat_tinh_giai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-13",
+      "monograph_slug": "tu-vi-dt-vong-dau-hop-lai-boi-khu",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L25-L31",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tam_giap_hung",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "noi_luc_chinh_tinh_manh",
+        "value": true
+      },
+      "primary_statement_vi": "Thế hai sao sát giáp kẹp sát sườn tạo áp lực ép gần tương tự Hợp Lai ở Quyển 13, dễ làm thu hẹp không gian xoay trở.",
+      "reversed_statement_vi": "Khi chính tinh bản cung đạt miếu vượng vững mạnh, nội lực trung tâm giữ vững ranh giới và giảm rõ áp lực từ hai bên sườn.",
+      "why_root_vi": "Đọc giáp cung phải đặt cạnh sức chịu đựng nội tại của tâm điểm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-13-nen",
+          "label_vi": "Bị cặp sát tinh giáp hai bên sườn, chính tinh chưa đạt miếu/vượng",
+          "facts": {
+            "tam_giap_hung": true,
+            "noi_luc_chinh_tinh_manh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-13-dao",
+          "label_vi": "Bị sát tinh giáp sườn nhưng chính tinh bản cung miếu/vượng vững vàng",
+          "facts": {
+            "tam_giap_hung": true,
+            "noi_luc_chinh_tinh_manh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-14",
+      "monograph_slug": "tu-vi-dt-luu-nien-an-nan-khong-dinh-kien",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L74-L80",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "that_sat_hien_dien",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_cat_dong_dao",
+        "value": true
+      },
+      "primary_statement_vi": "Theo đại luật phá định kiến thiện – ác ở Quyển 28, bộ sao quyết liệt như Thất Sát không xấu cố định nhưng nếu thiếu đồng đạo nâng đỡ dễ hao sức khi mở đường.",
+      "reversed_statement_vi": "Khi hội đủ cát tinh đồng đạo (như Tử Vi, Thiên Tướng, Lộc Tồn hoặc mật độ cát phụ cao), xung lực khai phá chuyển thành khả năng cầm nhịp vững vàng.",
+      "why_root_vi": "Quan hệ Ân – Nạn với Bản Nguyên quyết định một lực mạnh thành trợ thủ hay thành cản trở.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-14-nen",
+          "label_vi": "Thất Sát hiện diện tam phương nhưng chưa hội đủ cát tinh đồng đạo",
+          "facts": {
+            "that_sat_hien_dien": true,
+            "hoi_cat_dong_dao": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-14-dao",
+          "label_vi": "Thất Sát hiện diện tam phương và hội đủ cát tinh đồng đạo",
+          "facts": {
+            "that_sat_hien_dien": true,
+            "hoi_cat_dong_dao": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-15",
+      "monograph_slug": "tu-vi-dt-luu-nien-an-nan-khong-dinh-kien",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L74-L80",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "bai_dia_hu_hoa",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_loc_ton_giu_nen",
+        "value": true
+      },
+      "primary_statement_vi": "Ở góc nhìn Bản Nguyên của Bích Ngọc Chân Kinh, các vùng suy giảm theo vòng trường sinh phản ánh nhu cầu thay đổi cách làm thay vì phán xét bế tắc.",
+      "reversed_statement_vi": "Khi có Lộc Tồn giữ nền tam phương, điểm chững lại có chân kiềng tích lũy rõ ràng để tái thiết bền vững từng bước.",
+      "why_root_vi": "Gốc nền giữ vững quan trọng hơn danh xưng tốt – xấu bề ngoài của từng vị trí.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-15-nen",
+          "label_vi": "Cung Mệnh đóng vùng suy giảm (Mộc Dục/Tuyệt), thiếu Lộc Tồn giữ nền",
+          "facts": {
+            "bai_dia_hu_hoa": true,
+            "co_loc_ton_giu_nen": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-15-dao",
+          "label_vi": "Cung Mệnh đóng vùng suy giảm nhưng có Lộc Tồn giữ nền tam phương",
+          "facts": {
+            "bai_dia_hu_hoa": true,
+            "co_loc_ton_giu_nen": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-16",
+      "monograph_slug": "tu-vi-dt-kieu-ao-cuong-nhu-tam-minh",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd/content.md:L87-L96",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "gap_sat_tinh_hoac_sang_tao",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_de_phuc_che_ngu",
+        "value": true
+      },
+      "primary_statement_vi": "Kiều Ao Kinh Quyển 29 dùng hình ảnh kim loại cũ cần lửa nung để chỉ ra rằng khoảng trống kết hợp sát lực dễ biến thành áp lực buộc phải đổi mới mạnh.",
+      "reversed_statement_vi": "Khi tam phương có nhóm Đế – Phúc sáng rõ chế ngự, quá trình tái tạo giữ được trục cân bằng và biến thử thách thành kỹ năng mới.",
+      "why_root_vi": "Phân loại Cương – Nhu của Quyển 30 bổ sung góc đọc biến cách khi giữ kèm điều kiện tiết chế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-16-nen",
+          "label_vi": "Không Vong gặp sát lực mạnh, chưa có nhóm Đế – Phúc chế ngự",
+          "facts": {
+            "gap_sat_tinh_hoac_sang_tao": true,
+            "co_de_phuc_che_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-16-dao",
+          "label_vi": "Không Vong gặp sát lực nhưng có Đế – Phúc sáng rõ giữ trục chế ngự",
+          "facts": {
+            "gap_sat_tinh_hoac_sang_tao": true,
+            "co_de_phuc_che_ngu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-17",
+      "monograph_slug": "tu-vi-dt-qualo-44-chu-va-cung-do-chu",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L28-L90",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "co_loc_ton_giu_nen",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sat_ky_chong_lan",
+        "value": true
+      },
+      "primary_statement_vi": "Ở góc độ Cung Chủ (lớp nền rộng) của Trương Quả Tinh Tông, có Lộc Tồn giữ tam phương cho thấy nền tích lũy thuận lợi nhưng vẫn cần soi kỹ tầng trực tiếp.",
+      "reversed_statement_vi": "Khi sát tinh và Hóa Kỵ chồng lấn cùng lúc ở tầng gần, nền rộng không đủ che chắn nếu thiếu kỷ luật kiểm soát rủi ro hằng ngày.",
+      "why_root_vi": "Ví von Tri Châu – Huyện Lệnh nhắc tách biệt khung ngành thuận lợi với kỷ luật vận hành vi mô.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-17-nen",
+          "label_vi": "Có Lộc Tồn giữ nền, không có sát – Kỵ chồng lấn tầng gần",
+          "facts": {
+            "co_loc_ton_giu_nen": true,
+            "sat_ky_chong_lan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-17-dao",
+          "label_vi": "Có Lộc Tồn giữ nền nhưng gặp sát – Kỵ chồng lấn cùng lúc",
+          "facts": {
+            "co_loc_ton_giu_nen": true,
+            "sat_ky_chong_lan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-18",
+      "monograph_slug": "tu-vi-dt-qualo-44-chu-va-cung-do-chu",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L28-L90",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "hoi_phu_tuong_xuong_khuc_khoi_viet",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoa_ky_xung",
+        "value": true
+      },
+      "primary_statement_vi": "Theo nhóm từ khóa Hướng – Tiền – Hợp trong 44 chữ khán pháp, khi hội đủ bộ phụ trợ Phủ – Tướng – Xương – Khúc – Khôi – Việt thì tầng trực tiếp vận hành trơn tru.",
+      "reversed_statement_vi": "Khi đối cung có Hóa Kỵ xung thẳng (yếu tố đối nghịch), nên kiểm lại góc hướng và thứ tự phối hợp thay vì mặc định mọi khâu đều êm.",
+      "why_root_vi": "Khán pháp cổ luôn đặt hướng tác động cạnh danh sách sao hỗ trợ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-18-nen",
+          "label_vi": "Hội đủ nhóm phụ trợ Phủ/Tướng/Xương/Khúc/Khôi/Việt, không bị Hóa Kỵ xung",
+          "facts": {
+            "hoi_phu_tuong_xuong_khuc_khoi_viet": true,
+            "hoa_ky_xung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-18-dao",
+          "label_vi": "Hội đủ nhóm phụ trợ nhưng có Hóa Kỵ chiếu thẳng từ đối cung",
+          "facts": {
+            "hoi_phu_tuong_xuong_khuc_khoi_viet": true,
+            "hoa_ky_xung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-19",
+      "monograph_slug": "tu-vi-dt-dam-tinh-ao-luan-thuc-nghiem",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L115-L171",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "menh_va_van_deu_thieu_cat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_phuc_am_lam_chieu",
+        "value": true
+      },
+      "primary_statement_vi": "Theo tinh thần thực nghiệm 20 năm của Đàm Tinh Áo Luận, khi cả mệnh lẫn vận đều ít sao cát thì nên giữ kỳ vọng khiêm tốn và kiểm lại các điều kiện ẩn thay vì nghe lời hù dọa.",
+      "reversed_statement_vi": "Khi xuất hiện Phúc – Âm lâm chiếu, hệ thống vẫn giữ được điểm tựa nâng đỡ giúp tháo gỡ định kiến bi quan tuyệt đối.",
+      "why_root_vi": "Tư duy phản ví dụ của Quyển 4 và Quyển 9 luôn chừa chỗ cho bằng chứng thực tế trái với câu phú cứng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-19-nen",
+          "label_vi": "Cả mệnh lẫn vận đều ít sao cát, chưa thấy Phúc – Âm lâm chiếu",
+          "facts": {
+            "menh_va_van_deu_thieu_cat": true,
+            "co_phuc_am_lam_chieu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-19-dao",
+          "label_vi": "Mệnh và vận ít sao cát nhưng vẫn có Phúc – Âm lâm chiếu",
+          "facts": {
+            "menh_va_van_deu_thieu_cat": true,
+            "co_phuc_am_lam_chieu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-20",
+      "monograph_slug": "tu-vi-dt-thai-am-cuu-dao-va-bach-luc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L204-L256",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "van_han_bap_benh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "van_han_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Theo luật hành hạn Động Vi Bách Lục (Quyển 16), giai đoạn vận hạn bấp bênh rất dễ rơi vào thế Tiết Khí (xuất sức quá mức) nên cần ưu tiên bảo toàn nhịp nghỉ.",
+      "reversed_statement_vi": "Khi tầng hạn chuyển sang pha nâng đỡ có cát hóa và ít sát đồng cung, sức phục hồi nhanh hơn và có thể mở rộng từng bước có kiểm soát.",
+      "why_root_vi": "Nhịp thời gian Cửu Đạo và Bách Lục nhấn mạnh phân bổ năng lượng theo chu kỳ tăng – giảm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-20-nen",
+          "label_vi": "Vận hạn đang ở pha bấp bênh, chưa có cát hóa nâng đỡ",
+          "facts": {
+            "van_han_bap_benh": true,
+            "van_han_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-20-dao",
+          "label_vi": "Vận hạn bấp bênh nhưng xuất hiện lớp cát hóa nâng đỡ",
+          "facts": {
+            "van_han_bap_benh": true,
+            "van_han_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-21",
+      "monograph_slug": "tu-vi-dt-thai-am-cuu-dao-va-bach-luc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-pd/content.md:L204-L256",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "EQ",
+        "field": "van_han_nang_do",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dao_han_sat",
+        "value": true
+      },
+      "primary_statement_vi": "Khi vận hạn đang ở pha nâng đỡ thuận chiều như Thượng Huyền tiến khí, sự chuẩn bị đúng hướng giúp tích lũy hiệu quả cao.",
+      "reversed_statement_vi": "Khi chạm sát tinh chồng lấn ở ngưỡng giao hạn (hiệu ứng Hung Nghênh), vẫn phải chừa biên dự phòng cho giai đoạn chuyển tiếp.",
+      "why_root_vi": "Thận trọng ngay trong lúc thuận lợi giúp tránh hao hụt ở điểm giao biên hai kỳ hạn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-21-nen",
+          "label_vi": "Vận hạn đang nâng đỡ thuận chiều, không gặp sát tinh chồng lấn",
+          "facts": {
+            "van_han_nang_do": true,
+            "dao_han_sat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-21-dao",
+          "label_vi": "Vận hạn nâng đỡ nhưng chạm sát tinh chồng lấn ở ngưỡng giao hạn",
+          "facts": {
+            "van_han_nang_do": true,
+            "dao_han_sat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-22",
+      "monograph_slug": "tu-vi-dt-dao-tang-luan-thu-tu-muoi-buoc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L6-L67",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tam_phuong_hoi_cat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "loc_phung_xung_pha",
+        "value": true
+      },
+      "primary_statement_vi": "Theo bước ba (Tam khán Mệnh cung) và bước tám (Hữu vô cứu trợ) trong Luận Thứ Tự Đạo Tạng, tam phương hội đủ cát tinh tạo khung nền chắc chắn trước khi xem lưu niên.",
+      "reversed_statement_vi": "Nếu ngay trong khung nền đó mà dòng Lộc bị xung phá, phải hạ kỳ vọng tăng tốc và kiểm tra kỹ phần rò rỉ trước khi quyết định lớn.",
+      "why_root_vi": "Quy trình mười bước buộc kiểm kê cả lực hội tụ lẫn lỗ hổng trên cùng một bản đồ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-22-nen",
+          "label_vi": "Tam phương hội đủ cát tinh và nguồn Lộc không bị xung phá",
+          "facts": {
+            "tam_phuong_hoi_cat": true,
+            "loc_phung_xung_pha": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-22-dao",
+          "label_vi": "Tam phương hội cát nhưng nguồn Lộc đang gặp xung phá",
+          "facts": {
+            "tam_phuong_hoi_cat": true,
+            "loc_phung_xung_pha": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-23",
+      "monograph_slug": "tu-vi-dt-dao-tang-luan-thu-tu-muoi-buoc",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L6-L67",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "co_de_phuc_che_ngu",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chu_yeu_khach_manh",
+        "value": true
+      },
+      "primary_statement_vi": "Theo trình tự từ gốc tới ngọn của Đạo Tạng Quyển 1, nhóm sao Đế – Phúc sáng rõ trong tam phương xác nhận tầng nền có khả năng cứu trợ ổn định.",
+      "reversed_statement_vi": "Tuy nhiên nếu lực khách từ sát và Kỵ vẫn lấn át lực chủ ngay bản cung, phải củng cố nội lực trước thay vì ỷ lại vào lực cứu từ xa.",
+      "why_root_vi": "Đạo Tạng giữ nguyên tắc đánh giá đồng thời lực giữ gốc và lực ma sát tại chỗ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-23-nen",
+          "label_vi": "Có Đế – Phúc sáng rõ giữ tam phương, lực chủ không lép vế trước khách",
+          "facts": {
+            "co_de_phuc_che_ngu": true,
+            "chu_yeu_khach_manh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-23-dao",
+          "label_vi": "Có Đế – Phúc ở xa nhưng lực chủ bản cung đang bị khách lấn át",
+          "facts": {
+            "co_de_phuc_che_ngu": true,
+            "chu_yeu_khach_manh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-24",
+      "monograph_slug": "tu-vi-dt-chieu-dom-thap-bat-phi-tinh",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L270-L361",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "co_cat_hoa_nang_do",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "that_do",
+        "value": true
+      },
+      "primary_statement_vi": "Tinh thần tổng kết của bài ca Chiếu Đởm Kinh Đạo Tạng nhấn mạnh: sau khi xếp đủ các sao theo vòng lặp, cần xét mức độ nặng nhẹ trên toàn cục khi cát hóa tụ hội.",
+      "reversed_statement_vi": "Nếu bản cung rơi vào thất độ dù vẫn có cát hóa nâng đỡ, phải đọc cân xứng cả hai chiều thay vì phóng đại mặt thuận lợi.",
+      "why_root_vi": "Hệ 18 Phi Tinh cổ nhắc kiểm tra đồng bộ vị trí từng sao trước khi đưa ra trọng số chung.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-24-nen",
+          "label_vi": "Có cát hóa nâng đỡ tam phương và chính tinh không thất độ",
+          "facts": {
+            "co_cat_hoa_nang_do": true,
+            "that_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-24-dao",
+          "label_vi": "Có cát hóa nâng đỡ nhưng chính tinh tham chiếu ở thế thất độ",
+          "facts": {
+            "co_cat_hoa_nang_do": true,
+            "that_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-dt-25",
+      "monograph_slug": "tu-vi-dt-dao-tang-that-cuong-cuu-duong-am",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/dao-tang-tu-vi-dau-so/content.md:L411-L484",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "co_phuc_am_lam_chieu",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sat_tinh_dong_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Theo quy tắc Cửu Dương – Cửu Âm và Thất Cường – Ngũ Nhược của Đạo Tạng Quyển 1, tương thích âm – dương cùng Phúc – Âm lâm chiếu nâng cao độ ổn định của cung vị.",
+      "reversed_statement_vi": "Khi xuất hiện sát tinh đồng cung ngay tại chỗ, lời khuyên cuối đoạn dòng 484 nhắc cân nhắc tỷ lệ nhiều – ít, thuận – nghịch thay vì kết luận một chiều.",
+      "why_root_vi": "Cân xứng sao – cung luôn đi cùng ngoại lệ miếu vượng và phép châm chước hai vế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dt-25-nen",
+          "label_vi": "Có Phúc – Âm lâm chiếu và không bị sát tinh đồng cung",
+          "facts": {
+            "co_phuc_am_lam_chieu": true,
+            "sat_tinh_dong_cung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "dt-25-dao",
+          "label_vi": "Có Phúc – Âm lâm chiếu nhưng có sát tinh đồng cung cần châm chước",
+          "facts": {
+            "co_phuc_am_lam_chieu": true,
+            "sat_tinh_dong_cung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}

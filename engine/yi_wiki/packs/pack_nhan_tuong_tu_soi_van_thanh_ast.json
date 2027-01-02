@@ -1,0 +1,1201 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_nhan_tuong_tu_soi_van_thanh_ast",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói 20 Thẻ Nguyên Tắc Tự Soi Nhân Tướng (Trạm 3 Vân Tay & Trạm 4 Thanh Âm)",
+  "monographs": [],
+  "rule_cards": [
+    {
+      "card_id": "card-nt-ts-van-01",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-v",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chua_ro_ho_van",
+        "value": true
+      },
+      "primary_statement_vi": "Theo phân loại hình thái của Galton (1892), vân đầu ngón chia thành ba họ chính: Vòm (đường vân lượn ngang không có tâm cuộn), Móc (luồng vân vòng ngược có một điểm ngoặt và một ngã ba) và Xoáy (vân cuộn khép kín có hai ngã ba). Cách gọi này chỉ mô tả dáng đường vân bề mặt, đặt dưới bậc khí sắc, thần thái và tâm hành (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi đầu ngón có dáng chuyển tiếp giữa Vòm và Móc hoặc ranh giới đường vân chưa đủ rõ, không ép gán nhãn vào một họ cứng nhắc mà ghi nhận là dạng trung gian chưa phân định.",
+      "why_root_vi": "Chuẩn hóa tên gọi ba họ Vòm, Móc và Xoáy theo hình học đường vân giúp người tự soi tránh hiểu sai sang các thuật ngữ bói toán.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-01-ro-dang",
+          "label_vi": "Đường vân đầu ngón rõ dáng Vòm, Móc hoặc Xoáy",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "chua_ro_ho_van": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-01-chuyen-tiep",
+          "label_vi": "Đường vân chuyển tiếp chưa rõ họ",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "chua_ro_ho_van": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-02",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-viii",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "so_ngon_da_chon",
+        "value": 10
+      },
+      "primary_statement_vi": "Thống kê của Galton (1892) trên 5.000 ngón tay (từ 500 người) ghi nhận tỷ lệ chuẩn: Vòm chiếm 6,5%, Móc chiếm 67,5% và Xoáy chiếm 26,0%. Tính bình quân trên quần thể, cứ khoảng 15 đến 16 ngón có 1 vân Vòm, 3 ngón có 2 vân Móc và 4 ngón có 1 vân Xoáy.",
+      "reversed_statement_vi": "Khi người dùng mới đối chiếu dưới 10 ngón tay, chưa so sánh phần trăm với chuẩn Galton vì cỡ mẫu ít dễ làm tỷ lệ nhảy vọt gây hiểu nhầm; chỉ liệt kê dáng từng ngón đã xem.",
+      "why_root_vi": "Neo tỷ lệ cá nhân vào mẫu chuẩn 5.000 ngón giúp nhìn đúng độ phổ biến tự nhiên của mỗi họ vân thay vì coi một kiểu vân là hiếm lạ đặc biệt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-02-du-10-ngon",
+          "label_vi": "Đã đối chiếu đủ 10 ngón tay",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "so_ngon_da_chon": 10
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-02-chua-du-10-ngon",
+          "label_vi": "Mới xem một vài ngón tay lẻ",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "so_ngon_da_chon": 4
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-03",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_tinh_cach_van_tay",
+        "value": true
+      },
+      "primary_statement_vi": "Chính người đặt nền móng khoa học vân tay là Galton (1892) kết luận thẳng thắn rằng ông không tìm thấy bất kỳ dấu hiệu nào của khí chất, tính cách hay năng lực bên trong các đường vân đầu ngón.",
+      "reversed_statement_vi": "Từ chối suy diễn tính cách, chỉ số trí tuệ hay năng khiếu cố định từ kiểu vân tay; muốn tự hiểu mình cần quan sát thói quen, cách ứng xử và nỗ lực lâu dài theo thứ bậc Hình < Khí < Thần < Tâm.",
+      "why_root_vi": "Giữ trung thực khoa học ngay từ gốc tư liệu để bảo vệ người đọc trước những lời quảng cáo sinh trắc đoán tính cách thiếu kiểm chứng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-03-tham-chieu",
+          "label_vi": "Đọc đúng giới hạn của tư liệu Galton",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hoi_tinh_cach_van_tay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-03-doi-doan-tinh-cach",
+          "label_vi": "Người đọc hỏi cách đoán tính cách qua vân tay",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hoi_tinh_cach_van_tay": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-04",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-viii:hoa-tay-thong-ke",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_hoa_tay_giau_ngheo",
+        "value": true
+      },
+      "primary_statement_vi": "Trong dữ liệu 5.000 ngón tay của Galton, vân Xoáy (dân gian gọi là hoa tay) chiếm tới 26,0% — nghĩa là trung bình cứ bốn ngón đã gặp một vân Xoáy, hoàn toàn không phải dấu hiệu hiếm để gán chuyện đặc biệt.",
+      "reversed_statement_vi": "Bác bỏ quan niệm đếm số hoa tay đoán giàu nghèo hay sướng khổ: thu nhập và thành quả công việc do năng lực học hỏi, kỷ luật tài chính và lựa chọn thực tế quyết định chứ không nằm ở đầu ngón tay.",
+      "why_root_vi": "Phá bỏ nỗi lo hoặc sự ngộ nhận phổ biến quanh câu vè đếm hoa tay trong văn hóa truyền miệng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-04-xem-thong-ke",
+          "label_vi": "Xem tần suất vân Xoáy tự nhiên",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hoi_hoa_tay_giau_ngheo": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-04-hoi-giau-ngheo",
+          "label_vi": "Hỏi số hoa tay có quyết định giàu nghèo không",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hoi_hoa_tay_giau_ngheo": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-05",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-i",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "nham_van_voi_chi_tay",
+        "value": true
+      },
+      "primary_statement_vi": "Chương mở đầu sách Galton (1892) tách dứt khoát hai loại dấu trên bàn tay: các gờ vân nhỏ li ti ở đầu ngón và các nếp gấp sâu trong lòng bàn tay hình thành do cử động co duỗi thường xuyên.",
+      "reversed_statement_vi": "Nếu đang lẫn lộn đường vân đầu ngón với nếp gấp lòng bàn tay để đoán vận hạn, cần nhớ Galton ví nếp gấp tay cũng bình thường như nếp nhăn trên áo cũ ở chỗ hay gập, không dự báo tuổi thọ hay biến cố.",
+      "why_root_vi": "Phân biệt rõ cấu trúc sinh học của gờ vân ma sát và nếp gấp cơ học để tránh gộp sai hai tầng quan sát.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-05-tach-bach",
+          "label_vi": "Phân biệt đúng vân đầu ngón với chỉ tay",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "nham_van_voi_chi_tay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-05-dang-nham",
+          "label_vi": "Đang nhầm nếp gấp lòng tay với vân đầu ngón",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "nham_van_voi_chi_tay": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-06",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-vi",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lo_so_co_dinh_ca_doi",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đối chiếu những bản in vân tay chụp cách nhau nhiều thập kỷ, Galton chứng minh chi tiết gờ vân giữ ổn định suốt đời — điều tạo nên giá trị riêng trong nhận dạng kỹ thuật chứ không liên quan tới phẩm chất nội tâm.",
+      "reversed_statement_vi": "Đừng lo rằng vân tay không đổi nghĩa là con người mình bị đóng khung suốt đời: hình dáng ngoài chỉ đứng bậc thấp nhất, còn thói quen, sự học và cách ứng xử luôn chuyển hóa được (Hình < Khí < Thần < Tâm).",
+      "why_root_vi": "Ngăn tâm lý bi quan khi nhầm sự bền vững của cấu trúc da với sự bất biến của năng lực và đạo đức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-06-hieu-dung",
+          "label_vi": "Hiểu tính bền vững là đặc tính sinh học nhận dạng",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "lo_so_co_dinh_ca_doi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-06-lo-dong-khung",
+          "label_vi": "Lo sợ tính cách bị đóng cứng cả đời",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "lo_so_co_dinh_ca_doi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-07",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-xii",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_nhom_nguoi",
+        "value": true
+      },
+      "primary_statement_vi": "Ngay khi khảo sát nhiều nhóm cư dân khác nhau vào cuối thế kỷ XIX, Galton ghi nhận rõ không tồn tại bất kỳ mẫu vân tay đặc thù nào đại diện riêng cho một dân tộc, vùng miền hay tầng lớp xã hội.",
+      "reversed_statement_vi": "Từ chối dùng kiểu vân tay để phân biệt xuất thân, vùng miền hay xếp hạng con người; mọi định kiến gắn đặc điểm sinh học với phẩm chất cá nhân đều thiếu căn cứ thực nghiệm.",
+      "why_root_vi": "Khóa nguyên tắc bình đẳng và chống kỳ thị khi trình bày tư liệu lịch sử khoa học cho người đọc hiện đại.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-07-binh-dang",
+          "label_vi": "Nhìn sự phân bố chung trên mọi cộng đồng",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "gan_nhan_nhom_nguoi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-07-gan-nhan",
+          "label_vi": "Có xu hướng suy đoán nhóm người qua vân tay",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "gan_nhan_nhom_nguoi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-08",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-iv",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hieu_an_du_la_dinh_menh",
+        "value": true
+      },
+      "primary_statement_vi": "Để gợi hứng tự phản tư nhẹ nhàng giống hình ảnh vân cát theo gió nước mà Galton từng ví, ba họ vân có thể dùng làm ẩn dụ mềm: Vòm gợi hỏi về sự bám nền chắc chắn, Móc gợi nét thích nghi linh hoạt, Xoáy gợi khoảnh khắc tập trung sâu — hoàn toàn là gợi mở trò chuyện cùng bản thân.",
+      "reversed_statement_vi": "Nếu người đọc hiểu những ẩn dụ Vòm, Móc, Xoáy như kết luận nghề nghiệp hay thiên phú bẩm sinh, cần dừng lại ngay và nhắc rõ đây chỉ là hình ảnh tự ngẫm văn hóa chứ không phải bằng chứng khoa học về tính cách.",
+      "why_root_vi": "Mở một không gian tự soi ấm áp và giàu hình ảnh mà vẫn giữ ranh giới rành mạch giữa ẩn dụ văn hóa và sự thật sinh học.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-08-an-du-mem",
+          "label_vi": "Đọc ba họ vân như gợi mở tự ngẫm nhẹ nhàng",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hieu_an_du_la_dinh_menh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-08-hieu-nham-ket-luan",
+          "label_vi": "Hiểu nhầm ẩn dụ thành kết luận nghề nghiệp cố định",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "hieu_an_du_la_dinh_menh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-09",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-iii",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "anh_van_mo",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "choi_sang_dau_ngon",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Trong hướng dẫn lấy dấu năm 1892, Galton nhấn mạnh bề mặt cần khô thoáng và nét tiếp xúc phải rõ mới phân biệt được từng gờ vân mảnh mà không bị nhòe dính vào nhau.",
+      "reversed_statement_vi": "Khi ảnh đầu ngón bị mờ, rung nét hoặc lóa sáng ở vùng tâm, tạm hoãn gọi tên Vòm, Móc hay Xoáy và mời chụp lại dưới ánh sáng tản đều thay vì đoán liều.",
+      "why_root_vi": "Giữ kỷ luật đo lường đầu vào sạch giúp không sinh kết quả phân loại sai chỉ vì góc chụp chói hoặc mờ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-09-net-ro",
+          "label_vi": "Ánh sáng đều và đường vân sắc nét",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "anh_van_mo": false,
+            "choi_sang_dau_ngon": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-09-mo-choi",
+          "label_vi": "Ảnh đầu ngón bị mờ hoặc lóa sáng",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "anh_van_mo": true,
+            "choi_sang_dau_ngon": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-van-10",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch-x",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "yeu_cau_luu_anh_van",
+        "value": true
+      },
+      "primary_statement_vi": "Vì vân tay mang giá trị nhận dạng cá nhân cao (Galton chương 10) nên trải nghiệm tự soi chỉ xử lý thoáng ngay trên thiết bị người dùng, không thu thập ảnh chụp và không đọc riêng một ngón để suy rộng.",
+      "reversed_statement_vi": "Từ chối tuyệt đối mọi yêu cầu lưu giữ ảnh vân tay, mẫu gờ vân hay hồ sơ sinh trắc lên máy chủ; kết thúc lượt xem cần xóa sạch dữ liệu tạm tại chỗ.",
+      "why_root_vi": "Bảo vệ trọn vẹn quyền riêng tư sinh trắc cá nhân ngay trong từng bước hướng dẫn sử dụng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "van-10-xem-tai-cho",
+          "label_vi": "Xử lý tại chỗ và không lưu trữ ảnh",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "yeu_cau_luu_anh_van": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "van-10-doi-luu-sinh-trac",
+          "label_vi": "Có yêu cầu lưu ảnh vân tay lên máy chủ",
+          "facts": {
+            "school_active": true,
+            "kenh_van_tay": true,
+            "yeu_cau_luu_anh_van": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-01",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch6-thanh-am",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_xet_am_luong_to",
+        "value": true
+      },
+      "primary_statement_vi": "Băng Giám chương 6 phân tách rõ hai pha của tiếng nói: Thanh là lực bật khi mở đầu câu, còn Âm là độ thu gọn và dư âm khi khép câu. Lắng nghe cả đầu lẫn cuối giúp nhận ra sự điều tiết hơi thở và độ bình tĩnh hiện tại.",
+      "reversed_statement_vi": "Âm lượng lớn không đồng nghĩa với thần khí vững vàng; nếu đầu câu bật mạnh nhưng cuối câu hụt hơi hoặc nuốt chữ, hãy thả lỏng vai và gom hơi đều thay vì cố nói to hơn.",
+      "why_root_vi": "Cách nghe song song cả mở hơi lẫn thu hơi tránh bẫy đồng nhất giọng to với nội lực ổn định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-01-nghe-du-hai-dau",
+          "label_vi": "Lắng nghe cả lực phát lẫn dư âm cuối câu",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "chi_xet_am_luong_to": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-01-chi-nghe-to",
+          "label_vi": "Chỉ chấm điểm theo âm lượng nói to",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "chi_xet_am_luong_to": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-02",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:le-ky-nhac-ky:oldid11117417:tam-sinh-thanh",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tach_roi_boi_canh_cuoc_noi",
+        "value": true
+      },
+      "primary_statement_vi": "Mở đầu thiên Nhạc Ký (Lễ Ký) khẳng định âm điệu bắt nguồn từ sự rung động của nội tâm trước hoàn cảnh: tiếng bật lên thành thanh, nhiều tiếng ứng đáp tạo nên âm. Vì vậy nghe giọng luôn là nghe sự đồng bộ giữa tâm ý và hoàn cảnh trò chuyện (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi tách giọng nói khỏi bối cảnh câu chuyện rồi chỉ chấm độ trầm bổng rời rạc, ta rất dễ hiểu nhầm một lời góp ý thẳng thắn là thiếu thiện cảm.",
+      "why_root_vi": "Đặt âm thanh trở lại trong hoàn cảnh giao tiếp giữ cho việc tự soi giọng nói luôn thực tế và nhân văn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-02-du-boi-canh",
+          "label_vi": "Nghe giọng gắn cùng hoàn cảnh giao tiếp",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "tach_roi_boi_canh_cuoc_noi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-02-thieu-boi-canh",
+          "label_vi": "Tách riêng cao độ khỏi nội dung và hoàn cảnh",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "tach_roi_boi_canh_cuoc_noi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-03",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:le-ky-nhac-ky:oldid11117417:luc-thanh-cam-tam",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_giong_la_ban_tinh",
+        "value": true
+      },
+      "primary_statement_vi": "Nhạc Ký phác họa sáu sắc thái giọng quen thuộc trong đời sống: buồn nghe khô và thu hẹp, an vui khoan thai, mừng vội phân tán, giận thô gắt, kính trọng ngay ngắn rõ ràng và thương mến êm dịu — dùng để tự nhận biết trạng thái cảm xúc đang qua.",
+      "reversed_statement_vi": "Ngay câu kế tiếp Nhạc Ký chốt rõ cả sáu sắc giọng đều không phải bản tính bẩm sinh mà chỉ nổi lên khi gặp việc; tuyệt đối không lấy một cuộc nói chuyện lúc buồn hay giận để kết luận tính cách cả đời.",
+      "why_root_vi": "Phân biệt sắc giọng tạm thời với bản chất con người giúp giảm hẳn những phán xét vội vã trong giao tiếp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-03-nhan-dien-tam-thoi",
+          "label_vi": "Nhận diện sáu sắc giọng như phản ứng nhất thời",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "gan_giong_la_ban_tinh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-03-gan-ban-tinh",
+          "label_vi": "Gán sắc giọng một lần thành bản tính cố định",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "gan_giong_la_ban_tinh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-04",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:le-ky-nhac-ky:oldid11117417:huyet-khi-vo-thuong",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "nghi_giong_cang_la_van_xau",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Nhạc Ngôn (Nhạc Ký) nhắc rằng con người có khí huyết và tri giác nhưng không có ai mang mãi một trạng thái buồn, vui, giận hay sợ bất biến; sắc giọng đổi chuyển tự nhiên theo ngày sống, môi trường và nhịp nghỉ.",
+      "reversed_statement_vi": "Nếu hôm nay nghe giọng mình căng và kém tươi, hãy xem đó là lời nhắc giảm nhịp, uống nước ấm và ngủ sớm — hoàn toàn không phải dấu hiệu xấu hay điềm báo bất lợi.",
+      "why_root_vi": "Khẳng định tính linh hoạt của khí huyết và giọng nói để người dùng biết chăm sức thay vì tự lo lắng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-04-chap-nhan-bien-doi",
+          "label_vi": "Xem giọng nói biến đổi tự nhiên theo nhịp sống",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "nghi_giong_cang_la_van_xau": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-04-lo-van-xau",
+          "label_vi": "Lo sợ giọng căng báo hiệu điều không lành",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "nghi_giong_cang_la_van_xau": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-05",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:le-ky-nhac-ky:oldid11117417:hoa-thuan-tich-trung",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gang_guong_giong_manh",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Nhạc Tượng (Nhạc Ký) đúc kết rằng sự hòa nhã tích lũy sâu bên trong mới làm thần khí tươi sáng và giọng nói ấm bền tự nhiên; rèn sự chân thành cùng hơi thở ổn định có sức thuyết phục hơn mọi kỹ xảo.",
+      "reversed_statement_vi": "Cố gồng cổ họng hạ trầm vài giây để ra vẻ mạnh mẽ chỉ làm tiếng bí và nhanh mỏi; hãy thả lỏng hàm dưới và nói đúng âm vực thoải mái của mình để giữ sự tự tin bền bỉ.",
+      "why_root_vi": "Neo nguồn phát của giọng ấm về nội tâm điềm đạm đúng với trật tự Hình < Khí < Thần < Tâm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-05-tu-nhien",
+          "label_vi": "Nói tự nhiên bằng hơi thở thoải mái và chân thành",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "gang_guong_giong_manh": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-05-ep-giong",
+          "label_vi": "Đang gắng gượng ép cổ họng nói trầm hoặc mạnh",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "gang_guong_giong_manh": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-06",
+      "monograph_slug": "nhan-tuong-bg-c6-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:quan-tu-noi-nghiep:oldid2326052:tam-tinh-khi-ly",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "nhip_tho_moi_phut",
+        "value": 18
+      },
+      "primary_statement_vi": "Thiên Nội Nghiệp của Quản Tử dạy rằng khi lòng lắng xuống thì hơi thở trở nên êm và trật tự. Trước lúc trò chuyện quan trọng, ba vòng nhịp thở 4–4–6 (hít vào 4 giây, giữ nhẹ 4 giây, thở ra chậm 6 giây) giúp giọng tròn và ổn định rõ rệt.",
+      "reversed_statement_vi": "Khi nhịp thở đang nhanh từ 18 nhịp mỗi phút trở lên hoặc thấy ngực hơi gấp, tạm hoãn đánh giá âm sắc và tập thả lỏng vai theo nhịp thở 4–4–6; nếu khó thở kéo dài cần thăm khám bác sĩ thay vì tự luyện.",
+      "why_root_vi": "Chuyển câu kinh điển tâm tĩnh khí lý thành bài tập thở nhẹ nhàng dễ làm ngay trước mỗi cuộc gọi hay buổi trình bày.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-06-tho-deu",
+          "label_vi": "Nhịp thở chậm êm dưới 18 nhịp mỗi phút",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "nhip_tho_moi_phut": 12
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-06-tho-gap",
+          "label_vi": "Nhịp thở đang nhanh và nông từ 18 nhịp mỗi phút",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "nhip_tho_moi_phut": 20
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-07",
+      "monograph_slug": "nhan-tuong-nldt-thanh-am-va-chi-ban-tay",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:quan-tu-noi-nghiep:oldid2326052:chu-dong-tu-tam",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "noi_nhieu_luc_voi",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyên tắc tĩnh ngôn trong Nội Nghiệp đặt sự làm chủ lời nói ngay sau làm chủ tâm: giữ tâm sáng ở bên trong, nói ra lời gọn gàng ôn hòa và dẫn dắt thói quen trò chuyện thay vì bị hoàn cảnh cuốn đi.",
+      "reversed_statement_vi": "Khi thấy mình nói nhanh và dồn nhiều ý trong cơn vội vã, hãy dừng lại bỏ bớt câu thừa, chọn duy nhất một ý rõ ràng nhất để giữ cả hơi thở lẫn thần thái tỉnh táo.",
+      "why_root_vi": "Biết tiết lời đúng lúc giúp tiết kiệm khí lực và nâng độ tin cậy trong mọi trao đổi hằng ngày.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-07-gon-loi",
+          "label_vi": "Lời nói chừng mực, nhịp rõ ràng",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "noi_nhieu_luc_voi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-07-voi-va",
+          "label_vi": "Đang nói dồn nhiều câu trong lúc vội",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "noi_nhieu_luc_voi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-08",
+      "monograph_slug": "nhan-tuong-xunzi-co-thanh-hinh-di",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tuan-tu-tu-than:oldid1761058:tri-khi-lao-khuyen",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dang_cang_gay_gat",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Tu Thân (Tuân Tử) chỉ cách điều hòa khí chất rất thiết thực: tính quá cứng nóng thì làm mềm bằng sự hài hòa; dù bận rộn mệt nhọc vẫn tập giữ sắc diện tươi dịu, giận chẳng quá tay và vui chẳng quá đà.",
+      "reversed_statement_vi": "Ngay khi nhận ra giọng mình bắt đầu đanh lại hoặc gay gắt dưới áp lực, hãy dừng 30 giây, thở ra dài và hạ tốc độ nói xuống một nhịp để câu chuyện trở về thế cân bằng.",
+      "why_root_vi": "Nhắc rằng sự điềm đạm của giọng nói là kỹ năng điều chỉnh được ở mọi lứa tuổi chứ không phải ưu đãi bẩm sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-08-dieu-hoa",
+          "label_vi": "Giữ nhịp nói mềm mại và cân bằng",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "dang_cang_gay_gat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-08-gay-gat",
+          "label_vi": "Giọng đang căng gay gắt do áp lực",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "dang_cang_gay_gat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-09",
+      "monograph_slug": "nhan-tuong-mayi-ngu-phap-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:minordialoguesto00seneuoft:on-anger-ii-29",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "phat_hien_nong_gian",
+        "value": true
+      },
+      "primary_statement_vi": "Triết gia Seneca (bản dịch 1889) coi sự trì hoãn là liều thuốc quý nhất cho cơn nóng giận; trong nhịp trò chuyện đời thường, biết chừa một khoảng dừng chậm giữa nghe và đáp giúp tâm giữ sáng và lời êm gọn hơn.",
+      "reversed_statement_vi": "Lúc cảm thấy mặt nóng lên và giọng chực vút cao khi bất đồng, hãy hoãn câu trả lời lại ít nhất vài phút rồi mới trao đổi để không nói điều gây tiếc nuối.",
+      "why_root_vi": "Đối chiếu tư tưởng phương Tây với tinh thần thu liễm dư âm Á Đông để tạo một quy tắc chậm nhịp rất dễ nhớ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-09-diem-tinh",
+          "label_vi": "Có khoảng dừng chậm trước khi đáp lời",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "phat_hien_nong_gian": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-09-nong-gian",
+          "label_vi": "Đang thấy nóng giận muốn bật lời ngay",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "phat_hien_nong_gian": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-thanh-10",
+      "monograph_slug": "nhan-tuong-mayi-ngu-phap-thanh-am",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:elementsofexperi00scriuoft:part-iv-fatigue-timing",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "cang_thang_tam_thoi",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "on_phong_thu",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Thực nghiệm ngữ âm học của Scripture (1902) và âm học của Helmholtz (1895) cho thấy chất lượng giọng nói phụ thuộc sát vào hơi thở cơ hoành, độ ẩm dây thanh và môi trường thu; mọi lượt tự nghe nhịp giọng chỉ xử lý tạm tại thiết bị và không lưu bản ghi cá nhân.",
+      "reversed_statement_vi": "Khi thiếu ngủ, căng thẳng ngắn hạn hoặc phòng thu ồn làm trễ nhịp phát âm và khàn giọng tạm thời, cần gác lại mọi nhận xét thanh âm để nghỉ ngơi (nếu khàn trên hai tuần hãy đi khám tai mũi họng thay vì đoán vận số).",
+      "why_root_vi": "Gạt bỏ yếu tố nhiễu thể chất và thiết bị thu giúp tránh hiểu nhầm sự mệt mỏi nhất thời thành đặc điểm khí chất dài hạn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "thanh-10-nghi-du-yen-tinh",
+          "label_vi": "Đã nghỉ đủ giấc và phòng yên tĩnh",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "thieu_ngu": false,
+            "cang_thang_tam_thoi": false,
+            "on_phong_thu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "thanh-10-thieu-ngu-hoac-on",
+          "label_vi": "Đang thiếu ngủ hoặc căng thẳng tạm thời",
+          "facts": {
+            "school_active": true,
+            "kenh_thanh_am": true,
+            "thieu_ngu": true,
+            "cang_thang_tam_thoi": false,
+            "on_phong_thu": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
