@@ -82,6 +82,8 @@ describe("TietKhiGreetingCard (decisions/0062)", () => {
     expect(src).toMatch(/\.tkg-cta\s*\{[^}]*min-height:\s*44px/);
     expect(src).toMatch(/\.tkg-dismiss\s*\{[^}]*min-height:\s*44px/);
     expect(src).toMatch(/\.tkg-reopen-pill\s*\{[^}]*min-height:\s*44px/);
+    expect(src).toMatch(/\.tkg-battery-pill\s*\{[^}]*overflow-wrap:\s*anywhere/);
+    expect(src).not.toMatch(/\.tkg-battery-pill\s*\{[^}]*white-space:\s*nowrap/);
     expect(host.querySelector('[data-test="tiet-khi-reopen-pill"]').textContent).toContain("Mở lại thiệp tiết Lập Xuân");
     expect(src).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-|Cheirognomy|FACS/);
     expect(fetchSpy).not.toHaveBeenCalled();

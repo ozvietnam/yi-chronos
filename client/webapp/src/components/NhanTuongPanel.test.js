@@ -1030,7 +1030,14 @@ describe("NhanTuongPanel", () => {
       await Promise.resolve();
       expect(sharedProfile.layers.value.body_mirror.battery_pct).toBeGreaterThanOrEqual(72);
       expect(sharedProfile.layers.value.body_mirror.battery_status).toBe("nap_day");
+      expect(drawer.querySelector("summary").textContent).toContain("Đang đầy");
       expect(sharedProfile.layers.value.career.industry).toBe("thuong_mai_xnk");
+
+      // Kiểm đồng bộ nút A+ (--reading-scale) cho người đọc 56+ (decisions/0060)
+      for (const rel of ["./NhanTuongPanel.vue", "./nhanTuong/TietKhiGreetingCard.vue", "./nhanTuong/Tang8BatteryAlertCard.vue"]) {
+        const s = readFileSync(resolve(__dirname, rel), "utf8");
+        expect(s, rel).toContain("var(--reading-scale, 1)");
+      }
 
       // Đổi vai trò nghề trong Thiệp Tiết Khí -> không làm mất industry đã lưu
       const roleChips = [...greeting.querySelectorAll("button.tkg-chip")];
