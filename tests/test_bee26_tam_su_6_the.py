@@ -12,10 +12,20 @@ import pytest
 from core import doi_gio
 from engine.cross_paradigm.tam_su_6_the import (
     _cached_ky_mon_snapshot,
+    _cached_luu_nguyet_generic,
+    _cached_mai_hoa_snapshot,
+    _cached_trach_nhat_base,
+    _extract_than_so,
+    _extract_trach_nhat,
+    _lap_xuan_local,
     _load_verified_pd_sources,
     list_tam_su_cards,
     resolve_tam_su_card,
 )
+from engine.ky_mon.cast import cast as cast_ky_mon
+from engine.mai_hoa.cast import cast_mai_hoa_hourly
+from engine.phong_thuy.trach_nhat import scan_trach_nhat_range
+from engine.than_so.cast import cast_than_so
 
 EXPECTED_CARD_IDS = [
     "mo_rong_lam_an",
@@ -394,3 +404,189 @@ def test_warm_latency_under_20ms_and_non_pii_cache() -> None:
     assert p50 < 20.0, f"warm p50={p50:.2f}ms >= 20ms"
     assert p95 < 20.0, f"warm p95={p95:.2f}ms >= 20ms"
     assert _cached_ky_mon_snapshot.cache_info().currsize == 1
+
+
+def test_non_pii_bucket_caches_unique_users_and_mutation_safety() -> None:
+    _cached_ky_mon_snapshot.cache_clear()
+    _cached_trach_nhat_base.cache_clear()
+    _cached_mai_hoa_snapshot.cache_clear()
+    _cached_luu_nguyet_generic.cache_clear()
+    _load_verified_pd_sources.cache_clear()
+
+    unique_users = [
+        {
+            "birth_datetime_local": f"{1970 + i:04d}-{(i % 12) + 1:02d}-{(i % 27) + 1:02d}T{(i * 3) % 24:02d}:{(i * 7) % 60:02d}:00",
+            "gender": "nam" if i % 2 == 0 else "nữ",
+            "full_birth_name": f"Nguyễn Văn Thử {i}",
+            "current_name": f"Thử {i}",
+        }
+        for i in range(20)
+    ]
+
+    # Làm nóng năm sinh trước để đo ổn định chi phí cache theo khung giờ hỏi.
+    for u in unique_users:
+        resolve_tam_su_card(
+            "mo_rong_lam_an",
+            as_of_iso="2027-02-10T09:00:00",
+            reference_year=2027,
+            **u,
+        )
+
+    _cached_ky_mon_snapshot.cache_clear()
+    _cached_trach_nhat_base.cache_clear()
+    _cached_mai_hoa_snapshot.cache_clear()
+
+    samples: list[float] = []
+    for i, u in enumerate(unique_users):
+        minute = (i * 5) % 60
+        hour = 9 if i < 10 else 10  # cùng canh Tỵ (09:00–10:59)
+        t0 = time.perf_counter()
+        resolve_tam_su_card(
+            EXPECTED_CARD_IDS[i % 6],
+            as_of_iso=f"2027-02-10T{hour:02d}:{minute:02d}:00",
+            reference_year=2027,
+            **u,
+        )
+        samples.append((time.perf_counter() - t0) * 1000.0)
+
+    samples.sort()
+    p50 = statistics.median(samples)
+    p95 = samples[int(0.95 * (len(samples) - 1))]
+    assert p50 < 20.0, f"unique_user_same_day p50={p50:.2f}ms >= 20ms"
+    assert p95 < 20.0, f"unique_user_same_day p95={p95:.2f}ms >= 20ms"
+
+    # Mọi cache chỉ giữ 1 mục chung cho cùng ngày + cùng canh Tỵ dù 20 người dùng khác nhau.
+    assert _cached_ky_mon_snapshot.cache_info().currsize == 1
+    assert _cached_trach_nhat_base.cache_info().currsize == 1
+    assert _cached_mai_hoa_snapshot.cache_info().currsize == 1
+    assert _cached_ky_mon_snapshot.cache_info().maxsize == 128
+    assert _cached_trach_nhat_base.cache_info().maxsize == 128
+    assert _cached_mai_hoa_snapshot.cache_info().maxsize == 128
+    assert _cached_luu_nguyet_generic.cache_info().maxsize == 64
+    assert _load_verified_pd_sources.cache_info().maxsize == 1
+
+    # Chống caller sửa chéo cache + bảo đảm đối tượng nội bộ bất biến (MappingProxyType).
+    clean_first = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        as_of_iso="2027-02-10T09:15:00",
+        reference_year=2027,
+    )
+    clean_first.pop("elapsed_ms", None)
+    mutated = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        as_of_iso="2027-02-10T09:15:00",
+        reference_year=2027,
+    )
+    mutated["signals"]["trach_nhat"]["best_day"]["truc"] = "CORRUPTED"
+    mutated["signals"]["ky_mon"]["best_direction"] = "CORRUPTED"
+    mutated["signals"]["mai_hoa"]["chanh"] = "CORRUPTED"
+    mutated["signals"]["luu_nguyet"]["favorable_months"][0]["can_chi"] = "CORRUPTED"
+    mutated["sources"][0]["book_id"] = "CORRUPTED"
+    clean_after = resolve_tam_su_card(
+        "mo_rong_lam_an",
+        as_of_iso="2027-02-10T09:15:00",
+        reference_year=2027,
+    )
+    clean_after.pop("elapsed_ms", None)
+    assert clean_after == clean_first
+    assert _cached_luu_nguyet_generic.cache_info().currsize == 1
+    assert _cached_luu_nguyet_generic.cache_info().hits >= 2
+
+    with pytest.raises(TypeError):
+        _cached_trach_nhat_base("2027-02-10", "Asia/Ho_Chi_Minh")["window_days"] = 99  # type: ignore[index]
+    with pytest.raises(TypeError):
+        _cached_ky_mon_snapshot(2027, 2, 10, 5, 3)[0]["method"] = "bad"  # type: ignore[index]
+    with pytest.raises(TypeError):
+        _cached_mai_hoa_snapshot(2027, 2, 10, 5, 3, "Asia/Ho_Chi_Minh", 420)["chanh"] = "bad"  # type: ignore[index]
+    with pytest.raises(TypeError):
+        _cached_luu_nguyet_generic(2027)["reference_year"] = 1999  # type: ignore[index]
+    with pytest.raises(TypeError):
+        _load_verified_pd_sources()["ky_mon"] = ()  # type: ignore[index]
+
+
+def test_bucket_cache_respects_solar_term_and_midnight_boundaries() -> None:
+    # Lập Xuân 2027 giao lúc ~08:46+07:00 (cùng canh Thìn 07:00–08:59 -> phải tách 2 mục cache).
+    _cached_ky_mon_snapshot.cache_clear()
+    _cached_mai_hoa_snapshot.cache_clear()
+
+    cases = [
+        (2027, 2, 4, 8, 45),
+        (2027, 2, 4, 8, 46),
+        (2027, 2, 10, 22, 59),
+        (2027, 2, 10, 23, 0),
+        (2027, 2, 11, 0, 1),
+    ]
+    for y, mo, d, h, mi in cases:
+        as_of = f"{y:04d}-{mo:02d}-{d:02d}T{h:02d}:{mi:02d}:00"
+        out = resolve_tam_su_card(
+            "mo_rong_lam_an",
+            as_of_iso=as_of,
+            reference_year=y,
+            timezone="Asia/Ho_Chi_Minh",
+        )
+        km_direct = cast_ky_mon(y, mo, d, h, mi, method="chabu")
+        mh_direct = cast_mai_hoa_hourly(as_of, timezone="Asia/Ho_Chi_Minh")
+        assert out["signals"]["ky_mon"]["cuc_so"] == km_direct["bai_cuc"]["cuc_so"]
+        assert out["signals"]["ky_mon"]["tiet_khi_vn"] == km_direct["tiet_khi_vn"]
+        assert out["signals"]["mai_hoa"]["chanh"] == mh_direct["chanh"]["name_vi"]
+        assert out["signals"]["mai_hoa"]["bien"] == mh_direct["bien"]["name_vi"]
+        assert out["signals"]["mai_hoa"]["moving_line"] == int(mh_direct["moving_line"])
+
+    # Đúng 5 mục: 08:45 và 08:46 khác tiết khí nên KHÔNG được gộp chung.
+    assert _cached_ky_mon_snapshot.cache_info().currsize == 5
+    assert _cached_mai_hoa_snapshot.cache_info().currsize == 5
+
+
+def test_than_so_and_trach_nhat_fast_paths_match_engines_directly() -> None:
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo("Asia/Ho_Chi_Minh")
+    as_of_dt = datetime(2027, 2, 10, 9, 30, 0, tzinfo=tz)
+    lx_dt = _lap_xuan_local(2027, "Asia/Ho_Chi_Minh")
+
+    for profile in (*DIVERSE_PROFILES, *DIVERSE_PROFILES_SET2):
+        name = profile["full_birth_name"]
+        if not name:
+            continue
+        bdate = date.fromisoformat(profile["birth_datetime_local"][:10])
+        cur = profile["current_name"]
+        fast = _extract_than_so(bdate, name, cur, 2027, as_of_dt, lx_dt)
+        ref = cast_than_so(
+            name,
+            bdate.isoformat(),
+            target_year=2027,
+            target_month=as_of_dt.month,
+            target_day=as_of_dt.day,
+            current_name=cur or None,
+            as_of=as_of_dt.date().isoformat(),
+            include_chaldean=False,
+        )
+        assert fast["personal_year"] == int(ref["cycles"]["personal_year"]["value"])
+        assert fast["personal_month"] == int(ref["cycles"]["personal_month"]["value"])
+        assert fast["life_path"] == int(ref["core"]["life_path"]["value"])
+        expr_val = int(ref["core"]["expression"]["value"])
+        minor = (ref.get("extended") or {}).get("minor")
+        if minor and isinstance(minor, dict) and minor.get("expression"):
+            exp_harmony = "hoa_nhip" if int(minor["expression"]["value"]) == expr_val else "lech_nhip"
+            exp_has_cur = True
+        else:
+            exp_harmony = "hoa_nhip" if fast["life_path"] == expr_val else "lech_nhip"
+            exp_has_cur = False
+        assert fast["name_harmony"] == exp_harmony
+        assert fast["has_current_name"] is exp_has_cur
+
+    # Đối chiếu trực tiếp compat_loai của Trạch Nhật qua cả 3 nhánh (bình hòa, lục xung, thiên khắc địa xung).
+    seen_loai: set[str] = set()
+    for by in range(1955, 2015):
+        fast_tn = _extract_trach_nhat("2027-02-10", by, "Asia/Ho_Chi_Minh")
+        direct = scan_trach_nhat_range("2027-02-10", days=7, timezone="Asia/Ho_Chi_Minh", birth_year=by)
+        best_direct = max(
+            direct["items"],
+            key=lambda x: (int(x.get("summary_score", 0)), -len(x.get("flags_ky") or [])),
+        )
+        exp_loai = str((best_direct.get("owner_compatibility") or {}).get("loai") or "")
+        assert fast_tn["best_day"]["compat_loai"] == exp_loai
+        assert fast_tn["best_day"]["date"] == best_direct["date"]
+        seen_loai.add(exp_loai)
+    assert seen_loai == {"binh_hoa", "luc_xung_chi", "thien_khac_dia_xung"}

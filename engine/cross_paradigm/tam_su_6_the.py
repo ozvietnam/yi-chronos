@@ -5,10 +5,10 @@ Kết hợp thật 5 bộ máy nền đã kiểm định trên `origin/main`:
 2. Kỳ Môn: `engine.ky_mon.cast.cast(..., method="chabu")`
 3. Mai Hoa: `engine.mai_hoa.cast.cast_mai_hoa_hourly`
 4. Lưu Nguyệt (động theo `reference_year`): `engine.bat_tu.cast.cast_bat_tu` + `engine.bat_tu.luu_nien.analyze_luu_nien`
-5. Thần Số Học: `engine.than_so.cast.cast_than_so` (chỉ rút đoạn nối tất định, Zero-PII)
+5. Thần Số Học: `engine.than_so.core_numbers` (`life_path`, `_name_number_per_parts`) + `engine.than_so.cycles` (`personal_year`, `personal_month`) — rút thẳng các chỉ số cần dùng, không tính thừa chuỗi transits/deep_reading (Zero-PII)
 
 Cam kết:
-- 0 LLM, 0 PII trong đầu ra/log/cache (không trả họ tên, tên không dấu, ngày giờ sinh thô hay năm sinh thô).
+- 0 LLM, 0 PII trong đầu ra/log/cache (không trả họ tên, tên không dấu, ngày giờ sinh thô hay năm sinh thô; khóa cache chỉ chứa ngày/khung giờ/tiết khí/múi giờ/năm tham chiếu).
 - Không đóng cứng năm hay Can–Chi năm (tính động theo 60 Hoa Giáp và giờ giao tiết Lập Xuân từ `core.tiet_khi`).
 - Nguồn sách đọc fail-closed trực tiếp từ `data/restored_books/<book_id>/manifest.json["public_domain"] is True`.
 """
@@ -19,14 +19,16 @@ import json
 import re
 import time
 import unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone as dt_timezone
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from core import doi_gio
-from core.tiet_khi import LAP_XUAN, nam_lap_xuan, tiet_khi_trong_nam
+from core.chronos import gio_lap_la
+from core.tiet_khi import LAP_XUAN, nam_lap_xuan, tiet_khi_hien_tai, tiet_khi_trong_nam
 from engine.bat_tu.cast import cast_bat_tu
 from engine.bat_tu.luu_nien import (
     _compute_luu_nguyet,
@@ -36,12 +38,17 @@ from engine.bat_tu.luu_nien import (
 from engine.ky_mon.cast import cast as cast_ky_mon
 from engine.mai_hoa.cast import cast_mai_hoa_hourly
 from engine.phong_thuy.trach_nhat import scan_trach_nhat_range
-from engine.than_so.cast import cast_than_so
+from engine.than_so.core_numbers import (
+    _name_number_per_parts as ts_name_number_per_parts,
+)
+from engine.than_so.core_numbers import life_path as ts_life_path
 from engine.than_so.cycles import personal_month as ts_personal_month
 from engine.than_so.cycles import personal_year as ts_personal_year
 
 METHOD_ID = "tam_su_6_the_v1"
 DEFAULT_TIMEZONE = "Asia/Ho_Chi_Minh"
+_GIO_LAP_LA = dt_timezone(timedelta(hours=7))
+_TRACH_NHAT_ANCHOR = date(2024, 2, 10)  # Giáp Thìn: stem=0, branch=4
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _RESTORED_BOOKS_DIR = _REPO_ROOT / "data" / "restored_books"
 
@@ -884,9 +891,9 @@ def _normalize_gender(gender: str | None) -> tuple[str, bool]:
 
 
 @lru_cache(maxsize=1)
-def _load_verified_pd_sources() -> dict[str, list[dict[str, str]]]:
-    """Đọc fail-closed `manifest.json["public_domain"] is True` cho từng môn."""
-    by_engine: dict[str, list[dict[str, str]]] = {}
+def _load_verified_pd_sources() -> MappingProxyType[str, tuple[MappingProxyType[str, str], ...]]:
+    """Đọc fail-closed `manifest.json["public_domain"] is True` cho từng môn (trả bản bất biến)."""
+    by_engine: dict[str, list[MappingProxyType[str, str]]] = {}
     for engine_key, book_id in _CANDIDATE_SOURCE_BOOKS:
         manifest_path = _RESTORED_BOOKS_DIR / book_id / "manifest.json"
         try:
@@ -898,96 +905,179 @@ def _load_verified_pd_sources() -> dict[str, list[dict[str, str]]]:
         if data.get("public_domain") is not True:
             continue
         title = _strip_cjk(data.get("title_vi") or data.get("title") or book_id)
-        by_engine.setdefault(engine_key, []).append({"book_id": book_id, "title_vi": title})
-    return by_engine
+        by_engine.setdefault(engine_key, []).append(
+            MappingProxyType({"book_id": book_id, "title_vi": title})
+        )
+    return MappingProxyType({k: tuple(v) for k, v in by_engine.items()})
 
 
-@lru_cache(maxsize=64)
+def _hour_bucket_bounds(hour_bucket: int) -> tuple[int, int]:
+    """Đổi mã canh giờ `0..12` (0=00h, 1..11=2h/canh, 12=23h) thành `(start_h, end_h)`."""
+    if hour_bucket == 0:
+        return 0, 0
+    if hour_bucket == 12:
+        return 23, 23
+    if 1 <= hour_bucket <= 11:
+        start_h = hour_bucket * 2 - 1
+        return start_h, start_h + 1
+    raise ValueError(f"hour_bucket không hợp lệ: {hour_bucket!r}")
+
+
+def _pick_rep_time_for_solar_term(
+    year: int, month: int, day: int, hour_bucket: int, tiet_khi_so: int, tz: Any
+) -> datetime:
+    """Chọn phút đại diện đầu/cuối canh giờ có đúng chỉ số tiết khí `tiet_khi_so`."""
+    start_h, end_h = _hour_bucket_bounds(hour_bucket)
+    start_dt = datetime(year, month, day, start_h, 0, tzinfo=tz)
+    if tiet_khi_hien_tai(start_dt)[0] == tiet_khi_so:
+        return start_dt
+    end_dt = datetime(year, month, day, end_h, 59, tzinfo=tz)
+    if tiet_khi_hien_tai(end_dt)[0] == tiet_khi_so:
+        return end_dt
+    raise ValueError(
+        f"Không tìm thấy phút khớp tiết khí {tiet_khi_so} trong khung giờ {hour_bucket}"
+    )
+
+
+@lru_cache(maxsize=128)
 def _cached_ky_mon_snapshot(
-    year: int, month: int, day: int, hour: int, minute: int
-) -> tuple[dict[str, Any], tuple[dict[str, str], ...]]:
-    """Cache bàn Kỳ Môn theo mốc thời gian hỏi (KHÔNG chứa bất kỳ PII nào)."""
-    km = cast_ky_mon(year, month, day, hour, minute, method="chabu")
+    year: int, month: int, day: int, hour_bucket: int, tiet_khi_so: int
+) -> tuple[MappingProxyType[str, Any], tuple[MappingProxyType[str, str], ...]]:
+    """Cache bàn Kỳ Môn `chabu` theo `(ngày, canh giờ 0..12, chỉ số tiết khí 0..23)` — 0 PII, bản bất biến."""
+    rep_dt = _pick_rep_time_for_solar_term(
+        year, month, day, hour_bucket, tiet_khi_so, _GIO_LAP_LA
+    )
+    km = cast_ky_mon(
+        rep_dt.year, rep_dt.month, rep_dt.day, rep_dt.hour, rep_dt.minute, method="chabu"
+    )
     bai_cuc = km.get("bai_cuc") or {}
     mon_by_cung = {c["cung_vn"]: c for c in (km.get("mon") or []) if isinstance(c, dict)}
     tinh_by_cung = {c["cung_vn"]: c for c in (km.get("tinh") or []) if isinstance(c, dict)}
     than_by_cung = {c["cung_vn"]: c for c in (km.get("than") or []) if isinstance(c, dict)}
 
-    cells: list[dict[str, str]] = []
+    cells: list[MappingProxyType[str, str]] = []
     for cung_vn, m in mon_by_cung.items():
         ti = tinh_by_cung.get(cung_vn, {})
         th = than_by_cung.get(cung_vn, {})
         cells.append(
-            {
-                "cung": _strip_cjk(cung_vn),
-                "direction": _strip_cjk(m.get("direction", "")),
-                "mon": _strip_cjk(m.get("mon_vn", "")),
-                "mon_element": _strip_cjk(m.get("ngu_hanh", "")).lower(),
-                "tinh": _strip_cjk(ti.get("tinh_vn", "")),
-                "than": _strip_cjk(th.get("than_vn", "")),
-            }
+            MappingProxyType(
+                {
+                    "cung": _strip_cjk(cung_vn),
+                    "direction": _strip_cjk(m.get("direction", "")),
+                    "mon": _strip_cjk(m.get("mon_vn", "")),
+                    "mon_element": _strip_cjk(m.get("ngu_hanh", "")).lower(),
+                    "tinh": _strip_cjk(ti.get("tinh_vn", "")),
+                    "than": _strip_cjk(th.get("than_vn", "")),
+                }
+            )
         )
-    meta = {
-        "method": "chabu",
-        "duong_am": _strip_cjk(bai_cuc.get("duong_am", "")),
-        "cuc_so": bai_cuc.get("cuc_so"),
-        "nguyen": _strip_cjk(bai_cuc.get("nguyen", "")),
-        "tiet_khi_vn": _strip_cjk(km.get("tiet_khi_vn", "")),
-    }
+    meta = MappingProxyType(
+        {
+            "method": "chabu",
+            "duong_am": _strip_cjk(bai_cuc.get("duong_am", "")),
+            "cuc_so": bai_cuc.get("cuc_so"),
+            "nguyen": _strip_cjk(bai_cuc.get("nguyen", "")),
+            "tiet_khi_vn": _strip_cjk(km.get("tiet_khi_vn", "")),
+        }
+    )
     return meta, tuple(cells)
+
+
+@lru_cache(maxsize=128)
+def _cached_trach_nhat_base(
+    as_of_date_iso: str, tz_name: str
+) -> MappingProxyType[str, Any]:
+    """Cache nền lịch Trạch Nhật 7 ngày theo `(ngày hỏi, múi giờ)` — 0 năm sinh, 0 PII, bản bất biến."""
+    tn = scan_trach_nhat_range(as_of_date_iso, days=7, timezone=tz_name, birth_year=None)
+    items = tn.get("items") or []
+    best = max(items, key=lambda x: (int(x.get("summary_score", 0)), -len(x.get("flags_ky") or [])))
+    avoid = min(items, key=lambda x: (int(x.get("summary_score", 0)), -len(x.get("flags_ky") or [])))
+    best_delta = (date.fromisoformat(best["date"]) - _TRACH_NHAT_ANCHOR).days
+    return MappingProxyType(
+        {
+            "window_days": tn.get("days", 7),
+            "best_stem_i": best_delta % 10,
+            "best_branch_i": (4 + best_delta) % 12,
+            "best_day": MappingProxyType(
+                {
+                    "date": best["date"],
+                    "lunar_label": best["lunar"]["label"],
+                    "can_chi_day": _strip_cjk(best["can_chi"]["day"]),
+                    "truc": _strip_cjk(best["truc"]["ten"]),
+                    "hoang_dao": bool(best["hoang_hac"]["is_hoang_dao"]),
+                    "hoang_hac_ten": _strip_cjk(best["hoang_hac"]["ten"]),
+                    "tu": _strip_cjk(best["nhi_thap_bat_tu"]["ten_day_du"]),
+                    "score": int(best["summary_score"]),
+                    "flags_ky_count": len(best.get("flags_ky") or []),
+                }
+            ),
+            "avoid_day": MappingProxyType(
+                {
+                    "date": avoid["date"],
+                    "lunar_label": avoid["lunar"]["label"],
+                    "can_chi_day": _strip_cjk(avoid["can_chi"]["day"]),
+                    "truc": _strip_cjk(avoid["truc"]["ten"]),
+                    "flags_ky_count": len(avoid.get("flags_ky") or []),
+                    "score": int(avoid["summary_score"]),
+                }
+            ),
+        }
+    )
 
 
 def _extract_trach_nhat(
     as_of_date_iso: str, birth_year: int | None, tz_name: str
 ) -> dict[str, Any]:
-    tn = scan_trach_nhat_range(as_of_date_iso, days=7, timezone=tz_name, birth_year=birth_year)
-    items = tn.get("items") or []
-    best = max(items, key=lambda x: (int(x.get("summary_score", 0)), -len(x.get("flags_ky") or [])))
-    avoid = min(items, key=lambda x: (int(x.get("summary_score", 0)), -len(x.get("flags_ky") or [])))
-
-    # Sanitise owner_compatibility để Zero-PII (loại bỏ hoàn toàn năm sinh thô).
-    owner_raw = best.get("owner_compatibility") or {}
-    compat_loai = str(owner_raw.get("loai") or "")
-    compat_map = {
-        "binh_hoa": "Hòa nhịp với tuổi bản mệnh",
-        "luc_xung_chi": "Có điểm xung nhẹ với tuổi, nên ưu tiên việc gọn",
-        "thien_khac_dia_xung": "Nhịp ngày đối ngược tuổi, nên chọn thêm ngày êm khác nếu việc lớn",
-    }
-    compat_note = compat_map.get(compat_loai) if birth_year is not None else None
+    base = _cached_trach_nhat_base(as_of_date_iso, tz_name)
+    compat_loai = ""
+    compat_note: str | None = None
+    if birth_year is not None:
+        ys_owner = (birth_year - 4) % 10
+        yb_owner = (birth_year - 4) % 12
+        is_chi_xung = int(base["best_branch_i"]) == (yb_owner + 6) % 12
+        is_can_khac = (int(base["best_stem_i"]) - ys_owner) % 10 in (4, 6)
+        if is_chi_xung and is_can_khac:
+            compat_loai = "thien_khac_dia_xung"
+        elif is_chi_xung:
+            compat_loai = "luc_xung_chi"
+        else:
+            compat_loai = "binh_hoa"
+        compat_map = {
+            "binh_hoa": "Hòa nhịp với tuổi bản mệnh",
+            "luc_xung_chi": "Có điểm xung nhẹ với tuổi, nên ưu tiên việc gọn",
+            "thien_khac_dia_xung": "Nhịp ngày đối ngược tuổi, nên chọn thêm ngày êm khác nếu việc lớn",
+        }
+        compat_note = compat_map.get(compat_loai)
 
     return {
-        "window_days": tn.get("days", 7),
+        "window_days": base["window_days"],
         "best_day": {
-            "date": best["date"],
-            "lunar_label": best["lunar"]["label"],
-            "can_chi_day": _strip_cjk(best["can_chi"]["day"]),
-            "truc": _strip_cjk(best["truc"]["ten"]),
-            "hoang_dao": bool(best["hoang_hac"]["is_hoang_dao"]),
-            "hoang_hac_ten": _strip_cjk(best["hoang_hac"]["ten"]),
-            "tu": _strip_cjk(best["nhi_thap_bat_tu"]["ten_day_du"]),
-            "score": int(best["summary_score"]),
-            "flags_ky_count": len(best.get("flags_ky") or []),
-            "compat_loai": compat_loai if birth_year is not None else "",
+            **base["best_day"],
+            "compat_loai": compat_loai,
             "compat_note": compat_note,
         },
-        "avoid_day": {
-            "date": avoid["date"],
-            "lunar_label": avoid["lunar"]["label"],
-            "can_chi_day": _strip_cjk(avoid["can_chi"]["day"]),
-            "truc": _strip_cjk(avoid["truc"]["ten"]),
-            "flags_ky_count": len(avoid.get("flags_ky") or []),
-            "score": int(avoid["summary_score"]),
-        },
+        "avoid_day": dict(base["avoid_day"]),
     }
 
 
 def _extract_ky_mon(card_id: str, as_of_dt: datetime) -> dict[str, Any]:
+    hour_bucket = (as_of_dt.hour + 1) // 2
+    tiet_khi_so = tiet_khi_hien_tai(
+        datetime(
+            as_of_dt.year,
+            as_of_dt.month,
+            as_of_dt.day,
+            as_of_dt.hour,
+            as_of_dt.minute,
+            tzinfo=_GIO_LAP_LA,
+        )
+    )[0]
     meta, cells = _cached_ky_mon_snapshot(
-        as_of_dt.year, as_of_dt.month, as_of_dt.day, as_of_dt.hour, as_of_dt.minute
+        as_of_dt.year, as_of_dt.month, as_of_dt.day, hour_bucket, tiet_khi_so
     )
     prefs = _KM_PREFS[card_id]
 
-    def _score(cell: dict[str, str]) -> tuple[int, int, str]:
+    def _score(cell: MappingProxyType[str, str]) -> tuple[int, int, str]:
         s = (
             prefs["mon"].get(cell["mon"], 0)
             + prefs["than"].get(cell["than"], 0)
@@ -1010,18 +1100,90 @@ def _extract_ky_mon(card_id: str, as_of_dt: datetime) -> dict[str, Any]:
     }
 
 
-def _extract_mai_hoa(as_of_dt: datetime, tz_name: str) -> dict[str, Any]:
-    mh = cast_mai_hoa_hourly(as_of_dt.isoformat(timespec="seconds"), timezone=tz_name)
+@lru_cache(maxsize=128)
+def _cached_mai_hoa_snapshot(
+    year: int,
+    month: int,
+    day: int,
+    hour_bucket: int,
+    tiet_khi_so: int,
+    tz_name: str,
+    offset_min: int,
+) -> MappingProxyType[str, Any]:
+    """Cache quẻ Mai Hoa theo `(ngày giờ lập lá, canh giờ 0..12, tiết khí, múi giờ, offset)` — 0 PII, bản bất biến."""
+    rep_tz = dt_timezone(timedelta(minutes=offset_min))
+    rep_dt = _pick_rep_time_for_solar_term(year, month, day, hour_bucket, tiet_khi_so, rep_tz)
+    mh = cast_mai_hoa_hourly(rep_dt.isoformat(timespec="seconds"), timezone=tz_name)
     td = mh.get("the_dung_relation") or {}
     kv = mh.get("khong_vong") or {}
-    return {
-        "chanh": _strip_cjk((mh.get("chanh") or {}).get("name_vi", "")),
-        "ho": _strip_cjk((mh.get("ho") or {}).get("name_vi", "")),
-        "bien": _strip_cjk((mh.get("bien") or {}).get("name_vi", "")),
-        "moving_line": int(mh.get("moving_line") or 1),
-        "the_dung_code": str(td.get("code") or "bi_hoa"),
-        "hour_in_void": bool(kv.get("hour_in_void")),
-    }
+    return MappingProxyType(
+        {
+            "chanh": _strip_cjk((mh.get("chanh") or {}).get("name_vi", "")),
+            "ho": _strip_cjk((mh.get("ho") or {}).get("name_vi", "")),
+            "bien": _strip_cjk((mh.get("bien") or {}).get("name_vi", "")),
+            "moving_line": int(mh.get("moving_line") or 1),
+            "the_dung_code": str(td.get("code") or "bi_hoa"),
+            "hour_in_void": bool(kv.get("hour_in_void")),
+        }
+    )
+
+
+def _extract_mai_hoa(as_of_dt: datetime, tz_name: str) -> dict[str, Any]:
+    local_dt = gio_lap_la(as_of_dt.isoformat(timespec="seconds"), tz_name)
+    tiet_khi_so = tiet_khi_hien_tai(local_dt)[0]
+    hour_bucket = (local_dt.hour + 1) // 2
+    offset_min = int((local_dt.utcoffset() or timedelta(0)).total_seconds() // 60)
+    return dict(
+        _cached_mai_hoa_snapshot(
+            local_dt.year,
+            local_dt.month,
+            local_dt.day,
+            hour_bucket,
+            tiet_khi_so,
+            tz_name,
+            offset_min,
+        )
+    )
+
+
+@lru_cache(maxsize=64)
+def _cached_luu_nguyet_generic(ref_year: int) -> MappingProxyType[str, Any]:
+    """Cache khung Lưu Nguyệt chung (không ngày sinh) theo `ref_year` — 0 PII, bản bất biến."""
+    ref_cc = _year_can_chi(ref_year)
+    pillar = compute_luu_nien_pillar_by_year(ref_year)
+    months_raw = _compute_luu_nguyet(pillar["stem"], ref_year)
+    favorable = months_raw[0] if months_raw else {"month_index": 1, "stem": "", "branch": "", "tiet_khi": ""}
+    slow = months_raw[5] if len(months_raw) > 5 else favorable
+    return MappingProxyType(
+        {
+            "personalized": False,
+            "reference_year": ref_year,
+            "year_can_chi": ref_cc,
+            "overall_verdict": "trung",
+            "dung_element": "",
+            "day_element": "",
+            "thap_than_year": "",
+            "favorable_months": (
+                MappingProxyType(
+                    {
+                        "month_index": int(favorable["month_index"]),
+                        "can_chi": f"{favorable['stem']} {favorable['branch']}".strip(),
+                        "tiet_khi": _strip_cjk(favorable.get("tiet_khi", "")),
+                    }
+                ),
+            ),
+            "slow_months": (
+                MappingProxyType(
+                    {
+                        "month_index": int(slow["month_index"]),
+                        "can_chi": f"{slow['stem']} {slow['branch']}".strip(),
+                        "tiet_khi": _strip_cjk(slow.get("tiet_khi", "")),
+                    }
+                ),
+            ),
+            "note_vi": "Chưa có ngày giờ sinh nên phần tháng chỉ dựng khung lịch tiết khí chung của năm.",
+        }
+    )
 
 
 def _extract_luu_nguyet(
@@ -1033,33 +1195,11 @@ def _extract_luu_nguyet(
 ) -> dict[str, Any]:
     ref_cc = _year_can_chi(ref_year)
     if not birth_dt_str:
-        pillar = compute_luu_nien_pillar_by_year(ref_year)
-        months_raw = _compute_luu_nguyet(pillar["stem"], ref_year)
-        favorable = months_raw[0] if months_raw else {"month_index": 1, "stem": "", "branch": "", "tiet_khi": ""}
-        slow = months_raw[5] if len(months_raw) > 5 else favorable
+        gen = _cached_luu_nguyet_generic(ref_year)
         return {
-            "personalized": False,
-            "reference_year": ref_year,
-            "year_can_chi": ref_cc,
-            "overall_verdict": "trung",
-            "dung_element": "",
-            "day_element": "",
-            "thap_than_year": "",
-            "favorable_months": [
-                {
-                    "month_index": int(favorable["month_index"]),
-                    "can_chi": f"{favorable['stem']} {favorable['branch']}".strip(),
-                    "tiet_khi": _strip_cjk(favorable.get("tiet_khi", "")),
-                }
-            ],
-            "slow_months": [
-                {
-                    "month_index": int(slow["month_index"]),
-                    "can_chi": f"{slow['stem']} {slow['branch']}".strip(),
-                    "tiet_khi": _strip_cjk(slow.get("tiet_khi", "")),
-                }
-            ],
-            "note_vi": "Chưa có ngày giờ sinh nên phần tháng chỉ dựng khung lịch tiết khí chung của năm.",
+            **gen,
+            "favorable_months": [dict(m) for m in gen["favorable_months"]],
+            "slow_months": [dict(m) for m in gen["slow_months"]],
         }
 
     bt = cast_bat_tu(birth_datetime_local=birth_dt_str, timezone=tz_name, gender=gender_norm)
@@ -1139,23 +1279,22 @@ def _extract_than_so(
     clean_current_name = unicodedata.normalize("NFC", str(current_name or "")).strip()
 
     if clean_birth_name:
-        ts = cast_than_so(
-            clean_birth_name,
-            birth_date.isoformat(),
-            target_year=ref_year,
-            target_month=as_of_dt.month,
-            target_day=as_of_dt.day,
-            current_name=clean_current_name or None,
-            as_of=as_of_dt.date().isoformat(),
-            include_chaldean=False,
+        py_val = int(ts_personal_year(birth_date.day, birth_date.month, ref_year)["value"])
+        pm_val = int(
+            ts_personal_month(birth_date.day, birth_date.month, ref_year, as_of_dt.month)["value"]
         )
-        py_val = int(ts["cycles"]["personal_year"]["value"])
-        pm_val = int(ts["cycles"]["personal_month"]["value"])
-        lp_val = int(ts["core"]["life_path"]["value"])
-        expr_val = int(ts["core"]["expression"]["value"])
-        minor = (ts.get("extended") or {}).get("minor")
-        if minor and isinstance(minor, dict) and minor.get("expression"):
-            minor_expr = int(minor["expression"]["value"])
+        lp_val = int(ts_life_path(birth_date.day, birth_date.month, birth_date.year)["value"])
+        expr_val = int(
+            ts_name_number_per_parts(
+                clean_birth_name, "pythagorean", "all", "Số Sứ Mệnh", "vn"
+            )["value"]
+        )
+        if clean_current_name:
+            minor_expr = int(
+                ts_name_number_per_parts(
+                    clean_current_name, "pythagorean", "all", "Sứ Mệnh phụ", "vn"
+                )["value"]
+            )
             harmony = "hoa_nhip" if minor_expr == expr_val else "lech_nhip"
             has_cur = True
         else:
@@ -1596,7 +1735,7 @@ def resolve_tam_su_card(
     pd_sources_by_engine = _load_verified_pd_sources()
     sources: list[dict[str, str]] = []
     for key in ("trach_nhat", "ky_mon", "mai_hoa", "bat_tu", "than_so"):
-        sources.extend(pd_sources_by_engine.get(key, []))
+        sources.extend(dict(item) for item in pd_sources_by_engine.get(key, ()))
 
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
