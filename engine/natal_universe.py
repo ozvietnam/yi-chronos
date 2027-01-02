@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from engine.sky import calculate_sky_chart
 from engine.tu_vi import an_sao
 from engine.tu_vi.chinh_tinh import get_chinh_tinh_by_name
+from engine.tu_vi.song_la_gio_ty import _DAC_TINH_TRUNG_TINH
 from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
 # Tý=0 .. Hợi=11
@@ -88,6 +89,7 @@ def dia_ban_ky_hieu(birth_local: datetime) -> dict:
         "chinh_tinh": [
             {
                 "name": n,
+                "plain_label": _DAC_TINH_TRUNG_TINH.get(n, ""),
                 "ngu_hanh": _star_ngu_hanh(n),
                 "hoa": hoa_of_star.get(n),
                 "do_sang": _star_do_sang(n, chi),

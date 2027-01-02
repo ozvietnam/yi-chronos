@@ -16,6 +16,7 @@ from datetime import datetime
 from engine.hoang_cuc.khoi_so import XIANTIAN, bits_of, viet_of
 from engine.natal_universe import CHI, CHI_LON_CENTER, dia_ban_ky_hieu
 from engine.tu_vi.cung_reading import ALL_PALACES
+from engine.tu_vi.song_la_gio_ty import _DAC_TINH_TRUNG_TINH
 from engine.vu_tru_can_cu import MUOI_HAI_QUE_THANG, PHAI_TREN_TROI
 
 CUNG_HOANG_DAO = (
@@ -53,8 +54,27 @@ def _tu_vi(luc: datetime) -> list[dict]:
         ten = ALL_PALACES[(i - menh) % 12]
         ten_hien = "Cộng sự" if ten == "Nô Bộc" else ten
         sao = [s["name"] for s in c["chinh_tinh"]]
-        o_dau = f"cung Mệnh ở {c['chi']}, " + (f"có {' và '.join(sao)}." if sao else "không có chính tinh.")
-        ra.append(_o(c["lon_center"] - 15, 30, f"{c['chi']} · {ten_hien}", o_dau, sao=sao, la_menh=c["is_menh"]))
+        plain_label = (
+            "; ".join(_DAC_TINH_TRUNG_TINH.get(s, s) for s in sao)
+            if sao
+            else "không có sao chính"
+        )
+        o_dau = (
+            f"ô bản thân ở {c['chi']}, mang nét {plain_label}."
+            if sao
+            else f"ô bản thân ở {c['chi']}, không có sao chính."
+        )
+        ra.append(
+            _o(
+                c["lon_center"] - 15,
+                30,
+                f"{c['chi']} · {ten_hien}",
+                o_dau,
+                sao=sao,
+                plain_label=plain_label,
+                la_menh=c["is_menh"],
+            )
+        )
     return ra
 
 

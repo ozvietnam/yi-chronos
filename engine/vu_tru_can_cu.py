@@ -181,7 +181,7 @@ MAI_HOA_LOI_DAN = {
     "trang": 64,
 }
 
-SACH_TU_VI = "Tử Vi Đẩu Số (cổ pháp an cung Mệnh)"
+SACH_TU_VI = "Tử Vi Đẩu Số (cổ pháp xác định ô bản thân)"
 SACH_HA_LAC = "Hà Lạc Lý Số (quy ước bốn quẻ Hoá Công)"
 SACH_KY_MON = "Kỳ Môn Độn Giáp (quy ước Dương/Âm độn)"
 SACH_HOANG_CUC = "Hoàng Cực Kinh Thế (Thiệu Khang Tiết — cổ tịch)"
@@ -212,7 +212,7 @@ PHAI_TREN_TROI: tuple[dict, ...] = (
         "id": "tu_vi",
         "ten": "Tử Vi",
         "loai": "ky_hieu",
-        "cach": "Mười hai cung của lá số nếu có người sinh đúng lúc này. Cung Mệnh tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
+        "cach": "Mười hai ô của lá số nếu có người sinh đúng lúc này. Ô bản thân tính từ tháng âm lịch và giờ, nên cứ hai tiếng lại sang ô khác. Đây là ký hiệu của lá số, không phải sao trên trời.",
         "cau": "Bắt đầu từ cung Dần là tháng Giêng, đếm theo chiều thuận đến tháng sinh, rồi từ cung ấy, gọi là giờ Tý, đếm theo chiều nghịch đến giờ sinh, ngừng lại ở cung nào, an Mệnh ở cung đó.",
         "sach": SACH_TU_VI,
         "trang": 7,
@@ -258,7 +258,7 @@ PHAI_TREN_TROI: tuple[dict, ...] = (
         "ten": "Hoàng Cực",
         "loai": "ky_hieu",
         "cach": "Vòng 64 quẻ Tiên Thiên của Thiệu Khang Tiết. Quẻ Phục mở đầu ở Đông chí, quẻ Cấu ở Hạ chí; vạch trong cùng là hào dưới cùng.",
-        "cau": "乾为夏至,泰、履为立夏,临、同人为春分,明夷、无妄为立春 … 姤亦为夏至,讼、升为立秋,遁、师为秋分,谦、否为立冬,坤、复为冬至。",
+        "cau": "乾為夏至,泰、履為立夏,臨、同人為春分,明夷、無妄為立春 … 姤亦為夏至,訟、升為立秋,遯、師為秋分,謙、否為立冬,坤、復為冬至。",
         "nghia": "Càn là Hạ chí; Thái, Lý là Lập hạ; Lâm, Đồng Nhân là Xuân phân; Minh Di, Vô Vọng là Lập xuân. Cấu cũng là Hạ chí; Tụng, Thăng là Lập thu; Độn, Sư là Thu phân; Khiêm, Bĩ là Lập đông; Khôn, Phục là Đông chí.",
         "sach": SACH_HOANG_CUC,
         "trang": 394,
