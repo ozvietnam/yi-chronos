@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border-strong);
   background: var(--read-cite-bg);
   color: var(--read-text-soft);
-  font-size: calc(0.72rem * var(--btk-scale, 1));
+  font-size: calc(0.75rem * var(--btk-scale, 1));
   letter-spacing: 0.04em;
 }
 .hts-title {

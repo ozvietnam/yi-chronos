@@ -236,7 +236,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 .legend-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: middle; margin-right: 0.25rem; border: 1px solid var(--read-border); }
 
 .lnt-grid-wrap { overflow-x: auto; }
-.lnt-grid { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.lnt-grid { border-collapse: collapse; width: 100%; min-width: 780px; table-layout: fixed; }
 .lnt-grid th, .lnt-grid td {
   border: 1px solid var(--read-border);
   padding: 0; text-align: center;
