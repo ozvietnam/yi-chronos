@@ -136,11 +136,30 @@ _SOURCE_ONLY_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
 _EMPTY_PARENS_RE = re.compile(r"\([ \t]*\)")
 _MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
 _SPACE_PUNCT_RE = re.compile(r"[ \t]([,;:])")
+# Ca 401: sửa lỗi OCR 'văn niên' -> 'vãn niên' (giữ hoa/thường và gom khoảng trắng/xuống dòng),
+# nhưng bỏ qua 'lịch văn niên' (trong kho sách thực chất là OCR của 'lịch vạn niên').
+_VAN_NIEN_OCR_RE = re.compile(r"(?<!\w)(văn)\s+(niên)(?!\w)", re.IGNORECASE)
+_LICH_PREFIX_RE = re.compile(r"(?<!\w)lịch\s+$", re.IGNORECASE)
+
+
+def _replace_van_nien_ocr(m: re.Match[str]) -> str:
+    prefix = m.string[max(0, m.start() - 32) : m.start()]
+    if _LICH_PREFIX_RE.search(prefix):
+        return m.group(0)
+    van, nien = m.group(1), m.group(2)
+    van_fixed = "VÃN" if van.isupper() else ("Vãn" if van[0].isupper() else "vãn")
+    return f"{van_fixed} {nien}"
+
+
+def fix_van_nien_ocr(text: str) -> str:
+    """Sửa lỗi OCR 'văn niên' -> 'vãn niên' (giữ hoa/thường, trừ 'lịch văn niên'), tuyến tính O(n)."""
+    return _VAN_NIEN_OCR_RE.sub(_replace_van_nien_ocr, text)
 
 
 def clean_tu_vi_3layer_text(text: str, *, is_source_field: bool = False) -> str:
     """Làm sạch tên sách non-PD / video / số trang trên một chuỗi văn bản Tử Vi 3-layer."""
     out = _MULTI_SPACE_RE.sub(" ", unicodedata.normalize("NFC", text))
+    out = fix_van_nien_ocr(out)
     for pat, repl in _GENERAL_NON_PD_RULES:
         out = pat.sub(repl, out)
     if is_source_field:
