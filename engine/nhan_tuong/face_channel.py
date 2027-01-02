@@ -205,7 +205,165 @@ def _extract_image_metrics(img: Image.Image) -> dict[str, Any]:
                 idx_buf.fill(0)
 
 
-def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[str, Any]:
+_MULTI_ANGLE_SHARPNESS_MIN = 18.0
+
+
+def analyze_multi_angle_with_facts(
+    face_in: FaceInput,
+    selfie: dict[str, Any],
+    *,
+    thieu_ngu_extra: bool = False,
+    tu_the_demeanor: str = "chua_ro",
+) -> tuple[dict[str, Any] | None, dict[str, bool]]:
+    """Tính đồng thời tóm tắt Ngũ Nhạc 3D / Thần khí động và bộ cờ AST (không trùng lặp điều kiện)."""
+    scan = face_in.multi_angle
+    if scan is None:
+        return None, {}
+
+    skipped = list(dict.fromkeys(scan.skipped_angles))
+    angles_completed = int(scan.angles_completed)
+    has_front = ("front" not in skipped) and (
+        angles_completed >= 1 or scan.brightness_avg is not None or scan.sharpness_avg is not None
+    )
+    has_left = ("left" not in skipped) and (scan.yaw_left is not None and scan.yaw_left <= -0.14)
+    has_right = ("right" not in skipped) and (scan.yaw_right is not None and scan.yaw_right >= 0.14)
+    has_up = ("up" not in skipped) and (scan.pitch_up is not None and scan.pitch_up >= 0.09)
+    sym = scan.symmetry_score if scan.symmetry_score is not None else face_in.symmetry_score
+    sym_pct = round(sym * 100.0, 1) if sym is not None else None
+    sharp = scan.sharpness_avg
+    bright = scan.brightness_avg
+
+    brightness_ok = bright is not None and 70.0 <= bright <= 215.0
+    anh_sang_da_goc_kem = bool(face_in.anh_sang_kem or (bright is not None and not brightness_ok))
+    do_net_thap = bool(sharp is not None and sharp < _MULTI_ANGLE_SHARPNESS_MIN)
+    sharp_ok = sharp is not None and sharp >= _MULTI_ANGLE_SHARPNESS_MIN
+    effective_thieu_ngu = bool(face_in.thieu_ngu or thieu_ngu_extra)
+    tu_the_da_goc_khong_vung = bool((not face_in.tu_the_vung) or tu_the_demeanor in ("khom_met", "cang_cung"))
+    selfie_detected = bool(selfie["detected"])
+    full_four_clean = bool(angles_completed >= 4 and not skipped and has_front and has_left and has_right and has_up)
+
+    flags: dict[str, bool] = {
+        "quet_da_goc": True,
+        "ngu_nhac_du_5_goc": bool(angles_completed >= 3),
+        "co_chinh_dien_da_khung": bool(has_front or ("front" in skipped and angles_completed >= 1)),
+        "co_goc_chinh_dien": has_front,
+        "co_goc_quay_trai": has_left,
+        "co_goc_quay_phai": has_right,
+        "co_du_lieu_hai_go_ma": bool(
+            (has_left and has_right) or (angles_completed >= 2 and ("left" in skipped or "right" in skipped))
+        ),
+        "co_goc_ngang_len": has_up or ("up" in skipped and angles_completed >= 3),
+        "bo_qua_goc_quay": bool(len(skipped) > 0),
+        "bo_qua_goc_ngang": bool("up" in skipped or not has_up),
+        "thieu_goc_quay": bool(angles_completed < 4 or len(skipped) > 0),
+        "can_xung_da_goc_on_dinh": bool(angles_completed >= 2 and sym is not None),
+        "chenh_lech_can_xung_cao": bool(sym is not None and sym < 0.62),
+        "meo_goc_can_canh": selfie_detected,
+        "anh_sang_da_goc_dat": bool(bright is not None or face_in.anh_sang_kem),
+        "anh_sang_da_goc_kem": anh_sang_da_goc_kem,
+        "do_net_da_khung_thap": do_net_thap,
+        "do_net_anh_nhin_dat": bool(angles_completed >= 2 and sharp is not None),
+        "chuyen_dong_tu_nhien_deu": bool(angles_completed >= 2),
+        "chi_so_goc_on_dinh": bool(angles_completed >= 2),
+        "than_khi_dong_on_dinh": bool(angles_completed >= 3),
+        "tu_the_da_goc_khong_vung": tu_the_da_goc_khong_vung,
+    }
+
+    if selfie_detected:
+        ngu_nhac_note = (
+            "Đang bật cảnh báo méo góc cận cảnh nên tạm không kết luận độ nhô Trung Nhạc hay độ cân xứng hai bên gò má."
+        )
+    elif full_four_clean:
+        sym_txt = f", cân xứng {sym_pct}%" if sym_pct is not None else ""
+        ngu_nhac_note = (
+            f"Đã thu đủ bốn góc quét Ngũ Nhạc (nhìn thẳng, quay trái, quay phải, ngẩng nhẹ{sym_txt}) "
+            "theo mạch Ma Y Thần Tướng — vẫn xếp sau khí sắc, thần thái và tâm hành."
+        )
+    else:
+        skip_txt = f" (bỏ qua {len(skipped)} góc)" if skipped else ""
+        ngu_nhac_note = (
+            f"Đã ghi nhận {angles_completed}/4 góc quét Ngũ Nhạc{skip_txt}; "
+            "nên quét lại đủ bốn hướng trong ánh sáng đều nếu muốn đối chiếu trọn vẹn."
+        )
+
+    if effective_thieu_ngu:
+        than_khi_note = (
+            "Đêm qua ngủ chưa đủ nên ánh mắt và thần thái dễ trầm xuống tạm thời — ưu tiên nghỉ ngơi trước khi tự soi."
+        )
+    elif anh_sang_da_goc_kem:
+        than_khi_note = (
+            "Ánh sáng đa góc chưa ổn định (quá tối hoặc lóa sáng), tạm hoãn nhận xét thần thái và khí sắc theo Băng Giám."
+        )
+    elif full_four_clean and sharp_ok and (bright is not None) and not tu_the_da_goc_khong_vung:
+        than_khi_note = (
+            f"Chuyển động xoay đầu đều đặn (độ nét trung bình {sharp:.1f}), "
+            "giữ đúng phép Nhất Động Nhất Tĩnh và sự liên tục tinh thần của Băng Giám."
+        )
+    else:
+        than_khi_note = (
+            "Độ nét đa khung hoặc nhịp giữ góc chưa thật ổn định — ngồi thẳng vai, thả lỏng cổ và xoay chậm theo vòng dẫn hướng."
+        )
+
+    summary = {
+        "angles_completed": angles_completed,
+        "skipped_angles": skipped,
+        "symmetry_pct": sym_pct,
+        "sharpness_avg": round(sharp, 1) if sharp is not None else None,
+        "brightness_avg": round(bright, 1) if bright is not None else None,
+        "lighting_ok": not anh_sang_da_goc_kem,
+        "sharpness_ok": sharp_ok,
+        "ngu_nhac_3d": {
+            "trung_nhac_mui": (
+                "Tạm hoãn đối chiếu Trung Nhạc do cảnh báo méo góc cận cảnh"
+                if selfie_detected
+                else (
+                    "Đã khóa trục nhìn thẳng nối mũi và Ấn Đường"
+                    if has_front
+                    else "Chưa đủ khung nhìn thẳng"
+                )
+            ),
+            "dong_tay_nhac_go_ma": (
+                "Đã đối chiếu đủ góc quay trái và quay phải cho hai gò má"
+                if (has_left and has_right)
+                else "Cần đủ góc xoay trái và phải để nhìn rõ hai gò má"
+            ),
+            "nam_bac_nhac_tran_cam": (
+                "Đã mở trục dọc trán và cằm qua góc ngẩng nhẹ"
+                if has_up
+                else "Chưa hoàn tất góc ngẩng nhẹ cho trục trán – cằm"
+            ),
+        },
+        "ngu_nhac_summary_vi": ngu_nhac_note,
+        "than_khi_dong_summary_vi": than_khi_note,
+        "zero_bytes_retained": True,
+    }
+    return summary, flags
+
+
+def compute_multi_angle_ast_facts(
+    face_in: FaceInput,
+    *,
+    selfie_detected: bool = False,
+    thieu_ngu_extra: bool = False,
+    tu_the_demeanor: str = "chua_ro",
+) -> dict[str, bool]:
+    """Chuyển các đại lượng vô hướng từ vòng quét 4 góc thành cờ AST cho Ma Y & Băng Giám."""
+    _, flags = analyze_multi_angle_with_facts(
+        face_in,
+        {"detected": selfie_detected},
+        thieu_ngu_extra=thieu_ngu_extra,
+        tu_the_demeanor=tu_the_demeanor,
+    )
+    return flags
+
+
+def analyze_face(
+    face_in: FaceInput,
+    image: Image.Image | None = None,
+    *,
+    demeanor_thieu_ngu: bool = False,
+    demeanor_tu_the: str = "chua_ro",
+) -> dict[str, Any]:
     """Phân tích kênh (a) Khuôn mặt & Khí sắc theo chuẩn Hình < Khí < Thần < Tâm."""
     img_metrics = _extract_image_metrics(image) if image is not None else None
     effective_box_ratio = face_in.face_box_height_ratio
@@ -225,7 +383,18 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
         effective_box_ratio,
     )
 
-    anh_sang_kem = bool(face_in.anh_sang_kem or (img_metrics is not None and not img_metrics["lighting_quality_ok"]))
+    ma_res, ma_flags = analyze_multi_angle_with_facts(
+        face_in,
+        selfie,
+        thieu_ngu_extra=demeanor_thieu_ngu,
+        tu_the_demeanor=demeanor_tu_the,
+    )
+    ma_lighting_bad = bool(ma_res is not None and not ma_res["lighting_ok"])
+    anh_sang_kem = bool(
+        face_in.anh_sang_kem
+        or ma_lighting_bad
+        or (img_metrics is not None and not img_metrics["lighting_quality_ok"])
+    )
 
     # Tam Đình từ dữ liệu người chọn / trình duyệt (ưu tiên khi không bị méo selfie)
     tam_dinh: dict[str, Any] = {"source": "chua_nhap"}
@@ -269,6 +438,8 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
             aus_valid.append({"au": key, **FACS_CATALOG[key]})
 
     symmetry_val = face_in.symmetry_score
+    if symmetry_val is None and face_in.multi_angle is not None:
+        symmetry_val = face_in.multi_angle.symmetry_score
     if symmetry_val is None and img_metrics is not None:
         symmetry_val = img_metrics["symmetry_pixel_index"]
 
@@ -282,6 +453,8 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
         "anh_sang_kem": anh_sang_kem,
         "thieu_ngu": face_in.thieu_ngu,
         "tu_the_vung": face_in.tu_the_vung,
+        "multi_angle": ma_res,
+        "multi_angle_ast_facts": ma_flags,
         "image_metrics": img_metrics,
         "facs_observation": {
             "action_units": aus_valid,

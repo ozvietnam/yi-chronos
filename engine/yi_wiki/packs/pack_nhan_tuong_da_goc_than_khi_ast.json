@@ -1,0 +1,974 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_nhan_tuong_da_goc_than_khi_ast",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói 12 Thẻ Cổ Thư Ngũ Nhạc Đa Góc & Thần Khí Động (Ma Y Thần Tướng · Băng Giám)",
+  "monographs": [],
+  "rule_cards": [
+    {
+      "card_id": "card-nt-dg-nhac-01",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:ngu-nhac-trieu-an-duong",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "土星为中岳，亦宜方正耸上。印堂五岳成也，书云，五岳俱朝，贵压朝班",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ngu_nhac_du_5_goc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "meo_goc_can_canh",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "bo_qua_goc_quay",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ma Y Thần Tướng dạy Ngũ Nhạc gồm trán, cằm, mũi và hai gò má cùng quy tụ về Ấn Đường ở giữa mặt. Khi quét đủ bốn góc chính diện, quay trái, quay phải và ngẩng nhẹ, năm điểm nổi được quan sát trong không gian ba chiều thay vì nhìn bẹt một tấm ảnh, vẫn đặt sau khí sắc, thần thái và tâm hành (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi ống kính đặt quá gần làm phình vùng mũi trung tâm hoặc có góc xoay bị bỏ qua, tạm khóa nhận xét quy tụ Ngũ Nhạc để tránh nhầm méo góc chụp thành lệch cấu trúc mặt.",
+      "why_root_vi": "Quan sát đủ bốn hướng đầu cổ giúp phục dựng đúng bố cục nổi ba chiều của Ngũ Nhạc trong Ma Y Thần Tướng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-01-du-4-goc",
+          "label_vi": "Quét đủ bốn góc trong khoảng cách chuẩn",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "ngu_nhac_du_5_goc": true,
+            "meo_goc_can_canh": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-01-can-canh",
+          "label_vi": "Đặt máy quá gần gây méo phối cảnh vùng mũi",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "ngu_nhac_du_5_goc": true,
+            "meo_goc_can_canh": true,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-nhac-02",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:dong-tay-nhac-quyen",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "两颧为人府。宜方正插鬓，不粗不露，齐揖方拱，此人府成也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "co_du_lieu_hai_go_ma",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "anh_sang_da_goc_kem",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chenh_lech_can_xung_cao",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "bo_qua_goc_quay",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ma Y Thần Tướng coi gò má trái là Đông Nhạc, gò má phải là Tây Nhạc, cả hai bên cần ngay ngắn và đỡ lấy trục giữa khuôn mặt. Nhịp quay trái rồi quay phải trong vòng quét giúp nhìn rõ độ hài hòa hai bên má thay vì chỉ đoán qua mặt phẳng.",
+      "reversed_statement_vi": "Khi đèn chiếu hắt lệch một bên, bỏ qua góc quay trái – phải hoặc độ sáng giữa hai bên chênh mạnh, hiện tượng lệch sáng dễ tạo cảm giác hai gò má bất cân xứng giả — cần xoay đủ hai bên dưới ánh sáng tán đều rồi mới đối chiếu.",
+      "why_root_vi": "Góc nghiêng trái và phải bộc lộ đường khối Đông Nhạc và Tây Nhạc mà ảnh chụp thẳng dễ che khuất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-02-can-hai-ben",
+          "label_vi": "Quay trái và quay phải đều sáng, gò má hai bên hài hòa",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_du_lieu_hai_go_ma": true,
+            "anh_sang_da_goc_kem": false,
+            "chenh_lech_can_xung_cao": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-02-lech-sang",
+          "label_vi": "Ánh sáng lệch bên hoặc bỏ qua góc xoay gò má trái phải",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_du_lieu_hai_go_ma": true,
+            "anh_sang_da_goc_kem": true,
+            "chenh_lech_can_xung_cao": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-nhac-03",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:nam-bac-nhac",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "额为南岳，亦喜方正，不宜撇竹低塌。右颧为西岳，亦与左颧相同。地阁为北岳，喜旺方圆隆满，不可尖削歪斜，卷窍兜上。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "co_goc_ngang_len",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "bo_qua_goc_ngang",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "tu_the_da_goc_khong_vung",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ma Y xem trán là Nam Nhạc, cằm là Bắc Nhạc, tạo thành trục nâng đỡ trên – dưới của khuôn mặt. Động tác ngẩng nhẹ mặt giúp quan sát độ thoáng của phần hàm cằm và vầng trán tự nhiên hơn góc cúi nhìn màn hình thường ngày.",
+      "reversed_statement_vi": "Nếu bỏ qua nhịp ngẩng nhẹ hoặc vai cổ đang khom gồng khi nhìn máy, đường nét vùng cằm và trán bị thu hẹp giả — giữ lưng thẳng thả vai rồi hãy tự soi lại.",
+      "why_root_vi": "Góc ngẩng nhẹ mở rõ trục Nam Nhạc – Bắc Nhạc mà tư thế cúi xuống bàn làm việc thường che lấp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-03-ngang-vung",
+          "label_vi": "Ngẩng nhẹ đều với tư thế cổ vai thả lỏng",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_goc_ngang_len": true,
+            "bo_qua_goc_ngang": false,
+            "tu_the_da_goc_khong_vung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-03-khom-gong",
+          "label_vi": "Tư thế cúi khom hoặc chưa hoàn tất góc ngẩng",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_goc_ngang_len": true,
+            "bo_qua_goc_ngang": false,
+            "tu_the_da_goc_khong_vung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-nhac-04",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-tham-uyen-son",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "目者面之淵，不深則不清；鼻者面之山，不高則不靈。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "co_chinh_dien_da_khung",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "meo_goc_can_canh",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "anh_sang_da_goc_kem",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "bo_qua_goc_quay",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Băng Giám chương 3 ví đôi mắt là hồ sâu chứa thần, sóng mũi là ngọn núi nâng bố cục toàn gương mặt. Điểm khóa góc nhìn thẳng giữ đúng tương quan giữa ánh nhìn tĩnh lặng và trục Trung Nhạc trước khi xoay ba góc còn lại.",
+      "reversed_statement_vi": "Nếu khung nhìn thẳng chụp quá gần dưới 50 cm, thiếu sáng hoặc có góc quay bị bỏ qua, ống kính và ánh sáng dễ làm lệch tương quan mũi mắt — không dùng tỷ lệ méo này để tự đánh giá Trung Nhạc.",
+      "why_root_vi": "Bảo vệ người dùng khỏi ngộ nhận hình học ống kính cận cảnh đối với cặp mắt và mũi trong Băng Giám.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-04-chinh-dien-chuan",
+          "label_vi": "Khóa nhìn thẳng ở cự ly chuẩn và đủ sáng",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_chinh_dien_da_khung": true,
+            "meo_goc_can_canh": false,
+            "anh_sang_da_goc_kem": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-04-can-canh",
+          "label_vi": "Chụp chính diện quá sát máy gây phình Trung Nhạc",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "co_chinh_dien_da_khung": true,
+            "meo_goc_can_canh": true,
+            "anh_sang_da_goc_kem": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-nhac-05",
+      "monograph_slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-ngu-son-trieu-cung",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "五岳两颧额鼻颊，高隆开阔非凡胎。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "can_xung_da_goc_on_dinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_goc_quay",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "meo_goc_can_canh",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chenh_lech_can_xung_cao",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Thần Tướng Toàn Biên tổng kết Ngũ Nhạc gồm hai gò má, trán, mũi và vùng hàm cằm mở thoáng, tương hỗ nhịp nhàng với nhau. Độ cân xứng ổn định xuyên suốt các góc xoay phản ánh tư thế đầu cổ ngay ngắn và sự thư giãn cơ mặt.",
+      "reversed_statement_vi": "Khi thiếu góc quay bổ trợ, máy bị nghiêng do đặt sát mặt hoặc độ cân xứng giữa hai bên còn chênh lệch, chỉ số cân xứng không đại diện cho thế hài hòa toàn phần của khuôn mặt.",
+      "why_root_vi": "Thế tương hỗ của năm đỉnh Ngũ Nhạc chỉ hiện rõ khi ghép nhiều góc thay vì cắt riêng một đường nét.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-05-can-xung",
+          "label_vi": "Độ cân xứng đa góc đạt chuẩn qua nhiều hướng quay",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "can_xung_da_goc_on_dinh": true,
+            "thieu_goc_quay": false,
+            "meo_goc_can_canh": false,
+            "chenh_lech_can_xung_cao": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-05-thieu-goc",
+          "label_vi": "Còn thiếu góc quay phụ nên chưa đủ khung đối chiếu",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "can_xung_da_goc_on_dinh": true,
+            "thieu_goc_quay": true,
+            "meo_goc_can_canh": false,
+            "chenh_lech_can_xung_cao": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-nhac-06",
+      "monograph_slug": "nhan-tuong-tqsj-thuy-kinh-hinh-than",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:ngu-nhac-tuong-ung",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "五岳四渎要相应，或长或短不须论。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "xet_hanh_vi_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Thái Thanh Thần Giám khẳng định Ngũ Nhạc và Tứ Độc cốt ở sự tương ứng hòa hợp trên cùng một người, không câu nệ mũi dài hay trán ngắn theo chuẩn mẫu đồng loạt. Góc quét đa chiều chỉ để hiểu nét hài hòa riêng, xếp sau thần thái và nếp sống.",
+      "reversed_statement_vi": "Khi đối chiếu hành vi thực tế và kỷ luật sống hàng ngày, mọi khác biệt về độ dài ngắn của hình dáng khuôn mặt đều lùi xuống hàng tham khảo phụ theo nguyên tắc Hình < Khí < Thần < Tâm.",
+      "why_root_vi": "Cổ thư tự phá bỏ khuôn mẫu đẹp – xấu cứng nhắc, nhấn mạnh hài hòa cá nhân và ưu tiên hành vi thực.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "nhac-06-chi-hinh",
+          "label_vi": "Chỉ đối chiếu tỷ lệ hình dáng đa góc",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "xet_hanh_vi_thuc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "nhac-06-hanh-vi-thuc",
+          "label_vi": "Lấy nếp sống và hành vi thực làm gốc chính",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "xet_hanh_vi_thuc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-01",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-nhat-dong-nhat-tinh",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "欲辨邪正，先觀動靜。靜若含珠，動若水發；靜若無人，動若赴敵。此為澄清到底。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chuyen_dong_tu_nhien_deu",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "do_net_da_khung_thap",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Băng Giám chương 1 nhấn mạnh muốn phân biệt khí chất thật phải xem lúc động lẫn lúc tĩnh: khi tĩnh thì lắng sâu như hạt ngọc giữ sáng, lúc chuyển động thì dứt khoát mà êm như dòng nước mở lối. Quét xoay bốn góc tự nhiên ghi nhận đúng nhịp chuyển động – đứng yên đó trong thần thái.",
+      "reversed_statement_vi": "Khi hình bị nhòe do xoay đầu quá gấp hoặc cơ thể đang thiếu ngủ, độ rung khung hình làm mờ biểu hiện thần khí — nên nghỉ mắt rồi quét lại chậm rãi.",
+      "why_root_vi": "Đo trực tiếp khái niệm Nhất Động Nhất Tĩnh của Băng Giám thông qua chuyển động xoay mặt có kiểm soát.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-01-dong-tinh-deu",
+          "label_vi": "Chuyển góc chậm đều, hình rõ nét và tỉnh táo",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chuyen_dong_tu_nhien_deu": true,
+            "do_net_da_khung_thap": false,
+            "thieu_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-01-nhoe-voi",
+          "label_vi": "Xoay quá nhanh gây nhòe khung hoặc đang thiếu ngủ",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chuyen_dong_tu_nhien_deu": true,
+            "do_net_da_khung_thap": true,
+            "thieu_ngu": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-02",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-tinh-than-luong-muc",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "一身精神，具乎兩目；一身骨相，具乎面部。他家兼論形骸，文人先觀神骨，開門見山，此為第一。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "do_net_anh_nhin_dat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "anh_sang_da_goc_kem",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "do_net_da_khung_thap",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Tinh thần toàn thân tụ lại ở đôi mắt; độ nét và sự ổn định ánh nhìn xuyên suốt các khung quét phản ánh khả năng giữ sự tập trung thay vì vẻ ngoài lúc đứng yên. Đọc thần ở mắt luôn cao hơn hình dáng đường nét bề mặt.",
+      "reversed_statement_vi": "Khi phòng thiếu sáng, khung hình bị nhòe hoặc mắt mệt sau đêm ngủ ngắn, độ tương phản vùng mắt giảm tạm thời — không suy diễn thành bản chất thiếu tinh thần.",
+      "why_root_vi": "Chốt ưu tiên quan sát ánh mắt có thần xuyên suốt nhiều khung hình theo đúng tinh thần mở đầu Băng Giám.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-02-mat-tinh",
+          "label_vi": "Độ nét ánh nhìn đạt chuẩn và ánh sáng đủ",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "do_net_anh_nhin_dat": true,
+            "anh_sang_da_goc_kem": false,
+            "do_net_da_khung_thap": false,
+            "thieu_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-02-thieu-ngu",
+          "label_vi": "Thiếu ngủ làm mắt mỏi mờ tạm thời",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "do_net_anh_nhin_dat": true,
+            "anh_sang_da_goc_kem": false,
+            "do_net_da_khung_thap": false,
+            "thieu_ngu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-03",
+      "monograph_slug": "nhan-tuong-bg-c4-tinh-thai",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai-cuu-chu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "容貌者，骨之餘，常佐骨之不足。情態者，神之餘，常佐神之不足。久注觀人精神，乍見觀人情態。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chi_so_goc_on_dinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "chi_la_thoi_thai",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "bo_qua_goc_quay",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Băng Giám chương 4 phân biệt giữa cái nhìn thoáng qua (tình thái nhất thời) và sự quan sát bền lâu (tinh thần ổn định). Giữ nhịp xoay đầu điềm tĩnh qua cả bốn góc giúp tách biểu cảm gồng căng thoáng chốc khỏi phong thái thư thái thực sự.",
+      "reversed_statement_vi": "Nếu người dùng đang căng thẳng tức thời hoặc phải bấm bỏ qua góc quay vì mất tập trung, đó chỉ là thời thái thoáng qua — tuyệt đối không quy chụp thành hằng thái dài hạn.",
+      "why_root_vi": "Chuỗi khung đa góc kéo dài vài giây giúp phân biệt phản ứng bối rối ban đầu với phong thái ổn định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-03-on-dinh",
+          "label_vi": "Nhịp quét ổn định, không có dấu hiệu căng thẳng nhất thời",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chi_so_goc_on_dinh": true,
+            "chi_la_thoi_thai": false,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-03-thoi-thai",
+          "label_vi": "Đang vội hoặc bỏ qua góc quay do áp lực ngắn hạn",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chi_so_goc_on_dinh": true,
+            "chi_la_thoi_thai": true,
+            "bo_qua_goc_quay": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-04",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-tinh-than-lien-tuc",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "凡精神抖擻時易見，斷續時難見。斷者出處斷，續者閉處續。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chi_so_goc_on_dinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "do_net_da_khung_thap",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_goc_quay",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "tu_the_da_goc_khong_vung",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Băng Giám nhắc tinh thần lúc phấn chấn thì dễ thấy, còn lúc đứt quãng hay khép lại mới khó nhận ra; cốt ở giữ được mạch liên tục không ngắt đoạn. Hoàn thành nối tiếp các vạch quét từ nhìn thẳng tới quay hai bên và ngẩng nhẹ thể hiện khả năng tự điều tiết nhịp chú ý bền bỉ.",
+      "reversed_statement_vi": "Khi mạch quét bị ngắt đoạn vì khung hình mờ nhòe, tư thế khom gồng hoặc thiếu góc chuyển tiếp, tránh gán ghép thành thiếu tập trung — hãy ổn định tư thế ngồi ngay ngắn trước khi quét lại.",
+      "why_root_vi": "Nối tiếp mạch chú ý liên tục qua vòng 32 vạch minh họa đúng phép xem sự đứt – nối tinh thần trong Băng Giám.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-04-lien-mach",
+          "label_vi": "Tư thế vững và hoàn thành nối tiếp các góc quay rõ nét",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chi_so_goc_on_dinh": true,
+            "do_net_da_khung_thap": false,
+            "thieu_goc_quay": false,
+            "tu_the_da_goc_khong_vung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-04-ngat-doan",
+          "label_vi": "Bị ngắt quãng khung hình hoặc thiếu góc chuyển tiếp",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "chi_so_goc_on_dinh": true,
+            "do_net_da_khung_thap": false,
+            "thieu_goc_quay": true,
+            "tu_the_da_goc_khong_vung": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-05",
+      "monograph_slug": "nhan-tuong-mayi-tinh-than-vung",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-dao-thuyen",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "摇而不动，引之不来，坐卧起居，神气清灵。久坐不昧，愈加精彩。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "than_khi_dong_on_dinh",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_goc_quay",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ma Y Thập Quan ví sự định tĩnh vững vàng như con thuyền lớn giữ trục dù gặp sóng động, ngồi lâu mà thần khí vẫn sáng tỉnh. Khi giữ trục thân ổn định trong suốt vòng xoay bốn góc, thần thái điềm tĩnh hiện rõ hơn mọi nét tĩnh trên gương mặt.",
+      "reversed_statement_vi": "Lúc cơ thể thiếu ngủ hoặc chưa giữ đủ các nhịp chuyển góc, dấu hiệu chùng xuống chỉ nhắc cơ thể cần nghỉ ngơi phục hồi năng lượng.",
+      "why_root_vi": "Kết hợp thế ngồi vững và nhịp thở đều khi xoay mặt phản ánh trực tiếp chuẩn thần khí vững của Ma Y Thập Quan.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-05-vung-vang",
+          "label_vi": "Giữ trọn 4 góc rõ nét, đủ sáng và ngủ đủ giấc",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "than_khi_dong_on_dinh": true,
+            "thieu_ngu": false,
+            "thieu_goc_quay": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-05-met-moi",
+          "label_vi": "Thiếu ngủ đêm trước làm giảm độ tỉnh táo thần khí",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "than_khi_dong_on_dinh": true,
+            "thieu_ngu": true,
+            "thieu_goc_quay": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-dg-than-06",
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:khi-sac-dong-tinh",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "气色现而安静者、应之迟，若点点焰动不定者。应之速。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "quet_da_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "anh_sang_da_goc_dat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "anh_sang_da_goc_kem",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ma Y Ngũ Pháp – Luận Khí Sắc cùng Băng Giám chương 7 đều chú ý sắc diện phải quan sát lúc ánh sáng êm dịu và ổn định, tránh đọc sắc nhảy nhót bất định. Độ sáng trung bình đồng đều qua các góc xoay giúp bảo đảm nhận xét khí sắc hiện tại phản ánh đúng nhịp sinh hoạt chứ không bị bóng đèn làm sai lệch.",
+      "reversed_statement_vi": "Khi ánh sáng trung bình quá tối, cháy sáng hoặc cơ thể đang thiếu ngủ, tạm ngưng diễn giải khí sắc theo Ma Y – Băng Giám để tránh sai lệch quang học.",
+      "why_root_vi": "Kiểm soát độ sáng ổn định đa góc hiện thực hóa lời răn thận trọng trước sắc diện biến động trong cổ thư.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-06-sang-em",
+          "label_vi": "Độ sáng trung bình đa góc hài hòa và ngủ đủ",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "anh_sang_da_goc_dat": true,
+            "anh_sang_da_goc_kem": false,
+            "thieu_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-06-toi-hoac-met",
+          "label_vi": "Thiếu sáng hoặc thiếu ngủ gây nhiễu khí sắc",
+          "facts": {
+            "school_active": true,
+            "quet_da_goc": true,
+            "anh_sang_da_goc_dat": true,
+            "anh_sang_da_goc_kem": true,
+            "thieu_ngu": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
