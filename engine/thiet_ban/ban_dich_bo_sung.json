@@ -310,5 +310,425 @@
   "thiet-ban-than-so-tujie:5082": {
     "zh_norm": "东处得来西处失得失不一",
     "vi": "Được ở phía đông nhưng lại hao hụt ở phía tây; chuyện được mất không đều nhau."
+  },
+  "thiet-ban-than-so:11118": {
+    "zh_norm": "父死妻亡不幸之甚",
+    "vi": "Bản cổ ghi cảnh buồn mất mát lớn trong gia đình (cha và vợ qua đời), bày tỏ nỗi thương cảm sâu sắc (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10349": {
+    "zh_norm": "母死生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10229": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10249": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10269": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10279": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10289": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10299": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10309": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10319": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10329": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10369": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10379": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10389": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10409": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10439": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10459": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10469": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10569": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10599": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10609": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10629": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:10629": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:10639": {
+    "zh_norm": "母亡生子一忧一喜",
+    "vi": "Bản cổ ghi cảnh một nỗi buồn một niềm vui đan xen: người mẹ qua đời và đón con chào đời (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10081": {
+    "zh_norm": "双亲仝亡一年二孝",
+    "vi": "Bản cổ ghi cảnh cả cha lẫn mẹ cùng qua đời, trong một năm phải để tang hai lần (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10091": {
+    "zh_norm": "双亲仝亡一年二孝",
+    "vi": "Bản cổ ghi cảnh cả cha lẫn mẹ cùng qua đời, trong một năm phải để tang hai lần (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10111": {
+    "zh_norm": "双亲仝亡一年二孝",
+    "vi": "Bản cổ ghi cảnh cả cha lẫn mẹ cùng qua đời, trong một năm phải để tang hai lần (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10181": {
+    "zh_norm": "双亲仝亡一年二孝",
+    "vi": "Bản cổ ghi cảnh cả cha lẫn mẹ cùng qua đời, trong một năm phải để tang hai lần (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10351": {
+    "zh_norm": "双亲仝亡一年二孝",
+    "vi": "Bản cổ ghi cảnh cả cha lẫn mẹ cùng qua đời, trong một năm phải để tang hai lần (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:12446": {
+    "zh_norm": "良人有刑再嫁壬子",
+    "vi": "Bản cổ ghi cảnh người chồng gặp chuyện trắc trở hoặc hình khắc trong gia đạo, rồi tái hôn với người tuổi Nhâm Tý (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:12466": {
+    "zh_norm": "良人有刑再嫁壬子",
+    "vi": "Bản cổ ghi cảnh người chồng gặp chuyện trắc trở hoặc hình khắc trong gia đạo, rồi tái hôn với người tuổi Nhâm Tý (chỉ là ghi chép cổ tham chiếu, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:11582": {
+    "zh_norm": "窃盗相侵流年不宁",
+    "vi": "Bản cổ ghi lời nhắc về nạn trộm cắp quấy nhiễu, khiến trong năm khó yên ổn (chỉ là ghi chép cổ tham chiếu để chủ động đề phòng an ninh, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:11592": {
+    "zh_norm": "窃盗相侵流年不宁",
+    "vi": "Bản cổ ghi lời nhắc về nạn trộm cắp quấy nhiễu, khiến trong năm khó yên ổn (chỉ là ghi chép cổ tham chiếu để chủ động đề phòng an ninh, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:11612": {
+    "zh_norm": "窃盗相侵流年不宁",
+    "vi": "Bản cổ ghi lời nhắc về nạn trộm cắp quấy nhiễu, khiến trong năm khó yên ổn (chỉ là ghi chép cổ tham chiếu để chủ động đề phòng an ninh, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:11612": {
+    "zh_norm": "窃盗相侵流年不宁",
+    "vi": "Bản cổ ghi lời nhắc về nạn trộm cắp quấy nhiễu, khiến trong năm khó yên ổn (chỉ là ghi chép cổ tham chiếu để chủ động đề phòng an ninh, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:1241": {
+    "zh_norm": "月照楼台及时行乐",
+    "vi": "Ánh trăng soi sáng lầu đài, kịp lúc tận hưởng niềm vui hiện tại."
+  },
+  "thiet-ban-than-so:1464": {
+    "zh_norm": "月照楼台及时行乐",
+    "vi": "Ánh trăng soi sáng lầu đài, kịp lúc tận hưởng niềm vui hiện tại."
+  },
+  "thiet-ban-than-so-tujie:1464": {
+    "zh_norm": "月照楼台及时行乐",
+    "vi": "Ánh trăng soi sáng lầu đài, kịp lúc tận hưởng niềm vui hiện tại."
+  },
+  "thiet-ban-than-so:9471": {
+    "zh_norm": "上苑春回花正发云静新秋月正明",
+    "vi": "Vườn Thượng Uyển (vườn ngự) đón xuân về, hoa đang nở rộ; mây lặng tiết đầu thu, ánh trăng đang sáng rõ."
+  },
+  "thiet-ban-than-so-tujie:9471": {
+    "zh_norm": "上苑春回花正发云静新秋月正明",
+    "vi": "Vườn Thượng Uyển (vườn ngự) đón xuân về, hoa đang nở rộ; mây lặng tiết đầu thu, ánh trăng đang sáng rõ."
+  },
+  "thiet-ban-than-so:4103": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4113": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4136": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4151": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4163": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4185": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4241": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4270": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4305": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4331": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4350": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4410": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4427": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4450": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4540": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4638": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4645": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4671": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4679": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:4840": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10387": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10397": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10407": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10417": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10427": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10437": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10447": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10457": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10467": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10477": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10507": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10517": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10527": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10537": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10557": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10587": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10597": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10607": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10617": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10637": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10657": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10667": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10677": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10687": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10697": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10717": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10727": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10737": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10747": {
+    "zh_norm": "夫当人泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (bản chép nhầm chữ nhập thành chữ nhân; chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10757": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10767": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10777": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10787": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10797": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10807": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10817": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:10827": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:4151": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:4163": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:4270": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so-tujie:4410": {
+    "zh_norm": "夫当入泮",
+    "vi": "Bản cổ ghi người chồng nên đỗ tú tài, bước vào trường học cổ (chỉ tham chiếu bối cảnh khoa cử xưa, không coi là điềm báo cố định)."
+  },
+  "thiet-ban-than-so:5213": {
+    "zh_norm": "昼长人静草芊芊景色融花正妍",
+    "vi": "Ngày dài người tĩnh, cỏ xanh mơn mởn; cảnh sắc hài hòa, hoa đang nở rộ tươi thắm."
+  },
+  "thiet-ban-than-so-tujie:5213": {
+    "zh_norm": "昼长人静草芊芊景色融花正妍妍",
+    "vi": "Ngày dài người tĩnh, cỏ xanh mơn mởn; cảnh sắc hài hòa, hoa đang nở rộ rực rỡ tươi thắm."
+  },
+  "thiet-ban-than-so:5670": {
+    "zh_norm": "暖风正薰人桃李正妍新",
+    "vi": "Gió ấm thoảng đưa dễ chịu lòng người, hoa đào hoa mận đang độ tươi mới."
+  },
+  "thiet-ban-than-so-tujie:5670": {
+    "zh_norm": "暖风正熏人桃李正妍新",
+    "vi": "Gió ấm thoảng đưa dễ chịu lòng người, hoa đào hoa mận đang độ tươi mới."
   }
 }
