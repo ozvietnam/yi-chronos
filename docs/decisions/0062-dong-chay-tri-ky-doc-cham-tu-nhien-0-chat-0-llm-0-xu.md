@@ -41,7 +41,7 @@ Mỗi lượt đọc chỉ hiển thị **tối đa 2 cầu nối** (`pickActive
 - Chỉ dùng biến màu `--read-*` để đồng bộ cả 3 cảnh đọc (`paper`, `sepia`, `dark`), **0 màu tím AI**, **0 `v-html`**, **0 `new RegExp(`**.
 - Mọi nút, chip, ô nhập và hộp chọn đạt vùng chạm tối thiểu `min-height: 44px`, co giãn sạch trên điện thoại (`360px`), tôn trọng `prefers-reduced-motion`.
 - Vùng câu đồng cảm gắn `role="status"` và `aria-live="polite"`; mọi nhóm chip dùng `aria-pressed`; nút `"Để lúc khác"` có `aria-label` rõ nghĩa.
-- Nếp gấp giấy chỉ phát sự kiện (`bridge-submit`, `bridge-defer`, `bridge-open-mirror`, `bridge-open-family`, `bridge-open-tim-gio-sinh`), giữ hoàn toàn tách biệt với luồng mạng và kho trạng thái chung.
+- Nếp gấp giấy tách bạch sự kiện chọn nháp (`bridge-change`), xác nhận hoàn tất (`bridge-submit`), tạm gác (`bridge-defer`), và các lối điều hướng (`bridge-open-mirror`, `bridge-open-family`, `bridge-open-tim-gio-sinh`). Trạng thái `"Để lúc khác"` cô lập theo phân mảnh tài khoản/hồ sơ (`yi.soulmate-cadence.deferred.v1:user:<userId>:<personKey>`, khách `:guest`, đăng nhập thiếu khóa chỉ giữ in-memory), lọc whitelist theo 4 nhịp và dọn sạch bằng `clearSoulmateCadenceState()` khi đăng xuất. Toàn bộ bảng tra dùng đối tượng không nguyên mẫu (`Object.create(null)` + `Object.hasOwn`) và `buildThanSoCastPayload` chỉ sinh payload khi có `full_birth_name` + `birth_date` ISO `YYYY-MM-DD`, kẹp `target_year` trong `[1900, 2100]`.
 
 ### 4. Phân công 6 cánh quân độc lập (`A ∩ B = ∅`)
 - **Cánh 1 — Phần A (đợt PR này):** Dựng lõi `useSoulmateCadence.js`, nếp gấp giấy `InlineStoryBridge.vue`, kiểm thử `InlineStoryBridge.test.js` và tài liệu `ADR-0062` — 0 sửa tệp cũ.

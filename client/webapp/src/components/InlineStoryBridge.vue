@@ -16,9 +16,13 @@ import {
   buildThanSoCastPayload,
 } from "../composables/useSoulmateCadence.js";
 
-const BEAT_BY_ID = Object.freeze(
-  Object.fromEntries(CADENCE_BEATS.map((item) => [item.id, item])),
-);
+const BEAT_BY_ID = (() => {
+  const map = Object.create(null);
+  for (const item of CADENCE_BEATS) {
+    map[item.id] = item;
+  }
+  return Object.freeze(map);
+})();
 
 const props = defineProps({
   beatId: { type: String, default: "" },
@@ -29,6 +33,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits([
+  "bridge-change",
   "bridge-submit",
   "bridge-defer",
   "bridge-open-mirror",
@@ -37,11 +42,13 @@ const emit = defineEmits([
 ]);
 
 const activeBeat = computed(() => {
-  if (props.beat && typeof props.beat === "object" && props.beat.id) {
-    return BEAT_BY_ID[props.beat.id] ? { ...BEAT_BY_ID[props.beat.id], ...props.beat } : props.beat;
+  if (props.beat && typeof props.beat === "object" && typeof props.beat.id === "string") {
+    const id = props.beat.id.trim();
+    if (!Object.hasOwn(BEAT_BY_ID, id)) return null;
+    return { ...BEAT_BY_ID[id], ...props.beat, id };
   }
   const key = String(props.beatId || "").trim();
-  return BEAT_BY_ID[key] || null;
+  return Object.hasOwn(BEAT_BY_ID, key) ? BEAT_BY_ID[key] : null;
 });
 
 const resolvedBeatId = computed(() => activeBeat.value?.id || String(props.beatId || "").trim());
@@ -76,40 +83,83 @@ const selectedConcern = ref("");
 const echoText = ref("");
 const deferredLocally = ref(false);
 const nameError = ref("");
+const dirtyFields = new Set();
 
-function hydrateFromInitial() {
+function readInitialFields(src) {
+  return {
+    full_birth_name: typeof src.full_birth_name === "string"
+      ? src.full_birth_name
+      : typeof src.name === "string"
+        ? src.name
+        : "",
+    current_name: typeof src.current_name === "string" ? src.current_name : "",
+    role: typeof src.role === "string" ? src.role : "",
+    industry: typeof src.industry === "string" ? src.industry : "",
+    province: typeof src.province === "string"
+      ? src.province
+      : typeof src.birth_province === "string"
+        ? src.birth_province
+        : "",
+    nod: typeof src.nod === "string" ? src.nod : "",
+    concern: typeof src.concern === "string" ? src.concern : "",
+  };
+}
+
+function hydrateAllFromInitial() {
   const src = props.initialData && typeof props.initialData === "object" ? props.initialData : {};
-  fullBirthName.value = typeof src.full_birth_name === "string"
-    ? src.full_birth_name
-    : typeof src.name === "string"
-      ? src.name
-      : "";
-  currentName.value = typeof src.current_name === "string" ? src.current_name : "";
-  selectedRole.value = typeof src.role === "string" ? src.role : "";
-  selectedIndustry.value = typeof src.industry === "string" ? src.industry : "";
-  selectedProvince.value = typeof src.province === "string"
-    ? src.province
-    : typeof src.birth_province === "string"
-      ? src.birth_province
-      : "";
-  selectedNod.value = typeof src.nod === "string" ? src.nod : "";
-  selectedConcern.value = typeof src.concern === "string" ? src.concern : "";
+  const next = readInitialFields(src);
+  dirtyFields.clear();
+  fullBirthName.value = next.full_birth_name;
+  currentName.value = next.current_name;
+  selectedRole.value = next.role;
+  selectedIndustry.value = next.industry;
+  selectedProvince.value = next.province;
+  selectedNod.value = next.nod;
+  selectedConcern.value = next.concern;
   nameError.value = "";
   deferredLocally.value = false;
-  echoText.value = props.completed
+  echoText.value = props.completed && resolvedBeatId.value
     ? buildDeterministicBridgeEcho(resolvedBeatId.value, src)
     : "";
 }
 
+function hydrateCleanFieldsOnly() {
+  const src = props.initialData && typeof props.initialData === "object" ? props.initialData : {};
+  const next = readInitialFields(src);
+  if (!dirtyFields.has("full_birth_name")) fullBirthName.value = next.full_birth_name;
+  if (!dirtyFields.has("current_name")) currentName.value = next.current_name;
+  if (!dirtyFields.has("role")) selectedRole.value = next.role;
+  if (!dirtyFields.has("industry")) selectedIndustry.value = next.industry;
+  if (!dirtyFields.has("province")) selectedProvince.value = next.province;
+  if (!dirtyFields.has("nod")) selectedNod.value = next.nod;
+  if (!dirtyFields.has("concern")) selectedConcern.value = next.concern;
+}
+
 watch(
-  () => [resolvedBeatId.value, props.completed, props.initialData],
-  () => hydrateFromInitial(),
-  { immediate: true, deep: false },
+  resolvedBeatId,
+  () => hydrateAllFromInitial(),
+  { immediate: true },
+);
+
+watch(
+  () => props.initialData,
+  () => hydrateCleanFieldsOnly(),
+);
+
+watch(
+  () => props.completed,
+  (done) => {
+    if (done && resolvedBeatId.value && !echoText.value) {
+      const src = props.initialData && typeof props.initialData === "object" ? props.initialData : {};
+      echoText.value = buildDeterministicBridgeEcho(resolvedBeatId.value, src);
+    }
+  },
 );
 
 const headingId = computed(() => `isb-heading-${resolvedBeatId.value || "note"}`);
 const birthNameInputId = computed(() => `isb-birth-name-${resolvedBeatId.value || "note"}`);
 const currentNameInputId = computed(() => `isb-current-name-${resolvedBeatId.value || "note"}`);
+const nameErrorId = computed(() => `isb-name-error-${resolvedBeatId.value || "note"}`);
 const provinceSelectId = computed(() => `isb-province-${resolvedBeatId.value || "note"}`);
 
 function revealEcho(payload) {
@@ -119,8 +169,10 @@ function revealEcho(payload) {
 function submitNameBeat() {
   const birth = fullBirthName.value.trim();
   const daily = currentName.value.trim();
-  if (!birth && !daily) {
-    nameError.value = "Bạn điền họ tên khai sinh hoặc tên thường gọi trước khi lưu nhé.";
+  if (!birth) {
+    nameError.value = daily
+      ? "Bạn cần bổ sung họ tên khai sinh để đối chiếu bảng tính cố định; tên thường gọi được giữ lại kèm theo."
+      : "Bạn điền họ tên khai sinh trước khi lưu nhé.";
     return;
   }
   nameError.value = "";
@@ -138,48 +190,73 @@ function submitNameBeat() {
   emit("bridge-submit", { beatId: resolvedBeatId.value, payload });
 }
 
-function emitCareerPatch() {
-  const payload = {
+function currentCareerPayload() {
+  return {
     role: selectedRole.value,
     industry: selectedIndustry.value,
     province: selectedProvince.value,
   };
+}
+
+function emitCareerChange() {
+  const payload = currentCareerPayload();
+  revealEcho(payload);
+  emit("bridge-change", { beatId: resolvedBeatId.value, payload });
+}
+
+function submitCareerBeat() {
+  const payload = currentCareerPayload();
   revealEcho(payload);
   emit("bridge-submit", { beatId: resolvedBeatId.value, payload });
 }
 
 function pickRole(roleId) {
+  dirtyFields.add("role");
   selectedRole.value = selectedRole.value === roleId ? "" : roleId;
-  emitCareerPatch();
+  emitCareerChange();
 }
 
 function pickIndustry(industryId) {
+  dirtyFields.add("industry");
   selectedIndustry.value = selectedIndustry.value === industryId ? "" : industryId;
-  emitCareerPatch();
+  emitCareerChange();
 }
 
 function onProvinceChange(event) {
+  dirtyFields.add("province");
   selectedProvince.value = String(event?.target?.value || "").trim();
-  emitCareerPatch();
+  emitCareerChange();
 }
 
-function emitDilemmaPatch() {
-  const payload = {
+function currentDilemmaPayload() {
+  return {
     nod: selectedNod.value,
     concern: selectedConcern.value,
   };
+}
+
+function emitDilemmaChange() {
+  const payload = currentDilemmaPayload();
+  revealEcho(payload);
+  emit("bridge-change", { beatId: resolvedBeatId.value, payload });
+}
+
+function submitDilemmaBeat() {
+  const payload = currentDilemmaPayload();
   revealEcho(payload);
   emit("bridge-submit", { beatId: resolvedBeatId.value, payload });
 }
 
 function pickNod(nodValue) {
-  selectedNod.value = nodValue;
-  emitDilemmaPatch();
+  dirtyFields.add("nod");
+  selectedNod.value = selectedNod.value === nodValue ? "" : nodValue;
+  emitDilemmaChange();
 }
 
 function pickConcern(concernId) {
+  dirtyFields.add("concern");
   selectedConcern.value = selectedConcern.value === concernId ? "" : concernId;
-  emitDilemmaPatch();
+  emitDilemmaChange();
 }
 
 function onSeasonConfirm() {
@@ -228,7 +305,7 @@ function onDefer() {
       <button
         type="button"
         class="isb-defer"
-        aria-label="Để lúc khác"
+        :aria-label="activeBeat.deferLabel || 'Để lúc khác'"
         data-test="isb-defer"
         @click="onDefer"
       >
@@ -252,8 +329,12 @@ function onDefer() {
             type="text"
             class="isb-input"
             autocomplete="name"
+            maxlength="120"
+            :aria-invalid="nameError ? 'true' : 'false'"
+            :aria-describedby="nameError ? nameErrorId : undefined"
             placeholder="Ví dụ: Nguyễn Minh An"
             data-test="isb-input-birth-name"
+            @input="dirtyFields.add('full_birth_name')"
           />
         </label>
 
@@ -264,13 +345,15 @@ function onDefer() {
             v-model="currentName"
             type="text"
             class="isb-input"
+            maxlength="120"
             placeholder="Ví dụ: Minh An"
             data-test="isb-input-current-name"
+            @input="dirtyFields.add('current_name')"
           />
         </label>
       </div>
 
-      <p v-if="nameError" class="isb-error" role="alert" data-test="isb-name-error">
+      <p v-if="nameError" :id="nameErrorId" class="isb-error" role="alert" data-test="isb-name-error">
         {{ nameError }}
       </p>
 
@@ -355,6 +438,17 @@ function onDefer() {
           </option>
         </select>
       </div>
+
+      <div class="isb-actions">
+        <button
+          type="button"
+          class="isb-primary"
+          data-test="isb-submit-career"
+          @click="submitCareerBeat"
+        >
+          {{ activeBeat.submitLabel || "Giữ góc nhìn này" }}
+        </button>
+      </div>
     </div>
 
     <!-- Nhịp 3: Gật đầu tâm giao & 6 thẻ tâm sự đời thực -->
@@ -403,6 +497,17 @@ function onDefer() {
             {{ card.label }}
           </button>
         </div>
+      </div>
+
+      <div class="isb-actions">
+        <button
+          type="button"
+          class="isb-primary"
+          data-test="isb-submit-dilemma"
+          @click="submitDilemmaBeat"
+        >
+          {{ activeBeat.submitLabel || "Ghi nhận cảm nhận" }}
+        </button>
       </div>
     </div>
 
