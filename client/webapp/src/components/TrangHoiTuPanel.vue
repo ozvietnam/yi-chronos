@@ -817,6 +817,60 @@ onBeforeUnmount(() => {
       </details>
     </section>
 
+    <section
+      v-else
+      class="no-print ht-bridge-card ht-bridge-invite"
+      data-test="ht-local-mirror-invite"
+      aria-label="Mời ghép sắc diện và thần khí hôm nay vào lá số gốc"
+    >
+      <div class="ht-bridge-invite-row">
+        <div class="ht-bridge-invite-copy">
+          <span class="ht-tier1-kicker">Bồi đắp hồ sơ hôm nay · Không gửi ảnh lên máy chủ</span>
+          <p><strong>Ghép sắc diện &amp; thần khí hôm nay vào lá số gốc</strong></p>
+          <p class="ht-bridge-act">
+            Soi nhanh 30 giây ngay trên thiết bị (khuôn mặt, bàn tay, hoa tay hoặc giọng nói) để xem nhịp hôm nay đang hòa hợp hay lệch nhịp với nết gốc — không tải ảnh lên mạng, đóng tab là tự xóa.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="ht-bridge-invite-btn"
+          data-test="ht-local-mirror-invite-btn"
+          @click="reopenLocalMirrorStudio"
+        >
+          Mở Phòng Tự Soi
+        </button>
+      </div>
+      <details class="ht-bridge-habits ht-bridge-trace">
+        <summary>Nguyên lý vận hành &amp; nguồn sách gốc</summary>
+        <ul>
+          <li>
+            <strong>Nguyên lý:</strong> Lá số ngày sinh gợi mở nết gốc; sắc diện, hơi thở và giọng nói cho thấy trạng thái hiện tại. Luôn giữ thứ bậc <em>Dáng vẻ 10% &lt; Sắc mặt &amp; hơi thở 20% &lt; Ánh mắt &amp; giọng nói 30% &lt; Thói quen &amp; lòng thành 40%</em>.
+          </li>
+          <li>
+            <strong>Sách gốc đối chiếu (mở ở tab mới):</strong>
+            <a
+              href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Băng Giám &amp; Tuân Tử</a> ·
+            <a
+              href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Cheiro &amp; Galton (1892)</a> ·
+            <a
+              href="/api/library/restored-books/nhan-tuong-helmholtz-1895-pd/export-pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ht-bridge-pdf-link"
+            >Helmholtz (1895)</a>.
+          </li>
+        </ul>
+      </details>
+    </section>
+
     <div class="no-print ht-controls-panel">
       <ActivePersonBar />
 
@@ -1682,6 +1736,45 @@ onBeforeUnmount(() => {
 }
 .ht-bridge-habits summary { cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--read-text-soft); }
 .ht-bridge-habits ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.48; color: var(--read-text); }
+.ht-bridge-invite {
+  background: var(--read-bg-soft);
+  border-color: var(--read-border-strong);
+  gap: 8px;
+}
+.ht-bridge-invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.ht-bridge-invite-copy {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ht-bridge-invite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ht-bridge-invite-btn:hover { border-color: var(--read-han); background: var(--read-cite-bg); }
+.ht-bridge-pdf-link { color: var(--read-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 560px) {
+  .ht-bridge-invite-btn { width: 100%; }
+}
 .ht-tier1-tag {
   font-size: 0.74rem;
   font-weight: 600;
