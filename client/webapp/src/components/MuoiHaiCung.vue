@@ -1,5 +1,5 @@
 <template>
-  <section v-if="cung.length" class="mhc">
+  <section v-if="cung.length" class="mhc" :class="{ 'mhc-comfort': comfort }">
     <h3>Mười hai mặt của đời mình</h3>
     <p class="mhc-dan">
       Mỗi mục là một mảng đời sống trên lá số, mở sẵn bằng lời thường để đọc hiểu ngay trong nửa phút.
@@ -175,7 +175,10 @@ import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
 import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
 import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
-const props = defineProps({ cung: { type: Array, default: () => [] } })
+const props = defineProps({
+  cung: { type: Array, default: () => [] },
+  comfort: { type: Boolean, default: false },
+})
 const mo = reactive({})
 const moNguyenLy = reactive({})
 const modalSach = ref({
@@ -228,7 +231,7 @@ function moNguonCung(c) {
   }
 }
 
-const hienTenCung = s => String(s ?? '').replaceAll('Nô Bộc', 'Cộng sự')
+const hienTenCung = s => String(s ?? '').replace(/nô bộc/gi, 'Cộng sự')
 const tachDam = text => {
   const s = hienTenCung(text)
   if (!s.includes('**')) return [{ text: s, bold: false }]
@@ -269,23 +272,27 @@ const nhomKhac = c => Object.entries(VI_SAO)
 
 <style scoped>
 .mhc {
+  --btk-scale: 1;
   margin: 28px 0;
   padding: 22px 0 0;
   border-top: 1.5px solid var(--read-border-strong);
   background: transparent;
   color: var(--read-text);
 }
+.mhc.mhc-comfort {
+  --btk-scale: 1.15;
+}
 .mhc h3 {
   margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--btk-scale, 1));
   font-weight: 800;
   color: var(--read-heading);
 }
 .mhc-dan,
 .mhc-phu {
   color: var(--read-text-dim);
-  font-size: 0.9375rem;
+  font-size: calc(0.9375rem * var(--btk-scale, 1));
   line-height: 1.65;
 }
 .mhc-giup {
@@ -334,7 +341,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 }
 .mhc-ten {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: calc(1.08rem * var(--btk-scale, 1));
   font-weight: 700;
   color: var(--read-heading);
 }
@@ -345,7 +352,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-sao {
   color: var(--read-han);
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
 }
 .mhc-than {
   padding: 4px 10px 20px 14px;
@@ -370,7 +377,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-dd h4 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: calc(0.96rem * var(--btk-scale, 1));
   color: var(--read-heading);
 }
 .mhc-dd summary {
@@ -441,7 +448,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
   color: var(--read-text-soft);
 }
 .mhc-nguon {
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
   margin-top: 4px;
 }
@@ -522,7 +529,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
   display: block;
   margin-bottom: 3px;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -530,7 +537,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 }
 .mhc-t1-item p {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: calc(0.96rem * var(--btk-scale, 1));
   line-height: 1.6;
   color: var(--read-text);
 }
@@ -540,7 +547,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
   background: var(--read-cite-bg);
   border-left: 2.5px solid var(--read-cite-accent);
   border-radius: 0 5px 5px 0;
-  font-size: 0.93rem;
+  font-size: calc(0.93rem * var(--btk-scale, 1));
   line-height: 1.6;
   color: var(--read-heading);
 }
@@ -554,7 +561,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
 }
 .mhc-ht-dong {
   margin: 3px 0 0;
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--btk-scale, 1));
   line-height: 1.5;
   color: var(--read-text);
 }
@@ -573,7 +580,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
   cursor: pointer;
   padding: 6px 0;
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--btk-scale, 1));
   font-weight: 700;
   color: var(--read-text-soft);
 }
@@ -597,7 +604,7 @@ const nhomKhac = c => Object.entries(VI_SAO)
   background: var(--read-bg-soft);
   color: var(--read-heading);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: calc(0.86rem * var(--btk-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
