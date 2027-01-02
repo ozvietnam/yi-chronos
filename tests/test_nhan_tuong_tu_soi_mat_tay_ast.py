@@ -124,7 +124,7 @@ def test_every_card_evaluates_forward_and_reversal_and_loads_into_sqlite() -> No
         init_strata12_schema(conn)
         sync_all_to_sqlite(conn)
         row_count = conn.execute(
-            "SELECT COUNT(*) FROM compiled_rule_cards WHERE card_id LIKE 'card-nt-ts-%'"
+            "SELECT COUNT(*) FROM compiled_rule_cards WHERE card_id LIKE 'card-nt-ts-mat-%' OR card_id LIKE 'card-nt-ts-tay-%'"
         ).fetchone()[0]
         assert row_count == 20
     finally:
