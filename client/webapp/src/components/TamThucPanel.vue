@@ -33,8 +33,36 @@ const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v :
 const asText = (v) => (typeof v === "string" ? v.trim() : "");
 const asNumText = (v) => (typeof v === "number" && Number.isFinite(v) ? String(v) : asText(v));
 const asTextList = (v) => (Array.isArray(v) ? v.map(asText).filter(Boolean) : []);
-const locNhanNguon = (v) => asText(v).replace(/PUBLIC[- ]DOMAIN/gi, "cổ thư phạm vi công cộng");
-const stripHan = (v) => asText(v).replace(/[\u4e00-\u9fff]+/g, "").replace(/\(\s*[·,;\s-]*\)/g, "").replace(/[·\s]+$/g, "").replace(/\s{2,}/g, " ").trim();
+const locNhanNguon = (v) => asText(v).replace(/PUBLIC[-_\s]+DOMAIN/gi, "cổ thư phạm vi công cộng");
+const stripHan = (v) => {
+  const s = asText(v).replace(/[\u4e00-\u9fff]+/g, "");
+  const isSep = (c) => c === "·" || c === "," || c === ";" || c === "-" || /\s/.test(c);
+  let out = "";
+  let inParen = false;
+  let buf = "";
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s[i];
+    if (ch === "(") {
+      if (inParen) out += `(${buf}`;
+      inParen = true;
+      buf = "";
+    } else if (ch === ")" && inParen) {
+      let lo = 0;
+      let hi = buf.length;
+      while (lo < hi && isSep(buf[lo]) && !(buf[lo] === "-" && lo + 1 < hi && /\d/.test(buf[lo + 1]))) lo += 1;
+      while (hi > lo && isSep(buf[hi - 1])) hi -= 1;
+      if (lo < hi) out += `(${buf.slice(lo, hi)})`;
+      inParen = false;
+      buf = "";
+    } else if (inParen) {
+      buf += ch;
+    } else {
+      out += ch;
+    }
+  }
+  if (inParen) out += `(${buf}`;
+  return out.replace(/\s{2,}/g, " ").trim().replace(/·+$/g, "").trim();
+};
 const appendText = (list, label, value) => {
   const clean = asText(value);
   if (clean) list.push(label ? `${label}: ${clean}` : clean);
@@ -586,6 +614,7 @@ const thaiAtDrawer = computed(() => {
   if (l1NhanDien) summaryParts.push(l1NhanDien);
   const chiTietNguyenLy = [];
   if (tichNien) chiTietNguyenLy.push(`Thượng Nguyên Tích Niên: ${tichNien}.`);
+  if (thaiAtDonDetail.value) chiTietNguyenLy.push(`Chế độ độn: ${thaiAtDonDetail.value}.`);
   if (info?.buoc) chiTietNguyenLy.push(`Năm thứ ${info.buoc}/3 trong cung Thái Ất hiện tại.`);
   chiTietNguyenLy.push("Chu kỳ 360 năm lặp đều 5 vòng 72 cục (mỗi cung 45 năm).");
   appendThaiAtLayers(
@@ -632,7 +661,7 @@ const thaiAtL2 = computed(() => {
   const data = {
     cheDo: asText(o.che_do),
     cuc72: asNumText(o.cuc_72),
-    donLoai: asText(o.don_loai),
+    donLoai: locNhanNguon(o.don_loai),
     hanhKhiTomTat: asText(o.hanh_khi_tom_tat),
     ghiChuPhap: rawGhiChu ? formatGhiChuThaiAt(rawGhiChu) : "",
   };
@@ -772,8 +801,8 @@ async function runThaiAt() {
     </div>
 
     <nav class="tt-tabs" role="tablist">
-      <button type="button" :class="{ active: activeTab === 'dln' }" @click="activeTab = 'dln'">Đại Lục Nhâm (720 khóa)</button>
-      <button type="button" :class="{ active: activeTab === 'ta' }" @click="activeTab = 'ta'">Thái Ất Thần Số (72 cục)</button>
+      <button type="button" role="tab" :aria-selected="activeTab === 'dln'" :class="{ active: activeTab === 'dln' }" @click="activeTab = 'dln'">Đại Lục Nhâm (720 khóa)</button>
+      <button type="button" role="tab" :aria-selected="activeTab === 'ta'" :class="{ active: activeTab === 'ta' }" @click="activeTab = 'ta'">Thái Ất Thần Số (72 cục)</button>
     </nav>
 
     <div v-if="activeTab === 'dln'" class="tt-card">
