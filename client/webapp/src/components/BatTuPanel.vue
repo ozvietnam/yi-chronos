@@ -19,6 +19,7 @@ import KhayMotCham from "./KhayMotCham.vue";
 import TongVan2027Card from "./TongVan2027Card.vue";
 import TamSuSauTheCard from "./TamSuSauTheCard.vue";
 import BuKhuyetTang7Card from "./BuKhuyetTang7Card.vue";
+import BatTuDeepCausalCard from "./BatTuDeepCausalCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
@@ -2657,6 +2658,11 @@ const doiGio1943Note = computed(() => {
       <!-- Overview -->
       <SafeMd tag="div" class="lg-block lg-overview" :source="luanGiaiData.overview" />
 
+      <BatTuDeepCausalCard
+        class="lg-btdc"
+        :luan-sau="luanGiaiData?.luan_sau_0069 || null"
+      />
+
       <!-- Cường độ Nhật Chủ -->
       <div class="lg-block">
         <h5 class="lg-section-title">⚖ Nhật chủ vượng hay nhược</h5>
@@ -3665,6 +3671,10 @@ const doiGio1943Note = computed(() => {
 .lg-overview {
   background: var(--read-overlay-subtle);
   border-left-color: var(--read-border);
+}
+
+.lg-btdc {
+  margin: 14px 0;
 }
 
 .lg-section-title {

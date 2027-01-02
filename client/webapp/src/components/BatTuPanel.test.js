@@ -3388,6 +3388,61 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("gắn thật BatTuDeepCausalCard khi luan_giai.luan_sau_0069 có mặt (batTuMau.json) và ẩn sạch khi thiếu", async () => {
+    expect(host.querySelector('[data-test="btdc-card"]')).toBeNull();
+    await bam(".lg-trigger-btn");
+    const card = host.querySelector('[data-test="btdc-card"]');
+    expect(card).not.toBeNull();
+    const luanSau = MAU.luan_giai.luan_sau_0069;
+    expect(card.textContent).toContain(luanSau.hinh_tuong_doi_song);
+    expect(card.querySelectorAll("li[data-step]")).toHaveLength(luanSau.mach_nhan_qua.length);
+    for (const step of luanSau.mach_nhan_qua) {
+      expect(card.textContent).toContain(step.noi_dung);
+    }
+    expect(card.textContent).toContain(String(luanSau.diem_roi_2027.reference_year));
+    expect(card.textContent).toContain(luanSau.diem_roi_2027.can_chi_nam);
+    expect(card.textContent).toContain(luanSau.diem_roi_2027.dai_van_label);
+    expect(card.textContent).not.toContain("Đại vận: Chưa");
+    expect(card.querySelector('[data-test="btdc-sources"]')?.hasAttribute("open")).toBe(false);
+    expect(card.textContent).not.toMatch(/undefined|NaN|\[object Object\]|0069-v1/);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/bat-tu/luan-giai")) {
+        const body = { luan_giai: { ...MAU.luan_giai, luan_sau_0069: null } };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      h.querySelector(".lg-trigger-btn").click();
+      await cho();
+      expect(h.querySelector(".lg-h")).not.toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
