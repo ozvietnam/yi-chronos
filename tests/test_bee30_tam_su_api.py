@@ -175,3 +175,28 @@ def test_post_tam_su_6_the_does_not_leak_pii_or_call_llm() -> None:
         assert secret not in joined_logs
     src = open(mod.__file__, encoding="utf-8").read()
     assert "exc_info=True" not in src
+
+
+def test_post_tam_su_6_the_rolls_back_clock_adr0040() -> None:
+    def _call(bdt: str, tz: str) -> dict:
+        resp = _client.post(
+            "/api/cross-paradigm/tam-su-6-the",
+            json={
+                "card_id": "mo_rong_lam_an",
+                "birth_datetime_local": bdt,
+                "gender": "nam",
+                "as_of_iso": "2027-02-10T09:30:00",
+                "timezone": tz,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        body.pop("elapsed_ms", None)
+        return body
+
+    saigon = _call("1970-06-15T07:30:00", "Etc/GMT-8")
+    bangkok = _call("1970-06-15T06:30:00", "Asia/Bangkok")
+    hanoi = _call("1970-06-15T07:30:00", "Etc/GMT-7")
+    assert saigon == bangkok
+    assert saigon != hanoi
+

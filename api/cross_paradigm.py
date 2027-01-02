@@ -401,6 +401,8 @@ def post_tam_su_6_the(
     birth_dt_clean = _validate_optional_date_or_datetime(
         req.birth_datetime_local, "ngày giờ sinh", code_422
     )
+    if birth_dt_clean:
+        birth_dt_clean = doi_gio.gio_chuan(birth_dt_clean, tz_name)
     as_of_clean = _validate_optional_date_or_datetime(
         req.as_of_iso, "thời điểm tham chiếu", code_422
     )
