@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-co-kim-can-tuong-tinh-than-q55-56-pd",
+  "title_vi": "Cổ Kim Đồ Thư · Càn Tượng Điển Tinh Thần Bộ (Quyển 55–56)",
+  "title_orig": "Kham Dinh Co Kim Do Thu Tap Thanh · Lich Tuong Vung Bien · Can Tuong Dien Quyen 55–56",
+  "author": "Tran Mong Loi & Tuong Dinh Tich",
+  "author_vi": "Trần Mộng Lôi, Tương Đình Tích (toản tu)",
+  "year": 1726,
+  "era_vi": "Thanh Khang Hy – Ung Chính (1700–1726)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản phạm vi công cộng từ nguồn cổ tịch (Thanh Khang Hy – Ung Chính (1700–1726))",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%9B%86%E8%B1%A1%E5%BD%99%E7%B7%A8/%E4%B9%BE%E8%B1%A1%E5%85%B8/%E7%AC%AC055%E5%8D%B7",
+  "bytes_utf8": 41600,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ cổ tịch phạm vi công cộng: 1.254 dòng sạch, 28.251 ký tự thô / 25.994 không trắng, 20.015 chữ Hán (20.010 thông dụng, 1 mở rộng khối A, 4 mở rộng khối B+). Chu Lễ Bảo Chương Thị, Xuân Thu Vĩ Nguyên Mệnh Bao, Lạc Thư Vĩ Chân Diệu Độ, Tinh Kinh, Sử Ký Thiên Quan Thư, Hán Thư Thiên Văn Chí, Thẩm Quát Bổ Bút Đàm luận tinh thần, Chu Thiên Dịch Lãm 28 tú phân dã, Thiên Bộ Chân Nguyên đẳng tinh và Tân Pháp Biểu Dị về hằng tinh."
+}
