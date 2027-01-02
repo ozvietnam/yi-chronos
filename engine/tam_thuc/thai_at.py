@@ -407,11 +407,6 @@ _STEP_PLAIN_THOI = {
     2: "giữa chặng",
     3: "cuối chặng",
 }
-_STEP_PLAIN_NIEN = {
-    1: "năm mở",
-    2: "năm giữa",
-    3: "năm khép",
-}
 
 _PAIR_PACE_PLAIN: dict[tuple[str, str], str] = {
     ("ngan", "ngan"): "Trong ngoài đều gọn, hợp giải quyết nhanh từng đầu việc lẻ",
@@ -494,6 +489,125 @@ _NGUYEN_5_PLAIN = (
     "Chặng tư hợp gạn lọc",
     "Chặng cuối hướng nền mới",
 )
+
+# Diễn đạt đời thường ấm áp, đúng ngữ pháp cho Niên Gia (0 chữ Hán, 0 số kỹ thuật, 0 đoán vận)
+_NIEN_STEM_CLAUSE = (
+    "thẳng thắn tách rõ điều cốt lõi trước khi bắt tay",
+    "mềm dẻo điều chỉnh từng khâu nhỏ để giữ sự êm thuận",
+    "làm sáng tỏ mục tiêu chung ngay từ những buổi đầu",
+    "giữ ngọn lửa làm việc ấm đều, tránh đốt sức dồn dập",
+    "xây dựng nền tảng vững chắc rồi mới tính chuyện mở rộng",
+    "chăm chút chu đáo những phần việc nền tảng dễ bị bỏ quên",
+    "mạnh dạn lược bỏ các đầu việc phụ để giữ sự gọn gàng",
+    "kiên nhẫn trau chuốt chi tiết để thành phẩm thật chỉn chu",
+    "khơi thông luồng trao đổi để thông tin đi xuyên suốt",
+    "lắng lại rà soát từ gốc rễ trước khi chuyển sang bước kế",
+)
+_NIEN_BRANCH_CLAUSE = (
+    "ưu tiên sự tĩnh tại và chiều sâu suy nghĩ",
+    "đi chậm mà chắc, bền bỉ qua từng việc nhỏ",
+    "chủ động khơi mở tinh thần khởi động từ sớm",
+    "nuôi dưỡng các ý tưởng mới đang nảy nở nhẹ nhàng",
+    "gom nhặt dữ kiện rời rạc thành bức tranh liền mạch",
+    "quan sát kỹ từng mối nối trước khi chốt phương án",
+    "giữ sinh khí tích cực nhưng chừa khoảng nghỉ trưa",
+    "dành thêm sự quan tâm ấm áp cho hậu phương và nhóm",
+    "linh hoạt xoay chuyển khi lịch trình có thay đổi",
+    "cắt gọn sự rườm rà và khép việc đúng cam kết",
+    "kiên định giữ đúng mốc hẹn và nguyên tắc đã bàn",
+    "lắng lòng nhìn lại bài học cũ trước vòng mới",
+)
+_BUCKET_SHORT = {
+    "ngan": "gọn nhanh",
+    "vua": "vừa tầm",
+    "dai": "dài hơi",
+}
+_DINH_PHRASE = {
+    "gọn": "biên độ gọn nhẹ",
+    "vừa": "biên độ vừa phải",
+    "rộng": "không gian hành động thoáng rộng",
+    "dài": "nhịp vận động bền dài",
+}
+_NIEN_TILT_STEP: dict[int, dict[str, str]] = {
+    1: {
+        "chu_manh": "Phần tự chủ trong tay bạn chiếm ưu thế rõ rệt ngay từ đầu chặng",
+        "chu_vua": "Bạn có lợi thế chủ động khá rõ để tự sắp xếp nhịp làm việc mới",
+        "chu_nhe": "Đà khởi đầu nghiêng nhẹ về phía sự chủ động của riêng bạn",
+        "can_bang": "Nội lực bên trong và bối cảnh bên ngoài mở màn khá cân bằng",
+        "khach_nhe": "Yếu tố bên ngoài bắt đầu tác động nhẹ vào kế hoạch mở đầu",
+        "khach_vua": "Hoàn cảnh bên ngoài dẫn nhịp khá rõ nên cần thích nghi khéo từ đầu",
+        "khach_manh": "Sức kéo từ bối cảnh bên ngoài rất mạnh ngay lúc bước vào chặng mới",
+    },
+    2: {
+        "chu_manh": "Ở giữa chặng, sự chủ động từ phía bạn vẫn là trụ cột nổi bật nhất",
+        "chu_vua": "Giữa vòng ba năm, bạn vẫn giữ thế tự chủ vững vàng trước biến động",
+        "chu_nhe": "Nhịp giữa năm nhích nhẹ về phía kế hoạch mà bạn tự đặt ra",
+        "can_bang": "Hai phía trong và ngoài giữ thế ngang sức ổn định suốt năm giữa",
+        "khach_nhe": "Tín hiệu từ môi trường xung quanh nổi hơn kế hoạch cá nhân đôi chút",
+        "khach_vua": "Bối cảnh bên ngoài giữ vai trò định hình khá rõ cho năm giữa chặng",
+        "khach_manh": "Lực tác động bên ngoài lấn át rõ rệt nên lịch trình cần linh hoạt cao",
+    },
+    3: {
+        "chu_manh": "Khi khép lại chặng ba năm, quyền chủ động vẫn nằm vững trong tay bạn",
+        "chu_vua": "Cuối chặng, bạn vẫn nắm thế tự quyết tốt để chốt gọn các mục tiêu lớn",
+        "chu_nhe": "Đoạn cuối năm nghiêng nhẹ về những điều bạn tự bền bỉ xây đắp",
+        "can_bang": "Năm khép chặng giữ được sự hài hòa cân đối giữa ý định riêng và hoàn cảnh",
+        "khach_nhe": "Bối cảnh chung có phần ảnh hưởng nhẹ tới cách bạn thu xếp cuối chặng",
+        "khach_vua": "Nhịp bên ngoài vẫn kéo khá rõ lúc bạn bước vào giai đoạn hoàn tất",
+        "khach_manh": "Cuối chặng chịu lực kéo lớn từ xung quanh, nên ưu tiên thích ứng nhẹ nhàng",
+    },
+}
+_NIEN_KET_LEAN: dict[str, str] = {
+    "chu_manh": "nội lực nổi trội hẳn",
+    "chu_vua": "chủ động hơn rõ rệt",
+    "chu_nhe": "nghiêng nhẹ về phía mình",
+    "can_bang": "trong ngoài cân bằng",
+    "khach_nhe": "hơi chịu tác động bên ngoài",
+    "khach_vua": "bối cảnh ngoài dẫn nhịp rõ",
+    "khach_manh": "lực kéo ngoài rất mạnh",
+}
+_NIEN_PALACE_STEP_TIPS: dict[int, tuple[str, str, str]] = {
+    1: (
+        "Đầu chặng, lập ba gạch đầu dòng ưu tiên rõ ràng.",
+        "Giữa chặng, gom tin nhắn thành khung giờ cố định.",
+        "Cuối chặng, khép gọn hồ sơ tồn rồi mới mở mới.",
+    ),
+    2: (
+        "Khởi đầu sáng rõ: nêu mục tiêu trước khi bàn chi tiết.",
+        "Lúc thông tin lan rộng: họp ngắn rồi lưu văn bản.",
+        "Chặng thu gọn: đối chiếu lại cam kết trên một trang.",
+    ),
+    3: (
+        "Năm dựng nền: ưu tiên lịch sinh hoạt đều từng tuần.",
+        "Năm giữ trụ: vá chắc khâu đang dở thay vì đổi hướng.",
+        "Năm khép đế: rà biên bản giao nhận trước bậc kế.",
+    ),
+    4: (
+        "Thử bản nháp nhỏ vài ngày để xem phản hồi thực tế.",
+        "Gọi trao đổi sớm với cộng sự cùng giữ nhịp khởi động.",
+        "Chọn lại nhánh đáng giữ sau đợt thử, cắt phần lan man.",
+    ),
+    6: (
+        "Hỏi kỹ kỳ vọng hai phía ngay từ cuộc hẹn mở đầu.",
+        "Chỉnh câu chữ nhẹ nhàng cho bản gửi đi dễ hiểu.",
+        "Chốt gọn điều khoản rồi khép nhẹ câu chuyện đã xong.",
+    ),
+    7: (
+        "Tách riêng khoản cố định với khoản dự phòng từ đầu năm.",
+        "Chia việc đúng phần và giữ quãng nghỉ ngắn đều đặn.",
+        "Xếp gọn sinh hoạt tối để hồi sức cho chặng mới.",
+    ),
+    8: (
+        "Chừa khoảng yên đọc sâu tài liệu gốc trước khi bàn.",
+        "Giữ phương án dự phòng gọn nhẹ và ngủ đủ giờ.",
+        "Tối giản lịch tuần để chuẩn bị bước ra nhịp mới.",
+    ),
+    9: (
+        "Chọn đúng một đầu mối trao đổi giúp kênh khỏi loãng.",
+        "Rà thư mục dùng chung để nhóm khỏi xếp trùng lịch.",
+        "Nén bản hướng dẫn còn vài dòng cốt lõi dễ tra lại.",
+    ),
+}
 
 _DINH_TOAN_BAND_TEXT = (
     (10, "gọn"),
@@ -583,6 +697,55 @@ def _vx_tk_axis_note(vx_than: str, tk_than: str, vx_h: str, tk_h: str) -> str:
     if 4 <= dist <= 6:
         return f"Góc lệch vừa ({vx_h} sang {tk_h}, cách {dist} nấc)."
     return f"Hai góc cách xa ({vx_h} – {tk_h}, {dist} nấc), dễ tách bạch."
+
+
+def _dir_phrase(huong_raw: str) -> str:
+    """Chuẩn hóa tên hướng đời thường để tránh lặp 'tại phía ...' hay 'ở phía ...'."""
+    h = huong_raw.strip()
+    if h.startswith("phía "):
+        return f"hướng {h[5:]}"
+    return f"hướng {h}"
+
+
+def _nien_overlap_note(
+    cung_ta: int,
+    cung_vx: int,
+    cung_kt: int,
+    cung_tk: int,
+    ta_dir: str,
+    vx_dir: str,
+    kt_dir: str,
+    tk_dir: str,
+    vx_than: str,
+    tk_than: str,
+) -> str:
+    """Mô tả vị trí giao nhau giữa các vùng trọng tâm bằng tiếng Việt tự nhiên (không dùng 'nấc')."""
+    if cung_vx == cung_tk:
+        return f"Điểm cần tập trung và điểm dễ gây mỏi cùng rơi về {vx_dir}, nên tách bạch rõ việc chính phụ."
+    if cung_tk == cung_ta:
+        return f"Sức ép dễ chạm ngay nền {ta_dir}, hãy chậm lại một nhịp trước khi phản hồi."
+    if cung_vx == cung_ta:
+        return f"Vùng tập trung trùng với nền {ta_dir}, chỉ cần bám đúng trọng tâm là mọi việc nhẹ nhàng hơn."
+    if cung_kt == cung_ta:
+        return f"Khâu kết nối nằm sát nền {ta_dir}, trao đổi thẳng thắn sẽ giúp đỡ hiểu lầm."
+    if cung_vx == cung_kt:
+        return f"Công việc chính và khâu phối hợp thuận đường ở {vx_dir}, rất dễ chia sẻ đầu việc."
+    if cung_kt == cung_tk:
+        return f"Khâu trung chuyển ở {kt_dir} dễ chậm nhịp, nên nhắc hẹn từ sớm."
+    if vx_than in RING_16 and tk_than in RING_16:
+        raw = abs(RING_16.index(vx_than) - RING_16.index(tk_than))
+        dist = min(raw, 16 - raw)
+    else:
+        dist = -1
+    if dist == 0:
+        return f"Mọi điểm chú ý hội tụ tại {vx_dir}, càng giữ mục tiêu gọn càng nhẹ đầu."
+    if dist == 8:
+        return f"{_cap_first(vx_dir)} và {tk_dir} nằm đối xứng nhau, giữ nhịp cân đối sẽ dễ thở hơn."
+    if 1 <= dist <= 3:
+        return f"Hai vùng {vx_dir} và {tk_dir} khá sát nhau, cần lọc kỹ việc đáng giữ trước khi làm."
+    if 4 <= dist <= 6:
+        return f"Vùng ưu tiên ở {vx_dir} tách khá rõ khỏi vùng dễ vướng tại {tk_dir}."
+    return f"Hai vùng {vx_dir} và {tk_dir} cách xa nhau nên rất dễ phân tách rõ việc cần làm và việc nên bớt."
 
 
 def _overlap_note(
@@ -799,54 +962,157 @@ def build_thai_at_3layer_reading(chart: dict[str, Any]) -> dict[str, Any]:
     else:
         year_ce = int(chart["year_ce"])
         moc_thoi_gian_vi = f"Năm {year_ce}" if year_ce >= 0 else f"Năm {abs(year_ce)} trước Công nguyên"
-        step_label = _STEP_PLAIN_NIEN.get(buoc, "năm giữa")
-        nhan_dien_core = _TILT_OPEN_DUONG[band].format(gap=abs(diff))
+        year_phrase = f"năm {year_ce}" if year_ce >= 0 else f"năm {abs(year_ce)} trước Công nguyên"
+        stem_idx = (year_ce - 4) % 10
+        branch_idx = (year_ce - 4) % 12
+        can_chi_nam = str(chart.get("can_chi_nam") or f"{STEMS[stem_idx]} {BRANCHES[branch_idx]}")
+        stem_clause = _NIEN_STEM_CLAUSE[stem_idx]
+        branch_clause = _NIEN_BRANCH_CLAUSE[branch_idx]
+        tip_step = _NIEN_PALACE_STEP_TIPS[cung_so][step_num - 1]
         nguyen_name = str(chart.get("nguyen_5", ""))
         nguyen_idx = NGUYEN_5_NAMES.index(nguyen_name) if nguyen_name in NGUYEN_5_NAMES else 0
         nguyen_note = _NGUYEN_5_PLAIN[nguyen_idx]
-        pos_24 = int(chart.get("cycle_24_pos", 1))
-        goi_y_2027 = (
-            f"{plain['goi_y_2027']} {nguyen_note} — {vx_style['cach']}, nấc {pos_24}/24 ({dinh_toan}/40)."
+        chu_short = _BUCKET_SHORT[chu_bucket]
+        khach_short = _BUCKET_SHORT[khach_bucket]
+        dinh_phrase = _DINH_PHRASE[dinh_label]
+        tilt_sent = _NIEN_TILT_STEP[step_num][band]
+        ket_lean_phrase = _NIEN_KET_LEAN[band]
+        ta_dir = _dir_phrase(plain["huong_ten"])
+        vx_dir = _dir_phrase(vx_meta["huong"])
+        kt_dir = _dir_phrase(kt_meta["huong"])
+        tk_dir = _dir_phrase(tk_meta["huong"])
+        kt_bridge_sent = _cap_first(kt_meta["bridge"])
+        tk_friction = tk_meta["friction"]
+        overlap = _nien_overlap_note(
+            cung_so,
+            vx_pack["cung"],
+            kt_pack["cung"],
+            tk_pack["cung"],
+            ta_dir,
+            vx_dir,
+            kt_dir,
+            tk_dir,
+            str(vx_pack["than"]),
+            str(tk_pack["than"]),
+        )
+        if step_num == 1:
+            nhan_dien = f"Mở đầu chặng ba năm ở {ta_dir}: {step_vibe}. {tilt_sent}."
+            pace_pair_sent = (
+                f"cả việc riêng lẫn phối hợp bên ngoài đều hợp nhịp {chu_short}"
+                if chu_short == khach_short
+                else f"phần việc riêng đi nhịp {chu_short}, còn phối hợp bên ngoài ở mức {khach_short}"
+            )
+            nhip_hanh_dong = (
+                f"Trong {year_phrase} ({can_chi_nam}), {pace_pair_sent}. "
+                f"{kt_bridge_sent}. {_cap_first(kt_rel_text)}."
+            )
+            viec_nen_lam = (
+                f"Trước hết, hãy {viec_hop_step}. Cũng nên {vx_meta['focus']}. "
+                f"{_cap_first(vx_rel_text)}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Đừng {tk_friction}, đồng thời hạn chế {nen_giam_step}. "
+                f"Cần lưu ý: {tk_rel_text}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} {nguyen_note}. Tinh thần phù hợp cho {year_phrase} là {stem_clause}."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}) mở nhịp tại {ta_dir} với {dinh_phrase}: "
+                f"{ket_lean_phrase}, chú trọng {vx_dir} và giữ nhẹ {tk_dir}."
+            )
+        elif step_num == 2:
+            nhan_dien = f"Năm giữa chặng ở {ta_dir} cho thấy {step_vibe}. {tilt_sent}."
+            pace_pair_sent = (
+                f"cả việc riêng lẫn phần đối ngoại đều hợp mức {chu_short}"
+                if chu_short == khach_short
+                else f"việc riêng nên {chu_short}, còn phần đối ngoại giữ ở mức {khach_short}"
+            )
+            nhip_hanh_dong = (
+                f"Bước vào {can_chi_nam}, {pace_pair_sent}. "
+                f"{kt_bridge_sent}. Về giao tiếp, {kt_rel_text}."
+            )
+            viec_nen_lam = (
+                f"Một việc rất đáng ưu tiên là {viec_hop_step}. "
+                f"Bên cạnh đó, hãy {vx_meta['focus']}. Trọng tâm là {vx_style['cach']}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Nên bớt {nen_giam_step}, và đừng {tk_friction}. "
+                f"Điểm dễ mất sức năm nay: {tk_rel_text}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} Cách giữ nhịp tốt cho {year_phrase} là {branch_clause}."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}) ổn định nền tại {ta_dir}, {dinh_phrase}: "
+                f"{ket_lean_phrase}, ưu tiên {vx_dir} và giảm căng ở {tk_dir}."
+            )
+        else:
+            nhan_dien = f"Khép lại chặng ba năm quanh {ta_dir}: {step_vibe}. {tilt_sent}."
+            pace_pair_sent = (
+                f"từ khâu cá nhân tới phối hợp ngoài đều giữ nhịp {chu_short}"
+                if chu_short == khach_short
+                else f"khâu cá nhân phù hợp cách làm {chu_short}; phối hợp bên ngoài nên giữ nhịp {khach_short}"
+            )
+            nhip_hanh_dong = (
+                f"Trong năm {can_chi_nam}, {pace_pair_sent}. "
+                f"{kt_bridge_sent}; {kt_rel_text}."
+            )
+            viec_nen_lam = (
+                f"Trước khi sang chặng mới, hãy {viec_hop_step} rồi {vx_meta['focus']}. "
+                f"{_cap_first(vx_rel_text)}. {overlap}"
+            )
+            dieu_nen_giam = (
+                f"Ở năm khép chặng, hạn chế {nen_giam_step}; đừng {tk_friction}. "
+                f"Điều dễ gặp lúc cuối chặng: {tk_rel_text}."
+            )
+            goi_y_2027 = (
+                f"{tip_step} Trước khi chuyển sang năm mới, nên {stem_clause} và {branch_clause}."
+            )
+            tong_ket = (
+                f"{moc_thoi_gian_vi} ({can_chi_nam}) hoàn tất chặng ở {ta_dir}, {dinh_phrase}: "
+                f"{ket_lean_phrase}, dồn sức về {vx_dir} và để thoáng {tk_dir}."
+            )
+
+    if mode == "thoi_gia":
+        overlap = _overlap_note(
+            cung_so,
+            vx_pack["cung"],
+            kt_pack["cung"],
+            tk_pack["cung"],
+            plain["huong_ten"],
+            vx_meta["huong"],
+            kt_meta["huong"],
+            tk_meta["huong"],
+            str(vx_pack["than"]),
+            str(tk_pack["than"]),
+        )
+        nhan_dien = (
+            f"{nhan_dien_core} {ta_huong_cap} ({step_label} {buoc}/3, {tilt_prefix}): {vx_meta['mood']}, {step_vibe}; "
+            f"ưu tiên {vx_meta['huong']}."
+        )
+        nhip_hanh_dong = (
+            f"Nghiêng {vx_meta['mood']} ({chu_toan}–{khach_toan}): {_PAIR_PACE_PLAIN[(chu_bucket, khach_bucket)].lower()}. "
+            f"{_cap_first(kt_meta['bridge'])}, {kt_rel_text}."
+        )
+        viec_nen_lam = (
+            f"{_cap_first(vx_meta['focus'])} ({vx_rel_text}), kèm {viec_hop_step}. {overlap}"
+        )
+        dieu_nen_giam = (
+            f"Trong thế {vx_meta['mood']}, bớt {tk_meta['friction']}; {tk_rel_text}. "
+            f"Tránh {nen_giam_step}."
         )
 
-    overlap = _overlap_note(
-        cung_so,
-        vx_pack["cung"],
-        kt_pack["cung"],
-        tk_pack["cung"],
-        plain["huong_ten"],
-        vx_meta["huong"],
-        kt_meta["huong"],
-        tk_meta["huong"],
-        str(vx_pack["than"]),
-        str(tk_pack["than"]),
-    )
-    nhan_dien = (
-        f"{nhan_dien_core} {ta_huong_cap} ({step_label} {buoc}/3, {tilt_prefix}): {vx_meta['mood']}, {step_vibe}; "
-        f"ưu tiên {vx_meta['huong']}."
-    )
-    nhip_hanh_dong = (
-        f"Nghiêng {vx_meta['mood']} ({chu_toan}–{khach_toan}): {_PAIR_PACE_PLAIN[(chu_bucket, khach_bucket)].lower()}. "
-        f"{_cap_first(kt_meta['bridge'])}, {kt_rel_text}."
-    )
-    viec_nen_lam = (
-        f"{_cap_first(vx_meta['focus'])} ({vx_rel_text}), kèm {viec_hop_step}. {overlap}"
-    )
-    dieu_nen_giam = (
-        f"Trong thế {vx_meta['mood']}, bớt {tk_meta['friction']}; {tk_rel_text}. "
-        f"Tránh {nen_giam_step}."
-    )
-
-    if diff > 0:
-        ket_lean = f"nội lực +{diff}"
-    elif diff < 0:
-        ket_lean = f"ngoài lấn {abs(diff)}"
-    else:
-        ket_lean = "cân sức"
-    tong_ket = (
-        f"{moc_thoi_gian_vi} — {ket_lean} ({dinh_label} {dinh_toan}/40): "
-        f"tựa {plain['huong_ten']}, mở {vx_meta['huong']}, dịu {tk_meta['huong']}."
-    )
+        if diff > 0:
+            ket_lean = f"nội lực +{diff}"
+        elif diff < 0:
+            ket_lean = f"ngoài lấn {abs(diff)}"
+        else:
+            ket_lean = "cân sức"
+        tong_ket = (
+            f"{moc_thoi_gian_vi} — {ket_lean} ({dinh_label} {dinh_toan}/40): "
+            f"tựa {plain['huong_ten']}, mở {vx_meta['huong']}, dịu {tk_meta['huong']}."
+        )
     don_label_short = "Dương Độn" if don_mode == "duong" else "Âm Độn"
     hanh_khi_tom_tat = (
         f"Thái Ất cư cung {cung_so} — {ta['ten']} (hành {hanh_ta}, hướng {ta['huong']}, bước {buoc}/3, {don_label_short}). "
