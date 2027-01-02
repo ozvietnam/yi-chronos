@@ -515,3 +515,180 @@ def test_postgres_schema_sql_includes_layers_json_and_idempotent_alter():
     assert "layers_json          TEXT DEFAULT '{}'" in content
     assert "ALTER TABLE user_persons ADD COLUMN IF NOT EXISTS layers_json TEXT DEFAULT '{}';" in content
 
+
+def _make_history_entry(day: int = 1, **overrides) -> dict:
+    entry = {
+        "date": f"2027-01-{day:02d}",
+        "solar_term": "Tiểu Hàn",
+        "an_duong_bright_pct": 74.6,
+        "gaze_calm_pct": 68,
+        "muscle_relax_pct": 72,
+        "smile_warmth_pct": 65,
+        "battery_pct": 70,
+        "eye_shen_dinh_quang_pct": 71,
+        "eye_shen_thanh_minh_pct": 73,
+        "avatar_element": "thuy",
+        "input_mode": "multi_frame_dynamic",
+    }
+    entry.update(overrides)
+    return entry
+
+
+def test_layer8_body_mirror_history_accepts_1_to_12_and_preserves_legacy(users_db):
+    client = TestClient(app)
+    user = _signup_user(client, "layer8-hist@example.com", "203.0.113.51")
+    person_id = _create_person(client, user["headers"])
+
+    # Tương thích ngược: payload 7 trường cũ không có history vẫn 200
+    legacy_7 = {
+        "schema": "nt-layer8-v1",
+        "sleep_band": "gte7",
+        "energy_level": "high",
+        "mirror_present": True,
+        "battery_status": "nap_day",
+        "battery_pct": 88,
+        "updated_at": "2027-01-02T03:45:00.000Z",
+    }
+    r_legacy = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": legacy_7},
+        headers=user["headers"],
+    )
+    assert r_legacy.status_code == 200, r_legacy.text
+    assert "history" not in r_legacy.json()["layers"]["body_mirror"]
+
+    # 1 mốc history hợp lệ (kèm chuẩn hóa NFC và lowercase enum)
+    r_one = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={
+            "layer": "body_mirror",
+            "data": {
+                "history": [
+                    _make_history_entry(
+                        2,
+                        solar_term="Tie\u0302\u0309u Ha\u0300n",
+                        avatar_element="MOC",
+                        input_mode="Single_Image_Static",
+                    )
+                ]
+            },
+        },
+        headers=user["headers"],
+    )
+    assert r_one.status_code == 200, r_one.text
+    one = r_one.json()["layers"]["body_mirror"]["history"][0]
+    assert one["solar_term"] == unicodedata.normalize("NFC", "Tie\u0302\u0309u Ha\u0300n")
+    assert one["an_duong_bright_pct"] == 75
+    assert one["avatar_element"] == "moc"
+    assert one["input_mode"] == "single_image_static"
+
+    # Đủ 12 mốc đầy đủ 11 trường vẫn nằm gọn trong trần 4096 byte → 200
+    twelve = [_make_history_entry(i + 1) for i in range(12)]
+    r_twelve = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": {**legacy_7, "history": twelve}},
+        headers=user["headers"],
+    )
+    assert r_twelve.status_code == 200, r_twelve.text
+    assert len(r_twelve.json()["layers"]["body_mirror"]["history"]) == 12
+
+
+def test_layer8_body_mirror_history_rejects_invalid_and_oversized(users_db):
+    client = TestClient(app)
+    user = _signup_user(client, "layer8-hist-bad@example.com", "203.0.113.52")
+    person_id = _create_person(client, user["headers"])
+
+    bad_histories = [
+        [_make_history_entry(i + 1) for i in range(13)],  # 13 mốc > 12
+        "not-a-list",
+        {"date": "2027-01-01"},
+        None,
+        [],
+        ["not-a-dict"],
+        [{}],
+        [_make_history_entry(1, date="2027-02-30")],
+        [_make_history_entry(1, date="2027-01-01T10:00:00Z")],
+        [_make_history_entry(1, date="2027-1-1")],
+        [_make_history_entry(1, date="2027-01-01\n")],
+        [_make_history_entry(1, date=" 2027-01-01")],
+        [_make_history_entry(1, date="\t2027-01-01\r\n")],
+        [_make_history_entry(1, date="\u00a02027-01-01")],
+        [_make_history_entry(1, date="data:image/png;base64,abc")],
+        [_make_history_entry(1, solar_term="a" * 41)],
+        [_make_history_entry(1, solar_term="data:image/png;base64,abc")],
+        [_make_history_entry(1, solar_term="base64 payload")],
+        [_make_history_entry(1, solar_term="co landmark")],
+        [_make_history_entry(1, solar_term="co embedding")],
+        [_make_history_entry(1, solar_term="x\x00y")],
+        [_make_history_entry(1, extra_key="nope")],
+        [_make_history_entry(1, data="nope")],
+        [_make_history_entry(1, image="nope")],
+        [_make_history_entry(1, landmark=[1, 2])],
+        [_make_history_entry(1, embedding=[0.1])],
+        [_make_history_entry(1, faceprint="xyz")],
+        [json.loads('{"date":"2027-01-01","__proto__":{"polluted":true}}')],
+        [_make_history_entry(1, constructor="bad")],
+        [_make_history_entry(1, prototype="bad")],
+        [_make_history_entry(1, avatar_element="wood")],
+        [_make_history_entry(1, input_mode="video_stream")],
+        [_make_history_entry(1, battery_pct=True)],
+        [_make_history_entry(1, an_duong_bright_pct=False)],
+        [_make_history_entry(1, gaze_calm_pct=101)],
+        [_make_history_entry(1, muscle_relax_pct=-1)],
+        [_make_history_entry(1, smile_warmth_pct="80")],
+        [_make_history_entry(1, eye_shen_dinh_quang_pct=100.1)],
+        [_make_history_entry(1, eye_shen_thanh_minh_pct=-0.01)],
+    ]
+    for bad_h in bad_histories:
+        resp = client.patch(
+            f"/api/auth/my/persons/{person_id}/layer",
+            json={"layer": "body_mirror", "data": {"history": bad_h}},
+            headers=user["headers"],
+        )
+        assert resp.status_code == 400, (bad_h, resp.text)
+        assert resp.headers["cache-control"] == "private, no-store"
+
+    # Kiểm int cực lớn (9*400) không gây OverflowError / HTTP 500 ở cả history lẫn battery_pct cấp ngoài
+    huge_int = int("9" * 400)
+    r_huge_hist = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": {"history": [_make_history_entry(1, battery_pct=huge_int)]}},
+        headers=user["headers"],
+    )
+    assert r_huge_hist.status_code == 400, r_huge_hist.text
+    r_huge_top = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": {"battery_pct": huge_int}},
+        headers=user["headers"],
+    )
+    assert r_huge_top.status_code == 400, r_huge_top.text
+
+    # Kiểm trực tiếp NaN / inf từ hàm Python
+    for bad_num in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(auth.HTTPException) as exc_info:
+            auth._validate_layer8_body_mirror({"history": [_make_history_entry(1, battery_pct=bad_num)]})
+        assert exc_info.value.status_code == 400
+
+    # Gửi JSON thô chứa NaN qua HTTP cũng trả 400
+    raw_nan = '{"layer":"body_mirror","data":{"history":[{"date":"2027-01-01","battery_pct":NaN}]}}'
+    r_nan = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        content=raw_nan,
+        headers={**user["headers"], "Content-Type": "application/json"},
+    )
+    assert r_nan.status_code == 400, r_nan.text
+
+    # Vượt trần 4096 byte tổng cả body_mirror → 413
+    oversized_real = {
+        "schema": "nt-layer8-v1",
+        "history": [_make_history_entry(i + 1, solar_term="Đ" * 160) for i in range(12)],
+    }
+    assert len(json.dumps(oversized_real, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 4096
+    r_413 = client.patch(
+        f"/api/auth/my/persons/{person_id}/layer",
+        json={"layer": "body_mirror", "data": oversized_real},
+        headers=user["headers"],
+    )
+    assert r_413.status_code == 413, r_413.text
+    assert r_413.headers["cache-control"] == "private, no-store"
+
