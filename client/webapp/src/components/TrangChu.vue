@@ -80,6 +80,7 @@ const tabTongVan = ref(null);
 const tabLuuNguyet = ref(null);
 let luot = 0;
 let lastFetchedCareerKey = "";
+let lastFetchedNumerologyKey = "";
 
 function numerologySig(name, birthDate) {
   const normName = String(name || "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
@@ -263,6 +264,22 @@ const activeNumerologySnapshot = computed(() => {
     ? entry.snapshot
     : null;
 });
+const NUM_ALLOWED_0063 = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]);
+const bonTheNumerologyContext = computed(() => {
+  const s = activeNumerologySnapshot.value;
+  if (!s || typeof s !== "object") return null;
+  const out = {};
+  for (const k of ["soul_urge", "personality"]) {
+    const raw = s[k];
+    if (raw === null || raw === undefined || raw === "" || typeof raw === "boolean") continue;
+    const n = Number(raw);
+    if (Number.isInteger(n) && NUM_ALLOWED_0063.has(n)) out[k] = n;
+  }
+  return Object.keys(out).length ? out : null;
+});
+const numerologyContextKey = computed(() => (
+  bonTheNumerologyContext.value ? JSON.stringify(bonTheNumerologyContext.value) : ""
+));
 const soulBirthProvince = computed(() => tinhHienTai.value || soulmateProfile.layers.value.location?.birth_place || "");
 const effectivePersonTimezone = computed(() => (
   activePerson.value?.birth_datetime_local
@@ -784,18 +801,22 @@ async function tai({ keepResult = false } = {}) {
   const cuaLuot = ++luot;
   const careerCtx = careerContextPayload.value;
   const nextCareerKey = careerContextKey.value;
+  const numCtx = bonTheNumerologyContext.value;
+  const nextNumKey = numerologyContextKey.value;
   if (!keepResult) {
     ketQua.value = null;
     hong.value = "";
   }
   if (!duHoSo.value) {
     lastFetchedCareerKey = "";
+    lastFetchedNumerologyKey = "";
     return;
   }
   if (!keepResult) {
     dangTai.value = true;
   }
   lastFetchedCareerKey = nextCareerKey;
+  lastFetchedNumerologyKey = nextNumKey;
   try {
     const p = activePerson.value;
     const reqBody = {
@@ -805,6 +826,9 @@ async function tai({ keepResult = false } = {}) {
     };
     if (careerCtx) {
       reqBody.career_context = careerCtx;
+    }
+    if (numCtx) {
+      reqBody.numerology_context = numCtx;
     }
     const r = await fetch("/api/tu-vi/3-layer/from-birth", {
       method: "POST",
@@ -860,6 +884,10 @@ watch(
 );
 watch(careerContextKey, (nextKey) => {
   if (!duHoSo.value || !ketQua.value || nextKey === lastFetchedCareerKey) return;
+  void tai({ keepResult: true });
+});
+watch(numerologyContextKey, (nextKey) => {
+  if (!duHoSo.value || !ketQua.value || nextKey === lastFetchedNumerologyKey) return;
   void tai({ keepResult: true });
 });
 watch(hienO, async (hien) => {
@@ -1069,6 +1097,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :muoi-hai="ketQua.muoi_hai_cung"
           :initial-career="triKyCareer"
           :initial-calibration="triKyCalibration"
+          :numerology-context="bonTheNumerologyContext"
           @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
           @update-career="onBonTheUpdateCareer"
@@ -1284,11 +1313,12 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         <LuuNguyet2027Card
           :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
           :gender="activePerson?.gender || 'nam'"
+          :comfort="effectiveLargeFont"
         />
       </div>
     </section>
 
-    <HopTranhSao :tranh="tranhDangXem" @close="tranhDangXem = null" />
+    <HopTranhSao :tranh="tranhDangXem" :comfort="effectiveLargeFont" @close="tranhDangXem = null" />
     <QuickTasksPanel ref="viecNhanh" :collapsed="!hienO" />
   </div>
 </template>
