@@ -31,6 +31,57 @@ def test_vuong_dinh_chi_ocr_typo_sanitized() -> None:
     assert clean_tu_vi_3layer_text(untouched, is_source_field=False) == untouched
 
 
+def test_van_nien_ocr_typo_sanitized() -> None:
+    """Hồi quy Ca 401: sửa OCR 'văn niên' -> 'vãn niên' giữ hoa/thường và không đụng 'lịch văn niên'."""
+    cases = [
+        ("đến trung niên hay văn niên mới mua được nhà.", "đến trung niên hay vãn niên mới mua được nhà."),
+        ("Văn niên mới được thuận lợi.", "Vãn niên mới được thuận lợi."),
+        ("ĐẾN VĂN NIÊN MỚI ỔN.", "ĐẾN VÃN NIÊN MỚI ỔN."),
+        ("Văn Niên bình an.", "Vãn Niên bình an."),
+        ("đến văn\nniên mới ổn định.", "đến vãn niên mới ổn định."),
+        ("đến văn   niên mới giàu có.", "đến vãn niên mới giàu có."),
+        (unicodedata.normalize("NFD", "Vậy mà văn niên thấy như bị ép buộc."), "Vậy mà vãn niên thấy như bị ép buộc."),
+        # Không thay nhầm 'LỊCH VĂN NIÊN' (OCR của 'lịch vạn niên') hay chuỗi dính chữ.
+        ("NHÀ XUẤT BẢN THỜI ĐẠI THEO LỊCH VĂN NIÊN", "NHÀ XUẤT BẢN THỜI ĐẠI THEO LỊCH VĂN NIÊN"),
+        ("tra cứu lịch văn niên cổ", "tra cứu lịch văn niên cổ"),
+        ("xvăn niên và văn niêny", "xvăn niên và văn niêny"),
+    ]
+    for raw, expected in cases:
+        got = clean_tu_vi_3layer_text(raw, is_source_field=False)
+        assert got == expected, f"{raw!r} -> {got!r} != {expected!r}"
+        assert clean_tu_vi_3layer_text(got, is_source_field=False) == got
+
+    payload = {
+        "muoi_hai_cung": [
+            {
+                "cung": "dien_trach",
+                "cau": [
+                    {
+                        "loi": "Đến trung niên hay vãn niên mới có thể mua được nhà cửa.",
+                        "nguyen_van": "Thất Sát đồng độ, chủ về đến trung niên hay văn niên mới có thể mua được nhà cửa.",
+                    }
+                ],
+                "khac": [{"nguyen_van": "VĂN\nNIÊN mới có thể giàu có."}],
+            }
+        ],
+        "lop_3_sach_co": {
+            "source_quote": "Vậy mà Văn niên thấy như bị ép buộc.",
+        },
+        "highlights": [{"mo_ta": "Theo lịch văn niên, cần giữ nhịp."}],
+    }
+    cleaned = sanitize_tu_vi_3layer_public(payload)
+    dumped = json.dumps(cleaned, ensure_ascii=False)
+    assert "hay vãn niên mới có thể mua được nhà cửa" in dumped
+    assert "VÃN NIÊN mới có thể giàu có." in dumped
+    assert "Vậy mà Vãn niên thấy như bị ép buộc." in dumped
+    assert "Theo lịch văn niên, cần giữ nhịp." in dumped
+    assert sanitize_tu_vi_3layer_public(cleaned) == cleaned
+
+    t0 = time.perf_counter()
+    assert "văn niên" not in clean_tu_vi_3layer_text("văn niên " * 5000, is_source_field=False)
+    assert time.perf_counter() - t0 < 0.25
+
+
 def test_public_school_labels_cover_all_school_names_cleanly() -> None:
     assert set(PUBLIC_SCHOOL_LABELS) == set(SCHOOL_NAMES)
     for code, lbl in PUBLIC_SCHOOL_LABELS.items():

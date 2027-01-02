@@ -15,6 +15,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi.public_sanitize import fix_van_nien_ocr
 from engine.tu_vi.viet_names import PALACE_VI, STAR_VI
 
 TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "nhan_cau_sach.json"
@@ -100,7 +101,6 @@ IN_SAI = {"Thiên Tường": "Thiên Tướng", "Linh Tỉnh": "Linh Tinh", "H�
           "Hóa Kị": "Hóa Kỵ", "Hoá Kỵ": "Hóa Kỵ", "Hóa Kỷ": "Hóa Kỵ", "chính điệu": "chính diệu", "đông độ": "đồng độ", "đồng đô": "đồng độ", "đổng độ": "đồng độ", "sát tính": "sát tinh", "cát tính": "cát tinh",
           "Tài Ất giáp ấn": "Tài Ấm giáp ấn", "Tử Vị": "Tử Vi", "Hỏa Tình": "Hỏa Tinh", "Hỏa Tượng": "Hỏa Tinh",
           "Có điểu": "Có điều", "có điểu": "có điều", "nhiểu": "nhiều",
-          "văn niên": "vãn niên", "Văn niên": "Vãn niên",
           "vợ chổng": "vợ chồng", "Vợ chổng": "Vợ chồng",
           "Có nhân nói": "Cổ nhân nói", "đính tới": "dính tới", "tạp điệu": "tạp diệu", "Vương Đình " + "Chỉ": "Vương Đình Chi", "Vương Đình " + "Chị": "Vương Đình Chi"}
 _IN_SAI_RE = re.compile(r"(?<!\w)(" + "|".join(IN_SAI) + r")(?!\w)")
@@ -154,7 +154,7 @@ def de_doc(cau: str) -> str:
         lambda m: ("T" if m.group(1) == "T" else "t") + "inh hệ",
         chu,
     )
-    chu = _mo_ten(_IN_SAI_RE.sub(lambda m: IN_SAI[m.group(1)], chu))
+    chu = _mo_ten(fix_van_nien_ocr(_IN_SAI_RE.sub(lambda m: IN_SAI[m.group(1)], chu)))
     for r, thay in BANG:
         chu = r.sub(lambda m, t=thay: t[0].upper() + t[1:] if m.group(0)[:1].isupper() and (m.start() == 0 or m.string[:m.start()].rstrip()[-1:] in ".!?") else t, chu)
     chu = re.sub(r"(?<!\w)hội (?=[A-ZĐ]|(?:các |những )?sao )", "gặp ", chu)
