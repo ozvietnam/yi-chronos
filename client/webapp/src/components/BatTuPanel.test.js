@@ -9,6 +9,10 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 import MAU from "./__fixtures__/batTuMau.json";
+import {
+  STORAGE_PREFIX,
+  resetSoulmateStateForTest,
+} from "../composables/useSoulmateProfile.js";
 
 const PANEL_SOURCE = fs.readFileSync(path.resolve(__dirname, "BatTuPanel.vue"), "utf8");
 
@@ -61,7 +65,9 @@ describe("BatTuPanel: năm mục đời sống", () => {
   };
 
   beforeEach(async () => {
-    localStorage.clear(); sessionStorage.clear(); document.body.innerHTML = "";
+    localStorage.clear(); sessionStorage.clear(); resetSoulmateStateForTest(); document.body.innerHTML = "";
+    const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+    resetFreshSoulmate();
     canhBao = []; goi = [];
     Element.prototype.scrollIntoView = vi.fn();
     vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
@@ -79,7 +85,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     app.mount(host);
     await cho();
   });
-  afterEach(() => { app?.unmount(); host?.remove(); vi.unstubAllGlobals(); });
+  afterEach(() => { app?.unmount(); host?.remove(); resetSoulmateStateForTest(); localStorage.clear(); vi.unstubAllGlobals(); });
 
   it("mục «Vì sao» đứng ngay sau bốn trụ, có câu nguyên văn, bậc của từng bước và số đo", () => {
     const chu = chuSau("Vì sao lá này đọc như vậy");
@@ -2609,6 +2615,166 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(card.textContent.toLowerCase()).not.toMatch(/\bxu\b|bảng giá|thanh toán/);
       expect(localStorage.length).toBe(0);
       expect(sessionStorage.length).toBe(0);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      apiPersons.value = [];
+      currentUser.value = null;
+      await cho();
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("decisions/0064: chọn concern trên KhayMotCham lưu phi định danh { dilemma: { concern } }, bảo toàn active_dilemma/deadline_hint và không bịa mã cho quyet_dinh", async () => {
+    const chip = host.querySelector('[data-test="kmc-concern-suc_khoe"]');
+    expect(chip).not.toBeNull();
+    chip.click();
+    await cho();
+
+    const storedRaw = localStorage.getItem(`${STORAGE_PREFIX}guest`) || "";
+    expect(JSON.parse(storedRaw)).toEqual({ dilemma: { concern: "hoi_phuc_nang_luong" } });
+    expect(storedRaw).not.toMatch(/Lá mẫu|1990-03-15|1990|08:20|nữ|female|gender|name/i);
+    const badge = host.querySelector('[data-test="battu-saved-focus-badge"]');
+    expect(badge?.textContent).toContain("✓ Đã ghi nhớ trọng tâm");
+    expect(badge?.textContent).toContain("Hồi phục năng lượng");
+    expect(badge?.textContent).not.toContain("hoi_phuc_nang_luong");
+
+    // Bảo toàn active_dilemma và deadline_hint đã có trong vòng dilemma khi người dùng đổi chip trên khay đang mở
+    const {
+      useSoulmateProfile: useFreshSoulmateProfile,
+      resetSoulmateStateForTest: resetFreshSoulmate,
+    } = await import("../composables/useSoulmateProfile.js");
+    const profile = useFreshSoulmateProfile({ isLoggedIn: false });
+    await profile.saveLayer("dilemma", {
+      concern: "hoi_phuc_nang_luong",
+      active_dilemma: "ky_hop_dong",
+      deadline_hint: "Q2 2027",
+    });
+    host.querySelector('[data-test="kmc-concern-tien_bac"]').click();
+    await cho();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`) || "{}")).toEqual({
+      dilemma: {
+        concern: "giu_an_toan_tien",
+        active_dilemma: "ky_hop_dong",
+        deadline_hint: "Q2 2027",
+      },
+    });
+
+    // Chip quyet_dinh không tự bịa active_dilemma = ky_hop_dong/mua_nha
+    resetFreshSoulmate();
+    localStorage.clear();
+    host.querySelector('[data-test="kmc-concern-quyet_dinh"]').click();
+    await cho();
+    expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).toBeNull();
+    expect(host.querySelector('[data-test="battu-priority-cards"] .bt-priority-card')?.dataset.concern).toBe("quyet_dinh");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("decisions/0064: remount (F5) ưu tiên thẳng priorityCards & TongVan2027Card theo concern đã lưu, hiện 'Đã ghi nhớ trọng tâm' và ẩn KhayMotCham", async () => {
+    const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+    resetFreshSoulmate();
+    localStorage.setItem(
+      `${STORAGE_PREFIX}guest`,
+      JSON.stringify({ dilemma: { concern: "giu_an_toan_tien" } }),
+    );
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+
+      const firstCard = h.querySelector('[data-test="battu-priority-cards"] .bt-priority-card');
+      expect(firstCard?.dataset.concern).toBe("tien_bac");
+      expect(firstCard?.dataset.priority).toBe("top");
+
+      const badge = h.querySelector('[data-test="battu-saved-focus-badge"]');
+      expect(badge?.textContent).toContain("✓ Đã ghi nhớ trọng tâm");
+      expect(badge?.textContent).toContain("Giữ an toàn tiền");
+      expect(badge?.textContent).not.toContain("giu_an_toan_tien");
+      expect(h.querySelector("section.kmc-tray")).toBeNull();
+
+      const tvDetails = h.querySelector('[data-test="tong-van-2027"] details');
+      if (tvDetails) {
+        tvDetails.open = true;
+        tvDetails.dispatchEvent(new Event("toggle"));
+        await cho();
+      }
+      expect(h.querySelector('[data-test="tv27-focus-bar"]')?.textContent).toContain("Tiền bạc");
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+    }
+  });
+
+  it("decisions/0064: đã có phản hồi ứng nghiệm thì ẩn khối hỏi lại ứng nghiệm trên KhayMotCham", async () => {
+    const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+    resetFreshSoulmate();
+    localStorage.setItem(
+      `${STORAGE_PREFIX}guest`,
+      JSON.stringify({ calibration: { outcome: "dung" } }),
+    );
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    try {
+      a.mount(h);
+      await cho();
+      expect(h.querySelector("section.kmc-tray")).not.toBeNull();
+      expect(h.querySelector('[data-test="kmc-step-concern"]')).not.toBeNull();
+      expect(h.querySelector('[data-test="kmc-step-feedback"]')).toBeNull();
+    } finally {
+      a.unmount();
+      h.remove();
+    }
+  });
+
+  it("decisions/0064: nhãn ngăn Tầng 7 hiển thị 'Đã kết nối X hồ sơ' khi có companions và vẫn 0 POST khi đóng", async () => {
+    const prevFetch = globalThis.fetch;
+    let tang7PostCount = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7PostCount += 1;
+      }
+      return prevFetch(url, opt);
+    }));
+
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { apiPersons } = await import("../stores/userDataStore.js");
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: "u_tang7_count_test" };
+      apiPersons.value = [
+        { person_key: "self", relationship: "self", gender: "nữ", birth_datetime_local: "1990-03-15T08:20" },
+        { person_key: "spouse_1", relationship: "spouse", gender: "nam", birth_datetime_local: "1988-09-20T10:15" },
+        { person_key: "child_1", relationship: "child", gender: "nữ", birth_datetime_local: "2018-04-02" },
+        { person_key: "parent_1", relationship: "parent", gender: "nam", birth_datetime_local: "1962-01-05" },
+        { person_key: "colleague_no_date", relationship: "colleague", gender: "nam", birth_datetime_local: "" },
+      ];
+      a.mount(h);
+      await cho();
+      await cho();
+
+      const tang7Details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(tang7Details).not.toBeNull();
+      expect(tang7Details.hasAttribute("open")).toBe(false);
+      expect(tang7Details.querySelector("summary")?.textContent?.trim()).toBe(
+        "Người thương, Con cái & Cộng sự (Đã kết nối 2 hồ sơ · Tầng 7)",
+      );
+      expect(tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+      expect(tang7PostCount).toBe(0);
       expect(canhBao, canhBao.join("\n")).toEqual([]);
     } finally {
       apiPersons.value = [];
