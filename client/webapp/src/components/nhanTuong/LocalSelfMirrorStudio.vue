@@ -22,6 +22,7 @@ import {
 } from "../../utils/nhanTuongLocalAnalyzer.js";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
+import { exportMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
 import { measureMicrophone5s } from "../../utils/nhanTuongVoiceMeter.js";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
@@ -715,6 +716,16 @@ function printLocalCard() {
   }
 }
 
+async function saveLocalCardPng() {
+  if (!report.value) return;
+  const ok = await exportMirrorCardPng(report.value, "yi-the-tu-soi-2027.png");
+  if (ok) {
+    flashCopyNotice("Đã tải ảnh thẻ 2027 (PNG) ngay trên máy.");
+  } else {
+    flashCopyNotice("Trình duyệt chưa hỗ trợ xuất ảnh PNG trực tiếp — hãy dùng nút In / Lưu PDF.");
+  }
+}
+
 function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
@@ -1133,6 +1144,9 @@ onBeforeUnmount(() => {
         </button>
         <button type="button" class="lsm-btn-ghost lsm-print-btn" @click="printLocalCard">
           In / Lưu thẻ 2027 (PDF)
+        </button>
+        <button type="button" class="lsm-btn-ghost lsm-png-btn" @click="saveLocalCardPng">
+          Tải ảnh thẻ 2027 (PNG)
         </button>
         <span v-if="copyNotice" class="lsm-ok" role="status">{{ copyNotice }}</span>
         <span v-if="sentToHoiTu" class="lsm-ok">Đã chuyển bản tóm tắt phi định danh sang Trang Hội Tụ (chỉ trong tab này).</span>
