@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as voiceMeter from "../../utils/nhanTuongVoiceMeter.js";
 import * as astEval from "../../utils/nhanTuongAstEval.js";
 import LocalSelfMirrorStudio from "./LocalSelfMirrorStudio.vue";
-import { clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
+import { buildNhanTuong6dPayload, clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 
 describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
   let app = null;
@@ -873,5 +873,187 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "thanh_minh").measured).toBe(true);
     expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "thanh_minh").score).not.toBeNull();
     expect(eyeCardComp.props.analysis.confidencePct).toBe(43);
+  });
+
+  it("gửi sang Hội Tụ khi chưa có dữ liệu 3D vẫn giữ gói v1 sạch và gửi tay/giọng phi định danh khi người dùng chọn", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    // 1. Không có 3D/mắt/tay/giọng -> vẫn lưu v1 an toàn, không có nhan_tuong_6d giả
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+    const bridgeBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Mở đối chiếu trên Trang Hội Tụ"),
+    );
+    bridgeBtn.click();
+    await nextTick();
+
+    const v1Only = loadLocalMirrorSummary();
+    expect(v1Only?.schema).toBe("nt-local-mirror-v1");
+    expect(v1Only?.nhan_tuong_6d).toBeUndefined();
+    expect(buildNhanTuong6dPayload(v1Only)).toBeNull();
+
+    // 2. Chọn dáng tay, tỷ lệ 2D:4D và giọng nói -> gửi tay_am_3d thật, không bịa 3D/mắt/khí
+    const tabs = host.querySelectorAll("button[role='tab']");
+    tabs[1].click();
+    await nextTick();
+    const palmSel = host.querySelector('select[aria-label="Chọn dáng bàn tay"]');
+    palmSel.value = "square";
+    palmSel.dispatchEvent(new Event("change"));
+    const optPanel = host.querySelector("details.lsm-opt-details");
+    optPanel.open = true;
+    const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
+    ratioInput.value = "0.96";
+    ratioInput.dispatchEvent(new Event("input"));
+    tabs[3].click();
+    await nextTick();
+    const voiceSel = host.querySelector('select[aria-label="Chọn nhịp giọng nói"]');
+    voiceSel.value = "am_vung";
+    voiceSel.dispatchEvent(new Event("change"));
+    await nextTick();
+
+    submitBtn.click();
+    await nextTick();
+    const bridgeBtn2 = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Mở đối chiếu trên Trang Hội Tụ"),
+    );
+    bridgeBtn2.click();
+    await nextTick();
+
+    const partial = loadLocalMirrorSummary();
+    expect(buildNhanTuong6dPayload(partial)).toEqual({
+      tay_am_3d: {
+        hand_mode: "vuông vức",
+        finger_ratio_band: "cân bằng",
+        voice_tone_band: "ấm vững",
+      },
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("nhận quét 3D từ FaceIdGuidedScanner và phát thật nhan_tuong_6d (khóa trần 65%, tắt rPPG, chặn khi_sac_dong.available=false, 0 ảnh/PII)", async () => {
+    const makeScanPayload = (khiSacAvailable) => ({
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "cao",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        tam_dinh_3d: { thuong: 0.34, trung: 0.34, ha: 0.32, spread: 0.02 },
+        can_xung_3d: { score: 88 },
+        khi_sac_dong: { available: khiSacAvailable, brightness: 220 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+      },
+      eyeShen: {
+        mode: "single_image_static",
+        pillars: [
+          { key: "dinh_quang", measured: false, score: null },
+          { key: "tang_than", measured: true, score: 86 },
+          { key: "thanh_minh", measured: true, score: 52.4 },
+          { key: "hoa_khi", measured: true, score: 78 },
+        ],
+      },
+    });
+
+    vi.resetModules();
+    try {
+      vi.doMock("./FaceIdGuidedScanner.vue", async () => {
+        const { defineComponent, h: renderH } = await import("vue");
+        return {
+          default: defineComponent({
+            name: "FaceIdGuidedScanner",
+            emits: ["scan-complete", "fallback-manual"],
+            setup(_, { emit }) {
+              return () =>
+                renderH("div", [
+                  renderH(
+                    "button",
+                    {
+                      type: "button",
+                      class: "mock-scan-no-light",
+                      onClick: () => emit("scan-complete", makeScanPayload(false)),
+                    },
+                    "mock-scan-no-light",
+                  ),
+                  renderH(
+                    "button",
+                    {
+                      type: "button",
+                      class: "mock-scan-with-light",
+                      onClick: () => emit("scan-complete", makeScanPayload(true)),
+                    },
+                    "mock-scan-with-light",
+                  ),
+                ]);
+            },
+          }),
+        };
+      });
+
+      const vueFresh = await import("vue");
+      const { default: StudioFresh } = await import("./LocalSelfMirrorStudio.vue");
+      const bridgeFresh = await import("../../utils/localMirrorBridge.js");
+      bridgeFresh.clearLocalMirrorSummary();
+      const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = vueFresh.createApp(StudioFresh);
+      app.mount(host);
+      await vueFresh.nextTick();
+
+      // 1. khi_sac_dong.available = false -> không bịa an_duong_bright_pct
+      host.querySelector(".mock-scan-no-light").click();
+      await vueFresh.nextTick();
+      await vueFresh.nextTick();
+
+      const bridgeBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+        b.textContent.includes("Mở đối chiếu trên Trang Hội Tụ"),
+      );
+      bridgeBtn.click();
+      await vueFresh.nextTick();
+
+      const savedNoLight = bridgeFresh.loadLocalMirrorSummary();
+      const payloadNoLight = bridgeFresh.buildNhanTuong6dPayload(savedNoLight);
+      expect(savedNoLight?.schema).toBe("nt-local-mirror-v1");
+      expect(payloadNoLight).toEqual({
+        cot_cach_3d: "Tam Đình 3D cân đối 34–34–32% · cân xứng 88/100",
+        nhan_than_4d: {
+          input_mode: "single_image_static",
+          tang_than_pct: 65,
+          thanh_minh_pct: 52.4,
+          hoa_khi_pct: 65,
+        },
+        menh_tuong_anchor: expect.any(String),
+        duong_than_focus: "Bồi trụ Thanh Minh qua ánh sáng dịu buổi sáng",
+      });
+      expect(payloadNoLight.khi_sac_tiet_khi).toBeUndefined();
+      const rawJsonNoLight = window.sessionStorage.getItem(bridgeFresh.LOCAL_MIRROR_STORAGE_KEY) || "";
+      expect(rawJsonNoLight).not.toMatch(/data:[a-z0-9.+-]+\/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:/i);
+
+      // 2. khi_sac_dong.available = true -> điền an_duong_bright_pct nhưng khóa trần <= 65% và tắt rppg_calm_pct
+      host.querySelector(".mock-scan-with-light").click();
+      await vueFresh.nextTick();
+      await vueFresh.nextTick();
+      const bridgeBtn2 = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+        b.textContent.includes("Mở đối chiếu trên Trang Hội Tụ"),
+      );
+      bridgeBtn2.click();
+      await vueFresh.nextTick();
+
+      const payloadWithLight = bridgeFresh.buildNhanTuong6dPayload(bridgeFresh.loadLocalMirrorSummary());
+      expect(payloadWithLight.khi_sac_tiet_khi).toEqual({ an_duong_bright_pct: 65 });
+      expect(payloadWithLight.khi_sac_tiet_khi.rppg_calm_pct).toBeUndefined();
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      vi.doUnmock("./FaceIdGuidedScanner.vue");
+      vi.resetModules();
+    }
   });
 });

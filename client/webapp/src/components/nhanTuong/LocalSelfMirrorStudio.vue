@@ -43,6 +43,7 @@ import BeforeAfterCompareSlider from "./BeforeAfterCompareSlider.vue";
 import Avatar3dGiftStudio from "./Avatar3dGiftStudio.vue";
 import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
 import { buildDeepPortrait0069 } from "../../utils/nhanTuongDeepPortrait0069.js";
+import { buildNhanTuong6dFromStudio } from "../../utils/nhanTuong6dEmitter.js";
 import { listEntries as listVaultEntries, wipeVault as wipeBestFrameVault } from "../../utils/nhanTuongBestFrameVault.js";
 import { currentUser, isAuthenticated, sessionToken } from "../../stores/authStore.js";
 import { activePerson } from "../../stores/userDataStore.js";
@@ -941,7 +942,22 @@ function generateLocalReport() {
 
 function sendSummaryToHoiTu() {
   if (!report.value) return;
-  saveLocalMirrorSummary(report.value);
+  const parsedRatio2d4d = parseOptionalNumberInRange(ratio2d4d.value, 0.75, 1.2);
+  const nhanTuong6d = buildNhanTuong6dFromStudio({
+    report: report.value,
+    eyeShenAnalysis: eyeShenAnalysis.value,
+    metrics18: lastFace3dRawMetrics.value,
+    deepPortrait: deepPortrait.value,
+    manualPalmShape: manualPalmShape.value,
+    ratio2d4d: parsedRatio2d4d,
+    voiceTone: voiceTone.value,
+    input_mode: "single_image_static",
+    posRppg: null,
+  });
+  const summaryInput = nhanTuong6d
+    ? { ...report.value, nhan_tuong_6d: nhanTuong6d }
+    : report.value;
+  saveLocalMirrorSummary(summaryInput);
   sentToHoiTu.value = true;
   emit("open-hoi-tu");
 }
