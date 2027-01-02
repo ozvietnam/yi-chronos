@@ -638,3 +638,11 @@ it("nút sao chép tóm tắt 10 ngày Tết xuất đúng văn bản không PII
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
   }
 });
+
+it("không lặp thẻ h2 với TabIntro trong App.vue nhưng vẫn giữ tiêu đề hiển thị .pt-title", async () => {
+  await mountPanel();
+  expect(host.querySelectorAll("h2")).toHaveLength(0);
+  const title = host.querySelector(".pt-header .pt-title");
+  expect(title?.tagName).toBe("P");
+  expect(title?.textContent?.trim()).toBe("Phong Thủy Dương Trạch & Trạch Nhật");
+});
