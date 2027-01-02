@@ -1,0 +1,538 @@
+{
+  "version": "2027.1",
+  "quyet_dinh": "decisions/0061",
+  "nguyen_tac_dong_dang": "Đọc đồng dạng tất định: ánh xạ 5 hành ↔ 6 nhóm ngành × 6 vị thế hiện đại 2027 để hiểu nhịp công việc và điểm cân bằng, không dự đoán giàu nghèo hay chốt một nghề duy nhất.",
+  "vai_tro_sinh_loc_3": {
+    "nguoi_mo_duong": {
+      "label": "Người mở đường",
+      "mo_ta": "Phát huy rõ nhất khi mở kết nối mới, khởi xướng hướng đi và chuyển cơ hội thành bước đi đầu tiên."
+    },
+    "nguoi_giu_kho": {
+      "label": "Người giữ kho",
+      "mo_ta": "Phát huy rõ nhất khi giữ kỷ luật quy trình, bảo toàn biên lợi nhuận, kiểm soát rủi ro và giữ nhịp ổn định."
+    },
+    "co_van_chuyen_mon": {
+      "label": "Cố vấn chuyên môn",
+      "mo_ta": "Phát huy rõ nhất khi giải bài toán khó bằng chiều sâu chuyên môn, uy tín cá nhân và khả năng soi đúng bản chất."
+    }
+  },
+  "vi_the_6": {
+    "chu_dn": {
+      "label": "Chủ DN / Tự kinh doanh",
+      "vai_tro_sinh_loc_mac_dinh": "nguoi_mo_duong",
+      "nhip_van_hanh": "Chịu trách nhiệm cuối cùng cho đầu ra khách hàng, dòng tiền và giữ hướng đội ngũ.",
+      "mo_ta": "Ưu tiên phân tách rạch ròi khâu mở rộng thị trường và khâu giữ kỷ luật tài chính – vận hành.",
+      "aliases": [
+        "chu dn",
+        "chu doanh nghiep",
+        "tu kinh doanh",
+        "khoi nghiep",
+        "founder",
+        "co founder",
+        "ceo",
+        "giam doc",
+        "chu shop",
+        "chu cua hang"
+      ]
+    },
+    "quan_ly": {
+      "label": "Quản lý / Trưởng nhóm",
+      "vai_tro_sinh_loc_mac_dinh": "nguoi_giu_kho",
+      "nhip_van_hanh": "Kết nối mục tiêu chiến lược phía trên với nhịp thực thi thực tế của đội ngũ.",
+      "mo_ta": "Cần giữ tiêu chí đánh giá minh bạch, tránh làm thay phần việc của nhân sự khi áp lực dồn cuối kỳ.",
+      "aliases": [
+        "quan ly",
+        "truong nhom",
+        "truong phong",
+        "pho phong",
+        "team lead",
+        "manager",
+        "supervisor",
+        "lead",
+        "dieu hanh"
+      ]
+    },
+    "chuyen_gia": {
+      "label": "Chuyên gia / Kỹ thuật",
+      "vai_tro_sinh_loc_mac_dinh": "co_van_chuyen_mon",
+      "nhip_van_hanh": "Tạo giá trị bằng tiêu chuẩn kỹ thuật, chiều sâu phân tích và độ tin cậy của giải pháp.",
+      "mo_ta": "Cần đóng gói tri thức thành khuôn mẫu dễ trao đổi với người ngoài chuyên ngành để mở rộng sức ảnh hưởng.",
+      "aliases": [
+        "chuyen gia",
+        "ky thuat",
+        "ky su",
+        "specialist",
+        "senior",
+        "architect",
+        "chuyen vien cao cap",
+        "bac si",
+        "luat su"
+      ]
+    },
+    "nhan_vien_vp": {
+      "label": "Nhân viên văn phòng",
+      "vai_tro_sinh_loc_mac_dinh": "nguoi_giu_kho",
+      "nhip_van_hanh": "Duy trì nhịp phối hợp đều đặn giữa nhiều đầu mối và hoàn thành chuẩn hạn công việc.",
+      "mo_ta": "Cần gom việc sâu theo khối giờ cố định và ghi nhận kết quả bằng mốc đo cụ thể để không bị cắt vụn sức lực.",
+      "aliases": [
+        "nhan vien van phong",
+        "nhan vien",
+        "chuyen vien",
+        "hanh chinh",
+        "thu ky",
+        "tro ly",
+        "office",
+        "staff"
+      ]
+    },
+    "sinh_vien_chuyen_nghe": {
+      "label": "Sinh viên / Chuyển nghề",
+      "vai_tro_sinh_loc_mac_dinh": "co_van_chuyen_mon",
+      "nhip_van_hanh": "Đang thử nghiệm năng lực cốt lõi, xây sản phẩm mẫu và tìm môi trường rèn tay nghề phù hợp.",
+      "mo_ta": "Ưu tiên hoàn thành từng dự án nhỏ có phản hồi thực tế thay vì học dàn trải nhiều hướng cùng lúc.",
+      "aliases": [
+        "sinh vien",
+        "chuyen nghe",
+        "thuc tap sinh",
+        "intern",
+        "fresher",
+        "junior",
+        "moi ra truong",
+        "hoc vien",
+        "student"
+      ]
+    },
+    "tu_do_noi_tro": {
+      "label": "Tự do / Nội trợ",
+      "vai_tro_sinh_loc_mac_dinh": "nguoi_mo_duong",
+      "nhip_van_hanh": "Tự chủ lịch trình giữa công việc độc lập, thu nhập linh hoạt và trách nhiệm gia đình.",
+      "mo_ta": "Cần ranh giới rõ giữa giờ tạo thu nhập và giờ phục hồi sức khỏe để không hao mòn âm thầm.",
+      "aliases": [
+        "tu do",
+        "noi tro",
+        "freelancer",
+        "freelance",
+        "lam tu do",
+        "cham soc gia dinh",
+        "kinh doanh tai nha",
+        "part time"
+      ]
+    }
+  },
+  "ngu_hanh_5": {
+    "Mộc": {
+      "id": "moc",
+      "label": "Mộc",
+      "han_tu": "木",
+      "phuong_vi": "Đông",
+      "hanh_sinh": "Hỏa",
+      "hanh_duoc_sinh": "Thủy",
+      "hanh_tiet_khi": "Hỏa",
+      "hanh_dieu_hoa": ["Thủy", "Hỏa"],
+      "nguon_co_dien": {
+        "tac_pham": "Thiệu Vĩ Hoa — Dự đoán theo Tứ trụ (tr. 25–27)",
+        "trang": 26,
+        "tom_tat": "Mộc chủ nhân từ, tăng trưởng và nối liền; nghề gốc gồm trồng trọt, giấy mực, dược thảo và chăm dưỡng."
+      },
+      "ban_chat_khi": "Sinh trưởng, nuôi dưỡng, hướng dẫn, nghiên cứu sự sống và phát triển con người theo chu kỳ dài.",
+      "linh_vuc_hien_dai_2027": [
+        "Y tế, y học cổ truyền, phục hồi chức năng và chăm sóc sức khỏe chủ động",
+        "Dược phẩm, thực phẩm chức năng, công nghệ sinh học và dinh dưỡng",
+        "Giáo dục, edtech, đào tạo kỹ năng và huấn luyện chuyên môn",
+        "Tâm lý học, tham vấn trị liệu, phát triển nhân sự và hướng nghiệp",
+        "Nông nghiệp công nghệ cao, lâm nghiệp, cảnh quan xanh và kinh tế tuần hoàn",
+        "Sản phẩm giấy, bao bì bền vững, nội thất gỗ và vật liệu sinh học"
+      ],
+      "moi_truong_phat_huy": "Môi trường đề cao sự kiên nhẫn tích lũy, chăm sóc từng giai đoạn trưởng thành của sản phẩm hoặc con người.",
+      "tin_hieu_qua_tai": "Ôm quá nhiều nỗi lo của người học hoặc người bệnh khiến kiệt sức cảm xúc mà thiếu điểm tựa quy trình.",
+      "nhom_nganh_6_chinh": ["y_duoc_giao_duc_tu_van"],
+      "nhom_nganh_6_bo_tro": ["nghe_thuat_truyen_thong"]
+    },
+    "Hỏa": {
+      "id": "hoa",
+      "label": "Hỏa",
+      "han_tu": "火",
+      "phuong_vi": "Nam",
+      "hanh_sinh": "Thổ",
+      "hanh_duoc_sinh": "Mộc",
+      "hanh_tiet_khi": "Thổ",
+      "hanh_dieu_hoa": ["Thổ", "Thủy"],
+      "nguon_co_dien": {
+        "tac_pham": "Thiệu Vĩ Hoa — Dự đoán theo Tứ trụ (tr. 25–27)",
+        "trang": 26,
+        "tom_tat": "Hỏa chủ lễ nghi, chiếu sáng và lan tỏa; nghề gốc gồm quang học, nhiệt năng, văn hóa, sáng tác, giáo hóa và ẩm thực nóng."
+      },
+      "ban_chat_khi": "Lan tỏa, truyền cảm hứng, chuyển hóa năng lượng, tính toán nhanh, thị giác – ánh sáng và kết nối công chúng.",
+      "linh_vuc_hien_dai_2027": [
+        "Truyền thông số, tiếp thị thương hiệu, báo chí, podcast và sản xuất nội dung",
+        "Nghệ thuật thị giác, thiết kế đồ họa, điện ảnh, nhiếp ảnh và sự kiện sân khấu",
+        "Trí tuệ nhân tạo ứng dụng, đồ họa máy tính, quang điện tử và điện toán hiệu năng cao",
+        "Năng lượng sạch, điện mặt trời, pin lưu trữ và chuyển đổi nhiệt – điện",
+        "Thời trang mỹ phẩm, làm đẹp, tạo mẫu và hàng tiêu dùng mang tính xu hướng",
+        "Quán ăn, bếp nóng, rang xay cà phê – trà và ẩm thực trải nghiệm"
+      ],
+      "moi_truong_phat_huy": "Môi trường giàu nhịp tương tác, cần sự sắc nét thông điệp, tốc độ lan truyền hoặc năng lượng sáng tạo.",
+      "tin_hieu_qua_tai": "Bị cuốn theo phản hồi tức thời, chạy quá nhiều đầu việc nóng cùng lúc nên dễ cháy pin và mất chiều sâu.",
+      "nhom_nganh_6_chinh": ["nghe_thuat_truyen_thong"],
+      "nhom_nganh_6_bo_tro": ["cong_nghe_san_xuat"]
+    },
+    "Thổ": {
+      "id": "tho",
+      "label": "Thổ",
+      "han_tu": "土",
+      "phuong_vi": "Trung tâm",
+      "hanh_sinh": "Kim",
+      "hanh_duoc_sinh": "Hỏa",
+      "hanh_tiet_khi": "Kim",
+      "hanh_dieu_hoa": ["Kim", "Mộc"],
+      "nguon_co_dien": {
+        "tac_pham": "Thiệu Vĩ Hoa — Dự đoán theo Tứ trụ (tr. 25–27)",
+        "trang": 26,
+        "tom_tat": "Thổ chủ tín nghĩa, dung chứa và trung gian; nghề gốc gồm đất đai, kiến trúc, kho bãi, quản lý, môi giới và cố vấn."
+      },
+      "ban_chat_khi": "Giữ nền, tích tụ, điều phối trung tâm, bảo chứng niềm tin, xây dựng hạ tầng vật lý và vận hành đời sống ổn định.",
+      "linh_vuc_hien_dai_2027": [
+        "Quản trị dự án bất động sản, quy hoạch đô thị, kiến trúc xây dựng và vật liệu nền",
+        "Kho bãi, trung tâm hoàn tất đơn hàng, hạ tầng nền tảng và quản trị vận hành",
+        "Dịch vụ đời sống, lưu trú, khách sạn, quản lý tòa nhà và tiện ích dân sinh",
+        "Chăm sóc khách hàng lâu dài, dịch vụ cộng đồng và hậu cần sự kiện đời sống",
+        "Kế hoạch tổng hợp, quản trị chất lượng nền tảng và trung gian kết nối hai đầu cung cầu",
+        "Nông sản chế biến, thực phẩm thiết yếu và chuỗi cung ứng nội địa ổn định"
+      ],
+      "moi_truong_phat_huy": "Môi trường đòi hỏi sự điềm tĩnh, giữ chữ tín, làm trụ đỡ cho nhiều bộ phận cùng bám theo.",
+      "tin_hieu_qua_tai": "Gánh việc trung gian hai đầu đến mức tắc ứ trách nhiệm, chậm đổi mới vì giữ thói quen cũ quá lâu.",
+      "nhom_nganh_6_chinh": ["dich_vu_doi_song"],
+      "nhom_nganh_6_bo_tro": ["tai_chinh_bds"]
+    },
+    "Kim": {
+      "id": "kim",
+      "label": "Kim",
+      "han_tu": "金",
+      "phuong_vi": "Tây",
+      "hanh_sinh": "Thủy",
+      "hanh_duoc_sinh": "Thổ",
+      "hanh_tiet_khi": "Thủy",
+      "hanh_dieu_hoa": ["Thủy", "Hỏa"],
+      "nguon_co_dien": {
+        "tac_pham": "Thiệu Vĩ Hoa — Dự đoán theo Tứ trụ (tr. 25–27)",
+        "trang": 26,
+        "tom_tat": "Kim chủ quyết đoán, khuôn phép và tinh luyện; nghề gốc gồm kim khí, cơ khí, giám định, kỷ luật, công trình chính xác."
+      },
+      "ban_chat_khi": "Kỷ luật, phân tách đúng sai, đo lường chính xác, bảo vệ biên an toàn, tự động hóa và tối ưu hóa cấu trúc.",
+      "linh_vuc_hien_dai_2027": [
+        "Kỹ thuật phần mềm, kiến trúc hệ thống, an ninh mạng và hạ tầng dữ liệu",
+        "Công nghiệp bán dẫn, tự động hóa nhà máy, cơ khí chính xác và robot",
+        "Tài chính định lượng, ngân hàng, kiểm toán, kế toán và quản trị rủi ro",
+        "Pháp chế doanh nghiệp, tuân thủ tiêu chuẩn, sở hữu trí tuệ và trọng tài thương mại",
+        "Khai báo hải quan chuẩn hóa, kiểm định chất lượng và chứng nhận kỹ thuật",
+        "Vàng bạc trang sức, cơ khí chế tạo, ô tô điện và thiết bị công nghiệp"
+      ],
+      "moi_truong_phat_huy": "Môi trường có quy chuẩn rõ ràng, đề cao độ chính xác, bảo mật, logic mạch lạc và hiệu suất đo được.",
+      "tin_hieu_qua_tai": "Quá cứng nhắc vào tiểu tiết hoặc đặt ranh giới khắt khe khiến mất nhịp mềm dẻo với đồng nghiệp.",
+      "nhom_nganh_6_chinh": ["tai_chinh_bds", "cong_nghe_san_xuat"],
+      "nhom_nganh_6_bo_tro": ["thuong_mai_xnk"]
+    },
+    "Thủy": {
+      "id": "thuy",
+      "label": "Thủy",
+      "han_tu": "水",
+      "phuong_vi": "Bắc",
+      "hanh_sinh": "Mộc",
+      "hanh_duoc_sinh": "Kim",
+      "hanh_tiet_khi": "Mộc",
+      "hanh_dieu_hoa": ["Mộc", "Thổ"],
+      "nguon_co_dien": {
+        "tac_pham": "Thiệu Vĩ Hoa — Dự đoán theo Tứ trụ (tr. 25–27)",
+        "trang": 26,
+        "tom_tat": "Thủy chủ trí tuệ, lưu thông và linh hoạt; nghề gốc gồm hàng hải, vận tải, thương mại lưu chuyển và thủy sản."
+      },
+      "ban_chat_khi": "Lưu thông hàng hóa – thông tin – vốn, thích nghi xuyên biên giới, phân tích luồng dữ liệu và kết nối thị trường.",
+      "linh_vuc_hien_dai_2027": [
+        "Xuất nhập khẩu, thương mại quốc tế, tìm nguồn hàng xuyên biên giới và đại lý hãng tàu",
+        "Logistics đa phương thức, cảng biển, giao nhận vận tải và chuỗi cung ứng lạnh",
+        "Thương mại điện tử xuyên biên giới, phân phối hàng hóa và phát triển kênh bán hàng",
+        "Khoa học dữ liệu dòng chảy, tư vấn chiến lược linh hoạt và truyền thông đối ngoại",
+        "Du lịch lữ hành, hàng không, dịch vụ biển đảo và thủy hải sản xuất khẩu",
+        "Đồ uống, giải khát, xử lý nước sạch và dịch vụ lưu động"
+      ],
+      "moi_truong_phat_huy": "Môi trường biến động nhanh, di chuyển hoặc giao dịch xuyên vùng, cần nhạy bén dòng tiền và thông tin.",
+      "tin_hieu_qua_tai": "Phản ứng chạy theo từng biến động nhỏ mỗi ngày đến mức phân tán trọng tâm dài hạn.",
+      "nhom_nganh_6_chinh": ["thuong_mai_xnk"],
+      "nhom_nganh_6_bo_tro": ["y_duoc_giao_duc_tu_van", "dich_vu_doi_song"]
+    }
+  },
+  "nhom_nganh_6": {
+    "thuong_mai_xnk": {
+      "label": "Thương mại – Xuất nhập khẩu",
+      "hanh_chinh": "Thủy",
+      "hanh_bo_tro": "Kim",
+      "cap_hanh": "Thủy · Kim",
+      "vai_tro_uu_the": "nguoi_mo_duong",
+      "nguon_co_dien_lien_ket": "Thủy chủ lưu thông hàng hải buôn bán xuyên vùng; Kim giữ chuẩn mực chứng từ và kỷ luật hợp đồng.",
+      "nhip_nghe": "Giao dịch xuyên múi giờ, canh tỷ giá, lịch tàu – lịch giao và xử lý chứng từ đầu nguồn.",
+      "khau_tru_nhiep_qua_tai": "Dễ mất sức khi xử lý phát sinh miệng vào giờ chót thay vì khóa sẵn quy chuẩn kiểm tra đầu vào.",
+      "hanh_dieu_hoa": ["Mộc", "Thổ"],
+      "linh_vuc_2027": [
+        "Xuất nhập khẩu chính ngạch & ủy thác",
+        "Khai báo hải quan & chứng nhận xuất xứ",
+        "Logistics, giao nhận vận tải biển & hàng không",
+        "Thu mua quốc tế & tìm nguồn hàng 1688/nhà máy",
+        "Thương mại điện tử xuyên biên giới",
+        "Phân phối bán sỉ B2B & phát triển thị trường",
+        "Quản trị chuỗi cung ứng lạnh & cảng bãi"
+      ],
+      "tu_khoa_2027": [
+        "thuong mai",
+        "xnk",
+        "xuat nhap khau",
+        "uy thac nhap khau",
+        "hai quan",
+        "logistics",
+        "supply chain",
+        "chuoi cung ung",
+        "giao nhan",
+        "van tai bien",
+        "forwarder",
+        "freight",
+        "thu mua",
+        "sourcing",
+        "nhap hang",
+        "ban buon",
+        "ban si",
+        "thuong mai dien tu",
+        "ecommerce",
+        "e commerce",
+        "san tmdt",
+        "kinh doanh quoc te",
+        "sales b2b",
+        "hang hai"
+      ]
+    },
+    "tai_chinh_bds": {
+      "label": "Tài chính – Bất động sản",
+      "hanh_chinh": "Kim",
+      "hanh_bo_tro": "Thổ",
+      "cap_hanh": "Kim · Thổ",
+      "vai_tro_uu_the": "nguoi_giu_kho",
+      "nguon_co_dien_lien_ket": "Kim chủ định giá, chuẩn mực kế toán – pháp lý; Thổ chủ đất đai, nền tảng tài sản và tính thanh khoản bền.",
+      "nhip_nghe": "Quản trị dòng vốn, kiểm định pháp lý, giữ kỷ luật danh mục trước biến động chu kỳ thị trường.",
+      "khau_tru_nhiep_qua_tai": "Dễ sốt ruột nâng đòn bẩy hoặc sa vào kiểm soát tiểu tiết khi thiếu vùng đệm dự phòng.",
+      "hanh_dieu_hoa": ["Thủy", "Mộc"],
+      "linh_vuc_2027": [
+        "Ngân hàng, tín dụng doanh nghiệp & quản lý quỹ",
+        "Kế toán, kiểm toán, thuế & kiểm soát nội bộ",
+        "Chứng khoán, phân tích đầu tư & tài chính định lượng",
+        "Phát triển dự án, môi giới & quản lý tài sản bất động sản",
+        "Pháp chế tài chính, định giá tài sản & bảo hiểm",
+        "Công nghệ tài chính (FinTech) & thanh toán số"
+      ],
+      "tu_khoa_2027": [
+        "tai chinh",
+        "bds",
+        "bat dong san",
+        "ke toan",
+        "kiem toan",
+        "thue",
+        "ngan hang",
+        "tin dung",
+        "dau tu",
+        "chung khoan",
+        "quan ly quy",
+        "fintech",
+        "bao hiem",
+        "moi gioi bat dong san",
+        "dinh gia",
+        "phap che",
+        "luat thuong mai",
+        "luat su",
+        "cong chung",
+        "dat dai",
+        "nha dat"
+      ]
+    },
+    "cong_nghe_san_xuat": {
+      "label": "Công nghệ – Sản xuất",
+      "hanh_chinh": "Kim",
+      "hanh_bo_tro": "Hỏa",
+      "cap_hanh": "Kim · Hỏa",
+      "vai_tro_uu_the": "co_van_chuyen_mon",
+      "nguon_co_dien_lien_ket": "Kim giữ kết cấu chính xác, cơ khí và kỷ luật hệ thống; Hỏa cấp xung năng điện toán, ánh sáng và đổi mới.",
+      "nhip_nghe": "Thiết kế hệ thống, tự động hóa dây chuyền, đo lường lỗi gốc và tối ưu độ bền sản phẩm.",
+      "khau_tru_nhiep_qua_tai": "Dễ kiệt sức vì trực sự cố liên tục hoặc cầu toàn thái quá làm chậm nhịp bàn giao.",
+      "hanh_dieu_hoa": ["Thủy", "Thổ"],
+      "linh_vuc_2027": [
+        "Phát triển phần mềm, SaaS & kiến trúc đám mây",
+        "Trí tuệ nhân tạo (AI), dữ liệu & tự động hóa quy trình",
+        "An ninh mạng, kiểm thử phần mềm & hạ tầng máy chủ",
+        "Sản xuất thông minh, cơ khí chính xác & robot công nghiệp",
+        "Công nghiệp bán dẫn, điện tử & thiết bị IoT",
+        "Năng lượng sạch, kỹ thuật xây dựng & vận hành nhà máy"
+      ],
+      "tu_khoa_2027": [
+        "cong nghe",
+        "cong nghe sx",
+        "san xuat",
+        "it",
+        "phan mem",
+        "lap trinh",
+        "lap trinh vien",
+        "software",
+        "developer",
+        "ai",
+        "tri tue nhan tao",
+        "data engineer",
+        "devops",
+        "an ninh mang",
+        "kiem thu",
+        "qa",
+        "saas",
+        "ban dan",
+        "co khi",
+        "dien tu",
+        "tu dong hoa",
+        "nha may",
+        "xuong san xuat",
+        "ky thuat vien",
+        "xay dung",
+        "kien truc su",
+        "nang luong",
+        "vi mach"
+      ]
+    },
+    "y_duoc_giao_duc_tu_van": {
+      "label": "Y dược – Giáo dục – Tư vấn",
+      "hanh_chinh": "Mộc",
+      "hanh_bo_tro": "Thủy",
+      "cap_hanh": "Mộc · Thủy",
+      "vai_tro_uu_the": "co_van_chuyen_mon",
+      "nguon_co_dien_lien_ket": "Mộc chủ nuôi dưỡng và cây thuốc sinh trưởng; Thủy thấm sâu lắng nghe để truyền đạt vừa sức người nhận.",
+      "nhip_nghe": "Chăm sóc dài hạn, giảng dạy, khai vấn chuyên sâu và đồng hành chuyển hóa thói quen.",
+      "khau_tru_nhiep_qua_tai": "Dễ thấm nặng nỗi lo của bệnh nhân, học viên hoặc khách hàng nếu thiếu ranh giới thời gian nghỉ.",
+      "hanh_dieu_hoa": ["Hỏa", "Thổ"],
+      "linh_vuc_2027": [
+        "Bác sĩ, điều dưỡng, y học cổ truyền & phục hồi chức năng",
+        "Dược phẩm, dinh dưỡng lâm sàng & chăm sóc sức khỏe chủ động",
+        "Giáo dục đại học, dạy nghề, edtech & biên soạn học liệu",
+        "Tham vấn tâm lý, trị liệu, công tác xã hội & phát triển nhân lực",
+        "Tư vấn chiến lược, hướng nghiệp, đào tạo nội bộ & quản trị nhân sự"
+      ],
+      "tu_khoa_2027": [
+        "y duoc",
+        "y duoc giao duc",
+        "giao duc",
+        "tu van",
+        "y te",
+        "bac si",
+        "duoc si",
+        "y ta",
+        "dieu duong",
+        "dong y",
+        "nha khoa",
+        "dinh duong",
+        "tam ly",
+        "tri lieu",
+        "giao vien",
+        "giang vien",
+        "dao tao",
+        "edtech",
+        "nha giao",
+        "huong nghiep",
+        "nhan su",
+        "hr",
+        "consultant",
+        "coaching",
+        "nguon nhan luc",
+        "nong nghiep"
+      ]
+    },
+    "nghe_thuat_truyen_thong": {
+      "label": "Nghệ thuật – Truyền thông",
+      "hanh_chinh": "Hỏa",
+      "hanh_bo_tro": "Mộc",
+      "cap_hanh": "Hỏa · Mộc",
+      "vai_tro_uu_the": "nguoi_mo_duong",
+      "nguon_co_dien_lien_ket": "Hỏa chủ ánh sáng, văn hóa và sức truyền cảm; Mộc nuôi chất liệu sáng tạo và mạch ý tưởng bền bỉ.",
+      "nhip_nghe": "Sáng tác nội dung, xây thương hiệu, biến cảm hứng thành sản phẩm thị giác – âm thanh có lịch xuất bản rõ.",
+      "khau_tru_nhiep_qua_tai": "Dễ cạn ý tưởng khi bám theo số liệu tương tác từng giờ mà mất khoảng lặng sáng tác gốc.",
+      "hanh_dieu_hoa": ["Thổ", "Thủy"],
+      "linh_vuc_2027": [
+        "Tiếp thị thương hiệu, quan hệ công chúng & truyền thông số",
+        "Sản xuất video ngắn, livestream sạch, podcast & báo chí đa nền tảng",
+        "Thiết kế đồ họa, trải nghiệm người dùng (UI/UX), mỹ thuật & kiến trúc nội thất",
+        "Âm nhạc, biểu diễn, xuất bản sách & công nghiệp văn hóa",
+        "Thời trang sáng tạo, nhiếp ảnh & tổ chức sự kiện"
+      ],
+      "tu_khoa_2027": [
+        "nghe thuat",
+        "nghe thuat tt",
+        "truyen thong",
+        "media",
+        "marketing",
+        "digital marketing",
+        "content",
+        "content creator",
+        "nha sang tao",
+        "thiet ke",
+        "designer",
+        "ui ux",
+        "do hoa",
+        "bao chi",
+        "pr",
+        "quan he cong chung",
+        "quay dung",
+        "video",
+        "podcast",
+        "nhiep anh",
+        "thoi trang",
+        "my thuat",
+        "am nhac",
+        "su kien",
+        "xuat ban"
+      ]
+    },
+    "dich_vu_doi_song": {
+      "label": "Dịch vụ – Đời sống",
+      "hanh_chinh": "Thổ",
+      "hanh_bo_tro": "Thủy",
+      "cap_hanh": "Thổ · Thủy",
+      "vai_tro_uu_the": "nguoi_giu_kho",
+      "nguon_co_dien_lien_ket": "Thổ tạo độ ổn định và tin cậy nơi phục vụ trực tiếp; Thủy giữ sự linh hoạt ứng xử theo từng vị khách.",
+      "nhip_nghe": "Phục vụ trực tiếp con người, giữ tiêu chuẩn trải nghiệm đồng đều qua nhiều lượt tiếp xúc mỗi ngày.",
+      "khau_tru_nhiep_qua_tai": "Dễ hao mòn tâm sức khi chiều theo yêu cầu đột xuất ngoài khung dịch vụ đã thống nhất.",
+      "hanh_dieu_hoa": ["Mộc", "Kim"],
+      "linh_vuc_2027": [
+        "Ẩm thực (F&B), chuỗi đồ uống & chế biến thực phẩm hằng ngày",
+        "Du lịch, lữ hành, khách sạn, homestay & quản lý vận hành lưu trú",
+        "Bán lẻ hàng tiêu dùng, siêu thị tiện ích & chuỗi cửa hàng địa phương",
+        "Chăm sóc sắc đẹp, spa, thể chất & dịch vụ gia đình",
+        "Vận tải hành khách, giao hàng đô thị & hỗ trợ đời sống dân sinh"
+      ],
+      "tu_khoa_2027": [
+        "dich vu",
+        "doi song",
+        "fnb",
+        "f b",
+        "nha hang",
+        "quan an",
+        "ca phe",
+        "do uong",
+        "am thuc",
+        "khach san",
+        "du lich",
+        "lu hanh",
+        "homestay",
+        "ban le",
+        "ban hang",
+        "cua hang",
+        "spa",
+        "lam dep",
+        "toc",
+        "cham soc khach hang",
+        "cskh",
+        "gym",
+        "the thao",
+        "gia dung"
+      ]
+    }
+  }
+}

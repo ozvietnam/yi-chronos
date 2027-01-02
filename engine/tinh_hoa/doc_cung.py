@@ -214,8 +214,10 @@ def _noi_ve_sao(loi: str, sao: str, cung: str) -> bool:
     return (not ten or ten.group(1) == sao) and not any(re.search(rf"(?<!\w){vi_palace(c)}(?!\w)", loi) for c, *_ in CUNG if c != cung)
 
 
-def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
+def _gom_cau(cac: list, cung: str, *, gender: str | None = None) -> tuple[list[dict], list[dict], list[dict]]:
     """(câu chính, câu để riêng, câu phiên âm chỉ dùng làm chứng cho ý nhiều sách cùng nói)."""
+    from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
+
     ra, thay, lam_chung = [], [], []
     khac: list[dict] = []
     da: set[int] = set()
@@ -239,7 +241,9 @@ def _gom_cau(cac: list, cung: str) -> tuple[list[dict], list[dict], list[dict]]:
         if phien_am or ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
             khac.append({"vi": "phu_co" if phien_am or ve != "nghe" else "cach_xem", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
-        loi = de_doc(a.get("source_quote") or "")
+        loi = loc_cau_theo_gioi_tuoi_0060(de_doc(a.get("source_quote") or ""), gender, None)
+        if not loi:
+            continue
         tu = _tu(loi)
         trung = next((c for c, t in thay if _gan_trung(t, tu)), None)
         if trung:                       # hai sách nói gần như một câu: gộp nguồn, không bắt khách đọc hai lần
@@ -300,7 +304,7 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         cac += [(y, "nguyet_do_so_menh", s, False) for s, y in (nguyet_do or {}).get(cung) or []]
         if cung != "menh" and (sach_bang or {}).get(cung):     # đã có lời dịch từ chữ Hán thì thôi bản phiên âm của đúng những trang ấy
             cac = [x for x in cac if not (x[0].get("book_corpus_id") == PHIEN_AM and (x[0].get("page_start") or 0) in TRANG_QUYEN_3)]
-        cau, khac, lam_chung = _gom_cau(cac, cung)
+        cau, khac, lam_chung = _gom_cau(cac, cung, gender=la_so.get("gender"))
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
                    "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau + lam_chung, cung, la, chi),
                    "doi_thuong": _tao_doi_thuong(cung, noi_ve, sao, bool(muon_tu)),

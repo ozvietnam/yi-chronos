@@ -125,7 +125,8 @@ def test_396_api_nam_que_strip_default_now_at_least_2027() -> None:
     assert r_default.headers["content-type"].startswith("image/svg+xml")
     assert r_default.headers.get("x-content-type-options") == "nosniff"
     joined = "\n".join(_svg_texts(r_default.text))
-    assert "NAY 2027" in joined
+    expected_year = max(2027, _RealDatetime.now().year)
+    assert f"NAY {expected_year}" in joined
     assert "NAY 2026" not in joined
     assert _find_simplified(joined) == []
 
