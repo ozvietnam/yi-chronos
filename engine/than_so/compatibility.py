@@ -250,6 +250,43 @@ def analyze_compatibility(
         "nên mức ~70–72 điểm là trung bình lý thuyết chứ không phải 'hợp hiếm'."
     )
 
+    sorted_by_pts = sorted(aspects, key=lambda x: (-x["points"], -x["weight"]))
+    strongest = sorted_by_pts[0]
+    friction = sorted(aspects, key=lambda x: (x["points"], -x["weight"]))[0]
+    high_cnt = sum(1 for x in aspects if x["score"] == "high")
+    med_cnt = sum(1 for x in aspects if x["score"] == "medium")
+    low_cnt = sum(1 for x in aspects if x["score"] == "low")
+    diff_mid = overall_pct - br["mean_pct"]
+    diff_txt = f"+{_fmt_vn_dec(diff_mid)}" if diff_mid >= 0 else _fmt_vn_dec(diff_mid)
+
+    name_a_short = chart_a["input"]["name_raw"]
+    name_b_short = chart_b["input"]["name_raw"]
+    comp_arch = describe_number(composite)
+    comp_arch_vi = comp_arch.get("archetype_vi") or f"Số {composite}"
+    comp_kws = ", ".join((comp_arch.get("keywords") or [])[:3])
+    yr_target = py_a.get("target_year") or py_b.get("target_year")
+
+    overall_read = (
+        f"{name_a_short} và {name_b_short} đạt {overall_pct}/100 ({SCORE_LABEL_VI[band]}, "
+        f"lệch {diff_txt} điểm so với trung bình lý thuyết {_fmt_vn_dec(br['mean_pct'])}): "
+        f"{high_cnt} lớp thuận khí · {med_cnt} lớp cần quan sát · {low_cnt} lớp ma sát hữu ích. "
+        f"Nổi bật nhất ở {strongest['name_vi']} ({strongest['a']}×{strongest['b']}, {strongest['label_vi']}); "
+        f"chỗ cần để tâm nhất là {friction['name_vi']} ({friction['a']}×{friction['b']}, {friction['label_vi']})."
+    )
+    overall_gap = (
+        f"Giữa {name_a_short} và {name_b_short}, lệch nhịp rõ nhất nằm ở {friction['name_vi']} "
+        f"({friction['a']}×{friction['b']}): {friction['gap']}"
+    )
+    overall_improve = (
+        f"{rel_hint} Thực hành neo đôi ({name_a_short} × {name_b_short}): {friction['improve']}"
+    )
+    composite_read = (
+        f"{name_a_short} (Đường Đời {lp_a}, gốc {root_digit(lp_a)}) ghép "
+        f"{name_b_short} (Đường Đời {lp_b}, gốc {root_digit(lp_b)}) thành {composite} — {comp_arch_vi}"
+        + (f" ({comp_kws})" if comp_kws else "")
+        + f". {comp_arch.get('strengths') or 'Trục đôi để hai bên cùng soi nhịp.'}"
+    )
+
     return {
         "schema_version": "v2-compat",
         "method_id": "pythagorean_compatibility_decoz_style",
@@ -265,34 +302,29 @@ def analyze_compatibility(
             "band": band,
             "label_vi": SCORE_LABEL_VI[band],
             "weighted_points": round(weighted, 3),
-            "read": (
-                f"Tổng hợp {overall_pct}/100 ({SCORE_LABEL_VI[band]}): "
-                "điểm phản ánh mức thuận khí cấu trúc — không phải lời tiên tri về tương lai quan hệ."
-            ),
+            "read": overall_read,
             "base_rate_note": base_rate_note,
-            "gap": "Bạn đang dùng điểm số để phán quan hệ thay vì quan sát ma sát cụ thể?",
-            "improve": rel_hint,
+            "gap": overall_gap,
+            "improve": overall_improve,
         },
         "composite_life_path": {
             "value": composite,
             "raw": composite_raw,
             "from": [lp_a, lp_b],
-            "archetype": describe_number(composite),
-            "read": (
-                f"Số ghép Đường Đời (gốc {root_digit(lp_a)}+{root_digit(lp_b)}→{composite}): "
-                "khí của ‘đôi như một thực thể’ — để quan sát, không để đoán vận."
-            ),
+            "archetype": comp_arch,
+            "read": composite_read,
         },
         "personal_year": {
             "a": py_a.get("value"),
             "b": py_b.get("value"),
-            "target_year": py_a.get("target_year") or py_b.get("target_year"),
+            "target_year": yr_target,
             "pair": year_pair,
             "read": (
                 None
                 if not year_pair
                 else (
-                    f"Năm cá nhân hiện tại {py_a.get('value')} × {py_b.get('value')}: "
+                    f"Năm {yr_target}: {name_a_short} ở năm cá nhân {py_a.get('value')} × "
+                    f"{name_b_short} ở năm cá nhân {py_b.get('value')} ({year_pair['label_vi']}) — "
                     f"{year_pair['dynamic_vi']}"
                 )
             ),
