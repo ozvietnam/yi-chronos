@@ -150,7 +150,7 @@ def _loi(so: int, hao: int | None = None) -> dict:
     r = bang_kinh()[so]
     m = r["hao"][hao] if hao else r["que"]
     return {"so": so, "ten": r["ten"], "hao": hao, "ten_hao": TEN_HAO[hao] if hao else None, "han": m["han"], "nay": m["nay"],
-            "ngo_tat_to": m["nghia"], "trang": m["trang"]}
+            "doi_chieu": m["nghia"], "trang": m["trang"]}
 
 
 def doc_que(cast, viec: str = "general", tu_the: str = "", ung: str = "", thang: int | None = None) -> dict:
@@ -197,7 +197,7 @@ def _tuong_loai() -> dict:
 
 
 def tuong_loai(que: str) -> dict | None:
-    """Vật, người, chỗ, bộ phận thân thể thuộc một quẻ (bảng của Thiệu Vĩ Hoa)."""
+    """Vật, người, chỗ, bộ phận thân thể thuộc một quẻ (tượng loại vạn vật, nguyên bản Chu Dịch phạm vi công cộng)."""
     return _tuong_loai().get(que)
 
 

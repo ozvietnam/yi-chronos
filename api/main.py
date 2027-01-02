@@ -7233,7 +7233,7 @@ def yi_wiki_interpret(req: MaiHoaInterpretRequest) -> dict:
         "cast": {**{k: {"upper": v.upper_que, "lower": v.lower_que, "name": v.name} for k, v in q.items()},
                  "moving_line": cast.moving_line, "formula_trace": cast.formula_trace, "inputs": cast.inputs, "ho_warning": cast.ho_warning},
         "bai_doc": bai,
-        "tuong_loai_van_vat": {"source": "Thiệu Vĩ Hoa, «Chu Dịch dự đoán học», tr. 45–60", "que": {x: tuong_loai(x) for x in don}},
+        "tuong_loai_van_vat": {"source": "Tượng loại vạn vật — nguyên bản Chu Dịch phạm vi công cộng", "que": {x: tuong_loai(x) for x in don}},
     }
 
 

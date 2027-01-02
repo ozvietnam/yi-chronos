@@ -120,7 +120,7 @@ const copied = ref(false);
         </div>
 
         <p class="footer-note">
-          Nguồn dữ liệu v2 — Tam Thiên Dịch Số + Kinh Dịch Trọn Bộ (Ngô Tất Tố).
+          Nguồn dữ liệu — nguyên bản Chu Dịch phạm vi công cộng &amp; tư liệu đối chiếu.
         </p>
       </template>
     </div>

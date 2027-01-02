@@ -91,6 +91,13 @@ def _day_pillar_shift_note(hour_branch: str) -> str | None:
     return None
 
 
+def _mai_hoa_hexagram_info(binary: str) -> dict[str, Any]:
+    """Lấy thông tin quẻ cho Mai Hoa, lược bỏ `name_en` (giao diện chỉ dùng tiếng Việt)."""
+    info = hexagram_info(binary)
+    info.pop("name_en", None)
+    return info
+
+
 def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") -> dict[str, Any]:
     """Lập một quẻ Mai Hoa theo thời điểm `moment_iso` (Chánh / Hổ / Biến / Thể–Dụng)."""
     state = calculate_chronos_state(moment_iso, timezone)
@@ -116,9 +123,9 @@ def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") 
     dung_el = TRIGRAM_ELEMENT[dung_trigram]
     rel = _evaluate_the_dung(the_el, dung_el)
 
-    chanh = hexagram_info(chanh_bin)
-    ho = hexagram_info(ho_bin)
-    bien = hexagram_info(bien_bin)
+    chanh = _mai_hoa_hexagram_info(chanh_bin)
+    ho = _mai_hoa_hexagram_info(ho_bin)
+    bien = _mai_hoa_hexagram_info(bien_bin)
 
     day_parts = state.ganzhi.day.split()
     hour_branch = state.ganzhi.hour.split()[-1]
