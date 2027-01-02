@@ -26,6 +26,11 @@ const loading = ref(false);
 const error = ref("");
 let reqSeq = 0;
 const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+const asText = (v) => (typeof v === "string" ? v.trim() : "");
+const asNumText = (v) => (typeof v === "number" && Number.isFinite(v) ? String(v) : asText(v));
+const asTextList = (v) => (Array.isArray(v) ? v.map(asText).filter(Boolean) : []);
+const locNhanNguon = (v) => asText(v).replace(/PUBLIC[- ]DOMAIN/gi, "cổ thư phạm vi công cộng");
+
 const dlnDualCard = computed(() => {
   const first = dlnResult.value?.tam_truyen?.[0];
   return first ? layHinhTuongHanh(first.ngu_hanh) : null;
@@ -37,6 +42,278 @@ const thaiAtDualCard = computed(() => {
   const token = rawTen ? rawTen.split(/\s|\(/)[0] : "";
   if (!token || /^[1-8]$/.test(token)) return null;
   return layHinhTuongQuai(token);
+});
+
+const dlnReading = computed(() => asPlainObj(dlnResult.value?.reading_3_layers));
+const dlnL1 = computed(() => {
+  const o = asPlainObj(dlnReading.value?.layer_1_doi_thuong);
+  if (!o) return null;
+  const rawSteps = asPlainObj(o.nhip_3_buoc);
+  const steps = rawSteps
+    ? [
+        ["mo_dau", "Mở đầu"],
+        ["chuyen_tiep", "Chuyển tiếp"],
+        ["thu_hoach", "Thu hoạch"],
+      ]
+        .map(([key, fallbackLabel]) => {
+          const item = asPlainObj(rawSteps[key]);
+          if (!item) return null;
+          const buoc = asText(item.buoc) || fallbackLabel;
+          const title = asText(item.title_vi);
+          const detail = asText(item.detail_vi);
+          const goiY = asText(item.goi_y_thuc_hanh_vi);
+          if (!title && !detail && !goiY) return null;
+          return { key, buoc, title, detail, goiY };
+        })
+        .filter(Boolean)
+    : [];
+  const data = {
+    title: asText(o.title_vi),
+    openingMood: asText(o.opening_mood_vi),
+    summary: asText(o.summary_vi),
+    steps,
+    machVanHanh: asText(o.mach_van_hanh_vi),
+    nhipChinh2027: asText(o.nhip_chinh_2027_vi),
+    diemDung: asText(o.diem_dung_kiem_tra_vi),
+    ranhGioi: asText(o.ranh_gioi_vi),
+  };
+  const hasAny =
+    data.title ||
+    data.openingMood ||
+    data.summary ||
+    data.steps.length > 0 ||
+    data.machVanHanh ||
+    data.nhipChinh2027 ||
+    data.diemDung ||
+    data.ranhGioi;
+  return hasAny ? data : null;
+});
+
+const dlnL2 = computed(() => {
+  const o = asPlainObj(dlnReading.value?.layer_2_cau_truc);
+  if (!o) return null;
+  const tm = asPlainObj(o.tong_mon);
+  const tdb = asPlainObj(o.thien_dia_ban);
+  const ttNh = asPlainObj(o.tuong_tac_ngu_hanh);
+  const tk = asPlainObj(o.tuan_khong);
+  const thanTuong = asPlainObj(o.than_tuong_chu_dao);
+  const rawPhanBo = asPlainObj(ttNh?.phan_bo_hanh_tam_truyen);
+  const phanBo = rawPhanBo
+    ? Object.entries(rawPhanBo)
+        .map(([k, v]) => {
+          const val = asNumText(v);
+          return k.trim() && val ? `${k.trim()}: ${val}` : "";
+        })
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+  const tuKhoaList = Array.isArray(o.tu_khoa_phan_tich)
+    ? o.tu_khoa_phan_tich
+        .map((raw, idx) => {
+          const item = asPlainObj(raw);
+          if (!item) return null;
+          const duoi = asText(item.duoi);
+          const tren = asText(item.tren);
+          const hanhDuoi = asText(item.hanh_duoi);
+          const hanhTren = asText(item.hanh_tren);
+          const quanHe = asText(item.quan_he_khoa);
+          const tuongTac = asText(item.tuong_tac_ngu_hanh);
+          const thienTuong = asText(item.thien_tuong);
+          if (!duoi && !tren && !quanHe && !tuongTac && !thienTuong) return null;
+          return {
+            key: asNumText(item.khoa) || String(idx + 1),
+            nhan: asText(item.nhan) || `Khóa ${asNumText(item.khoa) || idx + 1}`,
+            duoi,
+            tren,
+            hanhDuoi,
+            hanhTren,
+            quanHe,
+            tuongTac,
+            thienTuong,
+          };
+        })
+        .filter(Boolean)
+    : [];
+  const tamTruyenList = Array.isArray(o.tam_truyen_phan_tich)
+    ? o.tam_truyen_phan_tich
+        .map((raw, idx) => {
+          const item = asPlainObj(raw);
+          if (!item) return null;
+          const bac = asText(item.bac);
+          const chi = asText(item.chi);
+          const nguHanh = asText(item.ngu_hanh);
+          const lucThan = asText(item.luc_than);
+          const thienTuong = asText(item.thien_tuong);
+          if (!bac && !chi && !nguHanh && !lucThan && !thienTuong) return null;
+          return {
+            key: bac || String(idx + 1),
+            bac: bac || `Bước ${idx + 1}`,
+            chi,
+            nguHanh,
+            lucThan,
+            thienTuong,
+            isTuanKhong: item.is_tuan_khong === true,
+            chuyenTiep: asText(item.chuyen_tiep_sang_buoc_sau),
+          };
+        })
+        .filter(Boolean)
+    : [];
+  const tongMonSummary = tm
+    ? [
+        asText(tm.ten),
+        asText(tm.co_che_chon_vi),
+        asText(tm.ly_do_khoi_truyen),
+        asNumText(tm.so_khoa_phan_biet) ? `${asNumText(tm.so_khoa_phan_biet)} khóa phân biệt` : "",
+        asNumText(tm.so_khoa_co_khac) ? `${asNumText(tm.so_khoa_co_khac)} khóa có khắc` : "",
+      ].filter(Boolean).join(" · ")
+    : "";
+  const thienDiaSummary = tdb
+    ? [
+        asText(tdb.dang_xoay),
+        asNumText(tdb.offset_mod12) ? `độ lệch ${asNumText(tdb.offset_mod12)} (mod 12)` : "",
+        asText(tdb.nguyet_tuong_ten) || asText(tdb.nguyet_tuong),
+        asText(tdb.ky_thoi_gian),
+        asText(tdb.can_ky_cung) ? `can ký cung ${asText(tdb.can_ky_cung)}` : "",
+        asText(tdb.quy_nhan_thien) || asText(tdb.quy_nhan_dia)
+          ? `Quý Nhân: ${[asText(tdb.quy_nhan_thien), asText(tdb.quy_nhan_dia)].filter(Boolean).join(" / ")}`
+          : "",
+        asText(tdb.chieu_an_tuong) ? `chiều ${asText(tdb.chieu_an_tuong)}` : "",
+      ].filter(Boolean).join(" · ")
+    : "";
+  const nguHanhSummary = ttNh
+    ? [
+        asText(ttNh.so_sang_trung) ? `Sơ → Trung: ${asText(ttNh.so_sang_trung)}` : "",
+        asText(ttNh.trung_sang_mat) ? `Trung → Mạt: ${asText(ttNh.trung_sang_mat)}` : "",
+        asText(ttNh.so_so_voi_can_ngay) ? `Sơ so Can ngày: ${asText(ttNh.so_so_voi_can_ngay)}` : "",
+        asText(ttNh.mat_so_voi_can_ngay) ? `Mạt so Can ngày: ${asText(ttNh.mat_so_voi_can_ngay)}` : "",
+        phanBo ? `Phân bố hành: ${phanBo}` : "",
+      ].filter(Boolean).join(" · ")
+    : "";
+  const tuanKhongSummary = tk
+    ? [
+        asTextList(tk.cap_chi_khong).length ? `Cặp không: ${asTextList(tk.cap_chi_khong).join(", ")}` : "",
+        asTextList(tk.bac_tam_truyen_cham_khong).length ? `Chạm không: ${asTextList(tk.bac_tam_truyen_cham_khong).join(", ")}` : "",
+        asNumText(tk.so_o_ban_12_cham_khong) ? `${asNumText(tk.so_o_ban_12_cham_khong)} ô bàn 12 chạm không` : "",
+      ].filter(Boolean).join(" · ")
+    : "";
+  const thanTuongSummary = thanTuong
+    ? [
+        asText(thanTuong.so_truyen) ? `Sơ: ${asText(thanTuong.so_truyen)}` : "",
+        asText(thanTuong.trung_truyen) ? `Trung: ${asText(thanTuong.trung_truyen)}` : "",
+        asText(thanTuong.mat_truyen) ? `Mạt: ${asText(thanTuong.mat_truyen)}` : "",
+        asTextList(thanTuong.tu_khoa_tuong).length ? `Tứ Khóa: ${asTextList(thanTuong.tu_khoa_tuong).join(", ")}` : "",
+      ].filter(Boolean).join(" · ")
+    : "";
+  const data = {
+    title: asText(o.title_vi),
+    tongMonSummary,
+    thienDiaSummary,
+    nguHanhSummary,
+    tuanKhongSummary,
+    thanTuongSummary,
+    tuKhoaList,
+    tamTruyenList,
+  };
+  const hasAny =
+    data.title ||
+    data.tongMonSummary ||
+    data.thienDiaSummary ||
+    data.nguHanhSummary ||
+    data.tuanKhongSummary ||
+    data.thanTuongSummary ||
+    data.tuKhoaList.length > 0 ||
+    data.tamTruyenList.length > 0;
+  return hasAny ? data : null;
+});
+
+const dlnL3 = computed(() => {
+  const o = asPlainObj(dlnReading.value?.layer_3_co_truyen);
+  if (!o) return null;
+  const data = {
+    title: locNhanNguon(o.title_vi),
+    sourceName: locNhanNguon(o.source_name),
+    licenseLabel: locNhanNguon(o.license_spdx),
+    dongTruyenThong: locNhanNguon(o.dong_truyen_thong),
+    nguyenTac: locNhanNguon(o.nguyen_tac_tham_chieu_vi),
+    coCheList: Array.isArray(o.co_che_duoc_cai_dat)
+      ? o.co_che_duoc_cai_dat.map(locNhanNguon).filter(Boolean)
+      : [],
+    luuY: locNhanNguon(o.luu_y_gioi_han_vi),
+    ghiChu: locNhanNguon(o.ghi_chu_nhan_thuc),
+  };
+  const hasAny =
+    data.title ||
+    data.sourceName ||
+    data.licenseLabel ||
+    data.dongTruyenThong ||
+    data.nguyenTac ||
+    data.coCheList.length > 0 ||
+    data.luuY ||
+    data.ghiChu;
+  return hasAny ? data : null;
+});
+
+const thaiAtReading = computed(() => asPlainObj(thaiAtResult.value?.reading_3_layers));
+const thaiAtL1 = computed(() => {
+  const o = asPlainObj(thaiAtReading.value?.layer_1_doi_thuong);
+  if (!o) return null;
+  const data = {
+    mocThoiGian: asText(o.moc_thoi_gian_vi),
+    nhanDienNhanh: asText(o.nhan_dien_nhanh),
+    nhipHanhDong: asText(o.nhip_hanh_dong),
+    viecNenLam: asText(o.viec_nen_lam),
+    dieuNenGiam: asText(o.dieu_nen_giam),
+    goiY2027: asText(o.goi_y_2027),
+    tongKet: asText(o.tong_ket),
+  };
+  const hasAny =
+    data.mocThoiGian ||
+    data.nhanDienNhanh ||
+    data.nhipHanhDong ||
+    data.viecNenLam ||
+    data.dieuNenGiam ||
+    data.goiY2027 ||
+    data.tongKet;
+  return hasAny ? data : null;
+});
+
+const thaiAtL2 = computed(() => {
+  const o = asPlainObj(thaiAtReading.value?.layer_2_cau_truc);
+  if (!o) return null;
+  const rawGhiChu = asText(o.ghi_chu_phap);
+  const data = {
+    cheDo: asText(o.che_do),
+    cuc72: asNumText(o.cuc_72),
+    donLoai: asText(o.don_loai),
+    hanhKhiTomTat: asText(o.hanh_khi_tom_tat),
+    ghiChuPhap: rawGhiChu ? formatGhiChuThaiAt(rawGhiChu) : "",
+  };
+  const hasAny =
+    data.cheDo ||
+    data.cuc72 ||
+    data.donLoai ||
+    data.hanhKhiTomTat ||
+    data.ghiChuPhap;
+  return hasAny ? data : null;
+});
+
+const thaiAtL3 = computed(() => {
+  const o = asPlainObj(thaiAtReading.value?.layer_3_co_truyen);
+  if (!o) return null;
+  const data = {
+    nguonCoTruyen: locNhanNguon(o.nguon_co_truyen),
+    licenseLabel: locNhanNguon(o.license_spdx),
+    nguyenTacChuKy: locNhanNguon(o.nguyen_tac_chu_ky),
+    ghiChuDoPhu: locNhanNguon(o.ghi_chu_do_phu_mo_hinh),
+    ranhGioiNhanThuc: locNhanNguon(o.ranh_gioi_nhan_thuc),
+  };
+  const hasAny =
+    data.nguonCoTruyen ||
+    data.licenseLabel ||
+    data.nguyenTacChuKy ||
+    data.ghiChuDoPhu ||
+    data.ranhGioiNhanThuc;
+  return hasAny ? data : null;
 });
 
 async function runDaiLucNham() {
@@ -200,6 +477,71 @@ async function runThaiAt() {
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ dlnDualCard.cam_lai }}</p>
         </div>
+        <div v-if="dlnL1" class="tt-3l-wrap">
+          <section class="tt-3l-card" data-tier="1" data-test="dln-3layer-t1" aria-label="Bản đọc đời thường Đại Lục Nhâm">
+            <p v-if="dlnL1.title" class="tt-3l-kicker">{{ dlnL1.title }}</p>
+            <p v-if="dlnL1.openingMood" class="tt-3l-mood">{{ dlnL1.openingMood }}</p>
+            <p v-if="dlnL1.summary" class="tt-3l-summary">{{ dlnL1.summary }}</p>
+            <div v-if="dlnL1.steps.length" class="tt-3l-step-grid">
+              <article v-for="step in dlnL1.steps" :key="step.key" class="tt-3l-step">
+                <p class="tt-3l-step-label">{{ step.buoc }}</p>
+                <p v-if="step.title" class="tt-3l-step-title">{{ step.title }}</p>
+                <p v-if="step.detail" class="tt-3l-text">{{ step.detail }}</p>
+                <p v-if="step.goiY" class="tt-3l-tip"><strong>Gợi ý thực hành:</strong> {{ step.goiY }}</p>
+              </article>
+            </div>
+            <p v-if="dlnL1.machVanHanh" class="tt-3l-line"><strong>Mạch vận hành:</strong> {{ dlnL1.machVanHanh }}</p>
+            <p v-if="dlnL1.nhipChinh2027" class="tt-3l-line"><strong>Nhịp chính 2027:</strong> {{ dlnL1.nhipChinh2027 }}</p>
+            <p v-if="dlnL1.diemDung" class="tt-3l-line"><strong>Điểm dừng kiểm tra:</strong> {{ dlnL1.diemDung }}</p>
+            <p v-if="dlnL1.ranhGioi" class="tt-3l-boundary">{{ dlnL1.ranhGioi }}</p>
+          </section>
+
+          <details v-if="dlnL2" class="tt-3l-drawer" data-tier="2" data-test="dln-3layer-t2">
+            <summary>Tầng 2 · Phân tích cấu trúc Đại Lục Nhâm</summary>
+            <div class="tt-3l-drawer-body">
+              <p v-if="dlnL2.title" class="tt-3l-line"><strong>{{ dlnL2.title }}</strong></p>
+              <p v-if="dlnL2.tongMonSummary" class="tt-3l-line"><strong>Tông Môn:</strong> {{ dlnL2.tongMonSummary }}</p>
+              <p v-if="dlnL2.thienDiaSummary" class="tt-3l-line"><strong>Thiên – Địa bàn:</strong> {{ dlnL2.thienDiaSummary }}</p>
+              <p v-if="dlnL2.nguHanhSummary" class="tt-3l-line"><strong>Tương tác ngũ hành:</strong> {{ dlnL2.nguHanhSummary }}</p>
+              <p v-if="dlnL2.tuanKhongSummary" class="tt-3l-line"><strong>Tuần Không:</strong> {{ dlnL2.tuanKhongSummary }}</p>
+              <p v-if="dlnL2.thanTuongSummary" class="tt-3l-line"><strong>Thần Tướng chủ đạo:</strong> {{ dlnL2.thanTuongSummary }}</p>
+              <ul v-if="dlnL2.tamTruyenList.length" class="tt-3l-list">
+                <li v-for="t in dlnL2.tamTruyenList" :key="t.key">
+                  <strong>{{ t.bac }}:</strong>
+                  {{ [t.chi, t.nguHanh, t.lucThan, t.thienTuong].filter(Boolean).join(" · ") }}
+                  <span v-if="t.isTuanKhong"> (chạm Tuần Không)</span>
+                  <span v-if="t.chuyenTiep"> — chuyển tiếp: {{ t.chuyenTiep }}</span>
+                </li>
+              </ul>
+              <ul v-if="dlnL2.tuKhoaList.length" class="tt-3l-list">
+                <li v-for="k in dlnL2.tuKhoaList" :key="k.key">
+                  <strong>{{ k.nhan }}:</strong>
+                  {{ [k.duoi, k.tren].filter(Boolean).join(" / ") }}
+                  <span v-if="k.hanhDuoi || k.hanhTren"> ({{ [k.hanhDuoi, k.hanhTren].filter(Boolean).join(" → ") }})</span>
+                  <span v-if="k.quanHe"> · {{ k.quanHe }}</span>
+                  <span v-if="k.tuongTac"> · {{ k.tuongTac }}</span>
+                  <span v-if="k.thienTuong"> · {{ k.thienTuong }}</span>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details v-if="dlnL3" class="tt-3l-drawer" data-tier="3" data-test="dln-3layer-t3">
+            <summary>Tầng 3 · Nguồn cổ truyền phạm vi công cộng</summary>
+            <div class="tt-3l-drawer-body">
+              <p v-if="dlnL3.title" class="tt-3l-line"><strong>{{ dlnL3.title }}</strong></p>
+              <p v-if="dlnL3.sourceName" class="tt-3l-line"><strong>Nguồn gốc:</strong> {{ dlnL3.sourceName }}</p>
+              <p v-if="dlnL3.licenseLabel" class="tt-3l-line"><strong>Phạm vi bản quyền:</strong> {{ dlnL3.licenseLabel }}</p>
+              <p v-if="dlnL3.dongTruyenThong" class="tt-3l-line"><strong>Dòng truyền thống:</strong> {{ dlnL3.dongTruyenThong }}</p>
+              <p v-if="dlnL3.nguyenTac" class="tt-3l-line"><strong>Nguyên tắc tham chiếu:</strong> {{ dlnL3.nguyenTac }}</p>
+              <ul v-if="dlnL3.coCheList.length" class="tt-3l-list">
+                <li v-for="(item, idx) in dlnL3.coCheList" :key="idx">{{ item }}</li>
+              </ul>
+              <p v-if="dlnL3.luuY" class="tt-3l-line"><strong>Giới hạn diễn giải:</strong> {{ dlnL3.luuY }}</p>
+              <p v-if="dlnL3.ghiChu" class="tt-3l-boundary">{{ dlnL3.ghiChu }}</p>
+            </div>
+          </details>
+        </div>
         <h4>Tứ Khóa</h4>
         <div class="tt-chip-row">
           <div v-for="k in dlnResult.tu_khoa" :key="k.khoa" class="tt-chip">
@@ -247,6 +589,41 @@ async function runThaiAt() {
             <p><strong>Đời sống 2027:</strong> {{ thaiAtDualCard.doi_song_2027 }}</p>
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ thaiAtDualCard.cam_lai }}</p>
+        </div>
+        <div v-if="thaiAtL1" class="tt-3l-wrap">
+          <section class="tt-3l-card" data-tier="1" data-test="thai-at-3layer-t1" aria-label="Bản đọc đời thường Thái Ất">
+            <p v-if="thaiAtL1.mocThoiGian" class="tt-3l-kicker">{{ thaiAtL1.mocThoiGian }}</p>
+            <p v-if="thaiAtL1.nhanDienNhanh" class="tt-3l-summary">{{ thaiAtL1.nhanDienNhanh }}</p>
+            <p v-if="thaiAtL1.nhipHanhDong" class="tt-3l-line"><strong>Nhịp hành động:</strong> {{ thaiAtL1.nhipHanhDong }}</p>
+            <div v-if="thaiAtL1.viecNenLam || thaiAtL1.dieuNenGiam" class="tt-dual-grid">
+              <p v-if="thaiAtL1.viecNenLam" class="tt-3l-step"><strong>Việc nên làm:</strong> {{ thaiAtL1.viecNenLam }}</p>
+              <p v-if="thaiAtL1.dieuNenGiam" class="tt-3l-step"><strong>Điều nên giảm:</strong> {{ thaiAtL1.dieuNenGiam }}</p>
+            </div>
+            <p v-if="thaiAtL1.goiY2027" class="tt-3l-line"><strong>Gợi ý 2027:</strong> {{ thaiAtL1.goiY2027 }}</p>
+            <p v-if="thaiAtL1.tongKet" class="tt-3l-boundary">{{ thaiAtL1.tongKet }}</p>
+          </section>
+
+          <details v-if="thaiAtL2" class="tt-3l-drawer" data-tier="2" data-test="thai-at-3layer-t2">
+            <summary>Tầng 2 · Cấu trúc Thái Ất</summary>
+            <div class="tt-3l-drawer-body">
+              <p v-if="thaiAtL2.cheDo" class="tt-3l-line"><strong>Chế độ:</strong> {{ thaiAtL2.cheDo }}</p>
+              <p v-if="thaiAtL2.cuc72" class="tt-3l-line"><strong>Cục 72:</strong> {{ thaiAtL2.cuc72 }}</p>
+              <p v-if="thaiAtL2.donLoai" class="tt-3l-line"><strong>Độn:</strong> {{ thaiAtL2.donLoai }}</p>
+              <p v-if="thaiAtL2.hanhKhiTomTat" class="tt-3l-line"><strong>Tóm tắt hành khí:</strong> {{ thaiAtL2.hanhKhiTomTat }}</p>
+              <p v-if="thaiAtL2.ghiChuPhap" class="tt-3l-boundary"><strong>Ghi chú phép tính:</strong> {{ thaiAtL2.ghiChuPhap }}</p>
+            </div>
+          </details>
+
+          <details v-if="thaiAtL3" class="tt-3l-drawer" data-tier="3" data-test="thai-at-3layer-t3">
+            <summary>Tầng 3 · Nguồn cổ truyền phạm vi công cộng</summary>
+            <div class="tt-3l-drawer-body">
+              <p v-if="thaiAtL3.nguonCoTruyen" class="tt-3l-line"><strong>Nguồn cổ truyền:</strong> {{ thaiAtL3.nguonCoTruyen }}</p>
+              <p v-if="thaiAtL3.licenseLabel" class="tt-3l-line"><strong>Phạm vi bản quyền:</strong> {{ thaiAtL3.licenseLabel }}</p>
+              <p v-if="thaiAtL3.nguyenTacChuKy" class="tt-3l-line"><strong>Nguyên tắc chu kỳ:</strong> {{ thaiAtL3.nguyenTacChuKy }}</p>
+              <p v-if="thaiAtL3.ghiChuDoPhu" class="tt-3l-line"><strong>Độ phủ mô hình:</strong> {{ thaiAtL3.ghiChuDoPhu }}</p>
+              <p v-if="thaiAtL3.ranhGioiNhanThuc" class="tt-3l-boundary">{{ thaiAtL3.ranhGioiNhanThuc }}</p>
+            </div>
+          </details>
         </div>
         <p class="tt-muted">
           Ghi chú phép tính: {{ formatGhiChuThaiAt(thaiAtResult.toan_so.ghi_chu_phap) }}.
@@ -470,4 +847,121 @@ async function runThaiAt() {
   color: var(--read-text-dim); padding: 4px 0;
 }
 .tt-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
+.tt-3l-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-3l-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  border-left: 3px solid var(--read-jade);
+  background: var(--read-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-3l-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-jade-soft);
+}
+.tt-3l-mood {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--read-text-dim);
+}
+.tt-3l-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--read-heading);
+}
+.tt-3l-step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+}
+.tt-3l-step {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--read-text-soft);
+}
+.tt-3l-step-label {
+  margin: 0 0 3px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.tt-3l-step-title {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--read-text);
+}
+.tt-3l-text,
+.tt-3l-tip,
+.tt-3l-line {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.tt-3l-tip { margin-top: 5px; color: var(--read-text); }
+.tt-3l-boundary {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--read-cite-bg);
+  border-left: 2px solid var(--read-cite-accent);
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--read-text-dim);
+}
+.tt-3l-drawer {
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+  padding: 0 12px;
+}
+.tt-3l-drawer > summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--read-text-soft);
+}
+.tt-3l-drawer > summary:focus-visible {
+  outline: 2px solid var(--read-link);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.tt-3l-drawer-body {
+  padding: 4px 0 12px;
+  border-top: 1px dashed var(--read-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tt-3l-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--read-text-soft);
+}
+.tt-3l-list li + li { margin-top: 3px; }
 </style>
