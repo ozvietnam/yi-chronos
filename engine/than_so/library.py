@@ -130,7 +130,7 @@ def chaldean_flat_name_compound(name: str) -> dict:
 
 def campbell_inclusion_meta() -> dict:
     return {
-        "name_vi": "Bảng Bao Hàm (Inclusion Table)",
+        "name_vi": "Bảng Bao Hàm",
         "provenance": "campbell-your-days-are-numbered",
         "note": (
             "Florence Campbell: đếm tần suất chữ-số 1–9 trong tên. "

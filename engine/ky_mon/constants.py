@@ -79,6 +79,19 @@ TINH_NGU_HANH = {
     "禽": "Thổ", "心": "Kim", "柱": "Kim", "英": "Hỏa", "芮": "Thổ",
 }
 
+# 9 tinh Kim Hàm Ngọc Kính (gpan — bàn ngày, tách riêng khỏi 9 tinh bàn giờ TINH_VN)
+EXTRA_TINH_VN = {
+    "咸池": "Hàm Trì",
+    "天乙": "Thiên Ất",
+    "天符": "Thiên Phù",
+    "太乙": "Thái Ất",
+    "太陰": "Thái Âm",
+    "招搖": "Chiêu Dao",
+    "攝提": "Nhiếp Đề",
+    "軒轅": "Hiên Viên",
+    "青龍": "Thanh Long",
+}
+
 # 8 thần (Bát thần — cả Dương Cục và Âm Cục theo phái Lưu Bá Ôn / kinqimen)
 THAN_VN = {
     "符": "Trị Phù",      # 值符, đứng đầu (đại cát)

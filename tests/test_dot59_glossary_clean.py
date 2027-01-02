@@ -112,3 +112,17 @@ def test_glossary_tier1_definitions_remove_feudal_stigma() -> None:
             assert bad not in text, (key, bad, text)
     assert "không phải chẩn đoán bệnh lý y khoa" in GLOSSARY["bệnh"].nghia_co_ban
     assert "không phải chẩn đoán y khoa" in GLOSSARY["bệnh_thuốc"].nghia_co_ban
+
+
+def test_glossary_uses_traditional_chinese_no_18_simplified_variants() -> None:
+    forbidden_simplified = "临从伤关杀枭气药虚财长颠极损胜数余强"
+    hits: list[str] = []
+    for key, cd in GLOSSARY.items():
+        for field_name, val in (
+            ("chu_han", cd.chu_han),
+            ("han_viet_explained", cd.han_viet_explained),
+        ):
+            bad = [ch for ch in forbidden_simplified if ch in (val or "")]
+            if bad:
+                hits.append(f"{key}.{field_name}: {bad} in {val!r}")
+    assert not hits, "\n".join(hits)
