@@ -132,9 +132,9 @@ describe("nhanTuongCardPng (100% cục bộ · không gửi ảnh đi)", () => {
       expect(c.y).toBeLessThan(204);
     }
     expect(stationCalls[0].fillStyle).toBe("#e8be5a");
-    expect(stationCalls[1].fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(stationCalls[1].fillStyle).toBe("rgba(240,230,213,0.55)");
     expect(stationCalls[2].fillStyle).toBe("#e8be5a");
-    expect(stationCalls[3].fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(stationCalls[3].fillStyle).toBe("rgba(240,230,213,0.55)");
 
     // Tương thích ngược khi không truyền options.stationFlags -> fallback report.stationsUsed
     const fakeCtxFallback = makeFakeCtx();
@@ -143,9 +143,9 @@ describe("nhanTuongCardPng (100% cục bộ · không gửi ảnh đi)", () => {
       { ...rep, stationsUsed: { face: false, palm: true, fp: false, voice: true } },
       { ctx: fakeCtxFallback },
     );
-    expect(fakeCtxFallback.textCalls.find((c) => c.text === "Mặt")?.fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(fakeCtxFallback.textCalls.find((c) => c.text === "Mặt")?.fillStyle).toBe("rgba(240,230,213,0.55)");
     expect(fakeCtxFallback.textCalls.find((c) => c.text === "Chỉ tay")?.fillStyle).toBe("#e8be5a");
-    expect(fakeCtxFallback.textCalls.find((c) => c.text === "Vân tay")?.fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(fakeCtxFallback.textCalls.find((c) => c.text === "Vân tay")?.fillStyle).toBe("rgba(240,230,213,0.55)");
     expect(fakeCtxFallback.textCalls.find((c) => c.text === "Thanh âm")?.fillStyle).toBe("#e8be5a");
 
     // Fallback mảng stationsUsed (ví dụ caller cũ chưa chuyển sang object)
@@ -156,14 +156,14 @@ describe("nhanTuongCardPng (100% cục bộ · không gửi ảnh đi)", () => {
       { ctx: fakeCtxArray },
     );
     expect(fakeCtxArray.textCalls.find((c) => c.text === "Mặt")?.fillStyle).toBe("#e8be5a");
-    expect(fakeCtxArray.textCalls.find((c) => c.text === "Chỉ tay")?.fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(fakeCtxArray.textCalls.find((c) => c.text === "Chỉ tay")?.fillStyle).toBe("rgba(240,230,213,0.55)");
     expect(fakeCtxArray.textCalls.find((c) => c.text === "Vân tay")?.fillStyle).toBe("#e8be5a");
-    expect(fakeCtxArray.textCalls.find((c) => c.text === "Thanh âm")?.fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(fakeCtxArray.textCalls.find((c) => c.text === "Thanh âm")?.fillStyle).toBe("rgba(240,230,213,0.55)");
 
     // Fallback channelsUsed thật từ buildThreeLayer2027Report() khi không có stationFlags/stationsUsed
     const fakeCtxChannels = makeFakeCtx();
     drawMirrorCardToCanvas({ width: 0, height: 0 }, rep, { ctx: fakeCtxChannels });
-    expect(fakeCtxChannels.textCalls.find((c) => c.text === "Mặt")?.fillStyle).toBe("rgba(240,230,213,0.45)");
+    expect(fakeCtxChannels.textCalls.find((c) => c.text === "Mặt")?.fillStyle).toBe("rgba(240,230,213,0.55)");
     expect(fakeCtxChannels.textCalls.find((c) => c.text === "Chỉ tay")?.fillStyle).toBe("#e8be5a");
     expect(fakeCtxChannels.textCalls.find((c) => c.text === "Vân tay")?.fillStyle).toBe("#e8be5a");
     expect(fakeCtxChannels.textCalls.find((c) => c.text === "Thanh âm")?.fillStyle).toBe("#e8be5a");

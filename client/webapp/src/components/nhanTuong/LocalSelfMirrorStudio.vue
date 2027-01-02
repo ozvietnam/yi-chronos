@@ -31,10 +31,11 @@ import { buildLocalStationFacts, matchLocalStationCards } from "../../utils/nhan
 import localAstPack from "../../data/nhanTuongTuSoiCards.json";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
-import { exportMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
+import { shareOrDownloadMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
 import { measureMicrophone5s } from "../../utils/nhanTuongVoiceMeter.js";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
+import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
 
 const emit = defineEmits(["open-hoi-tu", "report-ready"]);
 
@@ -43,6 +44,7 @@ const bufferClearedNotice = ref("");
 const localError = ref("");
 const report = ref(null);
 const reportAstCards = ref([]);
+const reportStationFlags = ref({ face: false, palm: false, fp: false, voice: false });
 const sentToHoiTu = ref(false);
 const copyNotice = ref("");
 const doneHabits = ref([]);
@@ -761,6 +763,7 @@ function generateLocalReport() {
       ? FP_PATTERN_LABELS[manualFpPattern.value]
       : (fpResult?.patternLabel || FP_PATTERN_LABELS.chua_ro);
 
+  reportStationFlags.value = { ...stationReady.value };
   report.value = built;
   doneHabits.value = [];
   sentToHoiTu.value = false;
@@ -892,6 +895,13 @@ function applyQuickDemo(demo) {
   voiceError.value = "";
   resetFaceFrame();
   Object.assign(palmBox, DEFAULT_PALM_BOX);
+  palmHand.value = "";
+  palmLines.tam = "";
+  palmLines.tri = "";
+  palmLines.sinh = "";
+  ratio2d4d.value = "";
+  fpFingerCount.value = 1;
+  breathRatePerMin.value = "";
   sleepHours.value = demo.sleepHours;
   stressLevel.value = demo.stressLevel;
   postureSteady.value = demo.postureSteady;
@@ -934,9 +944,15 @@ function printLocalCard() {
 
 async function saveLocalCardPng() {
   if (!report.value) return;
-  const ok = await exportMirrorCardPng(report.value, "yi-the-tu-soi-2027.png");
-  if (ok) {
+  const res = await shareOrDownloadMirrorCardPng(report.value, "yi-the-tu-soi-2027.png", {
+    stationFlags: reportStationFlags.value,
+  });
+  if (res?.mode === "shared") {
+    flashCopyNotice("Đã mở bảng chia sẻ ảnh thẻ 2027.");
+  } else if (res?.mode === "downloaded") {
     flashCopyNotice("Đã tải ảnh thẻ 2027 (PNG) ngay trên máy.");
+  } else if (res?.mode === "cancelled") {
+    flashCopyNotice("Đã hủy chia sẻ ảnh thẻ 2027.");
   } else {
     flashCopyNotice("Trình duyệt chưa hỗ trợ xuất ảnh PNG trực tiếp — hãy dùng nút In / Lưu PDF.");
   }
@@ -967,6 +983,7 @@ function resetEverything() {
   showPalmCreaseFilter.value = false;
   report.value = null;
   reportAstCards.value = [];
+  reportStationFlags.value = { face: false, palm: false, fp: false, voice: false };
   doneHabits.value = [];
   sentToHoiTu.value = false;
   copyNotice.value = "";
@@ -1063,6 +1080,7 @@ onBeforeUnmount(() => {
 
     <!-- Trạm 1: Khuôn mặt (Tam Đình + Ngũ Nhạc) -->
     <div v-show="activeStation === 'face'" class="lsm-station">
+      <NtTrace3LayerDrawer station="face" />
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-ghost" @click="openLocalCamera('face')">Mở camera trước</button>
         <label class="lsm-file-btn">
@@ -1162,6 +1180,7 @@ onBeforeUnmount(() => {
 
     <!-- Trạm 2: Chỉ tay -->
     <div v-show="activeStation === 'palm'" class="lsm-station">
+      <NtTrace3LayerDrawer station="palm" />
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-ghost" @click="openLocalCamera('palm')">Mở camera sau</button>
         <label class="lsm-file-btn">
@@ -1277,6 +1296,7 @@ onBeforeUnmount(() => {
 
     <!-- Trạm 3: Vân tay -->
     <div v-show="activeStation === 'fp'" class="lsm-station">
+      <NtTrace3LayerDrawer station="fp" />
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-ghost" @click="openLocalCamera('fp')">Mở camera cận cảnh</button>
         <label class="lsm-file-btn">
@@ -1383,6 +1403,7 @@ onBeforeUnmount(() => {
 
     <!-- Trạm 4: Thanh Âm & Hơi thở (Web Audio API cục bộ — 0 lưu ghi âm) -->
     <div v-show="activeStation === 'voice'" class="lsm-station lsm-voice-station">
+      <NtTrace3LayerDrawer station="voice" />
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-primary lsm-voice-btn" :disabled="voiceMeasuring" @click="runLocalVoiceMeter5s">
           {{ voiceMeasuring ? "Đang đo nhịp giọng 5 giây…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
@@ -1539,7 +1560,7 @@ onBeforeUnmount(() => {
           In / Lưu thẻ 2027 (PDF)
         </button>
         <button type="button" class="lsm-btn-ghost lsm-png-btn" @click="saveLocalCardPng">
-          Tải ảnh thẻ 2027 (PNG)
+          Chia sẻ / Tải ảnh thẻ 2027 (PNG)
         </button>
         <span v-if="copyNotice" class="lsm-ok" role="status">{{ copyNotice }}</span>
         <span v-if="sentToHoiTu" class="lsm-ok">Đã chuyển bản tóm tắt phi định danh sang Trang Hội Tụ (chỉ trong tab này).</span>

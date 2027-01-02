@@ -7,7 +7,7 @@
  * - Lớp 3: Nút [Nguồn sách & Trích dẫn gốc] bung trích dẫn + nút mở hộp đọc sách gốc
  *          nối thẳng ấn phẩm PDF A5 phạm vi công cộng (HTTP 200).
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { STATION_TRACE_DATA, buildBookPdfUrl } from "../../data/nhanTuongTraceSources.js";
 
 const props = defineProps({
@@ -20,6 +20,8 @@ const props = defineProps({
 
 const openPanel = ref("");
 const activeBook = ref(null);
+const closeBtnRef = ref(null);
+let lastTriggerEl = null;
 
 const info = computed(() => STATION_TRACE_DATA[props.station] || STATION_TRACE_DATA.face);
 const activePdfUrl = computed(() => buildBookPdfUrl(activeBook.value?.pdfId));
@@ -28,12 +30,21 @@ function togglePanel(name) {
   openPanel.value = openPanel.value === name ? "" : name;
 }
 
-function openBookModal(src) {
+function openBookModal(src, event) {
+  lastTriggerEl = event?.currentTarget || (typeof document !== "undefined" ? document.activeElement : null);
   activeBook.value = src || null;
+  nextTick(() => {
+    closeBtnRef.value?.focus?.();
+  });
 }
 
 function closeBookModal() {
   activeBook.value = null;
+  const trigger = lastTriggerEl;
+  lastTriggerEl = null;
+  if (trigger && typeof trigger.focus === "function") {
+    nextTick(() => trigger.focus());
+  }
 }
 
 function onWindowKeydown(event) {
@@ -100,13 +111,13 @@ onBeforeUnmount(() => {
             <strong>{{ src.bookTitleVi }}</strong>
             <span class="ntt-src-chap">{{ src.chapterVi }}</span>
           </div>
-          <blockquote class="ntt-quote">“{{ src.quoteVi }}”</blockquote>
+          <blockquote class="ntt-quote"><span class="ntt-quote-tag">Ý tóm lược từ nguồn gốc:</span> {{ src.quoteVi }}</blockquote>
           <div class="ntt-src-actions">
             <span class="ntt-note">{{ src.excerptNoteVi }}</span>
             <button
               type="button"
               class="ntt-open-book-btn"
-              @click="openBookModal(src)"
+              @click="openBookModal(src, $event)"
             >
               Mở đọc trang sách gốc
             </button>
@@ -115,43 +126,45 @@ onBeforeUnmount(() => {
       </ul>
     </div>
 
-    <div
-      v-if="activeBook"
-      class="ntt-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="`Trích dẫn gốc từ ${activeBook.bookTitleVi}`"
-      @click.self="closeBookModal"
-    >
-      <div class="ntt-modal-card">
-        <div class="ntt-modal-head">
-          <div>
-            <span class="ntt-modal-kicker">Tư liệu phạm vi công cộng</span>
-            <h4 class="ntt-modal-title">{{ activeBook.bookTitleVi }}</h4>
-            <p class="ntt-src-chap">{{ activeBook.chapterVi }}</p>
+    <Teleport to="body">
+      <div
+        v-if="activeBook"
+        class="ntt-modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`Tóm lược nguồn gốc từ ${activeBook.bookTitleVi}`"
+        @click.self="closeBookModal"
+      >
+        <div class="ntt-modal-card">
+          <div class="ntt-modal-head">
+            <div>
+              <span class="ntt-modal-kicker">Tư liệu phạm vi công cộng · Ý tóm lược</span>
+              <h4 class="ntt-modal-title">{{ activeBook.bookTitleVi }}</h4>
+              <p class="ntt-src-chap">{{ activeBook.chapterVi }}</p>
+            </div>
+            <button ref="closeBtnRef" type="button" class="ntt-close-btn" aria-label="Đóng hộp đọc sách gốc" @click="closeBookModal">
+              Đóng
+            </button>
           </div>
-          <button type="button" class="ntt-close-btn" aria-label="Đóng hộp đọc sách gốc" @click="closeBookModal">
-            Đóng
-          </button>
-        </div>
 
-        <blockquote class="ntt-modal-quote">“{{ activeBook.quoteVi }}”</blockquote>
-        <p class="ntt-text">{{ activeBook.excerptNoteVi }}</p>
+          <blockquote class="ntt-modal-quote">{{ activeBook.quoteVi }}</blockquote>
+          <p class="ntt-text">{{ activeBook.excerptNoteVi }}</p>
 
-        <div class="ntt-modal-actions">
-          <a
-            v-if="activePdfUrl"
-            :href="activePdfUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ntt-pdf-cta"
-          >
-            Mở bản PDF A5 đầy đủ
-          </a>
-          <button type="button" class="ntt-btn" @click="closeBookModal">Quay lại chỗ đang đọc</button>
+          <div class="ntt-modal-actions">
+            <a
+              v-if="activePdfUrl"
+              :href="activePdfUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ntt-pdf-cta"
+            >
+              Mở bản PDF A5 đầy đủ
+            </a>
+            <button type="button" class="ntt-btn" @click="closeBookModal">Quay lại chỗ đang đọc</button>
+          </div>
         </div>
       </div>
-    </div>
+    </Teleport>
   </div>
 </template>
 
@@ -273,10 +286,15 @@ onBeforeUnmount(() => {
   font-weight: 600;
   cursor: pointer;
 }
+.ntt-quote-tag {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+}
 .ntt-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 200;
   background: rgba(12, 9, 6, 0.72);
   display: flex;
   align-items: center;
