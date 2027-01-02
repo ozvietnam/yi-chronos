@@ -311,7 +311,7 @@ def build_cross_ref_t0_tnow(
             "provided": False,
             "note_vi": "Chưa đính kèm hồ sơ Tử Vi / Bát Tự. Hệ thống đang đọc độc lập trạng thái hiện tại.",
             "bridges": [],
-            "adr0042_guard": None,
+            "guard_note_vi": None,
             "doi_chieu_doi_thuong_15s": bridge_15s,
             "thuoc_chuyen_hoa_4_nac": ruler_4_nac,
         }
@@ -341,9 +341,9 @@ def build_cross_ref_t0_tnow(
     if t0.van_hien_tai_ghi_chu:
         bridges.append(f"Bối cảnh vận hiện tại (tự ghi chú): {t0.van_hien_tai_ghi_chu}")
 
-    adr0042_guard = None
+    guard_note_vi = None
     if t0.self_party_pct is not None and t0.self_party_pct >= 80.0:
-        adr0042_guard = (
+        guard_note_vi = (
             f"Lưu ý lá số đặc biệt: Bát Tự có phe mình {t0.self_party_pct:.1f}% (>= 80%). "
             "Khi đối chiếu với trạng thái hiện tại, nên đọc song song hai góc nhìn và không tự ý đổi dụng thần đã tính."
         )
@@ -352,7 +352,7 @@ def build_cross_ref_t0_tnow(
         "provided": True,
         "source_school": t0.source_school,
         "bridges": bridges,
-        "adr0042_guard": adr0042_guard,
+        "guard_note_vi": guard_note_vi,
         "principle_vi": "Đa trường phái độc lập: đối chiếu để mở góc nhìn đồng dạng, không ép Tử Vi hay Bát Tự thành kết luận sinh trắc.",
         "doi_chieu_doi_thuong_15s": bridge_15s,
         "thuoc_chuyen_hoa_4_nac": ruler_4_nac,

@@ -1194,7 +1194,7 @@ onBeforeUnmount(() => {
         <ul class="nt-card-list">
           <li v-for="(b, idx) in report.cross_ref_t0_tnow.bridges" :key="idx">{{ b }}</li>
         </ul>
-        <p v-if="report.cross_ref_t0_tnow.adr0042_guard" class="nt-alert-vermilion">{{ report.cross_ref_t0_tnow.adr0042_guard }}</p>
+        <p v-if="report.cross_ref_t0_tnow.guard_note_vi" class="nt-alert-vermilion">{{ report.cross_ref_t0_tnow.guard_note_vi }}</p>
       </section>
 
       <!-- Điển tịch chọn lọc dễ đọc -->

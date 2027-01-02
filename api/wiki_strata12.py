@@ -791,6 +791,13 @@ def search_wiki_12_tang_cjk(
     )
 
 
+_PUBLIC_TIER_LABELS_VI: dict[str, str] = {
+    "TIER_1_12STRATA": "Bậc 1 · Đã đi đủ 12 tầng",
+    "TIER_2_LEGACY_PINNED": "Bậc 2 · Giữ câu sách cũ đã ghim",
+    "TIER_3_SILENCE": "Bậc 3 · Im lặng trung thực",
+}
+
+
 @router.post("/simulate-route")
 def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request, response: Response) -> dict[str, Any]:
     """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (0-LLM)."""
@@ -822,9 +829,15 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request,
         is_paid_reading=True,
     )
     if not _is_owner_safe(request):
-        # Ẩn danh sách mã quy tắc/atom nội bộ khỏi khách; chỉ giữ tổng số để minh họa định tuyến.
+        # Ẩn mã enum nội bộ & danh sách mã quy tắc/atom khỏi khách; chỉ giữ nhãn tiếng Việt & tổng số minh họa.
         tier2 = res.get("tier2_legacy_atoms") or []
-        res = {**res, "tier2_legacy_atoms": [], "tier2_legacy_count": len(tier2)}
+        raw_tier = res.get("tier")
+        res = {
+            **res,
+            "tier": _PUBLIC_TIER_LABELS_VI.get(raw_tier, raw_tier),
+            "tier2_legacy_atoms": [],
+            "tier2_legacy_count": len(tier2),
+        }
     return res
 
 

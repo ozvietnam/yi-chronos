@@ -31,7 +31,7 @@ def test_dong_y_engines_free_of_modern_book_attribution() -> None:
 
 def test_tet_xuat_hanh_note_has_no_markdown_stars() -> None:
     res = gieo_que_dau_xuan("2027-02-06", "Thìn")
-    note = res["adr0002_note_vi"]
+    note = res["note_vi"]
     assert "*" not in note
     assert "Mai Hoa Dịch Số" in note
     assert "không phải lời tiên tri chắc chắn" in note

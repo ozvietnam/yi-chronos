@@ -79,9 +79,11 @@ def test_tet_que_dau_xuan_endpoint() -> None:
     body = r.json()
     assert body["status"] == "ok"
     assert body["method"] == "mai_hoa_thoi_khoi"
-    for key in ("chinh_quai", "ho_quai", "bien_quai", "moving_line", "the_dung_summary_vi", "adr0002_note_vi"):
+    for key in ("chinh_quai", "ho_quai", "bien_quai", "moving_line", "the_dung_summary_vi", "note_vi"):
         assert body.get(key)
-    assert "tiên tri chắc chắn" in body["adr0002_note_vi"]
+    assert "tiên tri chắc chắn" in body["note_vi"]
+    assert body["the_dung_relation"] == "Nguồn hỗ trợ nuôi dưỡng thế hiện tại"
+    assert body["bien_relation"] == "Nguồn hỗ trợ nuôi dưỡng thế hiện tại"
 
     for bad_params in (
         {"target_date": "2027-02-06", "hour_branch": "Sai"},

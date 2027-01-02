@@ -49,7 +49,7 @@ def test_phong_thuy_user_facing_notes_free_of_machine_codes() -> None:
         _assert_clean("tet.directions.hac_than_overlap_note_vi", note)
 
     que = gieo_que_dau_xuan("2027-02-06", "Thìn")
-    _assert_clean("que.adr0002_note_vi", que["adr0002_note_vi"])
+    _assert_clean("que.note_vi", que["note_vi"])
 
     fs = analyze_tet_feng_shui_2027(1990, "nam")
     _assert_clean("tet_fs.epistemic_note", fs["epistemic_note"])

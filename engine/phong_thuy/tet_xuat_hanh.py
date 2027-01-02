@@ -379,7 +379,7 @@ def gieo_que_dau_xuan(
         "bien_relation": bien_code,
         "bien_summary_vi": bien_vi,
         "formula_trace": list(cast.formula_trace),
-        "adr0002_note_vi": (
+        "note_vi": (
             "Quẻ đầu xuân là khung tự soi định hướng đầu năm theo biểu tượng Mai Hoa Dịch Số (cổ thư phạm vi công cộng), "
             "không phải lời tiên tri chắc chắn. Luôn ưu tiên hành động thực tế và kiểm soát rủi ro."
         ),

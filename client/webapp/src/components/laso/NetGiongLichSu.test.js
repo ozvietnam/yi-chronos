@@ -38,7 +38,7 @@ const mockKetQua = ref({
       pattern_id: 'p3',
       pattern_name: 'Mẫu 3',
       pattern_name_zh: '樣三',
-      polarity: 'cát_chí_thánh',
+      polarity: 'cát chí thánh',
       score: 0.8,
       reasons: [],
       figures: [],
@@ -88,7 +88,7 @@ describe('NetGiongLichSu — đồng bộ nhãn cực tính và Việt hóa nhã
     }
     expect(el.querySelector('.cpc-cát')).not.toBeNull()
     expect(el.querySelector('.badge-ambiguous_warning')).not.toBeNull()
-    expect(el.querySelector('.cpc-cát_chí_thánh')).not.toBeNull()
+    expect(el.querySelector('.cpc-cat-chi-thanh')).not.toBeNull()
     expect(el.querySelector('.badge-cát_dũng_mãnh')).not.toBeNull()
   })
 })

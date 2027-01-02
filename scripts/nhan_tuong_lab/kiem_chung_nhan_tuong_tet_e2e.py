@@ -81,8 +81,8 @@ def _collect_user_facing_texts(data: dict[str, Any]) -> list[str]:
         texts.append(str(xref["note_vi"]))
     if xref.get("principle_vi"):
         texts.append(str(xref["principle_vi"]))
-    if xref.get("adr0042_guard"):
-        texts.append(str(xref["adr0042_guard"]))
+    if xref.get("guard_note_vi"):
+        texts.append(str(xref["guard_note_vi"]))
     texts.extend(str(x) for x in (xref.get("bridges") or []))
     for card in data.get("strata12_cards_matched") or []:
         if card.get("title_vi"):
