@@ -24,7 +24,7 @@ const props = defineProps({
   storageScope: { type: String, default: "" },
 });
 
-const emit = defineEmits(["update-layer8", "open-mirror", "hidden-change"]);
+const emit = defineEmits(["update-layer8", "open-mirror", "hidden-change", "reopen"]);
 
 const safeScope = computed(() => {
   const s = String(props.storageScope || "").trim();
@@ -60,6 +60,7 @@ function hideAfterSave() {
 function reopenCard() {
   hiddenAfterDone.value = false;
   writeHidden(false);
+  emit("reopen");
 }
 
 const sleepBand = ref(props.initialSleepBand);
@@ -332,6 +333,9 @@ function openSelfMirror() {
   font-size: calc(0.8rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
+}
+.t8-reopen-pill {
+  align-self: flex-start;
 }
 .t8-hide-btn:focus-visible,
 .t8-reopen-pill:focus-visible {

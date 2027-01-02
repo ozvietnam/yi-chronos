@@ -23,7 +23,7 @@ const props = defineProps({
   storageScope: { type: String, default: "" },
 });
 
-const emit = defineEmits(["mark-awakening", "hidden-change"]);
+const emit = defineEmits(["mark-awakening", "hidden-change", "reopen"]);
 
 const safeScope = computed(() => {
   const s = String(props.storageScope || "").trim();
@@ -89,6 +89,7 @@ function hideAfterSave() {
 function reopenCard() {
   hiddenAfterDone.value = false;
   if (canPersist.value) writeHidden(safeScope.value, false);
+  emit("reopen");
 }
 
 watch(safeScope, hydrate, { immediate: true });
