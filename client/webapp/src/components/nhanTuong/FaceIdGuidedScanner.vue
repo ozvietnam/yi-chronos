@@ -383,17 +383,32 @@ function finalize3dScan() {
   const activeCollector = collector3d;
   collector3d = null;
   stopCamera();
-  completed.value = true;
 
   if (!activeCollector) {
-    fallbackNotice.value = "Chưa thu được đủ khung 3D — bạn có thể quét lại hoặc chỉnh thủ công bên dưới.";
+    completed.value = false;
+    fallbackNotice.value = "Chưa thu được đủ khung 3D — bấm quét lại, chọn 1 ảnh hoặc chỉnh thủ công bên dưới.";
     return;
   }
 
-  const fused = activeCollector.buildMedianMesh();
-  if (!fused || !fused.canonicalBuffer) {
-    activeCollector.zeroize();
-    fallbackNotice.value = "Chưa thu được góc mặt ổn định — thử xoay chậm và giữ ánh sáng đều hơn nhé.";
+  let fused = null;
+  try {
+    fused = activeCollector.buildMedianMesh();
+  } catch {
+    fused = null;
+  }
+  const hasValidBuffer =
+    Boolean(fused?.canonicalBuffer) &&
+    typeof fused.canonicalBuffer.length === "number" &&
+    fused.canonicalBuffer.length >= 478 * 3;
+  const hasValidLandmarks = Array.isArray(fused?.canonical478) && fused.canonical478.length >= 478;
+  if (!fused || !hasValidBuffer || !hasValidLandmarks) {
+    try {
+      activeCollector.zeroize();
+    } catch {
+      /* bỏ qua */
+    }
+    completed.value = false;
+    fallbackNotice.value = "Chưa thu được góc mặt ổn định — thử xoay chậm, giữ ánh sáng đều rồi quét lại hoặc chọn 1 ảnh bên dưới.";
     return;
   }
 
@@ -406,14 +421,12 @@ function finalize3dScan() {
   const viewerCopy = new Float32Array(fused.canonicalBuffer);
   // Giải phóng ngay toàn bộ mảng khung gốc và bản trung vị trong bộ thu
   activeCollector.zeroize();
-  if (Array.isArray(fused.canonical478)) {
-    for (let i = 0; i < fused.canonical478.length; i += 1) {
-      fused.canonical478[i].x = 0;
-      fused.canonical478[i].y = 0;
-      fused.canonical478[i].z = 0;
-    }
-    fused.canonical478.length = 0;
+  for (let i = 0; i < fused.canonical478.length; i += 1) {
+    fused.canonical478[i].x = 0;
+    fused.canonical478[i].y = 0;
+    fused.canonical478[i].z = 0;
   }
+  fused.canonical478.length = 0;
 
   zeroizeViewerBuffer();
   bustBuffer.value = viewerCopy;
@@ -452,6 +465,8 @@ function finalize3dScan() {
     ],
   };
   insight.value = builtInsight;
+  fallbackNotice.value = "";
+  completed.value = true;
 
   const layer8Payload = buildLayer8FromMetrics3d(metrics18, fused.frameCount, fused.confidence);
   emit("scan-complete", {
@@ -476,6 +491,7 @@ function finalize3dScan() {
 
 function finalizeScan(finalSnap) {
   stopCamera();
+  fallbackNotice.value = "";
   completed.value = true;
   showBuiltInsight(finalSnap.summary);
 }
@@ -768,11 +784,17 @@ async function onSingleImageSelected(event) {
     const astFacts3d = toAstFacts3d(metrics18);
     const matched3d = matchLocalStationCards(FACE_3D_CARDS, { school_active: true, ...astFacts3d }, 6);
     const clampUnit = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null);
+    const leftOpenRatio = metrics18?.khe_mat?.leftOpenRatio;
+    const rightOpenRatio = metrics18?.khe_mat?.rightOpenRatio;
+    const tensionScore = metrics18?.co_bieu_cam_52?.tensionScore;
     const eyeShen = analyzeEyeShen({
       mode: "single_image_static",
-      leftEyeOpenness: clampUnit(metrics18?.khe_mat?.leftOpenRatio !== undefined ? metrics18.khe_mat.leftOpenRatio / 0.42 : null),
-      rightEyeOpenness: clampUnit(metrics18?.khe_mat?.rightOpenRatio !== undefined ? metrics18.khe_mat.rightOpenRatio / 0.42 : null),
-      lidTension: metrics18?.co_bieu_cam_52?.available ? clampUnit(metrics18.co_bieu_cam_52.tensionScore / 100) : null,
+      leftEyeOpenness: Number.isFinite(leftOpenRatio) ? clampUnit(leftOpenRatio / 0.42) : null,
+      rightEyeOpenness: Number.isFinite(rightOpenRatio) ? clampUnit(rightOpenRatio / 0.42) : null,
+      lidTension:
+        metrics18?.co_bieu_cam_52?.available && Number.isFinite(tensionScore)
+          ? clampUnit(tensionScore / 100)
+          : null,
     });
 
     zeroizeViewerBuffer();
@@ -887,7 +909,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <p v-if="fallbackNotice && !completed" class="fid-mode-note" data-test="face-id-mode-note">
+      <p
+        v-if="fallbackNotice"
+        class="fid-mode-note"
+        :class="{ 'is-warning': !scanning && !completed }"
+        :role="!scanning && !completed ? 'alert' : 'status'"
+        data-test="face-id-mode-note"
+      >
         {{ fallbackNotice }}
       </p>
 
@@ -1108,6 +1136,13 @@ onBeforeUnmount(() => {
   font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.42;
   color: var(--read-text-soft, #e0d2bc);
+}
+.fid-mode-note.is-warning {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.28));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-han, #e8be5a);
 }
 .fid-step-title {
   margin: 0;
