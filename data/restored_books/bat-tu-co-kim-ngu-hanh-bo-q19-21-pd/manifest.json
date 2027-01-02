@@ -1,0 +1,29 @@
+{
+  "book_id": "bat-tu-co-kim-ngu-hanh-bo-q19-21-pd",
+  "title_vi": "Cổ Kim Đồ Thư Tập Thành · Càn Tượng Điển · Ngũ Hành Bộ (Quyển 19–21)",
+  "title_orig": "Kham Dinh Co Kim Do Thu Tap Thanh · Can Tuong Dien · Ngu Hanh Bo Hoi Khao Va Tong Luan Quyen 19-21",
+  "author": "Trần Mộng Lôi · Tưởng Đình Tích phụng sắc biên tu (Thanh 1700–1726)",
+  "author_vi": "Trần Mộng Lôi và Tưởng Đình Tích",
+  "year": 1726,
+  "era_vi": "Thanh Khang Hy – Ung Chính (1700–1726)",
+  "subject": "Bát Tự · Ngũ Hành Sinh Khắc & Khí Vận",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản phạm vi công cộng từ Khâm Định Cổ Kim Đồ Thư Tập Thành (1700–1726)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%9B%86%E8%B1%A1%E5%BD%99%E7%B7%A8/%E4%B9%BE%E8%B1%A1%E5%85%B8/%E7%AC%AC019%E5%8D%B7",
+  "bytes_utf8": 41798,
+  "language": "vi",
+  "lang": "vi",
+  "notes_vi": "Phục dựng trọn bộ mười trang tiếng Việt thuần khiết có kiểm toán định lượng từ văn bản phạm vi công cộng Khâm Định Cổ Kim Đồ Thư Tập Thành · Càn Tượng Điển · Ngũ Hành Bộ (Quyển 19, 20 và 21) do Trần Mộng Lôi và Tưởng Đình Tích biên tu: toàn bộ nguồn gồm 2.247 dòng sạch trên 3 phần nguồn (Quyển 19 gồm 473 dòng, Quyển 20 gồm 1.053 dòng và Quyển 21 gồm 721 dòng), 55.897 ký tự thô và bỏ thẻ, 53.197 ký tự không khoảng trắng, cùng 42.548 chữ Hán gốc (42.533 chữ thông dụng trên 2.297 mặt chữ riêng trong tổng số 2.307 mặt chữ riêng toàn văn, kèm 4 lượt chữ mở rộng khối A và 11 lượt chữ mở rộng khối B trở lên). Trang 1 lập bảng kiểm định nguồn; trang 2 đến 8 dịch giải hệ thống hóa kinh điển Kinh Dịch, Thượng Thư, Nguyệt Lệnh, Quản Tử, Hoài Nam Tử Tam Hợp Cục, Bảy đồ biểu Hồng Phạm Hoàng Cực, năm đại luận Ngũ Vận Lục Khí trong Hoàng Đế Tố Vấn, chín thiên Xuân Thu Phồn Lộ, Bạch Hổ Thông, Lý học Tống Minh từ Vương An Thạch, Trương Tải, Chu Hy đến Ngự Long Tử, Đới Đình Hòe, Chương Hoàng, thuyết Tứ Nguyên Hành trong Khôn Dư Đồ Thuyết, cùng bảy thiên Nghệ Văn Nhất gồm Hệ Bào Khảo của Tôn Chiêu và ba thi từ Nghệ Văn Nhị; trang 9 đối chiếu định lượng ba phần khớp tuyệt đối trang đầu; trang 10 khảo đính kỵ húy Khang Hy, lỗi bản khắc, chuẩn Can Chi Lục Thập Hoa Giáp và giá trị nghiên cứu Bát Tự."
+}

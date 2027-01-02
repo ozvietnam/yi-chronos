@@ -1,0 +1,29 @@
+{
+  "book_id": "tu-vi-thai-binh-ngu-lam-thien-bo-tinh-q5-7-pd",
+  "title_vi": "Thái Bình Ngự Lãm · Thiên Bộ Tinh Thượng Trung Hạ (Quyển 5–7)",
+  "title_orig": "Thai Binh Ngu Lam · Thien Bo Quyen 5-7 (Tinh Thuong, Tinh Trung, Tinh Ha)",
+  "author": "Lý Phưởng đẳng phụng sắc soạn (Bắc Tống 983)",
+  "author_vi": "Lý Phưởng và các học sĩ Hàn Lâm",
+  "year": 983,
+  "era_vi": "Bắc Tống Thái Tông · Thái Bình Hưng Quốc (977–983)",
+  "subject": "Tử Vi Đẩu Số & Thất Chính Tứ Dư",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản phạm vi công cộng từ Thái Bình Ngự Lãm thời Bắc Tống Thái Bình Hưng Quốc thứ 8 (983)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E5%BE%A1%E8%A6%BD/0005",
+  "bytes_utf8": 42033,
+  "language": "vi",
+  "lang": "vi",
+  "notes_vi": "Bản phục dựng 10 trang quyển 5–7 Thiên Bộ Tinh Thượng Trung Hạ của Thái Bình Ngự Lãm (năm 983), dịch giải toàn bộ 294 dòng sạch gồm 13.271 ký tự và 9.929 chữ Hán gốc thông dụng, kiểm chứng bảng định lượng, dấu vết cổ bản và chuẩn Can Chi Lục Thập Hoa Giáp."
+}

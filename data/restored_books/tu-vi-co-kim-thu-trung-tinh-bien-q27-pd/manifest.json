@@ -1,0 +1,29 @@
+{
+  "book_id": "tu-vi-co-kim-thu-trung-tinh-bien-q27-pd",
+  "title_vi": "Cổ Kim Đồ Thư Tập Thành · Thứ Trưng Điển · Tinh Biến Bộ Hối Khảo Nhất (Q.27)",
+  "title_orig": "Kham Dinh Co Kim Do Thu Tap Thanh · Lich Tuong Vung Bien · Thu Trung Dien · Tinh Bien Bo Hoi Khao Nhat Quyen 27",
+  "author": "Trần Mộng Lôi · Tưởng Đình Tích phụng sắc biên tu (Thanh 1700–1726)",
+  "author_vi": "Trần Mộng Lôi và Tưởng Đình Tích",
+  "year": 1726,
+  "era_vi": "Thanh Khang Hy – Ung Chính (1700–1726)",
+  "subject": "Tử Vi Đẩu Số & Thiên Văn Tinh Tượng",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản phạm vi công cộng từ Khâm Định Cổ Kim Đồ Thư Tập Thành (1700–1726)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%9B%86%E8%B1%A1%E5%BD%99%E7%B7%A8/%E5%BA%B6%E5%BE%B5%E5%85%B8/%E7%AC%AC027%E5%8D%B7",
+  "bytes_utf8": 42410,
+  "language": "vi",
+  "lang": "vi",
+  "notes_vi": "Phục dựng trọn bộ 10 trang tiếng Việt thuần khiết từ Khâm Định Cổ Kim Đồ Thư Tập Thành Quyển 27 (2 phần nguồn · 1.203 dòng sạch · 29.221 ký tự thô và bỏ thẻ · 26.396 ký tự không trắng · 20.567 chữ Hán gốc gồm 20.566 thông dụng và 1 chữ hiếm mở rộng A ở dòng 133): hệ thống Tam Viên, Nhị Thập Bát Tú, Thập Nhị Thứ, thuyết Lưỡng Giới của Nhất Hành, phản biện Tống – Minh cùng bảng độ phân dã hành chính."
+}
