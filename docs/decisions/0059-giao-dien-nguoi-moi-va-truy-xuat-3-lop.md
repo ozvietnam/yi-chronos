@@ -28,7 +28,7 @@ Người mới vào nền tảng cần đi một mạch mượt mà từ nhận 
    - Hàm `matchQuoteIndex(text, quote)` / `findQuoteRange(text, quote)` quét tuyến tính `O(n)` và chuẩn hóa khoảng trắng/hoa-thường, tuyệt đối không dùng regex động từ dữ liệu đầu vào (`0%` ReDoS).
 3. **Đọc sách gốc an toàn tuyệt đối tại chỗ (`BookSourceModal.vue`):**
    - Khi có `slug`: gọi `GET /api/library/restored-books/{slug}/content`, chia chương bằng `chiaChuongSach`, tự nhảy tới chương chứa câu trích (hoặc gần gợi ý trang `<!-- page N -->`), tô sáng `<mark>` và cuộn tới giữa màn hình.
-   - Khi không có `slug`: gọi `GET /api/library/restored-books/list`, lọc chỉ hiển thị ấn phẩm không bị đánh dấu khóa bản quyền (`public_domain !== false`), hỗ trợ tìm tại chỗ không dấu theo tên sách/tác giả/môn, bấm là đọc ngay trong cùng hộp.
+   - Khi không có `slug`: gọi `GET /api/library/restored-books/list`, lọc chỉ hiển thị ấn phẩm khai báo rõ phạm vi công cộng (`public_domain === true`), hỗ trợ tìm tại chỗ không dấu theo tên sách/tác giả/môn, bấm là đọc ngay trong cùng hộp.
    - Không dùng `v-html`: toàn bộ nội dung và đoạn tô sáng render bằng Vue template thuần (`0%` XSS).
    - Mọi lỗi `403`, `404`, `status: "not_found"` hoặc lỗi mạng đều chuyển sang thông báo tiếng Việt thân thiện, không rò JSON/thông điệp lỗi thô hay đường dẫn nội bộ.
    - Khả năng tiếp cận và thẩm mỹ: `role="dialog"`, `aria-modal="true"`, `ESC` / bấm nền ngoài để đóng, giữ vòng focus bằng `Tab`, trả focus về nút mở, dùng trọn hệ màu `--read-*` (3 cảnh `paper` / `sepia` / `dark`), `0` màu tím AI, tối ưu `360px` không tràn ngang, nút thao tác tối thiểu `44px`.

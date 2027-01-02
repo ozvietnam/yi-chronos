@@ -87,16 +87,16 @@ function fmtChars(n) {
 }
 
 function isPublicDomainBook(b) {
-  return Boolean(b?.public_domain) && b?.source_license_spdx === "PUBLIC-DOMAIN";
+  return b?.public_domain === true && String(b?.source_license_spdx || "").trim().toUpperCase() === "PUBLIC-DOMAIN";
 }
 
 function pdfDownloadUrl(bookId) {
   return `/api/library/restored-books/${encodeURIComponent(bookId)}/export-pdf`;
 }
 
-// Chỉ hiển thị sách không bị đánh dấu khóa bản quyền (backend vốn đã lọc public_only cho khách)
+// Chỉ hiển thị sách được khai báo rõ phạm vi công cộng (`public_domain === true`).
 const publicBooks = computed(() =>
-  books.value.filter((b) => b && typeof b === "object" && b.public_domain !== false)
+  books.value.filter((b) => b && typeof b === "object" && b.public_domain === true)
 );
 
 const filteredBooks = computed(() => {
@@ -505,19 +505,40 @@ function unlockBodyScroll() {
   bodyLocked = false;
 }
 
+function getFocusableElements(root) {
+  return [...root.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter(
+    (el) =>
+      !el.hasAttribute("disabled") &&
+      !el.closest("[hidden]") &&
+      !el.closest('[aria-hidden="true"]') &&
+      el.style?.display !== "none" &&
+      el.style?.visibility !== "hidden"
+  );
+}
+
 function trapFocus(e) {
   const root = dialogRef.value;
   if (!root || e.key !== "Tab") return;
-  const focusables = [...root.querySelectorAll(
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )].filter((el) => el.offsetParent !== null || el === document.activeElement);
-  if (!focusables.length) return;
+  const focusables = getFocusableElements(root);
+  if (!focusables.length) {
+    e.preventDefault();
+    root.focus?.();
+    return;
+  }
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
+  const active = document.activeElement;
+  if (!root.contains(active)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
+  if (e.shiftKey && (active === first || active === root)) {
     e.preventDefault();
     last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
+  } else if (!e.shiftKey && active === last) {
     e.preventDefault();
     first.focus();
   }
@@ -603,6 +624,7 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="bsm-title"
+      tabindex="-1"
     >
       <header class="bsm-header">
         <div class="bsm-header-top">
@@ -902,7 +924,7 @@ onBeforeUnmount(() => {
 .bsm-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1650;
+  z-index: 2100;
   display: flex;
   align-items: center;
   justify-content: center;

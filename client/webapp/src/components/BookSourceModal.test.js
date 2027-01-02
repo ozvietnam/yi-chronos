@@ -124,6 +124,14 @@ describe("useBookSourceModal helpers", () => {
     expect(matchQuoteIndex(text, "kiền: nguyên, hanh, lợi, trinh.")).toBe(11);
     expect(matchQuoteIndex(text, "không có trong văn bản")).toBe(-1);
 
+    // Chuỗi NFD vẫn khớp câu trích NFC
+    const nfdText = "Kiền: Nguyên, Hanh".normalize("NFD");
+    expect(matchQuoteIndex(nfdText, "Kiền: Nguyên".normalize("NFC"))).toBe(0);
+    expect(splitTextWithHighlight(nfdText, "Kiền: Nguyên".normalize("NFC"))[0]).toEqual({
+      text: "Kiền: Nguyên",
+      highlight: true,
+    });
+
     // Chuỗi chứa nhiều ký tự regex đặc biệt + lặp dài không được gây treo hoặc ném lỗi
     const hostile = `${"a".repeat(200)}([a+]+)+$`;
     const t0 = Date.now();
@@ -236,8 +244,13 @@ describe("BookSourceModal", () => {
     });
 
     const el = mountModal();
-    window.dispatchEvent(new CustomEvent(BOOK_SOURCE_EVENT, { detail: {} }));
+    const openEvt = new CustomEvent(BOOK_SOURCE_EVENT, { cancelable: true, detail: {} });
+    window.dispatchEvent(openEvt);
     await flush();
+
+    // Xác nhận tương thích PR #2139: ngăn App.vue đồng thời chuyển tab sang library
+    expect(openEvt.defaultPrevented).toBe(true);
+    expect(openEvt.detail.handledByModal).toBe(true);
 
     expect(String(fetchMock.mock.calls[0][0])).toContain("/api/library/restored-books/list");
     // Ẩn sách public_domain: false
@@ -311,12 +324,115 @@ describe("BookSourceModal", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it("khóa tĩnh: 0 v-html, 0 tím AI, có nút >= 44px và dùng token --read-*", () => {
+  it("ẩn sách thiếu public_domain === true và không hiện liên kết PDF khi thiếu SPDX PUBLIC-DOMAIN", async () => {
+    const booksMixed = [
+      ...SAMPLE_BOOKS,
+      {
+        book_id: "missing-pd-flag",
+        title: "Sách thiếu cờ PD",
+        subject_label: "Kinh Dịch & Triết học",
+        total_pages: 10,
+        chars: 1000,
+      },
+      {
+        book_id: "pd-lowercase-spdx",
+        title: "Sách SPDX chữ thường",
+        subject_label: "Kinh Dịch & Triết học",
+        public_domain: true,
+        source_license_spdx: " public-domain ",
+        total_pages: 20,
+        chars: 2000,
+      },
+    ];
+    stubFetch(async (url) => {
+      if (String(url).includes("/restored-books/list")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", books: booksMixed }) };
+      }
+      if (String(url).includes("/pd-lowercase-spdx/content")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ...SAMPLE_CONTENT,
+            book_id: "pd-lowercase-spdx",
+            title: "Sách SPDX chữ thường",
+            public_domain: true,
+            source_license_spdx: " public-domain ",
+            content_md: "Nội dung công cộng.",
+          }),
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    });
+
+    const el = mountModal();
+    openBookSource({});
+    await flush();
+    expect(el.textContent).not.toContain("Sách thiếu cờ PD");
+    expect(el.textContent).not.toContain("Thiết Bản Thần Số");
+    expect(el.textContent).toContain("Sách SPDX chữ thường");
+
+    const item = [...el.querySelectorAll(".bsm-book-item")].find((b) =>
+      b.textContent.includes("Sách SPDX chữ thường")
+    );
+    item.click();
+    await flush();
+    expect(el.querySelector(".bsm-pdf-link")).not.toBeNull();
+  });
+
+  it("giữ vòng focus Tab/Shift+Tab trong hộp kể cả khi focus đang nằm ngoài dialog", async () => {
+    stubFetch(async () => ({ ok: true, status: 200, json: async () => ({ status: "ok", books: SAMPLE_BOOKS }) }));
+
+    const outside = document.createElement("button");
+    outside.textContent = "Nút ngoài";
+    document.body.appendChild(outside);
+
+    const el = mountModal();
+    openBookSource({});
+    await flush();
+
+    const dialog = el.querySelector('[role="dialog"]');
+    const focusables = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled])')];
+    expect(focusables.length).toBeGreaterThanOrEqual(2);
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    // Focus đang ngoài dialog -> Tab kéo về phần tử đầu
+    outside.focus();
+    const tabOutside = new KeyboardEvent("keydown", { key: "Tab", cancelable: true });
+    window.dispatchEvent(tabOutside);
+    expect(tabOutside.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(first);
+
+    // Focus đang ngoài dialog -> Shift+Tab kéo về phần tử cuối
+    outside.focus();
+    const shiftTabOutside = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, cancelable: true });
+    window.dispatchEvent(shiftTabOutside);
+    expect(shiftTabOutside.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(last);
+
+    // Đang ở phần tử cuối -> Tab quay về đầu
+    last.focus();
+    const tabWrap = new KeyboardEvent("keydown", { key: "Tab", cancelable: true });
+    window.dispatchEvent(tabWrap);
+    expect(tabWrap.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(first);
+
+    // Đang ở phần tử đầu -> Shift+Tab quay về cuối
+    first.focus();
+    const shiftWrap = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, cancelable: true });
+    window.dispatchEvent(shiftWrap);
+    expect(shiftWrap.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(last);
+  });
+
+  it("khóa tĩnh: 0 v-html, 0 tím AI, có nút >= 44px, z-index 2100 và dùng token --read-*", () => {
     const vuePath = path.resolve(process.cwd(), "src/components/BookSourceModal.vue");
     const src = fs.readFileSync(vuePath, "utf8");
     expect(src).not.toContain("v-html");
     expect(src).toMatch(/min-height:\s*44px/);
     expect(src).toMatch(/min-width:\s*44px/);
+    expect(src).toMatch(/z-index:\s*2100/);
     expect(src).toContain("var(--read-");
     expect(src).not.toMatch(/#(?:6366f1|8b5cf6|a855f7|7c3aed|9333ea)|\b(?:purple|violet|indigo)\b/i);
   });

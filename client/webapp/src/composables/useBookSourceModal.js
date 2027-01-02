@@ -175,8 +175,11 @@ function normalizeQuery(quote) {
  * @returns {{ start: number, end: number } | null}
  */
 export function findQuoteRange(text, quote) {
-  const hay = typeof text === "string" ? text : String(text || "");
-  const needleRaw = typeof quote === "string" ? quote.trim().slice(0, MAX_QUOTE_LEN) : "";
+  const hay = typeof text === "string" ? text.normalize("NFC") : String(text || "").normalize("NFC");
+  const needleRaw =
+    typeof quote === "string"
+      ? quote.normalize("NFC").trim().slice(0, MAX_QUOTE_LEN)
+      : String(quote || "").normalize("NFC").trim().slice(0, MAX_QUOTE_LEN);
   if (!hay || !needleRaw) return null;
 
   // Ưu tiên khớp chính xác tuyệt đối (O(n) nội tại)
@@ -217,7 +220,7 @@ export function matchQuoteIndex(text, quote) {
  * @returns {Array<{ text: string, highlight: boolean }>}
  */
 export function splitTextWithHighlight(text, quote) {
-  const str = typeof text === "string" ? text : String(text || "");
+  const str = typeof text === "string" ? text.normalize("NFC") : String(text || "").normalize("NFC");
   if (!str) return [];
   const range = findQuoteRange(str, quote);
   if (!range || range.end <= range.start) {
@@ -235,7 +238,9 @@ export function splitTextWithHighlight(text, quote) {
 }
 
 function handleWindowOpenEvent(evt) {
+  if (typeof evt?.preventDefault === "function") evt.preventDefault();
   const detail = evt?.detail && typeof evt.detail === "object" ? evt.detail : {};
+  if (evt?.detail && typeof evt.detail === "object") evt.detail.handledByModal = true;
   openBookSource({
     slug: detail.slug,
     title: detail.title,
