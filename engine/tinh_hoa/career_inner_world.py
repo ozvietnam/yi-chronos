@@ -162,9 +162,9 @@ _ROLE_ALIASES: dict[str, str] = {
 _INDUSTRY_ALIASES: dict[str, str] = {
     "thuong_mai_xnk": "thuong_mai_xnk", "thuong mai": "thuong_mai_xnk", "xnk": "thuong_mai_xnk", "xuat nhap khau": "thuong_mai_xnk", "logistics": "thuong_mai_xnk",
     "tai_chinh_bds": "tai_chinh_bds", "tai chinh": "tai_chinh_bds", "bds": "tai_chinh_bds", "bat dong san": "tai_chinh_bds",
-    "cong_nghe_san_xuat": "cong_nghe_san_xuat", "cong nghe": "cong_nghe_san_xuat", "san xuat": "cong_nghe_san_xuat", "it": "cong_nghe_san_xuat",
-    "y_duoc_giao_duc_tu_van": "y_duoc_giao_duc_tu_van", "y duoc": "y_duoc_giao_duc_tu_van", "giao duc": "y_duoc_giao_duc_tu_van", "tu van": "y_duoc_giao_duc_tu_van",
-    "nghe_thuat_truyen_thong": "nghe_thuat_truyen_thong", "nghe thuat": "nghe_thuat_truyen_thong", "truyen thong": "nghe_thuat_truyen_thong", "media": "nghe_thuat_truyen_thong",
+    "cong_nghe_san_xuat": "cong_nghe_san_xuat", "cong nghe sx": "cong_nghe_san_xuat", "cong nghe": "cong_nghe_san_xuat", "san xuat": "cong_nghe_san_xuat", "it": "cong_nghe_san_xuat",
+    "y_duoc_giao_duc_tu_van": "y_duoc_giao_duc_tu_van", "y duoc giao duc": "y_duoc_giao_duc_tu_van", "y duoc": "y_duoc_giao_duc_tu_van", "giao duc": "y_duoc_giao_duc_tu_van", "tu van": "y_duoc_giao_duc_tu_van",
+    "nghe_thuat_truyen_thong": "nghe_thuat_truyen_thong", "nghe thuat tt": "nghe_thuat_truyen_thong", "nghe thuat": "nghe_thuat_truyen_thong", "truyen thong": "nghe_thuat_truyen_thong", "media": "nghe_thuat_truyen_thong",
     "dich_vu_doi_song": "dich_vu_doi_song", "dich vu": "dich_vu_doi_song", "doi song": "dich_vu_doi_song", "fnb": "dich_vu_doi_song",
 }
 
