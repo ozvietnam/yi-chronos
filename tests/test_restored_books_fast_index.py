@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -383,11 +384,25 @@ def test_than_so_tu_vi_bat_tu_school_index_under_300ms(monkeypatch) -> None:
         assert not any(h["book_id"] == "cheiro-book-of-numbers" for h in r_guest["hits"])
 
     # Owner thật mới đọc được cheiro-book-of-numbers qua school=than_so (chứng minh test không rỗng)
-    monkeypatch.setattr("api.main._is_owner_safe", lambda _req: True)
-    r_owner = client.get(
-        "/api/library/restored-books/search",
-        params={"q": "cheirosbookofnumber", "school": "than_so", "max_results": 10},
-    ).json()
-    assert any(h["book_id"] == "cheiro-book-of-numbers" for h in r_owner["hits"])
+    try:
+        monkeypatch.setattr("api.main._is_owner_safe", lambda _req: True)
+        r_owner = client.get(
+            "/api/library/restored-books/search",
+            params={"q": "cheirosbookofnumber", "school": "than_so", "max_results": 10},
+        ).json()
+        assert any(h["book_id"] == "cheiro-book-of-numbers" for h in r_owner["hits"])
+    finally:
+        # Đợi luồng nền FTS5 (`yi-fts-build-all`) kết thúc hoàn toàn trước khi pytest sang test fork khác
+        with bsi._INDEX_LOCK:
+            cached = list(bsi._INDEX_CACHE.values())
+            bsi._INDEX_CACHE.clear()
+        for _, idx_obj in cached:
+            idx_obj.fts_ready_event.wait(timeout=30)
+            idx_obj.close()
+        for thr in list(threading.enumerate()):
+            if thr.name.startswith("yi-fts-build-") and thr.is_alive():
+                thr.join(timeout=5)
+        restored_books.clear_list_books_cache()
+    assert not any(t.name.startswith("yi-fts-build-") and t.is_alive() for t in threading.enumerate())
 
 
