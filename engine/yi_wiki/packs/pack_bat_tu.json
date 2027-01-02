@@ -2499,7 +2499,7 @@
         "TA_TUONG_NGON_LY",
         "TINH_LUOC"
       ],
-      "source_quote_zh": "夫运者，人生之传舍。",
+      "source_quote_zh": "夫運者，人生之傳舍。",
       "summary_vi": "Bối cảnh bên ngoài giống như trạm dừng chân chuyển đổi theo từng chặng nên cần điều chỉnh chiến thuật tương ứng thay vì định danh bản thân cố định. (Kế thừa nguyên văn W03 `rule-bt-09`; tham chiếu như kinh nghiệm cổ nhân có xác suất theo ADR-0002).",
       "source_note_vi": "Chép nguyên văn từ 三命通會・人生傳舍 (PUBLIC-DOMAIN, gói W03 `rule-bt-09`, giữ nguyên mã offset và CTS URN gốc).",
       "author_context": {
@@ -2531,13 +2531,13 @@
       "rhetoric_unpacking": [
         {
           "operator": "TA_TUONG_NGON_LY",
-          "han_snippet": "人生之传舍",
+          "han_snippet": "人生之傳舍",
           "implicit_premise_vi": "Ẩn dụ 'trạm dừng chân' tách biệt con người khỏi hoàn cảnh 10 năm đang đi qua.",
           "modern_meaning_vi": "Bối cảnh kinh tế – xã hội luôn chuyển pha; dùng chặng khó để rèn nền và chặng thuận để tích lũy dự phòng."
         },
         {
           "operator": "TINH_LUOC",
-          "han_snippet": "夫运者，人生之传舍。",
+          "han_snippet": "夫運者，人生之傳舍。",
           "implicit_premise_vi": "Câu cổ nén cả điều kiện chính lẫn ranh giới đảo chiều trong một mệnh đề ngắn.",
           "modern_meaning_vi": "Không được dùng chu kỳ xấu làm lý do buông xuôi hoặc dùng chu kỳ đẹp làm cớ bỏ quên chuẩn bị dự phòng."
         }
@@ -2564,7 +2564,7 @@
           "school": "bat_tu",
           "statement_vi": "Nguyên văn 三命通會・人生傳舍 (`rule-bt-09`, W03) ghi nhận trực tiếp quy luật này.",
           "source_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
-          "source_quote_zh": "夫运者，人生之传舍。",
+          "source_quote_zh": "夫運者，人生之傳舍。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -2610,12 +2610,12 @@
       ],
       "image_schema": {
         "schema_type": "PHASE_WAVE_12",
-        "title_vi": "Đại vận như trạm dừng tạm thời — đổi chiến thuật, không định danh cứng",
+        "title_vi": "Vận trình 10 năm như trạm dừng tạm thời — đổi chiến thuật, không định danh cứng",
         "source_image_vi": "W03 · rule-bt-09 · Khung đồng dạng có ngoại lệ",
         "nodes": [
           {
             "label_vi": "Bối cảnh",
-            "role": "Đọc chặng đại vận tạm"
+            "role": "Đọc nhịp 10 năm tạm"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -4880,7 +4880,7 @@
       ],
       "source_rule_id": "rule-bt-09",
       "source_wave": "W03",
-      "source_quote_zh": "夫运者，人生之传舍。",
+      "source_quote_zh": "夫運者，人生之傳舍。",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C"
     },
     {
