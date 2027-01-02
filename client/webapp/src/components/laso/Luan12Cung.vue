@@ -446,7 +446,7 @@ function coTang2(r) {
 .nu-duongra { margin-top: 5px; }
 .nu-lbl {
   display: inline-block;
-  font-size: calc(10.5px * var(--reading-scale, 1));
+  font-size: calc(12px * var(--reading-scale, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -467,7 +467,7 @@ function coTang2(r) {
 }
 .nu-nhac {
   margin: 8px 0 0 0;
-  font-size: calc(11.5px * var(--reading-scale, 1));
+  font-size: calc(12px * var(--reading-scale, 1));
   font-style: italic;
   color: var(--read-text-faint);
 }
