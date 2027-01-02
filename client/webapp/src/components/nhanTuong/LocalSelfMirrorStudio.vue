@@ -66,7 +66,9 @@ const eyeShenAnalysis = computed(() => {
     const rightOpen = clampUnit(m.khe_mat?.rightOpenRatio !== undefined ? m.khe_mat.rightOpenRatio / 0.42 : null);
     const bright = clampUnit(m.khi_sac_dong?.brightness !== undefined ? m.khi_sac_dong.brightness / 255 : null);
     const contrast = clampUnit(m.khi_sac_dong?.contrast !== undefined ? m.khi_sac_dong.contrast / 100 : null);
-    const lidTension = clampUnit(m.co_bieu_cam_52?.tensionScore !== undefined ? m.co_bieu_cam_52.tensionScore / 100 : null);
+    const lidTension = m.co_bieu_cam_52?.available === true
+      ? clampUnit(m.co_bieu_cam_52.tensionScore !== undefined ? m.co_bieu_cam_52.tensionScore / 100 : null)
+      : null;
     const input = {
       // Giữ trung thực chế độ ảnh tĩnh (trần 65%) cho tới khi có chuỗi nhịp chớp & tâm nhìn động.
       mode: "single_image_static",
@@ -87,7 +89,7 @@ const eyeShenAnalysis = computed(() => {
 async function refreshVaultEntries() {
   try {
     const res = await listVaultEntries();
-    vaultEntries.value = Array.isArray(res?.entries) ? res.entries : [];
+    vaultEntries.value = Array.isArray(res) ? res : [];
   } catch {
     vaultEntries.value = [];
   }
