@@ -26,7 +26,7 @@
       "khac_the": "Hay lo nghĩ, đau đầu, bệnh tật"
     },
     "cau_tran": {
-      "ten": "Câu Trận",
+      "ten": "Câu Trần",
       "y_nghia": "Người chắc chắn, hành động chậm",
       "khac_the": "Nạn tù đày, lòng phát buồn"
     },
@@ -48,12 +48,12 @@
   },
 
   "bang_tra_luc_than_theo_can_ngay": {
-    "Giáp_Ất": ["Thanh Long", "Chu Tước", "Câu Trận", "Phi Xà", "Bạch Hổ", "Huyền Vũ"],
-    "Bính_Đinh": ["Chu Tước", "Câu Trận", "Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long"],
-    "Mậu": ["Câu Trận", "Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước"],
-    "Kỷ": ["Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trận"],
-    "Canh_Tân": ["Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trận", "Phi Xà"],
-    "Nhâm_Quý": ["Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trận", "Phi Xà", "Bạch Hổ"]
+    "Giáp_Ất": ["Thanh Long", "Chu Tước", "Câu Trần", "Phi Xà", "Bạch Hổ", "Huyền Vũ"],
+    "Bính_Đinh": ["Chu Tước", "Câu Trần", "Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long"],
+    "Mậu": ["Câu Trần", "Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước"],
+    "Kỷ": ["Phi Xà", "Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trần"],
+    "Canh_Tân": ["Bạch Hổ", "Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trần", "Phi Xà"],
+    "Nhâm_Quý": ["Huyền Vũ", "Thanh Long", "Chu Tước", "Câu Trần", "Phi Xà", "Bạch Hổ"]
   },
 
   "luu_y_ai_cung_gio_sinh_khac_menh": {

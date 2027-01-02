@@ -1658,9 +1658,9 @@ onBeforeUnmount(() => {
   padding: 8px 10px;
   font-size: 0.85rem;
 }
-.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
-@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
-@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.78rem, 3.6vw, 0.88rem); padding: 11px 12px; white-space: normal; line-height: 1.3; text-align: center; min-height: 44px; } }
+.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; min-width: 0; max-width: 100%; box-sizing: border-box; } .nt-submit-row .nt-btn-primary { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; } }
+@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.78rem, 3.6vw, 0.88rem); padding: 11px 12px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; text-align: center; min-height: 44px; max-width: 100%; min-width: 0; box-sizing: border-box; } }
 .nt-channel-details {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;
@@ -1683,6 +1683,10 @@ onBeforeUnmount(() => {
   padding: 11px 20px;
   font-weight: 700;
   cursor: pointer;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .nt-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
