@@ -31,7 +31,7 @@ import {
 import { requestOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 import { ghiBuoc } from "../lib/buoc.js";
 import { gioSinhCho } from "../lib/gioSinhChon.js";
-import { muiCua, muiDangNhap, nhoMui } from "../lib/dongHo.js";
+import { muiCua, muiDangNhap, nhoMui, resolvePersonTimezone } from "../lib/dongHo.js";
 import { loiDeHieu, moDangKy, sangMuc } from "../lib/loiDeHieu.js";
 import { tranhChuTinhMenh } from "../lib/tranhChuTinh.js";
 import { renderMarkdown } from "../utils/tuviMarkdown.js";
@@ -49,6 +49,8 @@ import MuoiHaiCung from "./MuoiHaiCung.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 import PheuMoKhoa from "./PheuMoKhoa.vue";
 import QuickTasksPanel from "./QuickTasksPanel.vue";
+import ReturningFriendBanner from "./ReturningFriendBanner.vue";
+import SoulNameMirrorCard from "./SoulNameMirrorCard.vue";
 import TriKyContextCard from "./TriKyContextCard.vue";
 import Tang8BatteryAlertCard from "./nhanTuong/Tang8BatteryAlertCard.vue";
 import TietKhiGreetingCard from "./nhanTuong/TietKhiGreetingCard.vue";
@@ -67,12 +69,21 @@ const oKetQua = ref(null);
 const hopLaSoCo = ref(null);
 const khayWrap = ref(null);
 const triKyWrap = ref(null);
+const triKyDetails = ref(null);
 const pendingSoulmateScroll = ref(false);
+const numerologySnapshot = ref(null);
 const tranhDangXem = ref(null);
 const van2027Tab = ref("tong-van");
 const tabTongVan = ref(null);
 const tabLuuNguyet = ref(null);
 let luot = 0;
+let lastFetchedCareerKey = "";
+
+function numerologySig(name, birthDate) {
+  const normName = String(name || "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+  const normDate = String(birthDate || "").trim().slice(0, 10);
+  return `${normName}|${normDate}`;
+}
 
 function chonTab2027(tab, moveFocus = false) {
   van2027Tab.value = tab;
@@ -171,6 +182,59 @@ const triKyCareer = computed(() => soulmateProfile.layers.value.career || null);
 const triKyCareerRole = computed(() => triKyCareer.value?.role || "");
 const triKyBatteryStatus = computed(() => soulmateProfile.layers.value.body_mirror?.battery_status || "chua_ghi");
 const triKyBatteryPct = computed(() => soulmateProfile.layers.value.body_mirror?.battery_pct ?? null);
+const soulmateCompletedCount = computed(() => soulmateProfile.completedCount.value);
+const hasActiveDilemmaBridge = computed(() => trangChuBridges.value.some((b) => b.id === "beat_3_dilemma_check"));
+
+const ROLE_LAYER_TO_API = Object.freeze({
+  chu_dn: "chu_dn",
+  quan_ly: "quan_ly",
+  chuyen_gia: "chuyen_gia",
+  nhan_vien: "nhan_vien_vp",
+  sinh_vien: "sinh_vien_chuyen_nghe",
+  tu_do: "tu_do_noi_tro",
+});
+const IND_LAYER_TO_API = Object.freeze({
+  thuong_mai_xnk: "thuong_mai_xnk",
+  tai_chinh_bds: "tai_chinh_bds",
+  cong_nghe_sx: "cong_nghe_san_xuat",
+  y_duoc_giao_duc: "y_duoc_giao_duc_tu_van",
+  nghe_thuat_tt: "nghe_thuat_truyen_thong",
+  dich_vu_doi_song: "dich_vu_doi_song",
+});
+
+function buildCareerContextPayload(careerLayer) {
+  if (!careerLayer || typeof careerLayer !== "object") return null;
+  const rawRole = typeof careerLayer.role === "string" ? careerLayer.role.trim() : "";
+  const rawInd = typeof careerLayer.industry === "string" ? careerLayer.industry.trim() : "";
+  const role = rawRole && Object.hasOwn(ROLE_LAYER_TO_API, rawRole) ? ROLE_LAYER_TO_API[rawRole] : "";
+  const industry = rawInd && Object.hasOwn(IND_LAYER_TO_API, rawInd) ? IND_LAYER_TO_API[rawInd] : "";
+  if (!role && !industry) return null;
+  const out = {};
+  if (role) out.role = role;
+  if (industry) out.industry = industry;
+  return out;
+}
+
+const careerContextPayload = computed(() => buildCareerContextPayload(triKyCareer.value));
+const careerContextKey = computed(() => (careerContextPayload.value ? JSON.stringify(careerContextPayload.value) : ""));
+const soulFullBirthName = computed(() => soulmateProfile.layers.value.full_name?.full_birth_name || "");
+const soulCurrentName = computed(() => soulmateProfile.layers.value.full_name?.current_name || "");
+const soulBirthDate = computed(
+  () => soulmateProfile.effectiveBirthDate.value || activePerson.value?.birth_datetime_local?.slice(0, 10) || "",
+);
+const activeNumerologySnapshot = computed(() => {
+  const entry = numerologySnapshot.value;
+  if (!entry || !entry.snapshot) return null;
+  return entry.signature === numerologySig(soulFullBirthName.value, soulBirthDate.value)
+    ? entry.snapshot
+    : null;
+});
+const soulBirthProvince = computed(() => tinhHienTai.value || soulmateProfile.layers.value.location?.birth_place || "");
+const effectivePersonTimezone = computed(() => (
+  activePerson.value?.birth_datetime_local
+    ? resolvePersonTimezone(activePerson.value)
+    : (activePerson.value?.timezone || "")
+));
 
 function markSessionBeatDone(beatId) {
   if (!beatId || sessionCompletedBeats.value.includes(beatId)) return;
@@ -270,6 +334,14 @@ async function onBridgeSubmit({ beatId, payload }) {
       currentName,
       birthDate,
     });
+    if (numRes.ok && numRes.snapshot) {
+      numerologySnapshot.value = {
+        signature: numerologySig(birthName, birthDate),
+        snapshot: numRes.snapshot,
+      };
+    } else {
+      numerologySnapshot.value = null;
+    }
     if (numRes.ok && numRes.snapshot?.personal_year_2027) {
       bridgeStatusNote.value = `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`;
     } else {
@@ -412,6 +484,33 @@ function hydrateKhayFromScope(scopeKey) {
   }
   sessionCompletedBeats.value = [];
   bridgeStatusNote.value = "";
+  numerologySnapshot.value = null;
+}
+
+function onNumerologyUpdated(numRes) {
+  if (numRes?.ok && numRes.snapshot) {
+    numerologySnapshot.value = {
+      signature: numerologySig(soulFullBirthName.value, soulBirthDate.value),
+      snapshot: numRes.snapshot,
+    };
+  } else {
+    numerologySnapshot.value = null;
+  }
+}
+
+watch([soulFullBirthName, soulBirthDate], () => {
+  numerologySnapshot.value = null;
+});
+
+async function openSoulmateDiary() {
+  if (triKyDetails.value) {
+    triKyDetails.value.open = true;
+  }
+  await nextTick();
+  const el = triKyWrap.value || document.getElementById("ho-so-tri-ky");
+  el?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  const target = el?.querySelector("summary, button:not([disabled]), [tabindex]") || el;
+  target?.focus?.({ preventScroll: true });
 }
 
 watch(khayScopeKey, hydrateKhayFromScope, { immediate: true });
@@ -436,6 +535,9 @@ async function onOpenSoulmateProfile() {
   if (!el) {
     pendingSoulmateScroll.value = !hienO.value;
     return;
+  }
+  if (triKyDetails.value) {
+    triKyDetails.value.open = true;
   }
   pendingSoulmateScroll.value = false;
   el.scrollIntoView?.({ behavior: "smooth", block: "center" });
@@ -549,29 +651,49 @@ async function xem() {
   }
 }
 
-async function tai() {
+async function tai({ keepResult = false } = {}) {
   const cuaLuot = ++luot;
-  ketQua.value = null;
-  hong.value = "";
-  if (!duHoSo.value) return;
-  dangTai.value = true;
+  const careerCtx = careerContextPayload.value;
+  const nextCareerKey = careerContextKey.value;
+  if (!keepResult) {
+    ketQua.value = null;
+    hong.value = "";
+  }
+  if (!duHoSo.value) {
+    lastFetchedCareerKey = "";
+    return;
+  }
+  if (!keepResult) {
+    dangTai.value = true;
+  }
+  lastFetchedCareerKey = nextCareerKey;
   try {
     const p = activePerson.value;
+    const reqBody = {
+      birth_datetime_local: p.birth_datetime_local.slice(0, 16),
+      timezone: muiCua(p.birth_datetime_local),
+      gender: p.gender,
+    };
+    if (careerCtx) {
+      reqBody.career_context = careerCtx;
+    }
     const r = await fetch("/api/tu-vi/3-layer/from-birth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ birth_datetime_local: p.birth_datetime_local.slice(0, 16),
-        timezone: muiCua(p.birth_datetime_local), gender: p.gender })),
+      body: JSON.stringify(kemTuHoaPhai(reqBody)),
     });
     const d = await r.json().catch(() => ({}));
     if (cuaLuot !== luot) return;
-    if (!r.ok || !d.muoi_hai_cung?.length) { hong.value = loiDeHieu(r.ok ? 500 : r.status, d.detail); return; }
+    if (!r.ok || !d.muoi_hai_cung?.length) {
+      if (!keepResult) hong.value = loiDeHieu(r.ok ? 500 : r.status, d.detail);
+      return;
+    }
     ketQua.value = d;
     ghiBuoc("thay_la_so");
   } catch {
-    if (cuaLuot === luot) hong.value = loiDeHieu(0);
+    if (cuaLuot === luot && !keepResult) hong.value = loiDeHieu(0);
   } finally {
-    if (cuaLuot === luot) dangTai.value = false;
+    if (cuaLuot === luot && !keepResult) dangTai.value = false;
   }
 }
 onMounted(() => {
@@ -600,7 +722,17 @@ watch(
     moO();
   }
 );
-watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, () => activePerson.value?.timezone, phaiTuHoa], tai, { immediate: true });
+watch(
+  [() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, () => activePerson.value?.timezone, phaiTuHoa],
+  () => {
+    void tai();
+  },
+  { immediate: true },
+);
+watch(careerContextKey, (nextKey) => {
+  if (!duHoSo.value || !ketQua.value || nextKey === lastFetchedCareerKey) return;
+  void tai({ keepResult: true });
+});
 watch(hienO, async (hien) => {
   if (hien) {
     pendingSoulmateScroll.value = false;
@@ -773,6 +905,14 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       <p v-if="dangTai" class="tc-cho" role="status">Đang xếp sao và mở sách, chừng vài giây…</p>
       <p v-else-if="hong" role="alert" class="tc-loi">{{ hong }} <button type="button" @click="tai">Thử lại</button></p>
       <template v-else-if="ketQua">
+        <ReturningFriendBanner
+          :layers="soulmateProfile.layers.value"
+          :person-label="personLabel(activePerson)"
+          :scope-key="khayScopeKey"
+          :completed-count="soulmateCompletedCount"
+          @open-profile="openSoulmateDiary"
+        />
+
         <section
           v-if="guongBanNgaPoints.length"
           class="tc-guong yi-corners"
@@ -808,6 +948,18 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           <button type="button" class="tc-cung-jump" @click="toiCungVuaMo">Đi tới cung {{ cungVuaMo.ten }} ↓</button>
         </p>
 
+        <SoulNameMirrorCard
+          :full-birth-name="soulFullBirthName"
+          :current-name="soulCurrentName"
+          :birth-date="soulBirthDate"
+          :birth-datetime-local="activePerson?.birth_datetime_local || ''"
+          :timezone="effectivePersonTimezone"
+          :birth-province="soulBirthProvince"
+          :birth-longitude="activePerson?.birth_longitude ?? null"
+          :api-snapshot="activeNumerologySnapshot"
+          @open-tim-gio-sinh="openTimGioSinhFromBridge"
+        />
+
         <section
           id="khay-mot-cham"
           ref="khayWrap"
@@ -822,38 +974,27 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             :concern="concernChon"
             :birth-province="tinhHienTai"
             :domain="khayDomain"
+            :show-feedback="!hasActiveDilemmaBridge"
             @update:concern="onKhayConcern"
             @update:birth-province="onKhayProvince"
           />
         </section>
 
-        <section
-          id="ho-so-tri-ky"
-          ref="triKyWrap"
-          class="tc-tri-ky-wrap"
-          tabindex="-1"
-          aria-label="Hồ sơ Bạn Tri Kỷ 9 tầng"
-        >
-          <TriKyContextCard
-            :active-person="activePerson"
-            :user-id="soulmateUserId"
-            :person-id="numericPersonId"
-            :is-logged-in="isAuthenticated"
-            :session-token="sessionToken || ''"
-            :yearly-open="Boolean(ketQua && van2027Tab === 'tong-van')"
-            @open-mirror="openMirrorTab"
-          >
-            <template #layer8="{ saveLayer, layerData, yearlyOpen }">
-              <Tang8BatteryAlertCard
-                :yearly-open="yearlyOpen"
-                :initial-sleep-band="layerData?.sleep_band || ''"
-                :initial-energy-level="layerData?.energy_level || ''"
-                @update-layer8="saveLayer"
-                @open-mirror="openMirrorTab"
-              />
-            </template>
-          </TriKyContextCard>
-        </section>
+        <PheuMoKhoa
+          :tom-tat="ketQua.tom_tat_doi_thuong"
+          :ten="personLabel(activePerson)"
+          :muoi-hai="ketQua.muoi_hai_cung"
+          :show-pricing="false"
+        />
+
+        <details ref="hopLaSoCo" class="tc-hoc-thuat" :open="!ketQua.tom_tat_doi_thuong">
+          <summary>Xem bàn cờ lá số 12 cung &amp; Đối chiếu nguyên văn sách cổ</summary>
+          <div class="tc-hoc-thuat-than">
+            <LaSoLuoi :cung="ketQua.muoi_hai_cung" :than="ketQua.la_so_input?.than_palace" :ten="personLabel(activePerson)" :sinh="sinhHien" @chon="docCung" />
+            <section class="tc-chuyen" v-html="chuyen"></section>
+            <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" :comfort="effectiveLargeFont" /></div>
+          </div>
+        </details>
 
         <div
           v-if="trangChuBridges.length || bridgeStatusNote"
@@ -876,21 +1017,42 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           </p>
         </div>
 
-        <PheuMoKhoa
-          :tom-tat="ketQua.tom_tat_doi_thuong"
-          :ten="personLabel(activePerson)"
-          :muoi-hai="ketQua.muoi_hai_cung"
-          :show-pricing="false"
-        />
-
-        <details ref="hopLaSoCo" class="tc-hoc-thuat" :open="!ketQua.tom_tat_doi_thuong">
-          <summary>Xem bàn cờ lá số 12 cung &amp; Đối chiếu nguyên văn sách cổ</summary>
-          <div class="tc-hoc-thuat-than">
-            <LaSoLuoi :cung="ketQua.muoi_hai_cung" :than="ketQua.la_so_input?.than_palace" :ten="personLabel(activePerson)" :sinh="sinhHien" @chon="docCung" />
-            <section class="tc-chuyen" v-html="chuyen"></section>
-            <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" :comfort="effectiveLargeFont" /></div>
-          </div>
-        </details>
+        <section
+          id="ho-so-tri-ky"
+          ref="triKyWrap"
+          class="tc-tri-ky-wrap"
+          tabindex="-1"
+          aria-label="Hồ sơ Bạn Tri Kỷ 9 tầng"
+        >
+          <details ref="triKyDetails" class="tc-tri-ky-details" data-test="tri-ky-details">
+            <summary class="tc-tri-ky-summary" data-test="tri-ky-summary">
+              <span>🌿 Sổ tay Hồ sơ Tri Kỷ ({{ soulmateCompletedCount }}/9 nét)</span>
+              <span class="tc-tri-ky-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="tc-tri-ky-body">
+              <TriKyContextCard
+                :active-person="activePerson"
+                :user-id="soulmateUserId"
+                :person-id="numericPersonId"
+                :is-logged-in="isAuthenticated"
+                :session-token="sessionToken || ''"
+                :yearly-open="Boolean(ketQua && van2027Tab === 'tong-van')"
+                @numerology-updated="onNumerologyUpdated"
+                @open-mirror="openMirrorTab"
+              >
+                <template #layer8="{ saveLayer, layerData, yearlyOpen }">
+                  <Tang8BatteryAlertCard
+                    :yearly-open="yearlyOpen"
+                    :initial-sleep-band="layerData?.sleep_band || ''"
+                    :initial-energy-level="layerData?.energy_level || ''"
+                    @update-layer8="saveLayer"
+                    @open-mirror="openMirrorTab"
+                  />
+                </template>
+              </TriKyContextCard>
+            </div>
+          </details>
+        </section>
 
         <GopY o-dau="trang-chu" />
       </template>
@@ -1620,6 +1782,46 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-khay-wrap:focus,
 .tc-tri-ky-wrap:focus {
   outline: none;
+}
+.tc-tri-ky-details {
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
+  background: var(--read-surface);
+  box-shadow: var(--read-shadow-card);
+  padding: 0 16px;
+}
+.tc-tri-ky-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: calc(1rem * var(--reading-scale, 1));
+  font-weight: 700;
+  color: var(--read-heading);
+}
+.tc-tri-ky-summary::-webkit-details-marker {
+  display: none;
+}
+.tc-tri-ky-summary:focus-visible {
+  outline: 2px solid var(--read-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.tc-tri-ky-chevron {
+  flex: none;
+  color: var(--read-text-dim);
+  font-size: 0.9rem;
+}
+.tc-tri-ky-details[open] .tc-tri-ky-chevron {
+  transform: rotate(180deg);
+}
+.tc-tri-ky-body {
+  padding: 4px 0 16px;
 }
 .tc-bridges-wrap {
   display: flex;

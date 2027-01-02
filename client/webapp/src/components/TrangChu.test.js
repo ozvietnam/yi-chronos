@@ -317,4 +317,157 @@ describe("TrangChu", () => {
     expect(sfc).toContain('<MuoiHaiCung :cung="ketQua.muoi_hai_cung" :comfort="effectiveLargeFont" />');
     expect(sfc).toContain("autoLargeFont.value && readingScale.value < 1.15");
   });
+
+  it("0063: thu TriKyContextCard vào <details> mặc định đóng với nhãn X/9 nét & khử trùng lặp KhayMotCham/InlineStoryBridge", async () => {
+    await dien({ y: "1990", m: "5", d: "10", h: "8" });
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    expect(det).not.toBeNull();
+    expect(det.open).toBe(false);
+    expect(host.querySelector('[data-test="tri-ky-summary"]')?.textContent).toContain("🌿 Sổ tay Hồ sơ Tri Kỷ (1/9 nét)");
+
+    // KhayMotCham không nằm liền kề ngay sát InlineStoryBridge (có Phễu/Học thuật chắn giữa)
+    const khay = host.querySelector("#khay-mot-cham");
+    const bridges = host.querySelector('[data-test="tc-bridges-wrap"]');
+    expect(khay).not.toBeNull();
+    expect(bridges).not.toBeNull();
+    expect(khay.compareDocumentPosition(bridges) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(khay.nextElementSibling?.id).not.toBe("ho-so-tri-ky");
+    expect(khay.nextElementSibling?.getAttribute("data-test")).not.toBe("tc-bridges-wrap");
+  });
+
+  it("0063: nối career_context (#2203) đã lọc PII, hiện SoulNameMirrorCard bền sau F5 & ReturningFriendBanner", async () => {
+    app.unmount();
+    const { resetSoulmateStateForTest } = await import("../composables/useSoulmateProfile.js");
+    resetSoulmateStateForTest();
+    localStorage.setItem(
+      "yi_soulmate_layers_v1:guest",
+      JSON.stringify({
+        full_name: { full_birth_name: "Nguyễn Minh An", current_name: "Minh An" },
+        career: { role: "nhan_vien", industry: "cong_nghe_sx" },
+        location: { birth_place: "Đà Nẵng", living_city: "Hồ Chí Minh" },
+        journal: { note: "Giữ nhịp làm việc đều đặn", updated_at: "2027-01-02T05:00:00.000Z" },
+      }),
+    );
+    // Mount lại như một lượt tải trang mới (F5) sau khi đã lưu lớp hồ sơ
+    const { default: TrangChu } = await import("./TrangChu.vue");
+    app = createApp(TrangChu);
+    app.mount(host);
+    await cho();
+
+    await dien({ y: "1995", m: "3", d: "20", h: "8" });
+    const reqs = thanGoi("from-birth");
+    expect(reqs).toHaveLength(1);
+    expect(reqs[0].career_context).toEqual({
+      role: "nhan_vien_vp",
+      industry: "cong_nghe_san_xuat",
+    });
+
+    // ReturningFriendBanner nhớ chuyện cũ gần nhất (journal) & có thể ẩn
+    const banner = host.querySelector('[data-test="returning-friend-banner"]');
+    expect(banner).not.toBeNull();
+    expect(banner.getAttribute("role")).toBe("status");
+    expect(banner.textContent).toContain("Giữ nhịp làm việc đều đặn");
+    expect(host.querySelector('[data-test="tri-ky-summary"]')?.textContent).toContain("5/9 nét");
+
+    // SoulNameMirrorCard hiển thị bền sau F5 từ localStorage cô lập
+    const smm = host.querySelector('[data-test="soul-name-mirror-card"]');
+    expect(smm).not.toBeNull();
+    expect(smm.textContent).toContain("Nguyễn Minh An");
+
+    // Khi beat_3_dilemma_check đang mở, KhayMotCham ẩn khối feedback trùng lặp
+    expect(host.querySelector('[data-test="isb-beat_3_dilemma_check"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).toBeNull();
+
+    // Bấm Mở sổ tay từ ReturningFriendBanner -> mở <details> TriKy
+    banner.querySelector('[data-test="rfb-open-btn"]').click();
+    await cho();
+    expect(host.querySelector('[data-test="tri-ky-details"]')?.open).toBe(true);
+
+    // Bấm Ẩn -> tắt banner lịch sự
+    banner.querySelector('[data-test="rfb-dismiss-btn"]').click();
+    await cho();
+    expect(host.querySelector('[data-test="returning-friend-banner"]')).toBeNull();
+  });
+
+  it("0063 P1 #1: phát yi:open-soulmate-profile khi đã có kết quả vẫn mở <details> TriKy", async () => {
+    await dien({ y: "1990", m: "5", d: "10", h: "8" });
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    expect(det.open).toBe(false);
+    window.dispatchEvent(new CustomEvent("yi:open-soulmate-profile"));
+    await cho();
+    expect(det.open).toBe(true);
+  });
+
+  it("0063 P1 #2: sửa tên rồi gặp 429 ở /api/than-so/cast thì xóa snapshot cũ, không gắn nhãn đã đồng bộ cho số cũ", async () => {
+    let castCall = 0;
+    const origFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).includes("/api/than-so/cast")) {
+        castCall += 1;
+        if (castCall === 1) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              core: {
+                life_path: { value: 9 },
+                expression: { value: 9 },
+                soul_urge: { value: 9 },
+                personality: { value: 9 },
+              },
+              cycles: { personal_year: { target_year: 2027, value: 9 } },
+            }),
+          };
+        }
+        return { ok: false, status: 429, json: async () => ({ detail: "rate limit" }) };
+      }
+      return origFetch(url, opt);
+    }));
+
+    await dien({ y: "1990", m: "5", d: "10", h: "8" });
+    // Lưu tên lần 1 qua TriKyContextCard -> API 200 (số 9 đồng bộ)
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    det.open = true;
+    await cho();
+    const nameIn = host.querySelector('[data-test="tk-input-full-name"]');
+    nameIn.value = "Trần Gia Bảo";
+    nameIn.dispatchEvent(new Event("input"));
+    await cho();
+    host.querySelector('[data-test="tk-save-btn"]').click();
+    await cho();
+
+    expect(host.querySelector('[data-test="soul-name-mirror-card"]')?.textContent).toContain("Đã đồng bộ bảng tính");
+    expect(host.querySelector('[data-test="smm-tile-expression"] .smm-tile-val')?.textContent?.trim()).toBe("9");
+
+    // Mở lại tầng họ tên, đổi sang tên khác -> API trả 429
+    host.querySelector('[data-test="tk-review-btn"]')?.click();
+    await cho();
+    const editName = host.querySelector('[data-test="tk-summary-item-full_name"]');
+    if (editName) {
+      editName.click();
+      await cho();
+    } else {
+      // Còn tầng khác chưa hoàn tất -> dùng nút "Mở" trực tiếp không khả dụng, remount không cần, mở summary
+      for (let i = 0; i < 8 && !host.querySelector('[data-test="tk-review-btn"]'); i += 1) {
+        host.querySelector('[data-test="tk-postpone-btn"]')?.click();
+        await cho();
+      }
+      host.querySelector('[data-test="tk-review-btn"]').click();
+      await cho();
+      host.querySelector('[data-test="tk-summary-item-full_name"]').click();
+      await cho();
+    }
+    const nameIn2 = host.querySelector('[data-test="tk-input-full-name"]');
+    nameIn2.value = "Nguyễn Minh An";
+    nameIn2.dispatchEvent(new Event("input"));
+    await cho();
+    host.querySelector('[data-test="tk-save-btn"]').click();
+    await cho();
+
+    const smmAfter = host.querySelector('[data-test="soul-name-mirror-card"]');
+    expect(smmAfter?.textContent).toContain("Nguyễn Minh An");
+    expect(smmAfter?.textContent).toContain("Tính cố định tại máy");
+    expect(smmAfter?.textContent).not.toContain("Đã đồng bộ bảng tính");
+    expect(host.querySelector('[data-test="smm-tile-life_path"] .smm-tile-val')?.textContent?.trim()).toBe("7");
+  });
 });
