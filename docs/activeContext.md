@@ -2,16 +2,23 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-02 (`origin/main` @ `8690026b8`) · **Live `https://kinhdich.online`:** **Wave 51** (`bcb324387`, `assets/index-BeIZCLLL.js`, **`689` sách PD công khai**, `case-studies` `482/482` `0` trùng). **`origin/main`:** `EXPECTED_FILES = 539`, **`740` thư mục sách cổ PD** (`W205–W210`), `INVARIANT = 2`.
+**Cập nhật:** 2027-01-02 (`origin/main` @ `ca9890f66`) · **Live `https://kinhdich.online`:** **Wave 55** (`b25576663`, `assets/index-C6LtfuIY.js`, **`713` sách PD công khai**, `5/5` container healthy). **`origin/main`:** `EXPECTED_FILES = 545`, `INVARIANT = 2`.
 
-## Đã gộp `origin/main` mới nhất (Wave 51 → chuẩn bị Wave 52+)
-- **Kho sách PD & dữ liệu sạch:** `#2059` (`case-studies` `490→482`, `0` trùng), `#2062` (`W209`, `+6`), `#2082` (`W210`, `+6` → **`740` thư mục** `data/restored_books`), `#2063` (`/GIEO-DUYEN.pdf` sạch nguồn non-PD).
-- **`5/5` PR `decisions/0058`:** `#2064` (Việt hóa Tổng Vận 2027), `#2065` (PNG Hội Tụ 2027 Zero-PII), `#2068` (OpenGraph, JSON-LD, `llms.txt`, sitemap, `og-tet-2027.png`), `#2069` (PNG Tết Đinh Mùi 2027 Zero-PII), `#2081` (benchmark chịu tải `20x` & kế hoạch zero-downtime).
-- **Mở rộng Định Lý & dọn lỗi liên môn:** `#2078` (`128` Định Lý Gốc, `14/14` môn `>=8`), `#2084` (3 tầng Đại Lục Nhâm & Thái Ất), `#2087` (`cards/daily` bỏ `**` + `401` Mai Hoa), `#2090` (`Hoàng Cực` phồn thể PD), `#2094` (`dau-quan` thêm `year_note_vi`), `#2095` (`Vũ Trụ` phồn thể & rà nhãn Tầng 1).
-- **Nền `yi-bat-tu` (`440` PR / `#2061`):** `63` Định Lý Gốc, Mai Hoa `12` canh giờ, Liên Hoa × Bát Tự, Hà Lạc `384/384` lời hào PD, `Tổng Vận Đinh Mùi 2027` và chuẩn nhãn nguồn `Ca 387`.
+## Vừa lên live `Wave 55` (`b25576663` / `assets/index-C6LtfuIY.js`)
+- **Đấu nối `0059–0062` & mặt tiền Ba Không:** `TriKyContextCard=1`, `InlineStoryBridge=1`, `TietKhiGreetingCard=1`, `Tang8BatteryAlertCard=1`, `GlobalBookSourceModal=1`, `BonTheKetQua=1`, `Hồ sơ Tri Kỷ=1`, `Gương Bản Ngã=2`, `YiHermesChat=0`, `Ví xu của tôi=0`, `Hỏi chuyên gia=0` (`#2165`, `#2182`, `#2188`, `#2193`).
+- **Backend & bảo mật:** `PATCH /api/auth/my/persons/1/layer` guest = **`401`** (hết `405`), `GET /api/auth/me` `cache-control: private, no-store`, `GET /api/cross-paradigm/nganh-nghe-ngu-hanh-2027` = `200`, `llms.txt=200`, `og-tet-2027.png=200`.
+- **Thần Số, PDF, lịch & thư viện:** `LIVE_BOOKS=713` (`#2192`), `than-so/report-pdf` & `compatibility-pdf` = **`200 %PDF-`** (`#2176`), `/than-so/cast` `minor_vi='Khát Tâm phụ'`, `kw0='biểu đạt'`, `leaks=[]` (`#2189`), `trach-nhat` ↔ `auspicious-day` khớp `2027-02-04/05` (`Thiên Hình` / `Chu Tước`).
+- **Thông cổng CI:** `#2197` đồng bộ `EXPECTED_FILES = 545 == 545` (khắc phục 4 lượt deploy đỏ sau `#2192`); `#2191` (mobile `360px`), `#2186` (OCR `vãn niên`/`vợ chồng`), `#2185` (hợp nhất `TruyXuat3LopDrawer`), `#2177` (cá nhân hóa Bát Tự), `#2183/#2194/#2195` (`56+`), `#2180`, `#2184`, `#2196`.
 
-## Chờ CI / Việc tiếp theo
-1. **11 PR đã `ĐẠT` audit chờ CI xanh:** `#2093`, `#2096`, `#2097`, `#2098`, `#2100`, `#2101`, `#2102`, `#2104`, `#2105` V2, `#2106`, `#2107`.
-2. **Theo dõi Wave 52+ deploy:** `LIVE_BOOKS=695`, `/GIEO-DUYEN.pdf`, `og-tet-2027.png`, `llms.txt`.
-3. **Mục Ca 394 còn mở ở đội bạn:** `yi-tu-vi` (`24/63` thiếu `mon`), `yi-bat-tu` (`luan-giai` T1 + `bao-menh-pdf` `0.4146`), cộng PR Thần Số PDF Jaccard.
-4. **Hồi quy kiểm thử cũ (tách PR riêng):** `tests/test_mono_373_clean.py:66` lệch chuỗi (`"ở"` → `"sau hiệu chỉnh đa kiểm định &lt; 0.01"`) do `#2031` sửa `engine/yi_wiki/packs/pack_tu_vi.json:2508`.
+## Đã gộp vào `main` chờ `Wave 56`
+- `#2199` (`ca9890f66`): Việt hóa sạch 11 `archetype_vi` & 9 `colors_vi` trong `balliett_tone_color.json`.
+- `#2202` (`7458ae3ac`): hiển thị nhãn `luu_y_hinh_hai` Xông Đất & dùng `colors_vi` (kèm fallback `[]`) ở Balliett Life Song.
+
+## Hàng đợi `11` PR đã `ĐẠT` đang chạy `CI` (sẵn sàng gộp `Wave 56`)
+- **Kho sách PD (`EXPECTED_FILES` `545→546+`):** `#2187` (`FTS5 v5`), `#2201` (`W215`), `#2206` (`W216`), `#2212` (`W217`).
+- **P0 `0062` (`0` xu mặt tiền):** `#2207` (`GieoDuyenPanel` & `DeepReadingPanel`), `#2208` (`TuHoaPhaiChon`, `ChieuDomKinhPanel`, `DocSauMuoiPhan`).
+- **P1/P2 từ `Ca 400` & kiểm toán:** `#2198` (Thiết Bản `#10445 从夫贵` + 33 câu dịch nhầm), `#2200` (Tam Thức `don_loai` + `stripHan O(N)`), `#2209` (`HealthPanel` `lưng — hành thủy`, `EclipsesPanel`, `GPSPanel`), `#2210` (Đông Y gỡ `**` JSON prose), `#2213` (18 chữ Phồn thể `glossary` + 9 sao Kỳ Môn `gpan` & `.km-hero-meta` + `Bảng Bao Hàm`).
+
+## Đang chờ đội bạn & tồn đọng nhỏ
+- `#2178` (`TamSuSauTheCard` `0062`): đã phản hồi 3 điểm P2 (`new RegExp(`, `tzinfo` ngoài 1943–1975, A11y `aria-labelledby` + `Escape`).
+- Sau `Wave 56`: bỏ dấu tiếng Việt ở `book_search_index.py` (`q=Tu Vi`), `.ts-hero-glow` trong `ThanSoPanel.vue`, và thông điệp `xu` passthrough backend (`api/main.py:4299,4344`, `engine/cross_paradigm/service.py:227`).
