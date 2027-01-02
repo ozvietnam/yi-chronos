@@ -255,5 +255,15 @@ export function buildLocalStationFacts(input = {}) {
     }
   }
 
+  const face3dNode = isPlainObject(input.face3dFacts?.face3d)
+    ? input.face3dFacts.face3d
+    : isPlainObject(input.face3d)
+      ? input.face3d
+      : null;
+  if (face3dNode && face3dNode.available === true) {
+    facts.face3d = { ...face3dNode };
+    facts.tu_soi_khuon_mat = true;
+  }
+
   return facts;
 }
