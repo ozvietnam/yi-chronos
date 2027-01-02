@@ -73,7 +73,7 @@ def vi_sao(sao: str, cung: str, y: str, la: dict | None = None, o: int | None = 
     if not d:
         return None
     ly = _hoa(d["ly"]) + "." if d.get("ly") else ""
-    nguon = f"Tử Vi Đẩu Số Toàn Thư quyển 1, trang {d.get('trang') or s['trang']}"
+    nguon = f"Tử Vi Đẩu Số Toàn Thư quyển {d.get('quyen', 1)}, trang {d.get('trang') or s['trang']}"
     if d["bac"] == "sach":
         loi = f"Sách gốc nói thẳng về {sao}: “{d['loi'].rstrip('.')}”. {ly}"
     elif d.get("theo") == "hanh":

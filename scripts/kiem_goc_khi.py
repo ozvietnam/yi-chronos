@@ -35,7 +35,7 @@ def kiem_cau() -> int:
             trang[p] += t
     if not trang:
         sys.exit("Kho này chưa nạp bản Toàn Thư dịch từ chữ Hán (tu-vi-toan-thu-han).")
-    cau = [(s, v["loi"], v["trang"]) for s, v in bang().items()] + [(s, d["loi"], d["trang"]) for s, v in bang().items() for d in v["dan"] if d["bac"] == "sach"]
+    cau = [(s, v["loi"], v["trang"]) for s, v in bang().items()] + [(s, d["loi"], d["trang"]) for s, v in bang().items() for d in v["dan"] if d["bac"] == "sach" and d.get("quyen", 1) == 1]
     hong = [x for x in cau if x[1] not in trang[x[2]]]
     print(f"{len(cau)} câu trích, {len(hong)} câu không khớp kho", *hong, sep="\n")
     return len(hong)
