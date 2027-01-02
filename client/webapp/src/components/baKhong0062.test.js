@@ -463,4 +463,110 @@ describe("decisions/0062 — DocSauMuoiPhan 0 nhãn xu/ví mặt tiền", () => 
       userStore.apiActivePersonKey.value = null;
     }
   });
+
+  it("che mọi thông điệp xu/ví ở nhánh pheMenhSau.luu_y (nút Viết lại) và pheMenhSau.error", async () => {
+    let postCount = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
+      const u = String(url);
+      if (u.includes("/tinh-trang")) {
+        return new Response(
+          JSON.stringify({ status: "ok", phe_menh_sau: { ket_tam_an: "Bài cũ đã lưu." } }),
+          { status: 200 },
+        );
+      }
+      if (opts?.method === "POST") {
+        postCount += 1;
+        if (postCount === 1) {
+          return new Response(
+            JSON.stringify({
+              status: "error",
+              reason: "insufficient_xu",
+              need: 99,
+              have: 0,
+              message: "Không đủ xu — cần 99 xu, ví đang có 0 xu.",
+            }),
+            { status: 200 },
+          );
+        }
+        return new Response(
+          JSON.stringify({ status: "error", message: "Bài thiếu phần. Chưa trừ xu." }),
+          { status: 200 },
+        );
+      }
+      return new Response(JSON.stringify({ status: "empty" }), { status: 200 });
+    }));
+
+    const auth = await import("../stores/authStore.js");
+    const userStore = await import("../stores/userDataStore.js");
+    auth.currentUser.value = { id: 10, email: "r@example.com", display_name: "An", role: "user" };
+    auth.sessionToken.value = "tok-regen";
+    userStore.apiPersons.value = [{ person_key: "self", name: "An", relationship: "self", gender: "nam" }];
+    userStore.apiActivePersonKey.value = "self";
+    const { default: DocSauMuoiPhan } = await import("./laso/DocSauMuoiPhan.vue");
+    app = createApp(DocSauMuoiPhan, { laSo: {}, hien: true });
+    app.mount(host);
+    await flush();
+
+    try {
+      expect(host.textContent).toContain("Bài cũ đã lưu.");
+      const regenBtn = [...host.querySelectorAll("button")].find((b) => /Viết lại/i.test(b.textContent));
+      expect(regenBtn).toBeTruthy();
+
+      regenBtn.click();
+      await flush();
+      expect(host.textContent).toContain("Bài cũ đã lưu.");
+      expect(host.textContent).toContain("tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ)");
+      expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+      expect(host.textContent).not.toMatch(/ví\s+(?:đang\s+có|xu|trung\s+tâm)/iu);
+
+      regenBtn.click();
+      await flush();
+      expect(host.textContent).toContain("tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ)");
+      expect(host.textContent).not.toMatch(/Chưa trừ xu|(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+    } finally {
+      auth.currentUser.value = null;
+      auth.sessionToken.value = null;
+      userStore.apiPersons.value = [];
+      userStore.apiActivePersonKey.value = null;
+    }
+  });
+
+  it("che thông điệp 'Chưa trừ xu' ở nhánh pheMenhSau.error (chưa có bài cũ)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
+      const u = String(url);
+      if (u.includes("/tinh-trang")) return new Response(JSON.stringify({ status: "empty" }), { status: 200 });
+      if (opts?.method === "POST") {
+        return new Response(
+          JSON.stringify({ detail: "Máy viết bài tạm chưa sẵn sàng, chưa trừ xu." }),
+          { status: 503 },
+        );
+      }
+      return new Response(JSON.stringify({ status: "empty" }), { status: 200 });
+    }));
+
+    const auth = await import("../stores/authStore.js");
+    const userStore = await import("../stores/userDataStore.js");
+    auth.currentUser.value = { id: 11, email: "e@example.com", display_name: "Lan", role: "user" };
+    auth.sessionToken.value = "tok-err";
+    userStore.apiPersons.value = [{ person_key: "self", name: "Lan", relationship: "self", gender: "nữ" }];
+    userStore.apiActivePersonKey.value = "self";
+    const { default: DocSauMuoiPhan } = await import("./laso/DocSauMuoiPhan.vue");
+    app = createApp(DocSauMuoiPhan, { laSo: {}, hien: true });
+    app.mount(host);
+    await flush();
+
+    try {
+      const btn = host.querySelector(".pms-btn");
+      expect(btn).toBeTruthy();
+      btn.click();
+      await flush();
+      expect(host.textContent).toContain("tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ)");
+      expect(host.textContent).not.toMatch(/chưa trừ xu|(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+    } finally {
+      auth.currentUser.value = null;
+      auth.sessionToken.value = null;
+      userStore.apiPersons.value = [];
+      userStore.apiActivePersonKey.value = null;
+    }
+  });
 });

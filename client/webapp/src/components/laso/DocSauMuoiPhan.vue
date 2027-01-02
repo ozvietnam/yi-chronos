@@ -1,6 +1,6 @@
 <script setup>
 /** Bài đọc sâu mười phần, hồ sơ nội bộ (decisions/0062), viết ở nền (ADR-0024). Mỗi bảng Tứ Hóa một bài riêng (ADR-0032). */
-import { onUnmounted, ref, watch } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import BaiDocSau from "../BaiDocSau.vue";
 import { useBaiDocSau } from "../../composables/useBaiDocSau.js";
 import { phaiTuHoa, tenPhaiDangChon } from "../../composables/useTuHoaPhai.js";
@@ -26,7 +26,19 @@ const TEN_PHAN = {                // [tên trên màn hình, tên khi sao chép]
 const { bai: pheMenhSau, dangViet: pheMenhSauLoading, giay: pheMenhSauGiay, bangKhac: pheMenhSauBangKhac, xem, viet, dung } = useBaiDocSau();
 onUnmounted(dung);
 
-// TỰ HIỆN bài đã mua hoặc bài đang viết: chỉ hỏi, KHÔNG sinh mới, KHÔNG trừ xu.
+const XU_NOTICE_RE = /(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)|ví\s+(?:xu|đang\s+có|trung\s+tâm|của\s+bạn|nội\s+bộ)|mở\s+ví|trong\s+ví|từ\s+ví|không\s+đủ\s+xu|chưa\s+trừ\s+xu|không\s+trừ\s+xu|\b\d+\s*xu\b/iu;
+const LOCKED_NOTICE = "Mục luận giải sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ).";
+
+function cleanBaiDocSauNotice(msg) {
+  const s = typeof msg === "string" ? msg.trim() : "";
+  if (!s) return "";
+  return XU_NOTICE_RE.test(s) ? LOCKED_NOTICE : s;
+}
+
+const pheMenhSauLuuY = computed(() => cleanBaiDocSauNotice(pheMenhSau.value?.luu_y));
+const pheMenhSauError = computed(() => cleanBaiDocSauNotice(pheMenhSau.value?.error));
+
+// TỰ HIỆN bài đã lưu hoặc bài đang viết: chỉ hỏi, KHÔNG sinh mới.
 // CEO 2026-07-31: "trước luận giải rồi thì sau không trừ phí, phải tìm được kết quả cũ, tại sao giờ vẫn phải bấm lại?"
 watch([() => props.laSo, khoaNguoi, phaiTuHoa], () => xem(isAuthenticated.value ? khoaNguoi() : null), { immediate: true });
 
@@ -105,13 +117,13 @@ async function copyPmsSection(key, content) {
       <p v-if="pheMenhSau?.from_cache" class="pms-cache-note">
         ✅ Bản đã lưu — xem lại miễn phí
       </p>
-      <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSau.luu_y }}</p>
+      <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSauLuuY }}</p>
 
       <p v-if="pheMenhSau?.error" class="pms-error" role="alert">
         <template v-if="pheMenhSau.insufficientXu">
-          Mục luận giải sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ).
+          {{ LOCKED_NOTICE }}
         </template>
-        <template v-else>⚠ {{ pheMenhSau.error }}</template>
+        <template v-else>⚠ {{ pheMenhSauError }}</template>
       </p>
 
       <div v-if="pheMenhSau?.phe_menh_sau && !pheMenhSau.error" class="pms-content">
@@ -135,7 +147,7 @@ async function copyPmsSection(key, content) {
 </template>
 
 <style scoped>
-/* ━━━━━━━━ Luận giải sâu (DeepSeek Pro — trả bằng XU) ━━━━━━━━ */
+/* ━━━━━━━━ Luận giải sâu (DeepSeek Pro — hồ sơ nội bộ) ━━━━━━━━ */
 .phe-menh-sau-block {
   margin: 24px 0;
   padding: 18px 20px;

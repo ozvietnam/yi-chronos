@@ -527,7 +527,7 @@ async function parseJsonObject(resp) {
   return d && typeof d === "object" && !Array.isArray(d) ? d : null;
 }
 
-// Chỉ DÒ bản nội tâm đã lưu (peek) → tự hiện khi mở panel; KHÔNG sinh mới, KHÔNG trừ xu.
+// Chỉ DÒ bản nội tâm đã lưu (peek) → tự hiện khi mở panel; KHÔNG sinh mới.
 // Anh 2026-07-31: "đã luận rồi thì phải tìm được kết quả cũ, sao còn bắt bấm lại?"
 async function tryLoadCachedNoiTam(ma = phienHoSo) {
   const base = buildCdkPersonPayload(activePerson.value);
@@ -831,18 +831,22 @@ async function loadCdkDeepFeature() {
   }
 }
 
+const CDK_LOCKED_MSG = 'Mục luận sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể xem nghĩa cung hoặc đọc trực tiếp từ cổ thư.';
+const CDK_XU_LEAK_RE = /(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)|ví\s+(?:xu|đang\s+có|trung\s+tâm|của\s+bạn|nội\s+bộ)|mở\s+ví|trong\s+ví|từ\s+ví|không\s+đủ\s+xu|chưa\s+trừ\s+xu|không\s+trừ\s+xu|\b\d+\s*xu\b/iu;
+
 /** Trả về chuỗi lỗi thân thiện khi backend chặn vì hạn mức nội bộ, ngược lại null. */
 function cdkXuBlocked(data) {
   if (!data || data.reason !== 'insufficient_xu') return null;
-  return 'Mục luận sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể xem nghĩa cung hoặc đọc trực tiếp từ cổ thư.';
+  return CDK_LOCKED_MSG;
 }
 
-/** Chỉ lấy detail/message kiểu chuỗi đã cắt khoảng trắng — tránh lộ mảng Pydantic hay JSON thô. */
+/** Chỉ lấy detail/message kiểu chuỗi đã cắt khoảng trắng — tránh lộ mảng Pydantic, JSON thô hay nhãn xu/ví. */
 function cdkCleanErrText(data) {
   if (!data || typeof data !== 'object') return '';
   const detailTxt = typeof data.detail === 'string' ? data.detail.trim() : '';
-  if (detailTxt) return detailTxt;
-  return typeof data.message === 'string' ? data.message.trim() : '';
+  const raw = detailTxt || (typeof data.message === 'string' ? data.message.trim() : '');
+  if (!raw) return '';
+  return CDK_XU_LEAK_RE.test(raw) ? CDK_LOCKED_MSG : raw;
 }
 
 /** Bản vừa nhận có phải bản lưu (xem lại miễn phí) không? */
@@ -909,7 +913,7 @@ async function loadLuuNien(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkLuuNienError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
+      cdkLuuNienError.value = `HTTP ${resp.status} — ${cdkXuBlocked(data) || cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
@@ -997,7 +1001,7 @@ async function loadDaiHan(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkDaiHanError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
+      cdkDaiHanError.value = `HTTP ${resp.status} — ${cdkXuBlocked(data) || cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
@@ -1083,7 +1087,7 @@ async function loadDeepInterpAll(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkBulkError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
+      cdkBulkError.value = `HTTP ${resp.status} — ${cdkXuBlocked(data) || cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
@@ -1214,7 +1218,7 @@ function cdkPriceLabel() {
           <button class="cdk-noitam-btn" :disabled="noiTamLoading" @click="loadNoiTam">
             {{ noiTamLoading
               ? "Đang soi nội tâm…"
-              : (noiTamLuan ? `Luận lại (${cdkPriceLabel('noi_tam')})` : `Luận nội tâm (${cdkPriceLabel('noi_tam')})`) }}
+              : (noiTamLuan ? `Luận lại (${cdkPriceLabel()})` : `Luận nội tâm (${cdkPriceLabel()})`) }}
           </button>
         </div>
         <p v-if="noiTamError" class="cdk-error" role="alert">⚠ {{ noiTamError }}</p>
@@ -1457,12 +1461,12 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               <p v-for="(para, i) in selectedBranchInfo.quickInterpretation" :key="i" v-html="renderMarkdownInline(para)"></p>
             </section>
 
-            <!-- Deep interpretation by DeepSeek V4 Pro — trả bằng XU -->
+            <!-- Deep interpretation by DeepSeek V4 Pro — hồ sơ nội bộ -->
             <section class="cdk-drawer-deep">
               <header class="cdk-deep-head">
                 <h5>🌟 Luận giải chuyên sâu</h5>
                 <span class="cdk-vip-badge is-price">
-                  {{ cdkPriceLabel('toan_bo') }} · 12 cung
+                  {{ cdkPriceLabel() }} · 12 cung
                 </span>
               </header>
 
@@ -1523,7 +1527,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
                     Đang luận 12 cung song song… (~3–5 phút)
                   </span>
                   <span v-else>
-                    🚀 Luận TOÀN BỘ 12 cung Chiếu Đởm Kinh ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự động lưu lại)
+                    🚀 Luận TOÀN BỘ 12 cung Chiếu Đởm Kinh ({{ cdkPriceLabel() }} · ~3-5 phút · tự động lưu lại)
                   </span>
                 </button>
                 <p v-if="cdkBulkError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
@@ -1665,7 +1669,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               Đang luận 8 vòng đại hạn... (~4-5 phút)
             </span>
             <span v-else>
-              🌟 Luận sâu 8 vòng Đại Hạn ({{ cdkPriceLabel('dai_han') }} · ~5 phút · tự động lưu lại)
+              🌟 Luận sâu 8 vòng Đại Hạn ({{ cdkPriceLabel() }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
           <p v-if="cdkDaiHanError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
@@ -1678,7 +1682,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
         <button v-if="cdkDaiHan"
                 type="button" class="cdk-deep-regen"
                 @click="loadDaiHan(true)">
-          🔄 Viết lại 8 vòng ({{ cdkPriceLabel('dai_han') }})
+          🔄 Viết lại 8 vòng ({{ cdkPriceLabel() }})
         </button>
       </section>
 
@@ -1760,7 +1764,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               Đang luận 10 năm... (~5 phút)
             </span>
             <span v-else>
-              📅 Luận sâu 10 năm Lưu Niên ({{ cdkPriceLabel('luu_nien') }} · ~5 phút · tự động lưu lại)
+              📅 Luận sâu 10 năm Lưu Niên ({{ cdkPriceLabel() }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
           <p v-if="cdkLuuNienError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
@@ -1773,7 +1777,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
         <button v-if="cdkLuuNien"
                 type="button" class="cdk-deep-regen"
                 @click="loadLuuNien(true)">
-          🔄 Viết lại 10 năm ({{ cdkPriceLabel('luu_nien') }})
+          🔄 Viết lại 10 năm ({{ cdkPriceLabel() }})
         </button>
       </section>
 
