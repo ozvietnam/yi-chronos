@@ -2943,6 +2943,170 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("decisions/0064: khách chọn tỉnh sinh trên KhayMotCham lưu location.birth_place bảo toàn living_city và giữ hasSavedProvince sau F5", async () => {
+    const {
+      resetSoulmateStateForTest: resetFreshSoulmate,
+      useSoulmateProfile: useFreshSoulmateProfile,
+    } = await import("../composables/useSoulmateProfile.js");
+
+    // 1. Khách chưa có living_city -> lưu { location: { birth_place: "Huế" } }
+    const selectFresh = host.querySelector('[data-test="kmc-province-select"]');
+    expect(selectFresh).not.toBeNull();
+    selectFresh.value = "Thừa Thiên Huế";
+    selectFresh.dispatchEvent(new Event("change"));
+    await cho();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`) || "{}")).toEqual({
+      location: { birth_place: "Thừa Thiên Huế" },
+    });
+
+    // 2. Khách đã có living_city -> đổi birth_place vẫn bảo toàn living_city
+    const profile = useFreshSoulmateProfile({ isLoggedIn: false });
+    await profile.saveLayer("location", { living_city: "Hồ Chí Minh" });
+    selectFresh.value = "Đà Nẵng";
+    selectFresh.dispatchEvent(new Event("change"));
+    await cho();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`) || "{}")).toEqual({
+      location: { living_city: "Hồ Chí Minh", birth_place: "Đà Nẵng" },
+    });
+
+    // 3. Xóa lựa chọn rỗng không được ghi đè mất location.birth_place cũ
+    selectFresh.value = "";
+    selectFresh.dispatchEvent(new Event("change"));
+    await cho();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`) || "{}")).toEqual({
+      location: { living_city: "Hồ Chí Minh", birth_place: "Đà Nẵng" },
+    });
+
+    // 4. Remount (F5) với calibration + location đã lưu (selectedBirthProvince reset về "")
+    //    -> KhayMotCham đọc lại Đà Nẵng, và khi vừa chọn concern (khayConcernTouchedInSession=true)
+    //    -> hasSavedProvince=true làm ẩn hẳn khay vì đủ cả 3 mục.
+    resetFreshSoulmate();
+    localStorage.removeItem("yi.mot-cham.v1:self");
+    localStorage.setItem(
+      `${STORAGE_PREFIX}guest`,
+      JSON.stringify({
+        location: { living_city: "Hồ Chí Minh", birth_place: "Đà Nẵng" },
+        calibration: { outcome: "dung" },
+      }),
+    );
+    const { default: BatTuPanelF5 } = await import("./BatTuPanel.vue");
+    const hF5 = document.createElement("div");
+    document.body.appendChild(hF5);
+    const aF5 = createApp(BatTuPanelF5);
+    aF5.config.warnHandler = (msg) => canhBao.push(msg);
+    aF5.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      aF5.mount(hF5);
+      await cho();
+      const selectF5 = hF5.querySelector('[data-test="kmc-province-select"]');
+      expect(selectF5).not.toBeNull();
+      expect(selectF5.value).toBe("Đà Nẵng");
+      expect(hF5.querySelector('[data-test="kmc-step-feedback"]')).toBeNull();
+
+      hF5.querySelector('[data-test="kmc-concern-suc_khoe"]').click();
+      await cho();
+      expect(hF5.querySelector("section.kmc-tray")).toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      aF5.unmount();
+      hF5.remove();
+    }
+
+    // 5. Remount (F5) đủ cả 3 mục dilemma + location + calibration -> ẩn ngay từ đầu
+    resetFreshSoulmate();
+    localStorage.setItem(
+      `${STORAGE_PREFIX}guest`,
+      JSON.stringify({
+        dilemma: { concern: "giu_an_toan_tien" },
+        location: { living_city: "Hồ Chí Minh", birth_place: "Đà Nẵng" },
+        calibration: { outcome: "dung" },
+      }),
+    );
+    const { default: BatTuPanelAll3 } = await import("./BatTuPanel.vue");
+    const hAll3 = document.createElement("div");
+    document.body.appendChild(hAll3);
+    const aAll3 = createApp(BatTuPanelAll3);
+    try {
+      aAll3.mount(hAll3);
+      await cho();
+      expect(hAll3.querySelector("section.kmc-tray")).toBeNull();
+    } finally {
+      aAll3.unmount();
+      hAll3.remove();
+    }
+  });
+
+  it("decisions/0064: đã đăng nhập (id: 42) + PATCH /layer trả 404 thì 0 khóa STORAGE_PREFIX và 0 khóa yi.mot-cham.v1: trong localStorage", async () => {
+    const prevFetch = globalThis.fetch;
+    const layerCalls = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/42/layer")) {
+        layerCalls.push(JSON.parse(opt.body || "{}"));
+        return {
+          ok: false,
+          status: 404,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => ({ detail: "Not found" }),
+          text: async () => JSON.stringify({ detail: "Not found" }),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+    resetFreshSoulmate();
+    localStorage.clear();
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origUser = currentUser.value;
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelAuth } = await import("./BatTuPanel.vue");
+    const hAuth = document.createElement("div");
+    document.body.appendChild(hAuth);
+    const aAuth = createApp(BatTuPanelAuth);
+    aAuth.config.warnHandler = (msg) => canhBao.push(msg);
+    aAuth.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: 99 };
+      activePerson.value = {
+        ...origPerson,
+        id: 42,
+        person_key: "p42",
+        layers_json: { location: { living_city: "Hồ Chí Minh" } },
+      };
+      aAuth.mount(hAuth);
+      await cho();
+
+      hAuth.querySelector('[data-test="kmc-concern-quyet_dinh"]').click();
+      await cho();
+      const select = hAuth.querySelector('[data-test="kmc-province-select"]');
+      select.value = "Đà Nẵng";
+      select.dispatchEvent(new Event("change"));
+      await cho();
+
+      expect(layerCalls).toContainEqual({
+        layer: "dilemma",
+        data: { concern: "quyet_dinh" },
+      });
+      expect(layerCalls).toContainEqual({
+        layer: "location",
+        data: { living_city: "Hồ Chí Minh", birth_place: "Đà Nẵng" },
+      });
+      expect(Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX))).toEqual([]);
+      expect(Object.keys(localStorage).filter((k) => k.startsWith("yi.mot-cham.v1:"))).toEqual([]);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      currentUser.value = origUser;
+      activePerson.value = origPerson;
+      aAuth.unmount();
+      hAuth.remove();
+      localStorage.clear();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
