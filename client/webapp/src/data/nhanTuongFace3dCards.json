@@ -10,13 +10,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.son_can",
-            "value": 0.55
+            "field": "face3d.son_can_depth_ratio",
+            "value": 0.045
           }
         ]
       },
@@ -25,8 +25,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -52,13 +62,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.son_can",
-            "value": 0.55
+            "field": "face3d.son_can_depth_ratio",
+            "value": 0.045
           }
         ]
       },
@@ -67,8 +77,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -94,13 +114,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.chuan_dau",
-            "value": 0.55
+            "field": "face3d.chuan_dau_protrusion_ratio",
+            "value": 0.15
           }
         ]
       },
@@ -109,8 +129,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -136,13 +166,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.chuan_dau",
-            "value": 0.55
+            "field": "face3d.chuan_dau_protrusion_ratio",
+            "value": 0.15
           }
         ]
       },
@@ -151,8 +181,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -178,13 +218,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.canh_mui",
-            "value": 0.55
+            "field": "face3d.canh_mui_width_ratio",
+            "value": 0.23
           }
         ]
       },
@@ -193,8 +233,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -220,13 +270,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.canh_mui",
-            "value": 0.55
+            "field": "face3d.canh_mui_width_ratio",
+            "value": 0.23
           }
         ]
       },
@@ -235,8 +285,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -262,13 +322,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.go_ma_z",
-            "value": 0.55
+            "field": "face3d.go_ma_z_prominence_ratio",
+            "value": 0.16
           }
         ]
       },
@@ -277,8 +337,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -304,13 +374,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.go_ma_z",
-            "value": 0.55
+            "field": "face3d.go_ma_z_prominence_ratio",
+            "value": 0.16
           }
         ]
       },
@@ -319,8 +389,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -346,13 +426,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.thien_dinh",
-            "value": 0.55
+            "field": "face3d.thien_dinh_width_ratio",
+            "value": 0.65
           }
         ]
       },
@@ -361,8 +441,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -388,13 +478,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.thien_dinh",
-            "value": 0.55
+            "field": "face3d.thien_dinh_width_ratio",
+            "value": 0.65
           }
         ]
       },
@@ -403,8 +493,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -430,13 +530,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.an_duong",
-            "value": 0.55
+            "field": "face3d.an_duong_width_ratio",
+            "value": 0.16
           }
         ]
       },
@@ -444,19 +544,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -472,13 +582,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.an_duong",
-            "value": 0.55
+            "field": "face3d.an_duong_width_ratio",
+            "value": 0.16
           }
         ]
       },
@@ -486,19 +596,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -514,13 +634,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.dien_trach",
-            "value": 0.55
+            "field": "face3d.dien_trach_mean_ratio",
+            "value": 0.075
           }
         ]
       },
@@ -528,19 +648,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -556,13 +686,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.dien_trach",
-            "value": 0.55
+            "field": "face3d.dien_trach_mean_ratio",
+            "value": 0.075
           }
         ]
       },
@@ -570,19 +700,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -598,13 +738,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.long_may",
-            "value": 0.55
+            "field": "face3d.long_may_arch_ratio",
+            "value": 0.15
           }
         ]
       },
@@ -612,19 +752,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -640,13 +790,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.long_may",
-            "value": 0.55
+            "field": "face3d.long_may_arch_ratio",
+            "value": 0.15
           }
         ]
       },
@@ -654,19 +804,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -682,13 +842,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.khe_mat",
-            "value": 0.55
+            "field": "face3d.khe_mat_open_ratio",
+            "value": 0.28
           }
         ]
       },
@@ -696,19 +856,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -724,13 +894,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.khe_mat",
-            "value": 0.55
+            "field": "face3d.khe_mat_open_ratio",
+            "value": 0.28
           }
         ]
       },
@@ -738,19 +908,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -766,19 +946,34 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.con_nguoi_10",
-            "value": 0.7
+            "field": "face3d.con_nguoi_gaze_score",
+            "value": 75
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -788,11 +983,6 @@
             "op": "GTE",
             "field": "stressLevel",
             "value": 4
-          },
-          {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
           }
         ]
       },
@@ -808,19 +998,34 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.con_nguoi_10",
-            "value": 0.7
+            "field": "face3d.con_nguoi_gaze_score",
+            "value": 75
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -830,11 +1035,6 @@
             "op": "GTE",
             "field": "stressLevel",
             "value": 4
-          },
-          {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
           }
         ]
       },
@@ -850,13 +1050,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.nhan_trung",
-            "value": 0.55
+            "field": "face3d.nhan_trung_length_ratio",
+            "value": 0.19
           }
         ]
       },
@@ -864,19 +1064,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -892,13 +1102,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.nhan_trung",
-            "value": 0.55
+            "field": "face3d.nhan_trung_length_ratio",
+            "value": 0.19
           }
         ]
       },
@@ -906,19 +1116,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -934,13 +1154,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.moi",
-            "value": 0.55
+            "field": "face3d.moi_fullness_ratio",
+            "value": 0.045
           }
         ]
       },
@@ -948,19 +1168,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -976,13 +1206,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.moi",
-            "value": 0.55
+            "field": "face3d.moi_fullness_ratio",
+            "value": 0.045
           }
         ]
       },
@@ -990,19 +1220,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -1018,13 +1258,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.cam_dia_cac",
-            "value": 0.55
+            "field": "face3d.cam_dia_cac_length_ratio",
+            "value": 0.175
           }
         ]
       },
@@ -1033,8 +1273,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1060,13 +1310,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.cam_dia_cac",
-            "value": 0.55
+            "field": "face3d.cam_dia_cac_length_ratio",
+            "value": 0.175
           }
         ]
       },
@@ -1075,8 +1325,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1102,13 +1362,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.quai_ham",
-            "value": 0.55
+            "field": "face3d.quai_ham_width_ratio",
+            "value": 0.72
           }
         ]
       },
@@ -1116,19 +1376,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -1144,13 +1414,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.quai_ham",
-            "value": 0.55
+            "field": "face3d.quai_ham_width_ratio",
+            "value": 0.72
           }
         ]
       },
@@ -1158,19 +1428,29 @@
         "op": "ANY",
         "args": [
           {
-            "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
           },
           {
             "op": "GTE",
-            "field": "stressLevel",
-            "value": 4
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
             "field": "sleepHours",
             "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
           }
         ]
       },
@@ -1186,13 +1466,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
-            "op": "GTE",
-            "field": "face3d.tam_dinh_3d",
-            "value": 0.72
+            "op": "LTE",
+            "field": "face3d.tam_dinh_spread",
+            "value": 0.08
           }
         ]
       },
@@ -1201,8 +1481,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1228,13 +1518,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
-            "op": "LT",
-            "field": "face3d.tam_dinh_3d",
-            "value": 0.72
+            "op": "GT",
+            "field": "face3d.tam_dinh_spread",
+            "value": 0.08
           }
         ]
       },
@@ -1243,8 +1533,18 @@
         "args": [
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1270,13 +1570,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
           }
         ]
       },
@@ -1285,8 +1585,13 @@
         "args": [
           {
             "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1312,13 +1617,13 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
+            "field": "face3d.can_xung_score",
+            "value": 72
           }
         ]
       },
@@ -1327,8 +1632,13 @@
         "args": [
           {
             "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_uneven_light",
+            "value": true
           },
           {
             "op": "LT",
@@ -1354,19 +1664,29 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.co_bieu_cam_available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_blink_asym",
+            "value": 0.3
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -1391,19 +1711,29 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.co_bieu_cam_available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.co_bieu_cam_52",
-            "value": 0.35
+            "field": "face3d.co_bieu_cam_tension",
+            "value": 18
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "GTE",
+            "field": "face3d.co_bieu_cam_blink_asym",
+            "value": 0.3
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -1428,19 +1758,39 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_available",
             "value": true
           },
           {
             "op": "GTE",
-            "field": "face3d.khi_sac_dong",
-            "value": 0.6
+            "field": "face3d.khi_sac_evenness_score",
+            "value": 60
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_over_exposed",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -1450,17 +1800,12 @@
             "op": "GTE",
             "field": "stressLevel",
             "value": 4
-          },
-          {
-            "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
           }
         ]
       },
       "primary_statement_vi": "Khí sắc động trên toàn khuôn mặt đang tươi đều và ổn định qua nhịp ánh sáng hiện tại — gợi dấu hiệu nghỉ ngơi và tuần hoàn nhịp sống khá hài hòa. Vẫn luôn nhớ sắc mặt thay đổi tự nhiên từ sáng tới tối nên hãy tiếp tục giữ giấc ngủ và bữa ăn đều đặn thay vì chủ quan.",
       "reversed_statement_vi": "Nếu bạn đang thiếu ngủ, áp lực cao hoặc xoay mặt lệch khỏi ánh sáng cân xứng khiến đèn vàng hoặc màn hình hắt màu ấm lên da, sắc diện tươi bên ngoài có thể là lớp ánh sáng giả; hãy lắng nghe cảm giác mệt mỏi thật của cơ thể.",
-      "why_root_vi": "Băng Giám chương 7 dạy sắc diện là lớp ngoài biến chuyển qua bốn buổi trong ngày, cần kiểm tra đồng thời nguồn sáng và nhịp sinh hoạt."
+      "why_root_vi": "Thái Thanh Thần Giám dạy tinh khí bên trong sung mãn thì thần sắc bên ngoài tự khắc trong sáng, còn sắc diện biến chuyển từng buổi trong ngày nên luôn kiểm tra đồng thời nguồn sáng và nhịp nghỉ."
     },
     {
       "card_id": "card-nt-ts-mat3d-36",
@@ -1470,19 +1815,39 @@
         "args": [
           {
             "op": "EQ",
-            "field": "school_active",
+            "field": "face3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_available",
             "value": true
           },
           {
             "op": "LT",
-            "field": "face3d.khi_sac_dong",
-            "value": 0.6
+            "field": "face3d.khi_sac_evenness_score",
+            "value": 60
           }
         ]
       },
       "unless_reversal_ast": {
         "op": "ANY",
         "args": [
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_low_light",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "face3d.khi_sac_over_exposed",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "face3d.can_xung_score",
+            "value": 72
+          },
           {
             "op": "LT",
             "field": "sleepHours",
@@ -1492,11 +1857,6 @@
             "op": "GTE",
             "field": "stressLevel",
             "value": 4
-          },
-          {
-            "op": "LT",
-            "field": "face3d.can_xung_3d",
-            "value": 0.72
           }
         ]
       },

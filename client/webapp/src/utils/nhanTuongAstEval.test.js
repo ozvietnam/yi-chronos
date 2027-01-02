@@ -314,7 +314,7 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
     expect(cards.length + face3dAstPack.cards.length).toBeGreaterThanOrEqual(72);
   });
 
-  it("phủ kín 40/40 thẻ qua buildLocalStationFacts() + matchLocalStationCards()", () => {
+  it("phủ kín 40/40 thẻ 2D/sinh hoạt qua buildLocalStationFacts() + matchLocalStationCards()", () => {
     const matchedIds = new Set();
     for (const scenario of REALISTIC_SCENARIOS) {
       const results = collectMatched(scenario.input, scenario.station);
@@ -676,28 +676,28 @@ describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () =>
   });
 });
 
-describe("nhanTuongTuSoiCards.json + nhanTuongFace3dCards.json (kiểm phủ 76/76 thẻ & 18/18 chỉ số face_3d)", () => {
+describe("nhanTuongTuSoiCards.json + nhanTuongFace3dCards.json (kiểm phủ 76/76 thẻ & 18/18 chỉ số face_3d chuẩn toAstFacts3d)", () => {
   const cards = [...localAstPack.cards, ...face3dAstPack.cards];
   const face3dCards = face3dAstPack.cards;
   const REQUIRED_FACE_3D_METRICS = [
-    "son_can",
-    "chuan_dau",
-    "canh_mui",
-    "go_ma_z",
-    "thien_dinh",
-    "an_duong",
-    "dien_trach",
-    "long_may",
-    "khe_mat",
-    "con_nguoi_10",
-    "nhan_trung",
-    "moi",
-    "cam_dia_cac",
-    "quai_ham",
-    "tam_dinh_3d",
-    "can_xung_3d",
-    "co_bieu_cam_52",
-    "khi_sac_dong",
+    "son_can_depth_ratio",
+    "chuan_dau_protrusion_ratio",
+    "canh_mui_width_ratio",
+    "go_ma_z_prominence_ratio",
+    "thien_dinh_width_ratio",
+    "an_duong_width_ratio",
+    "dien_trach_mean_ratio",
+    "long_may_arch_ratio",
+    "khe_mat_open_ratio",
+    "con_nguoi_gaze_score",
+    "nhan_trung_length_ratio",
+    "moi_fullness_ratio",
+    "cam_dia_cac_length_ratio",
+    "quai_ham_width_ratio",
+    "tam_dinh_spread",
+    "can_xung_score",
+    "co_bieu_cam_tension",
+    "khi_sac_evenness_score",
   ];
   const VALID_AST_OPS = new Set([
     "ALL",
@@ -909,74 +909,6 @@ describe("nhanTuongTuSoiCards.json + nhanTuongFace3dCards.json (kiểm phủ 76/
     expect(deadReversed).toEqual([]);
   });
 
-  it("36/36 thẻ face_3d khớp thực tế cả hai cực primary và reversed qua face3d.* + sleepHours/stressLevel", () => {
-    const buildFace3d = (val, overrides = {}) => ({
-      son_can: val,
-      chuan_dau: val,
-      canh_mui: val,
-      go_ma_z: val,
-      thien_dinh: val,
-      an_duong: val,
-      dien_trach: val,
-      long_may: val,
-      khe_mat: val,
-      con_nguoi_10: val,
-      nhan_trung: val,
-      moi: val,
-      cam_dia_cac: val,
-      quai_ham: val,
-      tam_dinh_3d: val,
-      can_xung_3d: 0.85,
-      co_bieu_cam_52: 0.15,
-      khi_sac_dong: val,
-      ...overrides,
-    });
-
-    const primaryScenarios = [
-      { school_active: true, sleepHours: 8, stressLevel: 2, face3d: buildFace3d(0.82) },
-      { school_active: true, sleepHours: 8, stressLevel: 2, face3d: buildFace3d(0.32) },
-      {
-        school_active: true,
-        sleepHours: 8,
-        stressLevel: 2,
-        face3d: buildFace3d(0.82, { can_xung_3d: 0.55 }),
-      },
-      {
-        school_active: true,
-        sleepHours: 8,
-        stressLevel: 2,
-        face3d: buildFace3d(0.82, { co_bieu_cam_52: 0.55 }),
-      },
-    ];
-    const reversedScenarios = [
-      { school_active: true, sleepHours: 5, stressLevel: 4, face3d: buildFace3d(0.82) },
-      { school_active: true, sleepHours: 5, stressLevel: 4, face3d: buildFace3d(0.32) },
-      {
-        school_active: true,
-        sleepHours: 5,
-        stressLevel: 4,
-        face3d: buildFace3d(0.82, { can_xung_3d: 0.55, co_bieu_cam_52: 0.55 }),
-      },
-    ];
-
-    const seenPrimary = new Set();
-    const seenReversed = new Set();
-
-    for (const facts of primaryScenarios) {
-      for (const hit of matchLocalStationCards(face3dCards, facts, face3dCards.length)) {
-        if (!hit.is_reversed) seenPrimary.add(hit.card_id);
-      }
-    }
-    for (const facts of reversedScenarios) {
-      for (const hit of matchLocalStationCards(face3dCards, facts, face3dCards.length)) {
-        if (hit.is_reversed) seenReversed.add(hit.card_id);
-      }
-    }
-
-    expect(seenPrimary.size).toBe(36);
-    expect(seenReversed.size).toBe(36);
-  });
-
   it("0 từ cấm UI trên toàn bộ 76 thẻ (primary_statement_vi, reversed_statement_vi, why_root_vi)", () => {
     const violations = [];
     for (const card of cards) {
@@ -991,5 +923,220 @@ describe("nhanTuongTuSoiCards.json + nhanTuongFace3dCards.json (kiểm phủ 76/
       }
     }
     expect(violations).toEqual([]);
+  });
+
+  // Khóa thật từ toAstFacts3d(metrics18) của nhanTuong3dAnthropometry.js
+  const ALLOWED_3D_AND_CONTEXT_FIELDS = new Set([
+    "face3d.available",
+    "face3d.son_can_depth_ratio",
+    "face3d.son_can_span_ratio",
+    "face3d.chuan_dau_protrusion_ratio",
+    "face3d.canh_mui_width_ratio",
+    "face3d.go_ma_z_prominence_ratio",
+    "face3d.thien_dinh_width_ratio",
+    "face3d.thien_dinh_curvature_ratio",
+    "face3d.an_duong_width_ratio",
+    "face3d.an_duong_flatness_ratio",
+    "face3d.dien_trach_mean_ratio",
+    "face3d.dien_trach_asym_ratio",
+    "face3d.long_may_length_ratio",
+    "face3d.long_may_arch_ratio",
+    "face3d.khe_mat_open_ratio",
+    "face3d.khe_mat_asym_ratio",
+    "face3d.con_nguoi_gaze_score",
+    "face3d.con_nguoi_symmetry_score",
+    "face3d.con_nguoi_radius_ratio",
+    "face3d.nhan_trung_length_ratio",
+    "face3d.moi_fullness_ratio",
+    "face3d.moi_width_ratio",
+    "face3d.cam_dia_cac_length_ratio",
+    "face3d.cam_dia_cac_protrusion_ratio",
+    "face3d.quai_ham_width_ratio",
+    "face3d.quai_ham_angle_deg",
+    "face3d.tam_dinh_thuong",
+    "face3d.tam_dinh_trung",
+    "face3d.tam_dinh_ha",
+    "face3d.tam_dinh_spread",
+    "face3d.can_xung_score",
+    "face3d.can_xung_rmse_norm",
+    "face3d.co_bieu_cam_available",
+    "face3d.co_bieu_cam_tension",
+    "face3d.co_bieu_cam_balance",
+    "face3d.co_bieu_cam_smile",
+    "face3d.co_bieu_cam_blink_asym",
+    "face3d.khi_sac_available",
+    "face3d.khi_sac_brightness",
+    "face3d.khi_sac_contrast",
+    "face3d.khi_sac_shadow_delta",
+    "face3d.khi_sac_evenness_score",
+    "face3d.khi_sac_stability_score",
+    "face3d.khi_sac_low_light",
+    "face3d.khi_sac_over_exposed",
+    "face3d.khi_sac_uneven_light",
+    "sleepHours",
+    "stressLevel",
+  ]);
+
+  const REQUIRED_18_INDEX_FIELDS = [
+    "face3d.son_can_depth_ratio",
+    "face3d.chuan_dau_protrusion_ratio",
+    "face3d.canh_mui_width_ratio",
+    "face3d.go_ma_z_prominence_ratio",
+    "face3d.thien_dinh_width_ratio",
+    "face3d.an_duong_width_ratio",
+    "face3d.dien_trach_mean_ratio",
+    "face3d.long_may_arch_ratio",
+    "face3d.khe_mat_open_ratio",
+    "face3d.con_nguoi_gaze_score",
+    "face3d.nhan_trung_length_ratio",
+    "face3d.moi_fullness_ratio",
+    "face3d.cam_dia_cac_length_ratio",
+    "face3d.quai_ham_width_ratio",
+    "face3d.tam_dinh_spread",
+    "face3d.can_xung_score",
+    "face3d.co_bieu_cam_tension",
+    "face3d.khi_sac_evenness_score",
+  ];
+
+  function collectFields(node, out = new Set()) {
+    if (!node || typeof node !== "object") return out;
+    if (node.field) out.add(node.field);
+    if (Array.isArray(node.args)) {
+      for (const a of node.args) collectFields(a, out);
+    }
+    return out;
+  }
+
+  const CANONICAL_HIGH_FACTS_3D = {
+    face3d: {
+      available: true,
+      son_can_depth_ratio: 0.0567,
+      chuan_dau_protrusion_ratio: 0.1767,
+      canh_mui_width_ratio: 0.2533,
+      go_ma_z_prominence_ratio: 0.1933,
+      thien_dinh_width_ratio: 0.6933,
+      an_duong_width_ratio: 0.1867,
+      dien_trach_mean_ratio: 0.0869,
+      long_may_arch_ratio: 0.2026,
+      khe_mat_open_ratio: 0.3313,
+      con_nguoi_gaze_score: 100,
+      nhan_trung_length_ratio: 0.2199,
+      moi_fullness_ratio: 0.0536,
+      cam_dia_cac_length_ratio: 0.1907,
+      quai_ham_width_ratio: 0.7467,
+      tam_dinh_spread: 0.0535,
+      can_xung_score: 100,
+      co_bieu_cam_available: true,
+      co_bieu_cam_tension: 5,
+      co_bieu_cam_blink_asym: 0,
+      khi_sac_available: true,
+      khi_sac_evenness_score: 80,
+      khi_sac_low_light: false,
+      khi_sac_over_exposed: false,
+      khi_sac_uneven_light: false,
+    },
+    sleepHours: 7.5,
+    stressLevel: 2,
+  };
+
+  const OPPOSITE_BRANCH_FACTS_3D = {
+    face3d: {
+      available: true,
+      son_can_depth_ratio: 0.028,
+      chuan_dau_protrusion_ratio: 0.11,
+      canh_mui_width_ratio: 0.18,
+      go_ma_z_prominence_ratio: 0.12,
+      thien_dinh_width_ratio: 0.58,
+      an_duong_width_ratio: 0.12,
+      dien_trach_mean_ratio: 0.055,
+      long_may_arch_ratio: 0.09,
+      khe_mat_open_ratio: 0.21,
+      con_nguoi_gaze_score: 48,
+      nhan_trung_length_ratio: 0.14,
+      moi_fullness_ratio: 0.031,
+      cam_dia_cac_length_ratio: 0.145,
+      quai_ham_width_ratio: 0.65,
+      tam_dinh_spread: 0.11,
+      can_xung_score: 62,
+      co_bieu_cam_available: true,
+      co_bieu_cam_tension: 24,
+      co_bieu_cam_blink_asym: 0.1,
+      khi_sac_available: true,
+      khi_sac_evenness_score: 42,
+      khi_sac_low_light: false,
+      khi_sac_over_exposed: false,
+      khi_sac_uneven_light: false,
+    },
+    sleepHours: 7.5,
+    stressLevel: 2,
+  };
+
+  it("36/36 thẻ face_3d chỉ dùng khóa toAstFacts3d thật, phủ 18/18 chỉ số và tách bạch 100% hai nhánh phân hoạch", () => {
+    expect(face3dCards).toHaveLength(36);
+
+    const usedMetricFields = new Set();
+    for (const card of face3dCards) {
+      const fWhen = collectFields(card.when_ast);
+      const fRev = collectFields(card.unless_reversal_ast);
+      for (const f of [...fWhen, ...fRev]) {
+        expect(ALLOWED_3D_AND_CONTEXT_FIELDS.has(f), `${card.card_id} dùng khóa lạ: ${f}`).toBe(true);
+        if (REQUIRED_18_INDEX_FIELDS.includes(f) && fWhen.has(f)) {
+          usedMetricFields.add(f);
+        }
+      }
+    }
+    expect(usedMetricFields.size).toBe(18);
+
+    // Trạm 2D thuần (không có face3d) không được kích hoạt nhầm thẻ 3D nào
+    const facts2d = buildLocalStationFacts({ hasFaceManual: true });
+    expect(matchLocalStationCards(face3dCards, facts2d, 36)).toEqual([]);
+
+    // Hai nhánh phân hoạch (nhóm lẻ vs nhóm chẵn) phủ đủ 18/18 + 18/18 = 36/36 thẻ
+    const highMatched = matchLocalStationCards(face3dCards, CANONICAL_HIGH_FACTS_3D, 36);
+    const lowMatched = matchLocalStationCards(face3dCards, OPPOSITE_BRANCH_FACTS_3D, 36);
+    expect(highMatched).toHaveLength(18);
+    expect(lowMatched).toHaveLength(18);
+
+    const highIds = new Set(highMatched.map((x) => x.card_id));
+    const lowIds = new Set(lowMatched.map((x) => x.card_id));
+    for (const id of highIds) {
+      expect(lowIds.has(id)).toBe(false);
+    }
+    expect(new Set([...highIds, ...lowIds]).size).toBe(36);
+
+    // Mọi thẻ ở trạng thái chuẩn (ngủ đủ, không lệch) giữ nhánh chính; thiếu ngủ đảo chiều cả 36/36
+    const balancedClean = {
+      ...CANONICAL_HIGH_FACTS_3D,
+      sleepHours: 7.5,
+      stressLevel: 2,
+    };
+    const balancedHigh = matchLocalStationCards(face3dCards, balancedClean, 36);
+    expect(balancedHigh.every((x) => x.is_reversed === false)).toBe(true);
+
+    const oppCleanNoNoise = {
+      face3d: {
+        ...OPPOSITE_BRANCH_FACTS_3D.face3d,
+        can_xung_score: 90,
+        co_bieu_cam_tension: 8,
+      },
+      sleepHours: 7.5,
+      stressLevel: 2,
+    };
+    const oppNeutralMatched = matchLocalStationCards(face3dCards, oppCleanNoNoise, 36);
+    expect(oppNeutralMatched.length).toBeGreaterThanOrEqual(16);
+    expect(oppNeutralMatched.every((x) => x.is_reversed === false)).toBe(true);
+    // Kiểm riêng từng cặp số liệu đảo chiều khi gặp thiếu ngủ (sleepHours: 5)
+    const stressedHigh = matchLocalStationCards(
+      face3dCards,
+      { ...CANONICAL_HIGH_FACTS_3D, sleepHours: 5 },
+      36,
+    );
+    const stressedLow = matchLocalStationCards(
+      face3dCards,
+      { ...OPPOSITE_BRANCH_FACTS_3D, sleepHours: 5 },
+      36,
+    );
+    expect([...stressedHigh, ...stressedLow]).toHaveLength(36);
+    expect([...stressedHigh, ...stressedLow].every((x) => x.is_reversed === true)).toBe(true);
   });
 });
