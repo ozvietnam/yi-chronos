@@ -3578,6 +3578,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
         return await new Promise((resolve) => {
           pendingResolvers.push({
             body: JSON.parse(opt.body || "{}"),
+            signal: opt.signal,
             resolve: (payload, ok = true, status = 200) => {
               resolve({
                 ok,
@@ -3603,8 +3604,10 @@ describe("BatTuPanel: năm mục đời sống", () => {
       await cho();
       expect(pendingResolvers).toHaveLength(1);
       expect(pendingResolvers[0].body.birth_datetime_local).toBe("1990-03-15T08:20");
+      expect(pendingResolvers[0].signal).toBeTruthy();
+      expect(pendingResolvers[0].signal.aborted).toBe(false);
 
-      // 1. Đổi activePerson khi request #1 đang bay -> response cũ không được ghi đè người mới
+      // 1. Đổi activePerson khi request #1 đang bay -> AbortController hủy request cũ và response cũ không ghi đè
       activePerson.value = {
         ...origPerson,
         person_key: "other-0069",
@@ -3612,8 +3615,10 @@ describe("BatTuPanel: năm mục đời sống", () => {
         gender: "nam",
       };
       await cho();
+      expect(pendingResolvers[0].signal.aborted).toBe(true);
       expect(pendingResolvers).toHaveLength(2);
       expect(pendingResolvers[1].body.birth_datetime_local).toBe("1992-07-10T09:15");
+      expect(pendingResolvers[1].signal.aborted).toBe(false);
 
       // Resolve request mới trước với luan_sau khác
       const newMetaphor = "Dòng suối mùa thu của hồ sơ mới giữ nhịp ổn định.";
@@ -3640,7 +3645,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(h.querySelector('[data-test="btdc-metaphor"]')?.textContent).toContain(newMetaphor);
       expect(h.textContent).not.toContain("DỮ LIỆU CŨ KHÔNG ĐƯỢC GHI ĐÈ");
 
-      // 2. Bấm Luận lại (reset()) trong lúc request #3 đang bay -> response cũ không được tái dựng thẻ
+      // 2. Bấm Luận lại (reset()) trong lúc request #3 đang bay -> AbortController hủy request và response cũ không tái dựng thẻ
       const resetBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
       resetBtn?.click();
       await cho();
@@ -3649,10 +3654,12 @@ describe("BatTuPanel: năm mục đời sống", () => {
       castBtn.click();
       await cho();
       expect(pendingResolvers).toHaveLength(3);
+      expect(pendingResolvers[2].signal.aborted).toBe(false);
 
       const resetBtn2 = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
       resetBtn2?.click();
       await cho();
+      expect(pendingResolvers[2].signal.aborted).toBe(true);
       pendingResolvers[2].resolve({
         luan_giai: {
           ...MAU.luan_giai,
@@ -3671,6 +3678,62 @@ describe("BatTuPanel: năm mục đời sống", () => {
       activePerson.value = origPerson;
       a.unmount();
       h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hasCausalText chấp nhận number hữu hạn (2027) và loại NaN/Infinity (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    const mountWithMetaphor = async (val) => {
+      vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+        if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+          const payload = {
+            luan_giai: {
+              ...MAU.luan_giai,
+              luan_sau_0069: {
+                hinh_tuong_doi_song: val,
+                mach_nhan_qua: [],
+              },
+            },
+          };
+          return {
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => payload,
+            text: async () => JSON.stringify(payload),
+          };
+        }
+        return prevFetch(url, opt);
+      }));
+      const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanelFresh);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      try {
+        a.mount(h);
+        await cho();
+        return {
+          hasSlot: Boolean(h.querySelector('[data-test="battu-deep-causal-slot"]')),
+          metaphorText: h.querySelector('[data-test="btdc-metaphor"]')?.textContent || "",
+        };
+      } finally {
+        a.unmount();
+        h.remove();
+      }
+    };
+    try {
+      const okNum = await mountWithMetaphor(2027);
+      expect(okNum.hasSlot).toBe(true);
+      expect(okNum.metaphorText).toContain("2027");
+      const badNaN = await mountWithMetaphor(Number.NaN);
+      expect(badNaN.hasSlot).toBe(false);
+      const badInf = await mountWithMetaphor(Number.POSITIVE_INFINITY);
+      expect(badInf.hasSlot).toBe(false);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
       globalThis.fetch = prevFetch;
     }
   });

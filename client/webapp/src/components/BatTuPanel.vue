@@ -1,5 +1,5 @@
 <script setup>
-import { computed, h, ref, watch } from "vue";
+import { computed, h, onBeforeUnmount, ref, watch } from "vue";
 import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
@@ -633,8 +633,22 @@ const luanGiaiData = ref(null);
 const luanGiaiLoading = ref(false);
 const luanGiaiError = ref("");
 let luanGiaiSeq = 0;
+let luanGiaiController = null;
+
+function abortLuanGiai() {
+  if (luanGiaiController) {
+    luanGiaiController.abort();
+    luanGiaiController = null;
+  }
+}
+
+onBeforeUnmount(() => {
+  luanGiaiSeq += 1;
+  abortLuanGiai();
+});
 
 function hasCausalText(raw) {
+  if (typeof raw === "number") return Number.isFinite(raw);
   if (typeof raw !== "string") return false;
   return raw
     .replace(/\*{2,}/g, "")
@@ -661,6 +675,7 @@ const luanSau0069 = computed(() => {
 
 watch(() => activePerson.value?.person_key || "", () => {
   luanGiaiSeq += 1;
+  abortLuanGiai();
   luanGiaiData.value = null;
   luanGiaiLoading.value = false;
   luanGiaiError.value = "";
@@ -766,6 +781,7 @@ async function castAll() {
   copyTuTruStatus.value = "";
   const seq = (holisticSeq += 1);
   const lgSeq = (luanGiaiSeq += 1);
+  abortLuanGiai();
   const { birthProvince, birthLongitude } = activeBirthLocation();
   try {
     const [bt, hl, hol] = await Promise.all([
@@ -828,6 +844,7 @@ function reset() {
   holisticData.value = null;
   holisticSeq += 1;
   luanGiaiSeq += 1;
+  abortLuanGiai();
   luanGiaiData.value = null;
   luanGiaiLoading.value = false;
   luanGiaiError.value = "";
@@ -851,6 +868,9 @@ function reset() {
 async function loadLuanGiai({ silent = false } = {}) {
   if (!inputBirth.value) return;
   const seq = (luanGiaiSeq += 1);
+  abortLuanGiai();
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  luanGiaiController = controller;
   luanGiaiLoading.value = true;
   luanGiaiError.value = "";
   try {
@@ -858,13 +878,15 @@ async function loadLuanGiai({ silent = false } = {}) {
       birthDatetimeLocal: inputBirth.value,
       timezone: inputTimezone.value,
       gender: inputGender.value,
+      signal: controller?.signal,
     });
     if (seq !== luanGiaiSeq) return;
     luanGiaiData.value = r?.luan_giai || null;
   } catch (err) {
-    if (seq !== luanGiaiSeq) return;
+    if (seq !== luanGiaiSeq || err?.name === "AbortError" || controller?.signal?.aborted) return;
     if (!silent) luanGiaiError.value = err?.message || String(err);
   } finally {
+    if (luanGiaiController === controller) luanGiaiController = null;
     if (seq === luanGiaiSeq) luanGiaiLoading.value = false;
   }
 }

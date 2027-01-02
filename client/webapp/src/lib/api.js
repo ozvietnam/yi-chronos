@@ -146,6 +146,7 @@ export async function request(path, options = {}) {
       headers,
     });
   } catch (err) {
+    if (err?.name === "AbortError") throw err;
     if (import.meta.env.DEV) {
       const name = err?.name || "NetworkError";
       const message = err?.message || String(err);
@@ -636,9 +637,11 @@ export function batTuLuanGiai({
   timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
+  signal = undefined,
 }) {
   return request(`/api/bat-tu/luan-giai`, {
     method: "POST",
+    ...(signal ? { signal } : {}),
     body: JSON.stringify({
       birth_datetime_local: birthDatetimeLocal,
       timezone,
