@@ -186,11 +186,12 @@ class NhanTuong6dPayload(BaseModel):
 
     @model_validator(mode="after")
     def _sync_static_mode_across_dims(self) -> "NhanTuong6dPayload":
-        if (
+        # Fail-closed: chỉ mở thang 100% và giữ rPPG khi có xác nhận rõ đa khung động.
+        is_dynamic = (
             self.nhan_than_4d is not None
-            and self.nhan_than_4d.input_mode == "single_image_static"
-            and self.khi_sac_tiet_khi is not None
-        ):
+            and self.nhan_than_4d.input_mode == "multi_frame_dynamic"
+        )
+        if not is_dynamic and self.khi_sac_tiet_khi is not None:
             if (
                 self.khi_sac_tiet_khi.an_duong_bright_pct is not None
                 and self.khi_sac_tiet_khi.an_duong_bright_pct > SINGLE_IMAGE_CONFIDENCE_CAP
@@ -362,7 +363,8 @@ def build_nhan_tuong_6d_synthesis(
 
     # 3. Khí Sắc & Tiết Khí × Bát Tự (phi y tế)
     ks = model.khi_sac_tiet_khi
-    is_static_mode = input_mode == "single_image_static"
+    effective_mode = nt4.input_mode if nt4 is not None else None
+    is_static_mode = effective_mode != "multi_frame_dynamic"
     if ks and ks.has_any_value():
         present_count += 1
         ks_parts: list[str] = []
@@ -400,7 +402,7 @@ def build_nhan_tuong_6d_synthesis(
             "badge_vi": "Chưa ghi nhận",
             "reading_vi": (
                 "Đã tắt đo nhịp quang học trên ảnh tĩnh một khung (chỉ khả dụng khi quay chuỗi khung động)."
-                if is_static_mode
+                if is_static_mode and (ks is not None or effective_mode == "single_image_static")
                 else "Chưa có ghi nhận độ sáng ấn đường, tiết khí hoặc nhịp thư giãn quang học."
             ),
             "cross_ref_vi": (

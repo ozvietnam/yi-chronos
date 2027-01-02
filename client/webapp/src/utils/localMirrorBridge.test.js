@@ -147,4 +147,43 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
     expect(buildNhanTuong6dPayload(dynamicSaved)).toEqual(dynamicSaved.nhan_tuong_6d);
     expect(buildNhanTuong6dPayload(null)).toBeNull();
   });
+
+  it("fail-closed khi thiếu hoặc null nhan_than_4d: kẹp trần sáng 65% và bỏ rppg_calm_pct", () => {
+    const missingNt4 = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        khi_sac_tiet_khi: { an_duong_bright_pct: 90, rppg_calm_pct: 80 },
+      },
+    });
+    expect(missingNt4.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 65,
+    });
+
+    const nullNt4 = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        nhan_than_4d: null,
+        khi_sac_tiet_khi: { an_duong_bright_pct: 90, rppg_calm_pct: 80 },
+      },
+    });
+    expect(nullNt4.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 65,
+    });
+
+    const rppgOnlyMissingNt4 = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        khi_sac_tiet_khi: { rppg_calm_pct: 80 },
+      },
+    });
+    expect(rppgOnlyMissingNt4).toBeNull();
+
+    const confirmedDynamic = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        nhan_than_4d: { input_mode: "multi_frame_dynamic", dinh_quang_pct: 82 },
+        khi_sac_tiet_khi: { an_duong_bright_pct: 90, rppg_calm_pct: 80 },
+      },
+    });
+    expect(confirmedDynamic.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 90,
+      rppg_calm_pct: 80,
+    });
+  });
 });

@@ -62,7 +62,8 @@ function sanitizeNhanTuong6d(raw) {
     if (hasPillar) out.nhan_than_4d = nt4;
   }
 
-  const isStaticMode = out.nhan_than_4d?.input_mode === "single_image_static";
+  // Fail-closed: chỉ mở thang 100% và giữ rPPG khi có xác nhận rõ đa khung động.
+  const isStaticMode = out.nhan_than_4d?.input_mode !== "multi_frame_dynamic";
   const rawKs = raw.khi_sac_tiet_khi;
   if (rawKs && typeof rawKs === "object" && !Array.isArray(rawKs)) {
     const ks = {};
