@@ -6254,7 +6254,7 @@
       "wilson95HighPct": 19.86,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-dt-kieu-ao-cuong-nhu-tam-minh",
-      "predicate_vi": "Cung Mệnh vừa chạm Không Vong vừa đồng cung sát tinh (hoặc biến sáng tạo tường minh)"
+      "predicate_vi": "Cung Mệnh vừa chạm Không Vong vừa đồng cung một trong bốn sát tinh Kình/Đà/Hỏa/Linh (hoặc biến sáng tạo tường minh)"
     },
     "tu-vi-dt-luu-nien-an-nan-khong-dinh-kien": {
       "slug": "tu-vi-dt-luu-nien-an-nan-khong-dinh-kien",
@@ -6430,7 +6430,7 @@
       "wilson95HighPct": 31.45,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-dt-vong-dau-hop-lai-boi-khu",
-      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn trong tam phương tứ chính Mệnh hoặc vận hạn"
+      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn theo tổ hợp kết hợp Mệnh và tầng vận hạn đang xét"
     },
     "tu-vi-giap-cung-luc-cat-tam-hung": {
       "slug": "tu-vi-giap-cung-luc-cat-tam-hung",
@@ -7354,7 +7354,7 @@
       "wilson95HighPct": 31.45,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-tm-tmtq-chinh-thien-vien-28-tu",
-      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (xung đột cần quy chiếu gốc rõ ràng)"
+      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (khi có vận hạn thì xét kết hợp Mệnh–vận)"
     },
     "tu-vi-tm-tmtq-ngu-tinh-lac-khong-mua-nang": {
       "slug": "tu-vi-tm-tmtq-ngu-tinh-lac-khong-mua-nang",
@@ -14791,7 +14791,7 @@
       "wilson95HighPct": 19.86,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-dt-kieu-ao-cuong-nhu-tam-minh",
-      "predicate_vi": "Cung Mệnh vừa chạm Không Vong vừa đồng cung sát tinh (hoặc biến sáng tạo tường minh)",
+      "predicate_vi": "Cung Mệnh vừa chạm Không Vong vừa đồng cung một trong bốn sát tinh Kình/Đà/Hỏa/Linh (hoặc biến sáng tạo tường minh)",
       "inherited_from_monograph": true
     },
     "card-tv-dt-14": {
@@ -15127,7 +15127,7 @@
       "wilson95HighPct": 31.45,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-dt-vong-dau-hop-lai-boi-khu",
-      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn trong tam phương tứ chính Mệnh hoặc vận hạn",
+      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn theo tổ hợp kết hợp Mệnh và tầng vận hạn đang xét",
       "inherited_from_monograph": true
     },
     "card-tv-dt-13": {
@@ -15151,7 +15151,7 @@
       "wilson95HighPct": 31.45,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-dt-vong-dau-hop-lai-boi-khu",
-      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn trong tam phương tứ chính Mệnh hoặc vận hạn",
+      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn theo tổ hợp kết hợp Mệnh và tầng vận hạn đang xét",
       "inherited_from_monograph": true
     },
     "card-tu-vi-giap-cung-01": {
@@ -16375,7 +16375,7 @@
       "wilson95HighPct": 31.45,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-tm-tmtq-chinh-thien-vien-28-tu",
-      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (xung đột cần quy chiếu gốc rõ ràng)",
+      "predicate_vi": "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (khi có vận hạn thì xét kết hợp Mệnh–vận)",
       "inherited_from_monograph": true
     },
     "card-tv-tm-25": {
