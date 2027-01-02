@@ -313,10 +313,23 @@ def test_bien_so_lon_tuoi_duong_va_moc_sinh_cuoi_nam(monkeypatch):
     assert tk_16["tuoi_mu"] == 18
     assert tk_16["xung_ho"] == "bé"
     assert "Rung động" not in " ".join(tk_16["tieu_de_4_the"].values())
-    tt_16 = dung_tom_tat(la_16, [{"cung": "phu_the", "cau": [{"loi": "Nên kết hôn muộn.", "nguon": ["S"]}]}])
+    tt_16 = dung_tom_tat(
+        la_16,
+        [
+            {"cung": "phu_the", "cau": [{"loi": "Nên kết hôn muộn.", "nguon": ["S"]}]},
+            {
+                "cung": "huynh_de",
+                "cau": [{
+                    "loi": "Người này nên kết hôn muộn để gia đạo về sau được yên ổn dài lâu.",
+                    "nguon": ["S"],
+                }],
+            },
+        ],
+    )
     assert tt_16["bon_the"][2]["cung_goc"] == "huynh_de"
     assert tt_16["cau_noi_nghe_6x6"] is None
     assert "kết hôn" not in str(tt_16["bon_the"]).lower()
+    assert "kết hôn" not in tt_16["bon_the"][2]["luan_sau_0069"]["trich_dan_goc"]["trich"].lower()
     assert "**Góc nghề đang làm:**" not in of._loi_mo_dau(la_16, "Anh")
 
     # Ranh giới lịch thật: 2010-12-31 xem 2027-02-10 -> tuổi mụ 18, tuổi dương 16

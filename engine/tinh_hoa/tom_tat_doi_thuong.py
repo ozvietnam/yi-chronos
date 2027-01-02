@@ -130,18 +130,20 @@ def lam_sach_cau(cau: str) -> str:
     if not s:
         return ""
     s = s[0].upper() + s[1:]
-    if len(s) > 260:
-        cat = s[:257]
+    if len(s) > 520:
+        cat = s[:517]
         dau = max(cat.rfind("."), cat.rfind(";"), cat.rfind("!"), cat.rfind("?"))
-        if dau < 80:
+        if dau < 160:
             dau = max(cat.rfind(","), cat.rfind(" "))
-        s = (cat[:dau] if dau > 60 else cat).rstrip(" ,;")
+        s = (cat[:dau] if dau > 100 else cat).rstrip(" ,;")
         s = re.sub(
             r"(?:\s+(?:thì|và|nên|mà|với|hoặc|khi|của|nhưng|rồi|hay|là|để))+$",
             "",
             s,
             flags=re.I,
-        ).rstrip(" ,;") + "…"
+        ).rstrip(" ,;")
+        if not s.endswith((".", "!", "?", "…")):
+            s += "."
     elif not s.endswith((".", "!", "?", "…")):
         s += "."
     return s
@@ -160,6 +162,7 @@ def _rut_tu_cung(
     tuoi_duong: int | float | None = None,
 ) -> tuple[list[str], list[str]]:
     """Trả về (cac_y_doi_thuong, cac_nguon) ưu tiên từ ý nhiều sách cùng nói (`dong_dang`)."""
+    from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import la_cau_nuoc_doi
     from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
 
     y_ra: list[str] = []
@@ -174,19 +177,22 @@ def _rut_tu_cung(
             if t and t not in nguon_ra and len(nguon_ra) < 4:
                 nguon_ra.append(t)
 
-    # 1. Ưu tiên ý đồng dạng nhiều sách cùng nói
+    def _du_day(cau: str) -> bool:
+        return len(cau) >= 40 and not la_cau_nuoc_doi(cau)
+
+    # 1. Ưu tiên ý đồng dạng đủ độ dày (>= 40 ký tự, không nước đôi)
     for d in sorted(o_cung.get("dong_dang") or [], key=lambda x: -len(x.get("phai") or [])):
         if len(y_ra) >= toi_da:
             break
         raw_y = loc_cau_theo_gioi_tuoi_0060(d.get("y") or "", gender, tuoi_mu, tuoi_duong)
         cau = lam_sach_cau(raw_y)
-        if _la_cau_sach(cau) and cau.lower() not in da_thay:
+        if _la_cau_sach(cau) and _du_day(cau) and cau.lower() not in da_thay:
             da_thay.add(cau.lower())
             y_ra.append(cau)
             for t in (d.get("trich") or [])[:1]:
                 _them_nguon(t.get("nguon") or "")
 
-    # 2. Bổ sung từ các câu sách đã đổi chữ nghề (tránh câu bệnh nặng / chưa chắc / lệch giới / lệch tuổi)
+    # 2. Bổ sung từ các câu sách đầy đủ đã đổi chữ nghề (tránh câu cụt, nước đôi, bệnh nặng, lệch giới/tuổi)
     for c in o_cung.get("cau") or []:
         if len(y_ra) >= toi_da:
             break
@@ -194,7 +200,7 @@ def _rut_tu_cung(
             continue
         raw_loi = loc_cau_theo_gioi_tuoi_0060(c.get("loi") or "", gender, tuoi_mu, tuoi_duong)
         cau = lam_sach_cau(raw_loi)
-        if _la_cau_sach(cau) and cau.lower() not in da_thay:
+        if _la_cau_sach(cau) and _du_day(cau) and cau.lower() not in da_thay:
             da_thay.add(cau.lower())
             y_ra.append(cau)
             _them_nguon(c.get("nguon") or [])
@@ -260,10 +266,13 @@ def _dung_mot_the(
     la_so: dict,
     *,
     them_y: str | None = None,
+    dai_van_info: dict | None = None,
     gender: str | None = None,
     tuoi_mu: int | None = None,
     tuoi_duong: int | float | None = None,
+    la_tre_em: bool = False,
 ) -> dict:
+    from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import dung_luan_sau_0069
     from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
 
     cac_y: list[str] = []
@@ -303,6 +312,19 @@ def _dung_mot_the(
     if clean_soi and raw_soi.strip().endswith("?") and clean_soi.endswith("."):
         clean_soi = clean_soi[:-1] + "?"
     tu_soi = clean_soi if _la_cau_sach(clean_soi) else tu_soi_goc
+    tuoi_mu_loc = 17 if la_tre_em and (not isinstance(tuoi_mu, int) or tuoi_mu >= 18) else tuoi_mu
+    luan_sau = dung_luan_sau_0069(
+        la_so,
+        cung_chinh,
+        cung_phu,
+        o_chinh,
+        dai_van_info,
+        gender=gender,
+        tuoi_mu=tuoi_mu_loc,
+        la_tre_em=la_tre_em,
+    )
+    if luan_sau["trich_dan_goc"].get("nguon") and luan_sau["trich_dan_goc"]["nguon"] not in cac_nguon:
+        cac_nguon.append(luan_sau["trich_dan_goc"]["nguon"])
     return {
         "ma": ma,
         "tieu_de": tieu_de,
@@ -310,6 +332,7 @@ def _dung_mot_the(
         "tom_tat": cac_y[:3],
         "tu_soi": tu_soi,
         "nguon": cac_nguon[:4],
+        "luan_sau_0069": luan_sau,
     }
 
 
@@ -369,20 +392,24 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
     bon_the = [
         _dung_mot_the(
             "cot_cach", tieu_de_map.get("cot_cach", "Tính cách & Điểm mạnh cốt lõi"),
-            "menh", "phuc_duc", theo_cung, la_so, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong,
+            "menh", "phuc_duc", theo_cung, la_so,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "viec_tien", tieu_de_map.get("viec_tien", "Công việc & Tiền bạc"),
-            "quan_loc", "tai_bach", theo_cung, la_so, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong,
+            "quan_loc", "tai_bach", theo_cung, la_so,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "tinh_cam", tieu_de_map.get("tinh_cam", "Tình cảm & Gia đình"),
-            cung_the_3[0], cung_the_3[1], theo_cung, la_so, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong,
+            cung_the_3[0], cung_the_3[1], theo_cung, la_so,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "nam_nay", tieu_de_map.get("nam_nay", "Trọng tâm chặng mười năm đang đi"),
             cung_dv, "thien_di" if cung_dv != "thien_di" else "phuc_duc",
-            theo_cung, la_so, them_y=them_van, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong,
+            theo_cung, la_so, them_y=them_van,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
     ]
 

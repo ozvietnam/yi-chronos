@@ -325,6 +325,7 @@ export async function createFaceMesh3dAdapter(options = {}) {
     ? opts.visionLoader
     : () => defaultVisionLoader(visionBundlePath);
 
+  const runningMode = opts.runningMode === "IMAGE" ? "IMAGE" : "VIDEO";
   let landmarker = null;
   try {
     const visionModule = await visionLoader(visionBundlePath);
@@ -349,7 +350,7 @@ export async function createFaceMesh3dAdapter(options = {}) {
             modelAssetPath,
             delegate,
           },
-          runningMode: opts.runningMode === "IMAGE" ? "IMAGE" : "VIDEO",
+          runningMode,
           numFaces: 1,
           outputFaceBlendshapes: true,
           outputFacialTransformationMatrixes: true,
@@ -369,7 +370,7 @@ export async function createFaceMesh3dAdapter(options = {}) {
       throw lastCreateErr;
     }
 
-    const expectedMethod = opts.runningMode === "IMAGE" ? "detect" : "detectForVideo";
+    const expectedMethod = runningMode === "IMAGE" ? "detect" : "detectForVideo";
     if (!landmarker || typeof landmarker[expectedMethod] !== "function") {
       landmarker?.close?.();
       return buildFallback("model_unavailable");
@@ -388,14 +389,19 @@ export async function createFaceMesh3dAdapter(options = {}) {
   const adapter = {
     mode: "3d_478",
 
-    detectFrame(videoEl, timestampMs) {
-      if (closed || !landmarker || !videoEl || !Number.isFinite(timestampMs)) {
+    detectFrame(source, timestampMs) {
+      if (closed || !landmarker || !source) {
+        return { ok: false };
+      }
+      if (runningMode === "VIDEO" && !Number.isFinite(timestampMs)) {
         return { ok: false };
       }
 
       let rawResult = null;
       try {
-        rawResult = landmarker.detectForVideo(videoEl, timestampMs);
+        rawResult = runningMode === "IMAGE"
+          ? landmarker.detect(source)
+          : landmarker.detectForVideo(source, timestampMs);
       } catch {
         return { ok: false };
       }
