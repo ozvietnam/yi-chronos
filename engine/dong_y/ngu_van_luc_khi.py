@@ -285,8 +285,8 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
 
     paradigm = (
         f"Năm {year} = {can_nam} {chi_nam}. "
-        f"NGŨ VẬN: 2 can {can_nam} + (can hợp) → Trung Vận = **{trung_van}**. "
-        f"LỤC KHÍ: chi năm {chi_nam} → khí trời = **{luc_khi_name}**."
+        f"NGŨ VẬN: 2 can {can_nam} + (can hợp) → Trung Vận = {trung_van}. "
+        f"LỤC KHÍ: chi năm {chi_nam} → khí trời = {luc_khi_name}."
     )
 
     vk_meta = phan_loai_van_khi_nam(can_nam, chi_nam)
