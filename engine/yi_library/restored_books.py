@@ -862,10 +862,13 @@ _LIST_BOOKS_JSON_SIG_TTL_SEC = 5.0
 
 
 def clear_list_books_cache() -> None:
-    """Xoá bộ đệm danh sách sách phục dựng (phục vụ kiểm thử hoặc làm mới chủ động)."""
+    """Xoá bộ đệm danh sách và chỉ mục tìm kiếm sách phục dựng (phục vụ kiểm thử hoặc làm mới chủ động)."""
+    from engine.yi_library.book_search_index import clear_search_index_cache
+
     with _LIST_BOOKS_LOCK:
         _LIST_BOOKS_CACHE.clear()
         _LIST_BOOKS_JSON_CACHE.clear()
+    clear_search_index_cache()
 
 
 def _get_fill_lock(cache_key: tuple[str, str]) -> threading.Lock:
@@ -1364,29 +1367,9 @@ def _is_md_hr(line: str) -> bool:
 
 def _strip_html_comments(text: str) -> str:
     """Loại bỏ chú thích HTML <!-- ... --> theo vòng lặp tuyến tính O(n)."""
-    out: list[str] = []
-    pos = 0
-    prev_comment_at_sol = False
-    while True:
-        start = text.find("<!--", pos)
-        if start == -1:
-            out.append(text[pos:])
-            break
-        out.append(text[pos:start])
-        at_sol = (
-            start == 0
-            or text[start - 1] == "\n"
-            or (start == pos and prev_comment_at_sol)
-        )
-        end = text.find("-->", start + 4)
-        if end == -1:
-            break
-        pos = end + 3
-        if at_sol:
-            while pos < len(text) and text[pos] in (" ", "\t"):
-                pos += 1
-        prev_comment_at_sol = at_sol
-    return "".join(out)
+    from engine.yi_library.book_search_index import strip_html_comments_with_page_events
+
+    return strip_html_comments_with_page_events(text)[0]
 
 
 def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
@@ -1613,46 +1596,99 @@ def _clean_search_snippet(raw: str) -> str:
     return _re.sub(r"\s+", " ", s).strip()
 
 
-def search_books(query: str, max_results: int = 50, public_only: bool = False) -> list[dict[str, Any]]:
-    """Full-text search across all books. Returns clean plain-text snippets."""
-    import unicodedata
-
-    if not query:
-        return []
-    q = unicodedata.normalize("NFC", query.strip()).lower()
-    if len(q) < 2:
-        return []
+def _library_root_and_sig() -> tuple[Path, tuple[Any, ...]] | None:
     root = _resolve_library_root()
-    results = []
-    for book in list_books(public_only=public_only):
-        bid = book["book_id"]
-        content_path = root / bid / "content.md"
-        if not content_path.exists():
-            continue
-        text = unicodedata.normalize("NFC", _strip_html_comments(content_path.read_text(encoding="utf-8")))
-        text_lower = text.lower()
-        idx = 0
-        hits_for_book = 0
-        while True:
-            pos = text_lower.find(q, idx)
-            if pos < 0:
-                break
-            start = max(0, pos - 110)
-            end = min(len(text), pos + len(q) + 170)
-            snippet = _clean_search_snippet(text[start:end])
-            results.append({
-                "book_id": bid,
-                "title": book["title"],
-                "category": book["category"],
-                "snippet": ("..." if start > 0 else "") + snippet + ("..." if end < len(text) else ""),
-                "offset": pos,
-            })
-            idx = pos + len(q)
-            hits_for_book += 1
-            if hits_for_book >= 3:  # max 3 hits per book to avoid flooding
-                break
-            if len(results) >= max_results:
-                break
-        if len(results) >= max_results:
-            break
-    return results
+    if not root.exists():
+        return None
+    doc_gg_root = _resolve_doc_gg_root()
+    return root, _dir_tree_signature(root, doc_gg_root)
+
+
+def _read_markdown_for_index(book_id: str, upgraded_from_doc_gg: bool) -> str | None:
+    """Ưu tiên lớp chữ sạch `doc_gg` nếu sách OCR đã được nâng cấp hạng 3."""
+    if not upgraded_from_doc_gg:
+        return None
+    doc_gg = _find_doc_gg_lop_chu(book_id)
+    if doc_gg is None:
+        return None
+    rows, ok = _load_doc_gg_pages(doc_gg[0])
+    if not ok:
+        return None
+    return _render_doc_gg_markdown(rows)
+
+
+def search_books(
+    query: str,
+    max_results: int = 50,
+    public_only: bool = False,
+    *,
+    book_id: str | None = None,
+    subject_id: str | None = None,
+) -> list[dict[str, Any]]:
+    """Tra cứu nhanh toàn văn các sách phục chế, trả đoạn trích kèm `(book_id, chapter, page, line)`."""
+    from engine.yi_library.book_search_index import search_books_indexed
+
+    ctx = _library_root_and_sig()
+    if ctx is None:
+        return []
+    root, sig = ctx
+    return search_books_indexed(
+        query,
+        max_results=max_results,
+        public_only=public_only,
+        book_id=book_id,
+        subject_id=subject_id,
+        root=root,
+        sig=sig,
+        list_books_fn=list_books,
+        clean_snippet_fn=_clean_search_snippet,
+        validate_book_id_fn=_safe_child_dir,
+        load_markdown_fn=_read_markdown_for_index,
+    )
+
+
+def locate_book_quote(
+    quote_text: str,
+    *,
+    book_id: str | None = None,
+    subject_id: str | None = None,
+    max_results: int = 10,
+    public_only: bool = True,
+) -> list[dict[str, Any]]:
+    """Tra nhanh câu trích/đoạn văn về đúng `(book_id, chapter, chapter_index, page, line)` (< 300ms)."""
+    from engine.yi_library.book_search_index import locate_quote_indexed
+
+    ctx = _library_root_and_sig()
+    if ctx is None:
+        return []
+    root, sig = ctx
+    return locate_quote_indexed(
+        quote_text,
+        book_id=book_id,
+        subject_id=subject_id,
+        max_results=max_results,
+        public_only=public_only,
+        root=root,
+        sig=sig,
+        list_books_fn=list_books,
+        clean_snippet_fn=_clean_search_snippet,
+        validate_book_id_fn=_safe_child_dir,
+        load_markdown_fn=_read_markdown_for_index,
+    )
+
+
+def warm_search_index(public_only: bool = True) -> int:
+    """Làm nóng chỉ mục FTS5 của kho sách công cộng khi khởi động máy chủ."""
+    from engine.yi_library.book_search_index import warm_search_index_corpus
+
+    ctx = _library_root_and_sig()
+    if ctx is None:
+        return 0
+    root, sig = ctx
+    return warm_search_index_corpus(
+        root=root,
+        sig=sig,
+        public_only=public_only,
+        list_books_fn=list_books,
+        load_markdown_fn=_read_markdown_for_index,
+    )

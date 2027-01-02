@@ -197,6 +197,7 @@ POST /api/ky-mon/personal-reading
 GET /api/ky-mon/tasks
 GET /api/ky-mon/wiki
 GET /api/library/restored-books/list
+GET /api/library/restored-books/locate
 GET /api/library/restored-books/search
 GET /api/library/restored-books/{book_id}/content
 GET /api/library/restored-books/{book_id}/export-pdf
