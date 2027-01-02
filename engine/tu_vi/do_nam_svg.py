@@ -129,7 +129,7 @@ def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_
         yy += 21
     s.append(f'<text x="{ix+iw/2:.0f}" y="{iy+ih-14:.0f}" text-anchor="middle" font-size="10.5" fill="#999">★Mệnh · ◆Đại Vận · ○Lưu Niên Mệnh</text>')
     # gia phả — giữ lằn ranh môn phái (kính tổ): hai tổ sư, một gốc tiên thiên
-    s.append(f'<text x="{W/2}" y="{H-26:.0f}" text-anchor="middle" font-size="10.5" fill="#8a6a3a">Hoàng Cực + năm-quẻ: Thiệu Khang Tiết (邵雍) · Lá số + hư-tinh Tử Vi: Trần Đoàn (陈抟, Hi Di)</text>')
+    s.append(f'<text x="{W/2}" y="{H-26:.0f}" text-anchor="middle" font-size="10.5" fill="#8a6a3a">Hoàng Cực + năm-quẻ: Thiệu Khang Tiết (邵雍) · Lá số + hư-tinh Tử Vi: Trần Đoàn (陳摶, Hi Di)</text>')
     s.append(f'<text x="{W/2}" y="{H-11:.0f}" text-anchor="middle" font-size="9.5" fill="#aaa">Cùng gốc TIÊN THIÊN: Trần Đoàn → Lý Chi Tài → Thiệu Ung · để cạnh nhau đối chiếu (đọc đồng dạng), không hòa tan</text>')
     s.append('</svg>')
     return "\n".join(s)

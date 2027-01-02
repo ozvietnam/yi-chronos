@@ -1,7 +1,7 @@
 """SVG strip năm-quẻ cá nhân hoá — dùng cho web (HoangCucPanel).
 
 nam_que_strip_svg(birth, now) → SVG: mỗi năm CẢ ĐỜI người một ô, tô màu theo quẻ,
-đánh dấu NĂM NAY + ranh THẾ (mỗi 30 năm 世卦 reset). Dùng PHÉP 经世 (year_que_method)
+đánh dấu NĂM NAY + ranh THẾ (mỗi 30 năm 世卦 reset). Dùng PHÉP 經世 (year_que_method)
 — hệ duy nhất sau khi bỏ sohu/flat. Paradigm đọc-đồng-dạng. CJK qua font hệ thống.
 """
 from __future__ import annotations
