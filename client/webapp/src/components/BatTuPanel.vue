@@ -874,10 +874,15 @@ async function loadLuanGiai({ silent = false } = {}) {
   luanGiaiLoading.value = true;
   luanGiaiError.value = "";
   try {
+    const nowYear = new Date().getFullYear();
+    const referenceYear = Number.isInteger(nowYear) && nowYear >= 1 && nowYear <= 9999
+      ? nowYear
+      : undefined;
     const r = await batTuLuanGiai({
       birthDatetimeLocal: inputBirth.value,
       timezone: inputTimezone.value,
       gender: inputGender.value,
+      referenceYear,
       signal: controller?.signal,
     });
     if (seq !== luanGiaiSeq) return;
