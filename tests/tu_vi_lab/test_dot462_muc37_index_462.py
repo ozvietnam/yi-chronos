@@ -48,6 +48,13 @@ def test_master_index_section_37_matches_live_repo() -> None:
         "EXPECTED_FILES=539",
         "299", "35 layer Stage 2",
         "13/13",
+        "Đợt Trước W210",
+        "tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd",
+        "#2042", "853583e81",
+        "#2051", "76e378c36",
+        "#2057", "3ac1ba395",
+        "#2062", "11eb6861c",
+        "#2082", "50f9948f9",
         "635/635",
         "335/335",
         "128/128",
@@ -98,6 +105,11 @@ def test_master_index_section_37_matches_live_repo() -> None:
     assert s["measured_cards"] == s["total_cards"]
     assert s["by_band"]["chua_do"] == 0
     assert s["by_school"]["tu_vi"]["total"] >= 79
+    tu_vi_pack_cards = sum(
+        len(json.loads(p.read_text(encoding="utf-8")).get("rule_cards", []))
+        for p in sorted((ROOT / "engine/yi_wiki/packs").glob("pack_tu_vi*.json"))
+    )
+    assert tu_vi_pack_cards >= 103
 
     giu_spec = importlib.util.spec_from_file_location(
         "test_cong_tu_vi_co_nguoi_goi",
