@@ -6,21 +6,26 @@ tổ hợp mười thần chỉ báo khi cả hai thần lộ trên can, và kh�
 from __future__ import annotations
 
 import dataclasses
+import json
+import pathlib
 import random
 import re
+import time
 from collections import Counter
 from datetime import datetime
+from itertools import combinations
 
 import pytest
 
 from engine.bat_tu import (cach_cuc, cast_bat_tu, compose_luan_giai, di_biet_sach, dieu_hau_bang, do_vuong, dung_than,
                            so_doi_song, so_luan, than_sat)
 from engine.bat_tu.luan_theo_sach import vi_tri_muoi_than
+from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
 
 MUC_HIEN_TREN_TRANG = ("overview", "cuong_do_nhat_chu", "ngu_hanh_balance", "cach_cuc_luan", "extreme_pattern_luan",
                        "dung_than_luan", "thap_than_pattern", "favorable_combinations", "warnings",
                        "truong_sinh_luan", "than_sat_highlights", "dai_van_current", "bo_huong", "closing",
-                       "paradigm_guard", "tinh_cach", "muoi_than_tru")
+                       "paradigm_guard", "tinh_cach", "muoi_than_tru", "luan_sau_0069")
 CHU_CAM = ("Day Master", "Support", "Drain", "verdict", "paradigm", "Paradigm", "Confidence", "confidence", "buffer",
            "Actionable", "visible", "hidden", "leadership", "predict", "OVERRIDE", "Score", "score", "pattern")
 XUNG_HO = (" Anh ", "của Anh", "cho Anh", "của bạn", "cho bạn", "bạn sẽ", "Bạn sẽ", "của chị", " chị ", "Chị ")
@@ -254,3 +259,145 @@ def test_cach_dac_biet_co_muc_rieng():
         assert ex["dung_than_element"] == st["dung_than"]["dung_than_element"]
         assert luan["cach_cuc_luan"]["has_extreme_override"] and "tr. 356" in luan["cach_cuc_luan"]["narrative"]
     assert gap >= 10 and pillars
+
+
+# ─── Chiều sâu nhân quả 4 lớp (`decisions/0069`) ────────────────────────────
+
+_D069_SYNTH_16: tuple[tuple[str, str, int], ...] = (
+    ("1972-03-10T07:30", "nam", 54),
+    ("1976-06-18T11:15", "nữ", 50),
+    ("1981-09-22T15:45", "nam", 45),
+    ("1985-12-05T19:20", "nữ", 41),
+    ("1989-02-20T05:10", "nam", 37),
+    ("1993-05-14T13:35", "nữ", 33),
+    ("1997-08-29T21:50", "nam", 29),
+    ("2001-11-09T03:05", "nữ", 25),
+    ("1970-01-25T09:15", "nữ", 56),
+    ("1974-04-12T17:40", "nam", 52),
+    ("1979-07-07T02:20", "nữ", 47),
+    ("1983-10-30T14:10", "nam", 43),
+    ("1987-01-11T06:50", "nữ", 39),
+    ("1991-04-28T20:25", "nam", 35),
+    ("1995-07-19T08:05", "nữ", 31),
+    ("2002-10-15T23:10", "nam", 24),
+)
+_D069_CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_D069_PD_TOKEN_RE = re.compile(r"PUBLIC[-_\s]+DOMAIN|SP_|urn:yi:", re.IGNORECASE)
+_D069_HEDGE_RE = re.compile(r"tốt thì|xấu thì|hên xui", re.IGNORECASE)
+_D069_MONETIZE_RE = re.compile(r"\bxu\b|mua gói", re.IGNORECASE)
+_RESTORED_BOOKS_DIR = pathlib.Path(__file__).resolve().parents[1] / "data" / "restored_books"
+
+
+def _d069_text(block: dict) -> str:
+    return " ".join(_gom_chu(block, []))
+
+
+def _d069_ngrams4(text: str, *, alnum: bool) -> set[tuple[str, ...]]:
+    toks = re.findall(r"\w+", text.lower()) if alnum else text.lower().split()
+    return {tuple(toks[i : i + 4]) for i in range(max(0, len(toks) - 3))}
+
+
+def _d069_max_jaccard4(texts: list[str], *, alnum: bool) -> float:
+    sets = [_d069_ngrams4(t, alnum=alnum) for t in texts]
+    return max(
+        (len(sets[i] & sets[j]) / len(sets[i] | sets[j]) if (sets[i] | sets[j]) else 0.0)
+        for i, j in combinations(range(len(sets)), 2)
+    )
+
+
+def test_luan_sau_0069_schema_pd_and_dynamic_year(founder_state, founder_luan):
+    d = founder_luan["luan_sau_0069"]
+    assert d["version"] == "0069-v1"
+    assert len(d["hinh_tuong_doi_song"]) >= 80
+    mach = d["mach_nhan_qua"]
+    assert [(m["buoc"], m["nhan"]) for m in mach] == [
+        (1, "Gốc khí"),
+        (2, "Phản xạ hành xử"),
+        (3, "Điểm vấp & chuyển hóa"),
+    ]
+    assert all(len(m["noi_dung"]) >= 70 for m in mach)
+
+    dr = d["diem_roi_2027"]
+    assert dr["reference_year"] == 2027 and dr["can_chi_nam"] == "Đinh Mùi"
+    assert "30–39 tuổi" in dr["dai_van_label"]
+    assert "Đinh" in dr["tuong_tac"] and "Mùi" in dr["tuong_tac"]
+    assert dr["huong_chuyen_hoa"].endswith(".") and dr["huong_chuyen_hoa"].count(".") == 1
+
+    # Kiểm chứng 60 Hoa Giáp động khi đổi reference_year + trường hợp chưa truyền tuổi.
+    for year, expected_cc in ((2026, "Bính Ngọ"), (2028, "Mậu Thân"), (1984, "Giáp Tý")):
+        alt = compose_luan_giai(founder_state, current_age=None, reference_year=year)["luan_sau_0069"]["diem_roi_2027"]
+        assert alt["reference_year"] == year and alt["can_chi_nam"] == expected_cc
+        assert alt["dai_van_label"].startswith("Chưa vào đại vận chính (khởi vận tuổi ")
+        assert expected_cc in alt["tuong_tac"] and "Đinh Mùi" not in alt["tuong_tac"]
+        assert expected_cc in alt["huong_chuyen_hoa"]
+
+    for bad_year in (0, -5, True, "2027"):
+        with pytest.raises(ValueError, match="reference_year"):
+            compose_luan_giai(founder_state, reference_year=bad_year)  # type: ignore[arg-type]
+
+    # Xác minh mọi book_id trong trich_dan_goc đều public_domain=True trên manifest thật.
+    refs = d["trich_dan_goc"]
+    assert 2 <= len(refs) <= 3
+    for ref in refs:
+        assert ref["book_id"] != "bat-tu-ha-lac-va-quy-dao-doi-nguoi"
+        manifest = json.loads((_RESTORED_BOOKS_DIR / ref["book_id"] / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest.get("public_domain") is True, ref["book_id"]
+        assert ref["title_vi"] and ref["ly_do_lien_ket"]
+
+
+def test_luan_sau_0069_36_charts_clean_sanitize_and_jaccard4():
+    blocks: list[dict] = []
+    for _dt, _gt, _st, luan in _la_ngau_nhien(36, hat=6901):
+        block = luan["luan_sau_0069"]
+        blocks.append(block)
+        assert len(block["hinh_tuong_doi_song"]) >= 80
+        assert len(block["mach_nhan_qua"]) == 3
+        for m in block["mach_nhan_qua"]:
+            assert len(m["noi_dung"]) >= 70
+        refs = block["trich_dan_goc"]
+        assert 2 <= len(refs) <= 3
+        for ref in refs:
+            assert ref["book_id"] != "bat-tu-ha-lac-va-quy-dao-doi-nguoi"
+            manifest = json.loads((_RESTORED_BOOKS_DIR / ref["book_id"] / "manifest.json").read_text(encoding="utf-8"))
+            assert manifest.get("public_domain") is True
+        txt = _d069_text(block)
+        assert not _D069_CJK_RE.search(txt), txt
+        assert not _D069_PD_TOKEN_RE.search(txt), txt
+        assert not _D069_HEDGE_RE.search(txt), txt
+        assert not _D069_MONETIZE_RE.search(txt), txt
+        assert "**" not in txt and "«" not in txt and "»" not in txt
+        pub = sanitize_bat_tu_public(luan)
+        assert pub["luan_sau_0069"] == block
+
+    synth_texts = [
+        _d069_text(compose_luan_giai(cast_bat_tu(birth_datetime_local=dt, gender=g), current_age=age)["luan_sau_0069"])
+        for dt, g, age in _D069_SYNTH_16
+    ]
+    for alnum in (True, False):
+        mx = _d069_max_jaccard4(synth_texts, alnum=alnum)
+        assert mx < 0.25, f"maxJaccard4(alnum={alnum})={mx:.4f} >= 0.25"
+
+
+def test_luan_sau_0069_performance_under_2ms():
+    from engine.bat_tu import luan_giai as lg_mod
+
+    states = [cast_bat_tu(birth_datetime_local=dt, gender=g) for dt, g, _ in _D069_SYNTH_16]
+    # Đo cả phần lõi _build_luan_sau_0069 lẫn toàn bộ compose_luan_giai.
+    pairs = []
+    for st, (_, _, age) in zip(states, _D069_SYNTH_16):
+        res = compose_luan_giai(st, current_age=age)
+        ctx = lg_mod._rut_dac_trung(st, age)
+        pairs.append((res, ctx))
+
+    t0 = time.perf_counter()
+    for _ in range(10):
+        for res, ctx in pairs:
+            lg_mod._build_luan_sau_0069(res, ctx, reference_year=2027)
+    dt_helper_ms = (time.perf_counter() - t0) * 1000 / (10 * len(pairs))
+    assert dt_helper_ms <= 2.0, f"_build_luan_sau_0069={dt_helper_ms:.3f}ms > 2ms"
+
+    t1 = time.perf_counter()
+    for st, (_, _, age) in zip(states, _D069_SYNTH_16):
+        compose_luan_giai(st, current_age=age)
+    dt_full_ms = (time.perf_counter() - t1) * 1000 / len(states)
+    assert dt_full_ms <= 5.0, f"compose_luan_giai={dt_full_ms:.3f}ms"

@@ -62,6 +62,7 @@ _EXPECTED_KEYS = frozenset({
     "bo_huong",
     "tinh_cach",
     "muoi_than_tru",
+    "luan_sau_0069",
     "closing",
 })
 
@@ -189,8 +190,23 @@ def test_source_file_clean_and_fixture_present() -> None:
     src = (pathlib.Path(__file__).resolve().parents[1] / "engine" / "bat_tu" / "luan_giai.py").read_text(
         encoding="utf-8"
     )
-    for bad in ("exc_info=True", "PUBLIC_DOMAIN", "SP_", "urn:yi:", "random", "2027"):
+    for bad in ("exc_info=True", "PUBLIC_DOMAIN", "SP_", "urn:yi:", "random"):
         assert bad not in src, f"luan_giai.py chứa token cấm: {bad!r}"
+    # Miễn trừ duy nhất tên mô-đun/bảng/khóa hợp đồng và mặc định `reference_year=2027` (`decisions/0069`);
+    # cấm ghi cứng "2027" ở mọi nơi khác và khóa bằng kiểm chứng động đổi sang năm 2028.
+    stripped = re.sub(
+        r"modern_metaphors_2027|_HANH_DONG_2027_0069|diem_roi_2027|"
+        r"reference_year(?::\s*int)?\s*=\s*2027|\(default 2027\)",
+        "",
+        src,
+    )
+    assert "2027" not in stripped, "luan_giai.py ghi cứng '2027' ngoài khóa/tham số mặc định 0069"
+    sample_st = cast_bat_tu(birth_datetime_local=_SYNTH_8[0][0], gender=_SYNTH_8[0][1])
+    dr_2028 = compose_luan_giai(sample_st, current_age=_SYNTH_8[0][2], reference_year=2028)["luan_sau_0069"]["diem_roi_2027"]
+    assert dr_2028["reference_year"] == 2028 and dr_2028["can_chi_nam"] == "Mậu Thân"
+    for _p, val in _walk_strings(dr_2028):
+        assert "2027" not in val and "Đinh Mùi" not in val, f"sót 2027/Đinh Mùi khi đổi sang 2028: {val!r}"
+    assert "Mậu Thân" in dr_2028["tuong_tac"] and "Mậu Thân" in dr_2028["huong_chuyen_hoa"]
     fixture = (
         pathlib.Path(__file__).resolve().parents[1]
         / "client"

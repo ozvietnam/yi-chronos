@@ -58,6 +58,7 @@ _EXPECTED_KEYS = frozenset({
     "bo_huong",
     "tinh_cach",
     "muoi_than_tru",
+    "luan_sau_0069",
     "closing",
 })
 
