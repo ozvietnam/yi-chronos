@@ -186,10 +186,11 @@ class NhanTuong6dPayload(BaseModel):
 
     @model_validator(mode="after")
     def _sync_static_mode_across_dims(self) -> "NhanTuong6dPayload":
-        # Fail-closed: chỉ mở thang 100% và giữ rPPG khi có xác nhận rõ đa khung động.
+        # Fail-closed: chỉ mở thang 100% và giữ rPPG khi xác nhận rõ đa khung động kèm ít nhất 1 trụ %.
         is_dynamic = (
             self.nhan_than_4d is not None
             and self.nhan_than_4d.input_mode == "multi_frame_dynamic"
+            and self.nhan_than_4d.has_any_value()
         )
         if not is_dynamic and self.khi_sac_tiet_khi is not None:
             if (
@@ -363,8 +364,13 @@ def build_nhan_tuong_6d_synthesis(
 
     # 3. Khí Sắc & Tiết Khí × Bát Tự (phi y tế)
     ks = model.khi_sac_tiet_khi
-    effective_mode = nt4.input_mode if nt4 is not None else None
+    effective_mode = nt4.input_mode if (nt4 is not None and nt4.has_any_value()) else None
     is_static_mode = effective_mode != "multi_frame_dynamic"
+    mode_reason_vi = (
+        "trên ảnh tĩnh một khung"
+        if effective_mode == "single_image_static"
+        else "khi chưa xác nhận đa khung động"
+    )
     if ks and ks.has_any_value():
         present_count += 1
         ks_parts: list[str] = []
@@ -374,11 +380,13 @@ def build_nhan_tuong_6d_synthesis(
             ks_parts.append(f"tiết khí {ks.solar_term}")
         if ks.rppg_calm_pct is not None:
             ks_parts.append(f"nhịp thư giãn quang học {_format_pct_vi(ks.rppg_calm_pct)} (phi y tế)")
-        static_rppg_note = (
-            " Đã khóa trần sáng ấn đường 65% và tắt đo nhịp quang học trên ảnh tĩnh một khung."
-            if is_static_mode
-            else ""
-        )
+        has_bright = ks.an_duong_bright_pct is not None
+        static_rppg_note = ""
+        if is_static_mode:
+            if has_bright:
+                static_rppg_note = f" Đã khóa trần sáng ấn đường 65% và tắt đo nhịp quang học {mode_reason_vi}."
+            else:
+                static_rppg_note = f" Đã tắt đo nhịp quang học {mode_reason_vi}."
         calm_hint = ""
         if ks.rppg_calm_pct is not None and ks.rppg_calm_pct < 50.0:
             calm_hint = " Nhịp thư giãn đang thấp, nên nghỉ ngắn và thở chậm trước khi làm việc nặng."
@@ -388,7 +396,7 @@ def build_nhan_tuong_6d_synthesis(
             "id": "khi_sac_tiet_khi",
             "label_vi": "Khí Sắc & Tiết Khí",
             "has_signal": True,
-            "badge_vi": "Phi y tế · Khóa trần 65%" if is_static_mode else "Phi y tế",
+            "badge_vi": "Phi y tế · Khóa trần 65%" if (is_static_mode and has_bright) else "Phi y tế",
             "reading_vi": f"Ghi nhận {', '.join(ks_parts)}.{static_rppg_note}{calm_hint}",
             "cross_ref_vi": (
                 f"Ghép với {ctx['bat_tu_ref']}: sắc diện đổi theo ánh sáng, mùa tiết khí và giấc ngủ nên chỉ dùng làm tín hiệu nhắc nghỉ ngơi."
@@ -401,7 +409,7 @@ def build_nhan_tuong_6d_synthesis(
             "has_signal": False,
             "badge_vi": "Chưa ghi nhận",
             "reading_vi": (
-                "Đã tắt đo nhịp quang học trên ảnh tĩnh một khung (chỉ khả dụng khi quay chuỗi khung động)."
+                f"Đã tắt đo nhịp quang học {mode_reason_vi} (chỉ khả dụng khi quay chuỗi khung động)."
                 if is_static_mode and (ks is not None or effective_mode == "single_image_static")
                 else "Chưa có ghi nhận độ sáng ấn đường, tiết khí hoặc nhịp thư giãn quang học."
             ),

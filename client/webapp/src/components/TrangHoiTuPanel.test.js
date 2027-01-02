@@ -818,3 +818,42 @@ it("decisions/0069: gửi tóm tắt 6 chiều phi định danh lên trang-hoi-t
   expect(nt6dBlock).not.toMatch(/--read-ink|--read-card-bg|transition:\s*all\b/);
   expect(nt6dBlock).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/i);
 });
+
+it("decisions/0069 preview cục bộ: fail-closed badge 65% khi thiếu trụ đa khung động và sạch khi chỉ có tiết khí", async () => {
+  const { saveLocalMirrorSummary, clearLocalMirrorSummary } = await import("../utils/localMirrorBridge.js");
+  clearLocalMirrorSummary();
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T03:00:00.000Z",
+    channelsUsed: ["Khí sắc"],
+    nhan_tuong_6d: {
+      nhan_than_4d: { input_mode: "multi_frame_dynamic" }, // 0 trụ % -> fail-closed
+      khi_sac_tiet_khi: { an_duong_bright_pct: 90, rppg_calm_pct: 80 },
+    },
+  });
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    return tra({ ...MOCK_REPORT, overview: { ...MOCK_REPORT.overview, nhan_tuong_6d_synthesis: null } });
+  }));
+  await mountPanel();
+  const card = host.querySelector('[data-test="ht-nt-6d-card"]');
+  expect(card).not.toBeNull();
+  expect(card.textContent).toContain("Phi y tế · Khóa trần 65%");
+  expect(card.textContent).toContain("65%");
+  expect(card.textContent).not.toContain("90%");
+  expect(card.textContent).not.toContain("80%");
+  expect(card.textContent).toContain("khi chưa xác nhận đa khung động");
+
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T03:01:00.000Z",
+    channelsUsed: ["Khí sắc"],
+    nhan_tuong_6d: {
+      khi_sac_tiet_khi: { solar_term: "Tiểu Hàn" },
+    },
+  });
+  await flush();
+  const solarCard = host.querySelector('[data-test="ht-nt-6d-card"]');
+  expect(solarCard.textContent).toContain("Tiểu Hàn");
+  expect(solarCard.textContent).not.toContain("Khóa trần 65%");
+  expect(solarCard.textContent).toContain("khi chưa xác nhận đa khung động");
+  clearLocalMirrorSummary();
+});

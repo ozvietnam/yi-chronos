@@ -430,10 +430,14 @@ def test_decisions_0069_fail_closed_when_nhan_than_4d_missing():
         build_nhan_tuong_6d_synthesis,
     )
 
-    # 1. Thiếu hoặc null nhan_than_4d -> bắt buộc kẹp sáng ấn đường <= 65% và bỏ rppg_calm_pct
+    # 1. Thiếu, null, hoặc multi_frame_dynamic rỗng 0 trụ % -> kẹp sáng <= 65% và bỏ rppg_calm_pct
     for raw in (
         {"khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80}},
         {"nhan_than_4d": None, "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80}},
+        {
+            "nhan_than_4d": {"input_mode": "multi_frame_dynamic"},
+            "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80},
+        },
     ):
         model = NhanTuong6dPayload.model_validate(raw)
         assert model.khi_sac_tiet_khi.an_duong_bright_pct == 65.0
@@ -445,7 +449,15 @@ def test_decisions_0069_fail_closed_when_nhan_than_4d_missing():
         assert "65%" in ks_dim["reading_vi"]
         assert "90%" not in ks_dim["reading_vi"]
         assert "80%" not in ks_dim["reading_vi"]
-        assert "tắt đo nhịp quang học" in ks_dim["reading_vi"].lower()
+        assert "khi chưa xác nhận đa khung động" in ks_dim["reading_vi"].lower()
+        assert "trên ảnh tĩnh một khung" not in ks_dim["reading_vi"].lower()
+
+    # 2. Chỉ có solar_term (không có an_duong_bright_pct lẫn rppg_calm_pct) -> không ghi thừa khóa trần 65%
+    solar_only_syn = build_nhan_tuong_6d_synthesis({"khi_sac_tiet_khi": {"solar_term": "Tiểu Hàn"}})
+    ks_solar = next(d for d in solar_only_syn["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+    assert ks_solar["badge_vi"] == "Phi y tế"
+    assert "65%" not in ks_solar["reading_vi"]
+    assert "khi chưa xác nhận đa khung động" in ks_solar["reading_vi"].lower()
 
     assert build_nhan_tuong_6d_synthesis({"khi_sac_tiet_khi": {"rppg_calm_pct": 80}}) is None
 
@@ -455,9 +467,10 @@ def test_decisions_0069_fail_closed_when_nhan_than_4d_missing():
     })
     ks_rppg_only = next(d for d in rppg_with_cot["dimensions"] if d["id"] == "khi_sac_tiet_khi")
     assert ks_rppg_only["has_signal"] is False
-    assert "tắt đo nhịp quang học" in ks_rppg_only["reading_vi"].lower()
+    assert "khi chưa xác nhận đa khung động" in ks_rppg_only["reading_vi"].lower()
+    assert "trên ảnh tĩnh một khung" not in ks_rppg_only["reading_vi"].lower()
 
-    # 2. Xác nhận rõ multi_frame_dynamic -> giữ nguyên an_duong_bright_pct=90 và rppg_calm_pct=80
+    # 3. Xác nhận rõ multi_frame_dynamic kèm trụ % -> giữ nguyên an_duong_bright_pct=90 và rppg_calm_pct=80
     dyn_raw = {
         "nhan_than_4d": {"input_mode": "multi_frame_dynamic", "dinh_quang_pct": 82},
         "khi_sac_tiet_khi": {"an_duong_bright_pct": 90, "rppg_calm_pct": 80},

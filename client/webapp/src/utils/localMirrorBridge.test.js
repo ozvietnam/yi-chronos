@@ -175,6 +175,17 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
     });
     expect(rppgOnlyMissingNt4).toBeNull();
 
+    const emptyDynamicNt4 = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        nhan_than_4d: { input_mode: "multi_frame_dynamic" },
+        khi_sac_tiet_khi: { an_duong_bright_pct: 90, rppg_calm_pct: 80 },
+      },
+    });
+    expect(emptyDynamicNt4.nhan_tuong_6d.nhan_than_4d).toBeUndefined();
+    expect(emptyDynamicNt4.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 65,
+    });
+
     const confirmedDynamic = saveLocalMirrorSummary({
       nhan_tuong_6d: {
         nhan_than_4d: { input_mode: "multi_frame_dynamic", dinh_quang_pct: 82 },

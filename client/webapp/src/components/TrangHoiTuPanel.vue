@@ -564,7 +564,11 @@ const activeNhanTuong6d = computed(() => {
   const capPct = nt4 ? (nt4.input_mode === "single_image_static" ? 65 : 100) : null;
   const lowestPillar = pillars.length ? [...pillars].sort((a, b) => a.pct - b.pct)[0] : null;
   const ks = p6.khi_sac_tiet_khi || null;
-  const isStaticMode = nt4?.input_mode === "single_image_static";
+  const isStaticMode = nt4?.input_mode !== "multi_frame_dynamic";
+  const hasKsBright = ks?.an_duong_bright_pct != null;
+  const modeReasonVi = nt4?.input_mode === "single_image_static"
+    ? "trên ảnh tĩnh một khung"
+    : "khi chưa xác nhận đa khung động";
   const ta = p6.tay_am_3d || null;
   const dims = [
     {
@@ -596,16 +600,16 @@ const activeNhanTuong6d = computed(() => {
       label_vi: "Khí Sắc & Tiết Khí",
       has_signal: Boolean(ks),
       badge_vi: ks
-        ? (isStaticMode ? "Phi y tế · Khóa trần 65%" : "Phi y tế")
+        ? (isStaticMode && hasKsBright ? "Phi y tế · Khóa trần 65%" : "Phi y tế")
         : "Chưa ghi nhận",
       reading_vi: ks
         ? [
           ks.an_duong_bright_pct != null ? `độ sáng ấn đường ${fmtPct(ks.an_duong_bright_pct)}` : "",
           ks.solar_term ? `tiết khí ${ks.solar_term}` : "",
           ks.rppg_calm_pct != null ? `nhịp thư giãn ${fmtPct(ks.rppg_calm_pct)} (phi y tế)` : "",
-        ].filter(Boolean).join(" · ") + (isStaticMode ? " — đã tắt đo nhịp quang học trên ảnh tĩnh một khung." : "")
-        : (isStaticMode
-          ? "Đã tắt đo nhịp quang học trên ảnh tĩnh một khung (chỉ khả dụng khi quay chuỗi khung động)."
+        ].filter(Boolean).join(" · ") + (isStaticMode ? ` — đã tắt đo nhịp quang học ${modeReasonVi}.` : "")
+        : (isStaticMode && nt4?.input_mode === "single_image_static"
+          ? `Đã tắt đo nhịp quang học ${modeReasonVi} (chỉ khả dụng khi quay chuỗi khung động).`
           : "Chưa có ghi nhận khí sắc theo tiết khí."),
       cross_ref_vi: "Chỉ dùng làm tín hiệu nhắc nghỉ ngơi theo mùa, không thay thế khám y khoa.",
       pillars: [],
