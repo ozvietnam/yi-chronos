@@ -22,7 +22,7 @@ const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_TS_RE = /^\d{4}-\d{2}-\d{2}(?:[T ][0-9:.+-]{5,24}Z?)?$/;
 const UNICODE_LETTER_RE = /\p{L}/u;
 const FORBIDDEN_MEDIA_RE =
-  /data:image\/|data:audio\/|base64|embedding|landmark|faceprint|voiceprint|minutiae/i;
+  /data:image|data:audio|base64|embedding|landmark|faceprint|voiceprint|minutiae/i;
 const DANGEROUS_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const MAX_LAYER_JSON_BYTES = 4096;
 
@@ -191,6 +191,29 @@ const LAYER8_STATUS_SET = new Set([
   "nap_day",
 ]);
 
+export const LAYER8_MAX_HISTORY = 12;
+const LAYER8_MAX_SOLAR_TERM_LEN = 40;
+export const LAYER8_HISTORY_PCT_KEYS = Object.freeze([
+  "an_duong_bright_pct",
+  "gaze_calm_pct",
+  "muscle_relax_pct",
+  "smile_warmth_pct",
+  "battery_pct",
+  "eye_shen_dinh_quang_pct",
+  "eye_shen_thanh_minh_pct",
+]);
+const LAYER8_HISTORY_PCT_SET = new Set(LAYER8_HISTORY_PCT_KEYS);
+export const LAYER8_HISTORY_ALLOWED_KEYS = Object.freeze([
+  "date",
+  "solar_term",
+  "avatar_element",
+  "input_mode",
+  ...LAYER8_HISTORY_PCT_KEYS,
+]);
+const LAYER8_HISTORY_ALLOWED_SET = new Set(LAYER8_HISTORY_ALLOWED_KEYS);
+const LAYER8_AVATAR_ELEMENT_SET = new Set(["", "kim", "moc", "thuy", "hoa", "tho"]);
+const LAYER8_INPUT_MODE_SET = new Set(["", "single_image_static", "multi_frame_dynamic"]);
+
 const LAYER8_ALLOWED_KEYS = Object.freeze([
   "schema",
   "sleep_band",
@@ -199,6 +222,7 @@ const LAYER8_ALLOWED_KEYS = Object.freeze([
   "battery_status",
   "battery_pct",
   "updated_at",
+  "history",
 ]);
 
 const LAYER_WHITELIST = Object.freeze({
@@ -304,6 +328,145 @@ function hasForbiddenMediaValue(val, seen = new WeakSet()) {
   });
 }
 
+function isStrictHistoryDate(raw) {
+  if (typeof raw !== "string") return false;
+  const valNorm = raw.normalize("NFC");
+  if (valNorm.length !== 10 || !ISO_DATE_RE.test(valNorm)) return false;
+  const [y, m, d] = valNorm.split("-").map(Number);
+  if (y < 1 || y > 9999 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const check = new Date(0);
+  check.setUTCFullYear(y, m - 1, d);
+  check.setUTCHours(0, 0, 0, 0);
+  return (
+    check.getUTCFullYear() === y &&
+    check.getUTCMonth() === m - 1 &&
+    check.getUTCDate() === d
+  );
+}
+
+function sanitizeLayer8HistoryItem(item) {
+  if (!isPlainObject(item)) {
+    return { ok: false, error: "invalid_history_item", data: null };
+  }
+  const normalized = {};
+  for (const k of Object.keys(item)) {
+    if (!k || k.includes("\x00") || k !== k.trim()) {
+      return { ok: false, error: "invalid_history_key", data: null };
+    }
+    const kNorm = k.normalize("NFC");
+    if (kNorm !== kNorm.trim() || DANGEROUS_KEYS.has(k) || DANGEROUS_KEYS.has(kNorm)) {
+      return { ok: false, error: "invalid_history_key", data: null };
+    }
+    if (FORBIDDEN_MEDIA_RE.test(kNorm)) {
+      return { ok: false, error: "forbidden_media", data: null };
+    }
+    if (!LAYER8_HISTORY_ALLOWED_SET.has(kNorm)) {
+      return { ok: false, error: "invalid_history_key", data: null };
+    }
+    const v = item[k];
+    if (typeof v === "string") {
+      if (v.includes("\x00")) {
+        return { ok: false, error: "invalid_history_value", data: null };
+      }
+      if (FORBIDDEN_MEDIA_RE.test(v)) {
+        return { ok: false, error: "forbidden_media", data: null };
+      }
+    }
+    normalized[kNorm] = v;
+  }
+
+  const cleanItem = {};
+  if (Object.prototype.hasOwnProperty.call(normalized, "date")) {
+    const val = normalized.date;
+    if (!isStrictHistoryDate(val)) {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    cleanItem.date = val.normalize("NFC");
+  }
+
+  if (Object.prototype.hasOwnProperty.call(normalized, "solar_term")) {
+    const val = normalized.solar_term;
+    if (typeof val !== "string") {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    const valNorm = val.normalize("NFC").trim();
+    if (valNorm.length > LAYER8_MAX_SOLAR_TERM_LEN) {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    cleanItem.solar_term = valNorm;
+  }
+
+  for (const pctKey of LAYER8_HISTORY_PCT_SET) {
+    if (!Object.prototype.hasOwnProperty.call(normalized, pctKey)) continue;
+    const val = normalized[pctKey];
+    if (val === null) {
+      cleanItem[pctKey] = null;
+    } else if (
+      typeof val !== "number" ||
+      !Number.isFinite(val) ||
+      val < 0 ||
+      val > 100
+    ) {
+      return { ok: false, error: "invalid_history_value", data: null };
+    } else {
+      cleanItem[pctKey] = Math.round(val);
+    }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(normalized, "avatar_element")) {
+    const val = normalized.avatar_element;
+    if (typeof val !== "string") {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    const valNorm = val.normalize("NFC").trim().toLowerCase();
+    if (!LAYER8_AVATAR_ELEMENT_SET.has(valNorm)) {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    cleanItem.avatar_element = valNorm;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(normalized, "input_mode")) {
+    const val = normalized.input_mode;
+    if (typeof val !== "string") {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    const valNorm = val.normalize("NFC").trim().toLowerCase();
+    if (!LAYER8_INPUT_MODE_SET.has(valNorm)) {
+      return { ok: false, error: "invalid_history_value", data: null };
+    }
+    cleanItem.input_mode = valNorm;
+  }
+
+  const hasContent = Object.values(cleanItem).some((v) => v !== null && v !== "");
+  if (!hasContent) {
+    return { ok: false, error: "invalid_history_item", data: null };
+  }
+  return { ok: true, error: "", data: cleanItem };
+}
+
+function sanitizeLayer8History(rawHistory) {
+  if (!Array.isArray(rawHistory)) {
+    return { ok: false, error: "invalid_history", data: null };
+  }
+  if (rawHistory.length > LAYER8_MAX_HISTORY) {
+    return { ok: false, error: "history_too_long", data: null };
+  }
+  try {
+    if (utf8ByteLength(JSON.stringify(rawHistory)) > MAX_LAYER_JSON_BYTES) {
+      return { ok: false, error: "payload_too_large", data: null };
+    }
+  } catch {
+    return { ok: false, error: "invalid_history", data: null };
+  }
+  const cleanList = [];
+  for (const item of rawHistory) {
+    const res = sanitizeLayer8HistoryItem(item);
+    if (!res.ok) return res;
+    cleanList.push(res.data);
+  }
+  return { ok: true, error: "", data: cleanList };
+}
+
 function hasEnoughContent(ringId, clean) {
   if (!isPlainObject(clean)) return false;
   switch (ringId) {
@@ -327,7 +490,12 @@ function hasEnoughContent(ringId, clean) {
     case "body_mirror":
       return (
         clean.schema === LAYER8_SCHEMA &&
-        Boolean(clean.sleep_band || clean.energy_level || clean.mirror_present)
+        Boolean(
+          clean.sleep_band ||
+          clean.energy_level ||
+          clean.mirror_present ||
+          (Array.isArray(clean.history) && clean.history.length > 0),
+        )
       );
     case "journal":
       return Boolean(clean.note || clean.living_space_note || clean.awakening);
@@ -376,6 +544,16 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       battery_pct: pct,
       updated_at: updatedAt,
     };
+    const hasHistory =
+      Object.prototype.hasOwnProperty.call(rawPayload, "history") &&
+      rawPayload.history !== undefined;
+    if (hasHistory) {
+      const histRes = sanitizeLayer8History(rawPayload.history);
+      if (!histRes.ok) {
+        return { ok: false, error: histRes.error, data: null };
+      }
+      clean.history = histRes.data;
+    }
     let layer8Bytes = 0;
     try {
       layer8Bytes = utf8ByteLength(JSON.stringify(clean));

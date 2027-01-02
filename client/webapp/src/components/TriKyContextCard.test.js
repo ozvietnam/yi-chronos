@@ -169,6 +169,144 @@ describe("useSoulmateProfile — whitelist, bảo mật & hợp đồng Tầng 8
     expect(withLateToken.ok).toBe(false);
     expect(withLateToken.error).toBe("forbidden_media");
   });
+
+  it("hỗ trợ body_mirror.history (<= 12 mốc, khớp api/auth.py) và chặn date \\n, media/base64, > 4096B UTF-8", () => {
+    const makeEntry = (day, overrides = {}) => ({
+      date: `2027-01-${String(day).padStart(2, "0")}`,
+      solar_term: "Tiểu Hàn",
+      an_duong_bright_pct: 74.6,
+      gaze_calm_pct: 68,
+      muscle_relax_pct: 72,
+      smile_warmth_pct: 65,
+      battery_pct: 70,
+      eye_shen_dinh_quang_pct: 71,
+      eye_shen_thanh_minh_pct: 73,
+      avatar_element: "thuy",
+      input_mode: "multi_frame_dynamic",
+      ...overrides,
+    });
+
+    // 1 mốc history hợp lệ (chuẩn hóa NFC, lowercase enum, làm tròn %, không cần sleep/energy)
+    const oneRes = sanitizeLayerPayload("body_mirror", {
+      history: [
+        makeEntry(2, {
+          solar_term: "Tie\u0302\u0309u Ha\u0300n",
+          avatar_element: "MOC",
+          input_mode: "Single_Image_Static",
+          smile_warmth_pct: null,
+        }),
+      ],
+    });
+    expect(oneRes.ok).toBe(true);
+    expect(oneRes.data.history).toHaveLength(1);
+    expect(oneRes.data.history[0]).toEqual({
+      date: "2027-01-02",
+      solar_term: "Tiểu Hàn".normalize("NFC"),
+      an_duong_bright_pct: 75,
+      gaze_calm_pct: 68,
+      muscle_relax_pct: 72,
+      smile_warmth_pct: null,
+      battery_pct: 70,
+      eye_shen_dinh_quang_pct: 71,
+      eye_shen_thanh_minh_pct: 73,
+      avatar_element: "moc",
+      input_mode: "single_image_static",
+    });
+
+    // Đủ 12 mốc đầy đủ 11 trường vẫn nằm gọn trong trần 4096 byte UTF-8
+    const twelve = Array.from({ length: 12 }, (_, i) => makeEntry(i + 1));
+    const twelveRes = sanitizeLayerPayload("body_mirror", {
+      schema: LAYER8_SCHEMA,
+      sleep_band: "gte7",
+      energy_level: "high",
+      mirror_present: true,
+      battery_status: "nap_day",
+      battery_pct: 88,
+      updated_at: "2027-01-02T03:45:00.000Z",
+      history: twelve,
+    });
+    expect(twelveRes.ok).toBe(true);
+    expect(twelveRes.data.history).toHaveLength(12);
+    expect(new TextEncoder().encode(JSON.stringify(twelveRes.data)).length).toBeLessThanOrEqual(4096);
+
+    // > 12 mốc bị từ chối
+    const thirteen = Array.from({ length: 13 }, (_, i) => makeEntry(i + 1));
+    expect(sanitizeLayerPayload("body_mirror", { history: thirteen })).toMatchObject({
+      ok: false,
+      error: "history_too_long",
+    });
+
+    // Chặn kiểu sai, mảng rỗng không có trường core, object rỗng, date có \n / sai ngày / khoảng trắng
+    const badHistories = [
+      "not-a-list",
+      { date: "2027-01-01" },
+      null,
+      [],
+      ["not-a-dict"],
+      [{}],
+      [makeEntry(1, { date: "2027-02-30" })],
+      [makeEntry(1, { date: "2027-01-01T10:00:00Z" })],
+      [makeEntry(1, { date: "2027-1-1" })],
+      [makeEntry(1, { date: "2027-01-01\n" })],
+      [makeEntry(1, { date: " 2027-01-01" })],
+      [makeEntry(1, { date: "\t2027-01-01\r\n" })],
+      [makeEntry(1, { date: "\u00a02027-01-01" })],
+      [makeEntry(1, { date: 20270101 })],
+      [makeEntry(1, { solar_term: "a".repeat(41) })],
+      [makeEntry(1, { solar_term: "x\x00y" })],
+      [makeEntry(1, { solar_term: null })],
+      [makeEntry(1, { avatar_element: "wood" })],
+      [makeEntry(1, { input_mode: "video_stream" })],
+      [makeEntry(1, { battery_pct: true })],
+      [makeEntry(1, { an_duong_bright_pct: false })],
+      [makeEntry(1, { gaze_calm_pct: 101 })],
+      [makeEntry(1, { muscle_relax_pct: -1 })],
+      [makeEntry(1, { smile_warmth_pct: "80" })],
+      [makeEntry(1, { eye_shen_dinh_quang_pct: 100.1 })],
+      [makeEntry(1, { eye_shen_thanh_minh_pct: Number.NaN })],
+      [makeEntry(1, { battery_pct: Number.POSITIVE_INFINITY })],
+      [makeEntry(1, { extra_key: "nope" })],
+      [JSON.parse('{"date":"2027-01-01","__proto__":{"polluted":true}}')],
+      [makeEntry(1, { constructor: "bad" })],
+      [makeEntry(1, { prototype: "bad" })],
+    ];
+    for (const badH of badHistories) {
+      const res = sanitizeLayerPayload("body_mirror", { history: badH });
+      expect(res.ok, JSON.stringify(badH)).toBe(false);
+    }
+
+    // Chặn ảnh / base64 / sinh trắc trong history
+    for (const mediaItem of [
+      makeEntry(1, { solar_term: "data:image/png;base64,abc" }),
+      makeEntry(1, { solar_term: "base64 payload" }),
+      makeEntry(1, { solar_term: "co landmark" }),
+      makeEntry(1, { landmark: [1, 2] }),
+      makeEntry(1, { faceprint: "xyz" }),
+      makeEntry(1, { date: "data:image" }),
+    ]) {
+      const res = sanitizeLayerPayload("body_mirror", { history: [mediaItem] });
+      expect(res).toMatchObject({ ok: false, error: "forbidden_media" });
+    }
+
+    // Chặn > 4096 byte UTF-8 (cả với solar_term <= 40 ký tự Unicode 3 byte)
+    const oversizedUtf8 = Array.from({ length: 12 }, (_, i) =>
+      makeEntry(i + 1, { solar_term: "ệ".repeat(40) }),
+    );
+    expect(new TextEncoder().encode(JSON.stringify({ history: oversizedUtf8 })).length).toBeGreaterThan(4096);
+    expect(sanitizeLayerPayload("body_mirror", { history: oversizedUtf8 })).toMatchObject({
+      ok: false,
+      error: "payload_too_large",
+    });
+
+    // Chặn > 4096 byte UTF-8 ngay cả khi raw solar_term vượt 40 ký tự (khớp 413 BE)
+    const oversizedRaw = Array.from({ length: 12 }, (_, i) =>
+      makeEntry(i + 1, { solar_term: "Đ".repeat(160) }),
+    );
+    expect(sanitizeLayerPayload("body_mirror", { history: oversizedRaw })).toMatchObject({
+      ok: false,
+      error: "payload_too_large",
+    });
+  });
 });
 
 describe("useSoulmateProfile — lưu máy chủ & fallback localStorage", () => {
