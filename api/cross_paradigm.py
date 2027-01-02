@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
@@ -309,3 +309,50 @@ def post_tong_van_2027(
     out["status"] = "ok"
     out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return out
+
+
+@router.get("/api/cross-paradigm/cau-noi-tam-tinh")
+def get_cau_noi_tam_tinh(
+    response: Response,
+    da_co_ten: bool = Query(default=False),
+    da_co_nghe: bool = Query(default=False),
+    da_co_noi_o: bool = Query(default=False),
+    da_xac_nhan_ung_nghiem: bool = Query(default=False),
+    da_co_tam_su: bool = Query(default=False),
+    da_co_nguoi_thuong: bool = Query(default=False),
+    da_xem_tu_soi: bool = Query(default=False),
+    do_tuoi: Optional[int] = Query(default=None, ge=1, le=120),
+    gioi_tinh: Optional[str] = Query(default=None, max_length=16),
+    nhip_id: Optional[str] = Query(default=None, max_length=48),
+    tam_su: Optional[str] = Query(default=None, max_length=48),
+    bo_qua: Optional[str] = Query(default=None, max_length=160),
+    max_bridges: int = Query(default=2, ge=1, le=2),
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Lấy tối đa 1–2 cầu nối tâm tình tất định theo độ chín 9 tầng (không lưu dữ liệu cá nhân)."""
+    import time
+    from engine.tinh_hoa.cau_noi_tam_tinh import chon_cau_noi_tam_tinh
+
+    t0 = time.perf_counter()
+    rate_limit_caller(caller, bucket="cau-noi-tam-tinh", limit=120, window_sec=60)
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
+    response.headers["Vary"] = "Accept-Encoding"
+    deferred = [part.strip() for part in (bo_qua or "").split(",") if part.strip()]
+    payload = chon_cau_noi_tam_tinh(
+        da_co_ten=da_co_ten,
+        da_co_nghe=da_co_nghe,
+        da_co_noi_o=da_co_noi_o,
+        da_xac_nhan_ung_nghiem=da_xac_nhan_ung_nghiem,
+        da_co_tam_su=da_co_tam_su,
+        da_co_nguoi_thuong=da_co_nguoi_thuong,
+        da_xem_tu_soi=da_xem_tu_soi,
+        do_tuoi=do_tuoi,
+        gioi_tinh=gioi_tinh,
+        nhip_id=nhip_id,
+        tam_su=tam_su,
+        bo_qua_ids=deferred,
+        max_bridges=max_bridges,
+    )
+    payload["status"] = "ok"
+    payload["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+    return payload
