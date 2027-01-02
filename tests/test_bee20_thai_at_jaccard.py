@@ -229,3 +229,25 @@ def test_nien_gia_2024_2025_and_adjacent_years_jaccard4() -> None:
         )
         assert j_c < 0.28, f"Niên Gia {y1}-{y1 + 1} Jaccard4={j_c:.4f} >= 0.28"
         assert j_c_nm < 0.28, f"Niên Gia {y1}-{y1 + 1} Jaccard4 (bỏ moc)={j_c_nm:.4f} >= 0.28"
+
+    # Kiểm soát văn phong tự nhiên & không rò số kỹ thuật trên toàn bộ 360 năm (1864..2223)
+    tich_nien_re = re.compile(r"\b10\d{6}\b")
+    raw_cycle_re = re.compile(r"(?:bậc\s+\d+/72|vòng\s+\d+/360|chặng\s+\d+/360|nấc\s+\d+/24|\b\d+/\d+\b|\(\d+\s+(?:đối|dưới|trên|so)\s+\d+\))", re.IGNORECASE)
+    dup_word_re = re.compile(r"(?<!\w)(\w+)\s+\1(?!\w)", re.IGNORECASE)
+    bad_vi_re = re.compile(r"(?:bằng\s+.*\bbằng\b|tại phía|phía hướng|độ rộng rộng|vướng ôm|duy trì cắt|coi chừng giữ mãi)", re.IGNORECASE)
+    allowed_dups = {"song song"}
+    for y in range(1864, 2224):
+        l1 = tinh_thai_at_nien_gia(y)["reading_3_layers"]["layer_1_doi_thuong"]
+        _assert_clean_layer1(l1, f"nien_gia:{y}")
+        for key, val in l1.items():
+            assert not tich_nien_re.search(val), f"{y}.{key}: rò tich_nien -> {val!r}"
+            assert not raw_cycle_re.search(val), f"{y}.{key}: rò chỉ số kỹ thuật -> {val!r}"
+            for m in dup_word_re.finditer(val):
+                assert m.group(0).lower() in allowed_dups, f"{y}.{key}: lặp từ {m.group(0)!r} -> {val!r}"
+            assert not bad_vi_re.search(val), f"{y}.{key}: lỗi văn phong -> {val!r}"
+
+    # Định dạng năm âm lịch sử dùng 'trước Công nguyên' nhất quán
+    y_bc = tinh_thai_at_nien_gia(-500)["reading_3_layers"]["layer_1_doi_thuong"]
+    assert "trước Công nguyên" in y_bc["moc_thoi_gian_vi"]
+    assert "năm 500 trước Công nguyên" in y_bc["nhip_hanh_dong"]
+    assert "Năm 500 trước Công nguyên" in y_bc["tong_ket"]
