@@ -687,3 +687,97 @@ it("hiện thẻ mời 1 chạm Phòng Tự Soi (decisions/0060) khi chưa có t
   const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
   expect(src).toMatch(/\.ht-bridge-invite-btn\s*\{[^}]*min-height:\s*44px/);
 });
+
+it("decisions/0069: gửi tóm tắt 6 chiều phi định danh lên trang-hoi-tu, hiển thị thẻ 6 chiều × lá số và ẩn sạch khi xóa", async () => {
+  const { saveLocalMirrorSummary, clearLocalMirrorSummary, consumeOpenLocalMirrorTab } = await import("../utils/localMirrorBridge.js");
+  clearLocalMirrorSummary();
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T00:00:00.000Z",
+    channelsUsed: ["Tướng mặt 3D", "Bàn tay 3D", "Thanh âm"],
+    tier1: { headline_vi: "Câu ngắn cũ không nên thay thế thẻ 6 chiều." },
+    nhan_tuong_6d: {
+      cot_cach_3d: "Tam Đình cân đối 33–34–33%",
+      nhan_than_4d: {
+        dinh_quang_pct: 90, // ảnh tĩnh -> phải khóa trần 65%
+        tang_than_pct: 48,
+        thanh_minh_pct: 60,
+        hoa_khi_pct: 62,
+        input_mode: "single_image_static",
+      },
+      khi_sac_tiet_khi: { an_duong_bright_pct: 72, solar_term: "Tiểu Hàn", rppg_calm_pct: 68 },
+      tay_am_3d: { hand_mode: "vuông vức", finger_ratio_band: "cân bằng", voice_tone_band: "ấm đều" },
+      menh_tuong_anchor: "Giữ nếp ngủ đều để sáng nét gốc",
+      duong_than_focus: "Bồi trụ Tàng Thần qua giấc ngủ sâu",
+    },
+  });
+
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    return tra({
+      ...MOCK_REPORT,
+      overview: {
+        ...MOCK_REPORT.overview,
+        nhan_tuong_status: "included",
+        nhan_tuong_doi_chieu_15s: { mot_cau_doi_chieu_15s: "Fallback 1 câu mỏng cũ." },
+        nhan_tuong_6d_synthesis: {
+          schema: "nhan-tuong-6d-v1",
+          zero_media: true,
+          zero_llm: true,
+          tieu_de_vi: "Đối Chiếu Chân Dung 6 Chiều × Lá Số",
+          dimensions_count: 6,
+          input_mode: "single_image_static",
+          confidence_cap_pct: 65,
+          tong_hop_6d_vi: "Đã ghép 6/6 chiều chân dung phi định danh với Tử Vi cung Mệnh Thìn, Bát Tự và Thần Số.",
+          duong_than_7_ngay_vi: "Bồi trụ Tàng Thần qua giấc ngủ sâu: ngủ đủ 7–8 giờ.",
+          mien_tru_phi_y_te_vi: "Chỉ phục vụ tự soi và dưỡng thần hằng ngày; không thay thế chẩn đoán y khoa.",
+          dimensions: [
+            { id: "cot_cach_3d", label_vi: "Cốt Cách 3D", has_signal: true, badge_vi: "Tỷ lệ tham chiếu", reading_vi: "Tam Đình cân đối 33–34–33%", cross_ref_vi: "Đối chiếu Tử Vi cung Mệnh Thìn." },
+            { id: "nhan_than_4d", label_vi: "Nhãn Thần 4 Trụ", has_signal: true, badge_vi: "Khóa trần 65%", reading_vi: "Định Quang 65% · Tàng Thần 48%", cross_ref_vi: "Đối chiếu Bát Tự.", pillars: [{ key: "dinh_quang", label_vi: "Định Quang", pct: 65 }, { key: "tang_than", label_vi: "Tàng Thần", pct: 48 }] },
+            { id: "khi_sac_tiet_khi", label_vi: "Khí Sắc & Tiết Khí", has_signal: true, badge_vi: "Phi y tế", reading_vi: "Tiết khí Tiểu Hàn", cross_ref_vi: "Ghép cùng Bát Tự." },
+            { id: "tay_am_3d", label_vi: "Tay & Thanh Âm 3D", has_signal: true, badge_vi: "Phi định danh", reading_vi: "Dáng tay vuông vức", cross_ref_vi: "Đối chiếu Thần Số." },
+            { id: "menh_tuong_anchor", label_vi: "Neo Mệnh – Tướng", has_signal: true, badge_vi: "Liên môn", reading_vi: "Giữ nếp ngủ đều", cross_ref_vi: "Kết nối tam giác." },
+            { id: "duong_than_focus", label_vi: "Dưỡng Thần 7 Ngày", has_signal: true, badge_vi: "Thực hành nhỏ", reading_vi: "Bồi trụ Tàng Thần", cross_ref_vi: "Ngủ đủ 7–8 giờ." },
+          ],
+        },
+      },
+    });
+  }));
+
+  const opened = await mountPanel();
+  const reqBody = calls.find(([u]) => u === "/api/cross-paradigm/trang-hoi-tu")?.[1];
+  expect(reqBody?.nhan_tuong_6d?.nhan_than_4d?.dinh_quang_pct).toBe(65);
+  expect(reqBody?.nhan_tuong_6d?.cot_cach_3d).toBe("Tam Đình cân đối 33–34–33%");
+
+  const card6d = host.querySelector('[data-test="ht-nt-6d-card"]');
+  expect(card6d).not.toBeNull();
+  expect(card6d.textContent).toContain("Đối Chiếu Chân Dung 6 Chiều × Lá Số");
+  expect(card6d.textContent).toContain("Khóa trần 65% (ảnh tĩnh)");
+  expect(card6d.textContent).toContain("6/6 chiều phi định danh");
+  expect(card6d.querySelectorAll(".ht-nt6d-dim").length).toBe(6);
+  expect(host.querySelector('[data-test="ht-nt-bridge"]')).toBeNull();
+  expect(host.textContent).not.toContain("Fallback 1 câu mỏng cũ.");
+  expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+
+  // Bấm xóa khỏi phiên -> ẩn sạch cả thẻ 6D lẫn bridge, hiện lại thẻ mời soi 3D
+  const clearBtn = Array.from(host.querySelectorAll('[data-test="ht-local-mirror-bridge"] button'))
+    .find((b) => b.textContent.includes("Xóa khỏi phiên"));
+  clearBtn.click();
+  await flush();
+  expect(host.querySelector('[data-test="ht-nt-6d-card"]')).toBeNull();
+  const inviteBtn = host.querySelector('[data-test="ht-local-mirror-invite-btn"]');
+  expect(inviteBtn).not.toBeNull();
+  inviteBtn.click();
+  await flush();
+  expect(opened).toContain("nhan-tuong");
+  expect(consumeOpenLocalMirrorTab()).toBe(true);
+  clearLocalMirrorSummary();
+
+  const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
+  const startIdx = src.indexOf(".ht-nt6d-card");
+  const endIdx = src.indexOf("/* ── Bản in PDF", startIdx);
+  const nt6dBlock = src.slice(startIdx, endIdx > startIdx ? endIdx : undefined);
+  expect(nt6dBlock).not.toMatch(/font-size:\s*0?\.[0-6]\d*rem|font-size:\s*(?:[0-9]|1[01])px/);
+  expect(nt6dBlock).not.toMatch(/font-size:\s*0?\.7[0-4]\d*rem/);
+  expect(nt6dBlock).not.toMatch(/--read-ink|--read-card-bg|transition:\s*all\b/);
+  expect(nt6dBlock).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/i);
+});

@@ -233,3 +233,138 @@ def test_cross_ref_and_phan_tich_service_expose_bridge_15s():
     assert "khàn tạm thời" in voice_hoarse["hom_nay_3_dau_hieu"]["giong_noi"]
     assert "Giọng đang khàn tạm thời" in voice_hoarse["mot_cau_doi_chieu_15s"]
     _assert_clean_0052(voice_hoarse)
+
+
+def test_decisions_0069_nhan_tuong_6d_validation_and_synthesis(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from pydantic import ValidationError
+
+    from api.trang_hoi_tu_routes import router as trang_hoi_tu_router
+    from engine.cross_paradigm.nhan_tuong_6d import (
+        NhanTuong6dPayload,
+        build_nhan_tuong_6d_synthesis,
+    )
+
+    # 1. Chặn bool, NaN, inf, số nguyên quá lớn (OverflowError), extra field, base64, từ miệt thị
+    bad_payloads = [
+        {"nhan_than_4d": {"dinh_quang_pct": True}},
+        {"nhan_than_4d": {"tang_than_pct": float("nan")}},
+        {"nhan_than_4d": {"thanh_minh_pct": float("inf")}},
+        {"nhan_than_4d": {"hoa_khi_pct": 10**400}},
+        {"nhan_than_4d": {"dinh_quang_pct": 101}},
+        {"nhan_than_4d": {"dinh_quang_pct": -1}},
+        {"image_b64": "abc"},
+        {"cot_cach_3d": "data:image/jpeg;base64,AAAA"},
+        {"menh_tuong_anchor": "embedding-vec-123"},
+        {"duong_than_focus": "tránh tiểu nhân đoán vận"},
+        {"tay_am_3d": {"voice_tone_band": "voiceprint_secret"}},
+        {"khi_sac_tiet_khi": {"solar_term": "x" * 60}},
+    ]
+    for bad in bad_payloads:
+        with pytest.raises(ValidationError):
+            NhanTuong6dPayload.model_validate(bad)
+
+    # 2. Khóa trần 65% cho single_image_static, giữ 100% cho multi_frame_dynamic, {} -> None
+    static_model = NhanTuong6dPayload.model_validate({
+        "nhan_than_4d": {
+            "dinh_quang_pct": 92,
+            "tang_than_pct": 48,
+            "input_mode": "single_image_static",
+        }
+    })
+    assert static_model.nhan_than_4d.dinh_quang_pct == 65.0
+    assert static_model.nhan_than_4d.tang_than_pct == 48.0
+
+    dyn_model = NhanTuong6dPayload.model_validate({
+        "nhan_than_4d": {
+            "dinh_quang_pct": 88,
+            "input_mode": "multi_frame_dynamic",
+        }
+    })
+    assert dyn_model.nhan_than_4d.dinh_quang_pct == 88.0
+    assert build_nhan_tuong_6d_synthesis({}) is None
+
+    # 3. Nối đầy đủ 6 chiều trong build_trang_hoi_tu & endpoint POST /trang-hoi-tu (0 ảnh, 0 LLM, 0 PII)
+    sample_6d = {
+        "cot_cach_3d": "Tam Đình cân đối 33–34–33%",
+        "nhan_than_4d": {
+            "dinh_quang_pct": 90,
+            "tang_than_pct": 44,
+            "thanh_minh_pct": 58,
+            "hoa_khi_pct": 63,
+            "input_mode": "single_image_static",
+        },
+        "khi_sac_tiet_khi": {
+            "an_duong_bright_pct": 74,
+            "solar_term": "Tiểu Hàn",
+            "rppg_calm_pct": 46,
+        },
+        "tay_am_3d": {
+            "hand_mode": "vuông vức",
+            "finger_ratio_band": "cân bằng",
+            "voice_tone_band": "ấm đều",
+        },
+        "menh_tuong_anchor": "Lấy nếp ngủ đều làm gốc giữ sáng nét ban đầu",
+        "duong_than_focus": "Bồi trụ Tàng Thần qua giấc ngủ sâu",
+    }
+    monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
+    app = FastAPI()
+    app.include_router(trang_hoi_tu_router)
+    client = TestClient(app)
+
+    r_bad = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={
+            "birth_datetime_local": "1990-05-15T08:30:00",
+            "gender": "nam",
+            "as_of_datetime_local": "2027-02-10T09:00:00",
+            "nhan_tuong_6d": {"nhan_than_4d": {"dinh_quang_pct": True}},
+        },
+    )
+    assert r_bad.status_code == 422
+
+    r_ok = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={
+            "birth_datetime_local": "1990-05-15T08:30:00",
+            "gender": "nam",
+            "birth_province": "Hà Nội",
+            "as_of_datetime_local": "2027-02-10T09:00:00",
+            "nhan_tuong_6d": sample_6d,
+        },
+    )
+    assert r_ok.status_code == 200
+    body = r_ok.json()
+    assert body["overview"]["nhan_tuong_status"] == "included"
+    assert body["overview"]["nhan_tuong_note_vi"] is None
+    assert body["paradigm_ok"] is True, body["paradigm_flags"]
+    s6 = body["overview"]["nhan_tuong_6d_synthesis"]
+    assert s6["schema"] == "nhan-tuong-6d-v1"
+    assert s6["zero_media"] is True and s6["zero_llm"] is True
+    assert s6["dimensions_count"] == 6
+    assert s6["confidence_cap_pct"] == 65
+    assert s6["lowest_pillar_key"] == "tang_than"
+    assert [d["id"] for d in s6["dimensions"]] == [
+        "cot_cach_3d",
+        "nhan_than_4d",
+        "khi_sac_tiet_khi",
+        "tay_am_3d",
+        "menh_tuong_anchor",
+        "duong_than_focus",
+    ]
+    nt4_dim = s6["dimensions"][1]
+    assert {p["key"]: p["pct"] for p in nt4_dim["pillars"]} == {
+        "dinh_quang": 65.0,
+        "tang_than": 44.0,
+        "thanh_minh": 58.0,
+        "hoa_khi": 63.0,
+    }
+    blob = json.dumps(s6, ensure_ascii=False)
+    for bad in ("1990-05-15", "08:30", "Hà Nội", "base64", "landmark", "embedding", "tiểu nhân", "đoán vận", "phán bệnh", "máy chủ", "ADR-"):
+        assert bad not in blob.lower(), f"Rò chuỗi cấm {bad!r} trong {blob}"
+
+    # 4. In ví dụ thực (để xác minh output) đảm bảo ghép đủ Tử Vi × Bát Tự × Thần Số
+    assert "Tử Vi" in s6["tong_hop_6d_vi"]
+    assert "Bát Tự" in s6["tong_hop_6d_vi"]
+    assert "Thần Số" in s6["tong_hop_6d_vi"]

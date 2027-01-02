@@ -12,28 +12,102 @@ import { ref } from "vue";
 export const LOCAL_MIRROR_STORAGE_KEY = "yi_nt_local_mirror_summary_v1";
 export const LOCAL_MIRROR_EVENT = "yi-nt-local-mirror-updated";
 
-const FORBIDDEN_SNIPPET_RE = /data:image\/|data:audio\/|base64|embedding|landmark|faceprint|voiceprint|minutiae/i;
+const FORBIDDEN_SNIPPET_RE =
+  /data:(?:image|audio|video)\/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:/i;
 const MAX_STR = 220;
+const MAX_6D_STR = 80;
+const MAX_6D_TAG = 48;
+const SINGLE_IMAGE_CAP = 65;
 
-function cleanText(val) {
+function cleanText(val, maxLen = MAX_STR) {
   if (typeof val !== "string") return "";
-  const trimmed = val.replace(/\s+/g, " ").trim().slice(0, MAX_STR);
-  if (FORBIDDEN_SNIPPET_RE.test(trimmed)) return "";
-  return trimmed;
+  const normalized = val.normalize("NFC").replace(/\s+/g, " ").trim();
+  if (!normalized || FORBIDDEN_SNIPPET_RE.test(normalized)) return "";
+  return normalized.slice(0, maxLen);
+}
+
+function cleanPct(val, maxCap = 100) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return null;
+  if (val < 0 || val > 100) return null;
+  return Math.round(Math.min(val, maxCap) * 10) / 10;
+}
+
+function sanitizeNhanTuong6d(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+
+  const out = {};
+  const cotCach = cleanText(raw.cot_cach_3d, MAX_6D_STR);
+  if (cotCach) out.cot_cach_3d = cotCach;
+
+  const rawNt4 = raw.nhan_than_4d;
+  if (rawNt4 && typeof rawNt4 === "object" && !Array.isArray(rawNt4)) {
+    const inputMode = rawNt4.input_mode === "multi_frame_dynamic"
+      ? "multi_frame_dynamic"
+      : "single_image_static";
+    const cap = inputMode === "single_image_static" ? SINGLE_IMAGE_CAP : 100;
+    const nt4 = { input_mode: inputMode };
+    let hasPillar = false;
+    for (const key of ["dinh_quang_pct", "tang_than_pct", "thanh_minh_pct", "hoa_khi_pct"]) {
+      const pct = cleanPct(rawNt4[key], cap);
+      if (pct !== null) {
+        nt4[key] = pct;
+        hasPillar = true;
+      }
+    }
+    if (hasPillar) out.nhan_than_4d = nt4;
+  }
+
+  const rawKs = raw.khi_sac_tiet_khi;
+  if (rawKs && typeof rawKs === "object" && !Array.isArray(rawKs)) {
+    const ks = {};
+    const bright = cleanPct(rawKs.an_duong_bright_pct, 100);
+    if (bright !== null) ks.an_duong_bright_pct = bright;
+    const term = cleanText(rawKs.solar_term, MAX_6D_TAG);
+    if (term) ks.solar_term = term;
+    const calm = cleanPct(rawKs.rppg_calm_pct, 100);
+    if (calm !== null) ks.rppg_calm_pct = calm;
+    if (Object.keys(ks).length > 0) out.khi_sac_tiet_khi = ks;
+  }
+
+  const rawTa = raw.tay_am_3d;
+  if (rawTa && typeof rawTa === "object" && !Array.isArray(rawTa)) {
+    const ta = {};
+    const handMode = cleanText(rawTa.hand_mode, MAX_6D_TAG);
+    if (handMode) ta.hand_mode = handMode;
+    const fingerBand = cleanText(rawTa.finger_ratio_band, MAX_6D_TAG);
+    if (fingerBand) ta.finger_ratio_band = fingerBand;
+    const voiceBand = cleanText(rawTa.voice_tone_band, MAX_6D_TAG);
+    if (voiceBand) ta.voice_tone_band = voiceBand;
+    if (Object.keys(ta).length > 0) out.tay_am_3d = ta;
+  }
+
+  const anchor = cleanText(raw.menh_tuong_anchor, MAX_6D_STR);
+  if (anchor) out.menh_tuong_anchor = anchor;
+
+  const focus = cleanText(raw.duong_than_focus, MAX_6D_STR);
+  if (focus) out.duong_than_focus = focus;
+
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+export function buildNhanTuong6dPayload(summary) {
+  if (!summary || typeof summary !== "object" || Array.isArray(summary)) return null;
+  return sanitizeNhanTuong6d(summary.nhan_tuong_6d || summary);
 }
 
 function sanitizeSummary(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const headline = cleanText(raw.tier1_headline_vi);
   const action = cleanText(raw.tier1_action_vi);
-  if (!headline && !action) return null;
+  const nhanTuong6d = sanitizeNhanTuong6d(raw.nhan_tuong_6d);
+  if (!headline && !action && !nhanTuong6d) return null;
   const channels = Array.isArray(raw.channels_used)
-    ? raw.channels_used.map(cleanText).filter(Boolean).slice(0, 4)
+    ? raw.channels_used.map((v) => cleanText(v)).filter(Boolean).slice(0, 4)
     : [];
   const habits = Array.isArray(raw.tier3_habits)
-    ? raw.tier3_habits.map(cleanText).filter(Boolean).slice(0, 3)
+    ? raw.tier3_habits.map((v) => cleanText(v)).filter(Boolean).slice(0, 3)
     : [];
-  return {
+  const result = {
     schema: "nt-local-mirror-v1",
     updated_at: cleanText(raw.updated_at) || new Date().toISOString(),
     channels_used: channels,
@@ -48,6 +122,8 @@ function sanitizeSummary(raw) {
     fingerprint_tendency_label: cleanText(raw.fingerprint_tendency_label),
     tier3_habits: habits,
   };
+  if (nhanTuong6d) result.nhan_tuong_6d = nhanTuong6d;
+  return result;
 }
 
 function readStorage() {
@@ -64,6 +140,27 @@ function readStorage() {
 export const localMirrorSummaryRef = ref(readStorage());
 
 export function saveLocalMirrorSummary(report) {
+  const hasTopLevel6d = Boolean(
+    report &&
+    typeof report === "object" &&
+    (report.cot_cach_3d !== undefined ||
+      report.nhan_than_4d !== undefined ||
+      report.khi_sac_tiet_khi !== undefined ||
+      report.tay_am_3d !== undefined ||
+      report.menh_tuong_anchor !== undefined ||
+      report.duong_than_focus !== undefined),
+  );
+  const raw6d = report?.nhan_tuong_6d || report?.nhanTuong6d || (hasTopLevel6d
+    ? {
+      cot_cach_3d: report.cot_cach_3d,
+      nhan_than_4d: report.nhan_than_4d,
+      khi_sac_tiet_khi: report.khi_sac_tiet_khi,
+      tay_am_3d: report.tay_am_3d,
+      menh_tuong_anchor: report.menh_tuong_anchor,
+      duong_than_focus: report.duong_than_focus,
+    }
+    : null);
+
   const safe = sanitizeSummary({
     updated_at: report?.generatedAt,
     channels_used: report?.channelsUsed,
@@ -77,6 +174,7 @@ export function saveLocalMirrorSummary(report) {
     palm_shape_label: report?.palmLabel,
     fingerprint_tendency_label: report?.fpLabel,
     tier3_habits: report?.tier3?.habits,
+    nhan_tuong_6d: raw6d,
   });
   if (!safe) return null;
   localMirrorSummaryRef.value = safe;

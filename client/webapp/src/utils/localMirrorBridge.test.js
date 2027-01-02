@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   LOCAL_MIRROR_STORAGE_KEY,
+  buildNhanTuong6dPayload,
   clearLocalMirrorSummary,
   loadLocalMirrorSummary,
   saveLocalMirrorSummary,
@@ -33,6 +34,7 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
     expect(saved.tier1_headline_vi).toBe("Nhịp hiện tại ổn định.");
     expect(saved.tier2_summary_vi).toBe("");
     expect(saved.tier3_habits).toEqual(["Ngày 1–2: ngủ đều."]);
+    expect(saved.nhan_tuong_6d).toBeUndefined();
 
     const loaded = loadLocalMirrorSummary();
     expect(loaded.schema).toBe("nt-local-mirror-v1");
@@ -40,5 +42,78 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
 
     clearLocalMirrorSummary();
     expect(loadLocalMirrorSummary()).toBeNull();
+  });
+
+  it("hỗ trợ 6 chiều phi định danh (khóa trần 65% ảnh tĩnh, chặn bool/NaN/inf/base64/extra)", () => {
+    const saved = saveLocalMirrorSummary({
+      generatedAt: "2027-01-02T00:00:00.000Z",
+      channelsUsed: ["Tướng mặt 3D", "Bàn tay 3D", "Thanh âm"],
+      nhan_tuong_6d: {
+        cot_cach_3d: "Tam Đình cân đối 33–34–33%, hai bên hài hòa",
+        nhan_than_4d: {
+          dinh_quang_pct: 88, // ảnh tĩnh -> phải khóa trần 65!
+          tang_than_pct: 52.34,
+          thanh_minh_pct: true, // bool -> loại bỏ!
+          hoa_khi_pct: Number.NaN, // NaN -> loại bỏ!
+          input_mode: "single_image_static",
+          landmarks: [0.1, 0.2], // extra -> loại bỏ!
+        },
+        khi_sac_tiet_khi: {
+          an_duong_bright_pct: 71,
+          solar_term: "Tiểu Hàn",
+          rppg_calm_pct: Number.POSITIVE_INFINITY, // inf -> loại bỏ!
+          faceprint: "secret",
+        },
+        tay_am_3d: {
+          hand_mode: "vuông vức",
+          finger_ratio_band: "cân bằng",
+          voice_tone_band: "ấm đều",
+          voiceprint: "raw",
+        },
+        menh_tuong_anchor: "Khung nền ổn định — kiểm chứng bằng thói quen",
+        duong_than_focus: "Bồi trụ Tàng Thần qua giấc ngủ sâu",
+        embedding: "should-be-dropped",
+      },
+    });
+    expect(saved).not.toBeNull();
+    expect(saved.schema).toBe("nt-local-mirror-v1");
+    expect(saved.nhan_tuong_6d).toEqual({
+      cot_cach_3d: "Tam Đình cân đối 33–34–33%, hai bên hài hòa",
+      nhan_than_4d: {
+        input_mode: "single_image_static",
+        dinh_quang_pct: 65,
+        tang_than_pct: 52.3,
+      },
+      khi_sac_tiet_khi: {
+        an_duong_bright_pct: 71,
+        solar_term: "Tiểu Hàn",
+      },
+      tay_am_3d: {
+        hand_mode: "vuông vức",
+        finger_ratio_band: "cân bằng",
+        voice_tone_band: "ấm đều",
+      },
+      menh_tuong_anchor: "Khung nền ổn định — kiểm chứng bằng thói quen",
+      duong_than_focus: "Bồi trụ Tàng Thần qua giấc ngủ sâu",
+    });
+
+    const dynamicSaved = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        cot_cach_3d: `${"a".repeat(90)} data:image/png;base64,ZZZ`,
+        nhan_than_4d: {
+          input_mode: "multi_frame_dynamic",
+          dinh_quang_pct: 84,
+          tang_than_pct: -5,
+          thanh_minh_pct: 105,
+        },
+      },
+    });
+    expect(dynamicSaved.nhan_tuong_6d.cot_cach_3d).toBeUndefined();
+    expect(dynamicSaved.nhan_tuong_6d.nhan_than_4d).toEqual({
+      input_mode: "multi_frame_dynamic",
+      dinh_quang_pct: 84,
+    });
+    expect(buildNhanTuong6dPayload(dynamicSaved)).toEqual(dynamicSaved.nhan_tuong_6d);
+    expect(buildNhanTuong6dPayload(null)).toBeNull();
   });
 });

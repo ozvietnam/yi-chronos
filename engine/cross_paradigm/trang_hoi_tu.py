@@ -397,6 +397,7 @@ def build_trang_hoi_tu(
     as_of_datetime_local: Optional[str] = None,
     facing_deg: Optional[float] = None,
     nhan_tuong_profile: Optional[Mapping[str, Any]] = None,
+    nhan_tuong_6d: Optional[Mapping[str, Any]] = None,
     ung_nghiem_saved: Optional[list[dict[str, Any]]] = None,
     case_label: str = "ho_so_tham_chieu",
 ) -> dict[str, Any]:
@@ -916,34 +917,56 @@ def build_trang_hoi_tu(
     if pt_sum:
         school_details["phong_thuy"] = pt_sum
 
-    if isinstance(nhan_tuong_profile, Mapping) and nhan_tuong_profile:
-        def _run_nhan_tuong() -> dict[str, Any]:
-            from engine.nhan_tuong.cross_ref import (
-                build_everyday_t0_bridge_15s,
-                evaluate_strata12_cards,
-                summarize_profile_for_convergence,
-            )
-            from engine.nhan_tuong.thuoc_chuyen_hoa_4_nac import build_thuoc_chuyen_hoa_4_nac
+    nt_6d_synthesis: Optional[dict[str, Any]] = None
+    if nhan_tuong_6d is not None:
+        from engine.cross_paradigm.nhan_tuong_6d import build_nhan_tuong_6d_synthesis
 
-            nt_profile = dict(nhan_tuong_profile)
-            nt_cards = evaluate_strata12_cards(nt_profile)
-            nt_bridge = build_everyday_t0_bridge_15s(
-                nt_profile,
-                birth_element=(bt_sum or {}).get("dm_element"),
-                birth_balance=(bt_sum or {}).get("direction"),
-            )
-            nt_ruler = build_thuoc_chuyen_hoa_4_nac(
-                nt_profile,
-                birth_element=(bt_sum or {}).get("dm_element"),
-                birth_balance=(bt_sum or {}).get("direction"),
-            )
-            citations_by_school["nhan_tuong_hoc"] = _pull_citations("nhan_tuong_hoc", nt_profile, limit=1)
-            return {
-                "cards_matched": len(nt_cards),
-                "summary_vi": summarize_profile_for_convergence(nt_profile, nt_cards),
-                "doi_chieu_doi_thuong_15s": nt_bridge,
-                "thuoc_chuyen_hoa_4_nac": nt_ruler,
-            }
+        nt_6d_synthesis = build_nhan_tuong_6d_synthesis(
+            nhan_tuong_6d,
+            tu_vi_summary=tv_sum,
+            bat_tu_summary=bt_sum,
+            than_so_summary=ts_sum,
+        )
+
+    if (isinstance(nhan_tuong_profile, Mapping) and nhan_tuong_profile) or nt_6d_synthesis is not None:
+        def _run_nhan_tuong() -> dict[str, Any]:
+            if isinstance(nhan_tuong_profile, Mapping) and nhan_tuong_profile:
+                from engine.nhan_tuong.cross_ref import (
+                    build_everyday_t0_bridge_15s,
+                    evaluate_strata12_cards,
+                    summarize_profile_for_convergence,
+                )
+                from engine.nhan_tuong.thuoc_chuyen_hoa_4_nac import build_thuoc_chuyen_hoa_4_nac
+
+                nt_profile = dict(nhan_tuong_profile)
+                nt_cards = evaluate_strata12_cards(nt_profile)
+                nt_bridge = build_everyday_t0_bridge_15s(
+                    nt_profile,
+                    birth_element=(bt_sum or {}).get("dm_element"),
+                    birth_balance=(bt_sum or {}).get("direction"),
+                )
+                nt_ruler = build_thuoc_chuyen_hoa_4_nac(
+                    nt_profile,
+                    birth_element=(bt_sum or {}).get("dm_element"),
+                    birth_balance=(bt_sum or {}).get("direction"),
+                )
+                citations_by_school["nhan_tuong_hoc"] = _pull_citations("nhan_tuong_hoc", nt_profile, limit=1)
+                res_nt: dict[str, Any] = {
+                    "cards_matched": len(nt_cards),
+                    "summary_vi": summarize_profile_for_convergence(nt_profile, nt_cards),
+                    "doi_chieu_doi_thuong_15s": nt_bridge,
+                    "thuoc_chuyen_hoa_4_nac": nt_ruler,
+                }
+            else:
+                res_nt = {
+                    "cards_matched": 0,
+                    "summary_vi": (nt_6d_synthesis or {}).get("tong_hop_6d_vi") or "",
+                    "doi_chieu_doi_thuong_15s": None,
+                    "thuoc_chuyen_hoa_4_nac": None,
+                }
+            if nt_6d_synthesis is not None:
+                res_nt["nhan_tuong_6d_synthesis"] = nt_6d_synthesis
+            return res_nt
 
         nt_sum = _run_school("nhan_tuong_hoc", _run_nhan_tuong, errors)
         if nt_sum:
@@ -1295,6 +1318,14 @@ def build_trang_hoi_tu(
         texts_to_check.extend([dv["chu_de"], dv["goc_nhin_a"], dv["goc_nhin_b"], dv["ly_do"], dv["cach_dung"]])
     for act in actions:
         texts_to_check.extend([act["can_cu_phai"], act["viec_nen_lam"], act["viec_nen_tranh"]])
+    if nt_6d_synthesis is not None:
+        texts_to_check.extend([
+            nt_6d_synthesis["tong_hop_6d_vi"],
+            nt_6d_synthesis["duong_than_7_ngay_vi"],
+            nt_6d_synthesis["mien_tru_phi_y_te_vi"],
+        ])
+        for dim in nt_6d_synthesis["dimensions"]:
+            texts_to_check.extend([dim["reading_vi"], dim["cross_ref_vi"]])
 
     flags_all: list[str] = []
     for txt in texts_to_check:
@@ -1345,6 +1376,11 @@ def build_trang_hoi_tu(
             ),
             "nhan_tuong_thuoc_4_nac": (
                 (school_details.get("nhan_tuong_hoc") or {}).get("thuoc_chuyen_hoa_4_nac")
+                if "nhan_tuong_hoc" in school_details
+                else None
+            ),
+            "nhan_tuong_6d_synthesis": (
+                (school_details.get("nhan_tuong_hoc") or {}).get("nhan_tuong_6d_synthesis")
                 if "nhan_tuong_hoc" in school_details
                 else None
             ),

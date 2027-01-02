@@ -35,6 +35,7 @@ import {
 import { resolvePersonTimezone } from "../lib/dongHo.js";
 import {
   LOCAL_MIRROR_EVENT,
+  buildNhanTuong6dPayload,
   clearLocalMirrorSummary,
   loadLocalMirrorSummary,
   localMirrorSummaryRef,
@@ -507,7 +508,153 @@ const plainDepth = computed(() => {
   };
 });
 
+const localMirror6dPayload = computed(() => buildNhanTuong6dPayload(localMirrorSummaryRef.value));
+
+const mirror6dSig = computed(() => (localMirror6dPayload.value ? JSON.stringify(localMirror6dPayload.value) : ""));
+
+const activeNhanTuong6d = computed(() => {
+  if (!localMirrorSummaryRef.value) return null;
+  const server = report.value?.overview?.nhan_tuong_6d_synthesis;
+  if (server && typeof server === "object" && !Array.isArray(server) && Array.isArray(server.dimensions) && server.dimensions.length) {
+    return {
+      isServerCrossRef: true,
+      tieu_de_vi: cleanNote(server.tieu_de_vi) || "Đối Chiếu Chân Dung 6 Chiều × Lá Số",
+      dimensions_count: Number(server.dimensions_count) || 0,
+      input_mode: server.input_mode || null,
+      confidence_cap_pct: server.confidence_cap_pct ?? null,
+      tong_hop_6d_vi: cleanNote(server.tong_hop_6d_vi),
+      duong_than_7_ngay_vi: cleanNote(server.duong_than_7_ngay_vi),
+      mien_tru_phi_y_te_vi: cleanNote(server.mien_tru_phi_y_te_vi),
+      dimensions: server.dimensions.map((d) => ({
+        id: String(d?.id || ""),
+        label_vi: cleanNote(d?.label_vi),
+        badge_vi: cleanNote(d?.badge_vi),
+        has_signal: Boolean(d?.has_signal),
+        reading_vi: cleanNote(d?.reading_vi),
+        cross_ref_vi: cleanNote(d?.cross_ref_vi),
+        pillars: Array.isArray(d?.pillars)
+          ? d.pillars
+            .filter((p) => p && typeof p.pct === "number" && Number.isFinite(p.pct))
+            .map((p) => ({
+              key: String(p.key || ""),
+              label_vi: cleanNote(p.label_vi),
+              pct: Math.max(0, Math.min(100, p.pct)),
+            }))
+          : [],
+      })),
+    };
+  }
+
+  const p6 = localMirror6dPayload.value;
+  if (!p6) return null;
+
+  const fmtPct = (v) => (Number.isInteger(v) ? `${v}%` : `${Number(v).toFixed(1)}%`);
+  const nt4 = p6.nhan_than_4d || null;
+  const pillarDefs = [
+    ["dinh_quang_pct", "dinh_quang", "Định Quang"],
+    ["tang_than_pct", "tang_than", "Tàng Thần"],
+    ["thanh_minh_pct", "thanh_minh", "Thanh Minh"],
+    ["hoa_khi_pct", "hoa_khi", "Hòa Khí"],
+  ];
+  const pillars = nt4
+    ? pillarDefs
+      .filter(([k]) => typeof nt4[k] === "number" && Number.isFinite(nt4[k]))
+      .map(([k, shortKey, labelVi]) => ({ key: shortKey, label_vi: labelVi, pct: nt4[k] }))
+    : [];
+  const capPct = nt4 ? (nt4.input_mode === "single_image_static" ? 65 : 100) : null;
+  const lowestPillar = pillars.length ? [...pillars].sort((a, b) => a.pct - b.pct)[0] : null;
+  const ks = p6.khi_sac_tiet_khi || null;
+  const ta = p6.tay_am_3d || null;
+  const dims = [
+    {
+      id: "cot_cach_3d",
+      label_vi: "Cốt Cách 3D",
+      has_signal: Boolean(p6.cot_cach_3d),
+      badge_vi: p6.cot_cach_3d ? "Tỷ lệ tham chiếu" : "Chưa ghi nhận",
+      reading_vi: p6.cot_cach_3d || "Chưa có nhãn tỷ lệ cốt cách 3D trong phiên này.",
+      cross_ref_vi: "Chờ đối chiếu cùng Tử Vi cung Mệnh khi bấm Hội tụ 12 môn.",
+      pillars: [],
+    },
+    {
+      id: "nhan_than_4d",
+      label_vi: "Nhãn Thần 4 Trụ",
+      has_signal: pillars.length > 0,
+      badge_vi: pillars.length > 0
+        ? (nt4.input_mode === "single_image_static" ? "Khóa trần 65%" : "Đa khung động")
+        : "Chưa ghi nhận",
+      reading_vi: pillars.length > 0
+        ? pillars.map((it) => `${it.label_vi} ${fmtPct(it.pct)}`).join(" · ")
+        : "Chưa có số đo 4 trụ ánh mắt.",
+      cross_ref_vi: lowestPillar
+        ? `Trụ đang nhẹ nhất là ${lowestPillar.label_vi} (${fmtPct(lowestPillar.pct)}) — sẽ ghép cùng Bát Tự khi hội tụ.`
+        : "Chờ đối chiếu cùng Bát Tự khi bấm Hội tụ 12 môn.",
+      pillars,
+    },
+    {
+      id: "khi_sac_tiet_khi",
+      label_vi: "Khí Sắc & Tiết Khí",
+      has_signal: Boolean(ks),
+      badge_vi: ks ? "Phi y tế" : "Chưa ghi nhận",
+      reading_vi: ks
+        ? [
+          ks.an_duong_bright_pct != null ? `độ sáng ấn đường ${fmtPct(ks.an_duong_bright_pct)}` : "",
+          ks.solar_term ? `tiết khí ${ks.solar_term}` : "",
+          ks.rppg_calm_pct != null ? `nhịp thư giãn ${fmtPct(ks.rppg_calm_pct)} (phi y tế)` : "",
+        ].filter(Boolean).join(" · ")
+        : "Chưa có ghi nhận khí sắc theo tiết khí.",
+      cross_ref_vi: "Chỉ dùng làm tín hiệu nhắc nghỉ ngơi theo mùa, không thay thế khám y khoa.",
+      pillars: [],
+    },
+    {
+      id: "tay_am_3d",
+      label_vi: "Tay & Thanh Âm 3D",
+      has_signal: Boolean(ta),
+      badge_vi: ta ? "Phi định danh" : "Chưa ghi nhận",
+      reading_vi: ta
+        ? [
+          ta.hand_mode ? `dáng tay ${ta.hand_mode}` : "",
+          ta.finger_ratio_band ? `tỷ lệ ngón ${ta.finger_ratio_band}` : "",
+          ta.voice_tone_band ? `giọng nói ${ta.voice_tone_band}` : "",
+        ].filter(Boolean).join(" · ")
+        : "Chưa có nhãn bàn tay hoặc thanh âm 3D.",
+      cross_ref_vi: "Chờ đối chiếu cùng nhịp Thần Số khi bấm Hội tụ 12 môn.",
+      pillars: [],
+    },
+    {
+      id: "menh_tuong_anchor",
+      label_vi: "Neo Mệnh – Tướng",
+      has_signal: Boolean(p6.menh_tuong_anchor),
+      badge_vi: p6.menh_tuong_anchor ? "Liên môn" : "Tự động ghép",
+      reading_vi: p6.menh_tuong_anchor || "Chưa gắn nhãn neo riêng từ Phòng Tự Soi 3D.",
+      cross_ref_vi: "Sẽ ghép trực tiếp với Tử Vi × Bát Tự × Thần Số khi hội tụ.",
+      pillars: [],
+    },
+    {
+      id: "duong_than_focus",
+      label_vi: "Dưỡng Thần 7 Ngày",
+      has_signal: Boolean(p6.duong_than_focus || lowestPillar),
+      badge_vi: p6.duong_than_focus || lowestPillar ? "Thực hành nhỏ" : "Gợi ý nền",
+      reading_vi: p6.duong_than_focus || (lowestPillar ? `Bồi trụ ${lowestPillar.label_vi}` : "Chưa chọn trọng tâm riêng."),
+      cross_ref_vi: "Ưu tiên ngủ đều, thở chậm và thả lỏng vai trong 7 ngày tới (phi y tế).",
+      pillars: [],
+    },
+  ];
+  const presentCount = dims.filter((d) => d.has_signal).length;
+  return {
+    isServerCrossRef: false,
+    tieu_de_vi: "Đối Chiếu Chân Dung 6 Chiều × Lá Số",
+    dimensions_count: presentCount,
+    input_mode: nt4?.input_mode || null,
+    confidence_cap_pct: capPct,
+    tong_hop_6d_vi: `Đang hiện ${presentCount}/6 chiều phi định danh tại máy — bấm Hội tụ 12 môn để đối chiếu chéo cùng Tử Vi × Bát Tự × Thần Số.`,
+    duong_than_7_ngay_vi: p6.duong_than_focus || (lowestPillar ? `Bồi trụ ${lowestPillar.label_vi}: nghỉ ngắn đều đặn và thở chậm 4–6.` : ""),
+    mien_tru_phi_y_te_vi: "Chỉ phục vụ tự soi và dưỡng thần hằng ngày; không thay thế chẩn đoán y khoa hay khẳng định vận mệnh.",
+    dimensions: dims,
+  };
+});
+
 const nhanTuongBridge = computed(() => {
+  if (activeNhanTuong6d.value) return null;
   const b = report.value?.overview?.nhan_tuong_doi_chieu_15s;
   if (!b || typeof b !== "object" || Array.isArray(b)) return null;
   const cau = typeof b.mot_cau_doi_chieu_15s === "string" ? cleanNote(b.mot_cau_doi_chieu_15s) : "";
@@ -769,6 +916,7 @@ async function loadConvergence() {
   if (activePerson.value?.birth_province) payload.birth_province = activePerson.value.birth_province;
   if (activePerson.value?.birth_mien) payload.birth_mien = activePerson.value.birth_mien;
   if (activePerson.value?.birth_longitude != null) payload.birth_longitude = Number(activePerson.value.birth_longitude);
+  if (localMirror6dPayload.value) payload.nhan_tuong_6d = localMirror6dPayload.value;
 
   try {
     const r = await fetch("/api/cross-paradigm/trang-hoi-tu", {
@@ -947,6 +1095,12 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
   }
 });
 
+watch(mirror6dSig, (next, prev) => {
+  if (next !== prev && hasBirth.value) {
+    loadConvergence();
+  }
+});
+
 function syncLocalMirror() {
   loadLocalMirrorSummary();
 }
@@ -1030,19 +1184,72 @@ onBeforeUnmount(() => {
       <div v-if="localMirrorSummaryRef.channels_used?.length" class="ht-bridge-chips" aria-label="Các kênh đã tự soi tại máy">
         <span v-for="ch in localMirrorSummaryRef.channels_used" :key="ch" class="ht-bridge-chip">{{ ch }}</span>
       </div>
-      <p><strong>{{ localMirrorSummaryRef.tier1_headline_vi }}</strong></p>
-      <p
-        v-if="localMirrorSummaryRef.tier1_imagery_nature_vi && localMirrorSummaryRef.tier1_imagery_modern_vi"
-        class="ht-bridge-act"
-      >
-        Ví von gần gũi: giống <em>{{ localMirrorSummaryRef.tier1_imagery_nature_vi }}</em> — tựa <em>{{ localMirrorSummaryRef.tier1_imagery_modern_vi }}</em>.
-      </p>
-      <p v-if="localMirrorSummaryRef.tier2_summary_vi" class="ht-bridge-act">
-        {{ localMirrorSummaryRef.tier2_summary_vi }}
-      </p>
-      <p v-if="localMirrorSummaryRef.tier1_action_vi" class="ht-bridge-act">
-        <strong>Gợi ý nhỏ:</strong> {{ localMirrorSummaryRef.tier1_action_vi }}
-      </p>
+      <div v-if="activeNhanTuong6d" class="ht-nt6d-card" data-test="ht-nt-6d-card">
+        <div class="ht-nt6d-head">
+          <div class="ht-nt6d-title-wrap">
+            <h4 class="ht-nt6d-title">{{ activeNhanTuong6d.tieu_de_vi }}</h4>
+            <span class="ht-nt6d-meta">
+              {{ activeNhanTuong6d.dimensions_count }}/6 chiều phi định danh ·
+              {{ activeNhanTuong6d.isServerCrossRef ? "Đã đối chiếu Tử Vi × Bát Tự × Thần Số" : "Bản cục bộ tại máy" }}
+            </span>
+          </div>
+          <div class="ht-nt6d-badges">
+            <span v-if="activeNhanTuong6d.confidence_cap_pct != null" class="ht-nt6d-badge">
+              {{ activeNhanTuong6d.input_mode === "single_image_static" ? "Khóa trần 65% (ảnh tĩnh)" : "Đa khung động" }}
+            </span>
+            <span class="ht-nt6d-badge ht-nt6d-badge-safe">Phi y tế</span>
+          </div>
+        </div>
+        <p v-if="activeNhanTuong6d.tong_hop_6d_vi" class="ht-nt6d-summary">
+          {{ activeNhanTuong6d.tong_hop_6d_vi }}
+        </p>
+        <div class="ht-nt6d-grid">
+          <article
+            v-for="dim in activeNhanTuong6d.dimensions"
+            :key="dim.id"
+            class="ht-nt6d-dim"
+            :class="{ 'is-empty': !dim.has_signal }"
+            :data-test="`ht-nt-6d-dim-${dim.id}`"
+          >
+            <div class="ht-nt6d-dim-top">
+              <strong>{{ dim.label_vi }}</strong>
+              <span v-if="dim.badge_vi" class="ht-nt6d-dim-badge">{{ dim.badge_vi }}</span>
+            </div>
+            <p class="ht-nt6d-dim-reading">{{ dim.reading_vi }}</p>
+            <div v-if="dim.pillars && dim.pillars.length" class="ht-nt6d-pillars" aria-label="Bốn trụ Nhãn Thần">
+              <div v-for="p in dim.pillars" :key="p.key" class="ht-nt6d-pillar-row">
+                <span>{{ p.label_vi }}</span>
+                <span class="ht-nt6d-bar" aria-hidden="true">
+                  <span class="ht-nt6d-bar-fill" :style="{ width: `${p.pct}%` }" />
+                </span>
+                <strong>{{ Number.isInteger(p.pct) ? `${p.pct}%` : `${p.pct.toFixed(1)}%` }}</strong>
+              </div>
+            </div>
+            <p v-if="dim.cross_ref_vi" class="ht-nt6d-dim-cross">{{ dim.cross_ref_vi }}</p>
+          </article>
+        </div>
+        <p v-if="activeNhanTuong6d.duong_than_7_ngay_vi" class="ht-nt6d-focus">
+          <strong>Gợi ý dưỡng thần 7 ngày:</strong> {{ activeNhanTuong6d.duong_than_7_ngay_vi }}
+        </p>
+        <p v-if="activeNhanTuong6d.mien_tru_phi_y_te_vi" class="ht-nt6d-note">
+          {{ activeNhanTuong6d.mien_tru_phi_y_te_vi }}
+        </p>
+      </div>
+      <template v-else>
+        <p v-if="localMirrorSummaryRef.tier1_headline_vi"><strong>{{ localMirrorSummaryRef.tier1_headline_vi }}</strong></p>
+        <p
+          v-if="localMirrorSummaryRef.tier1_imagery_nature_vi && localMirrorSummaryRef.tier1_imagery_modern_vi"
+          class="ht-bridge-act"
+        >
+          Ví von gần gũi: giống <em>{{ localMirrorSummaryRef.tier1_imagery_nature_vi }}</em> — tựa <em>{{ localMirrorSummaryRef.tier1_imagery_modern_vi }}</em>.
+        </p>
+        <p v-if="localMirrorSummaryRef.tier2_summary_vi" class="ht-bridge-act">
+          {{ localMirrorSummaryRef.tier2_summary_vi }}
+        </p>
+        <p v-if="localMirrorSummaryRef.tier1_action_vi" class="ht-bridge-act">
+          <strong>Gợi ý nhỏ:</strong> {{ localMirrorSummaryRef.tier1_action_vi }}
+        </p>
+      </template>
       <details v-if="localMirrorSummaryRef.tier3_habits?.length" class="ht-bridge-habits">
         <summary>Xem lịch tự rèn 7 ngày ({{ localMirrorSummaryRef.tier3_habits.length }} bước)</summary>
         <ul>
@@ -2478,6 +2685,160 @@ onBeforeUnmount(() => {
   color: var(--read-text-dim);
   padding: 6px 8px;
   border-top: 1px dashed var(--read-border);
+}
+
+.ht-nt6d-card {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ht-nt6d-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ht-nt6d-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ht-nt6d-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--read-heading);
+}
+.ht-nt6d-meta {
+  font-size: 0.78rem;
+  color: var(--read-text-dim);
+}
+.ht-nt6d-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ht-nt6d-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+}
+.ht-nt6d-badge-safe {
+  border-color: var(--read-jade);
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
+}
+.ht-nt6d-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.ht-nt6d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 820px) {
+  .ht-nt6d-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ht-nt6d-grid { grid-template-columns: 1fr; }
+}
+.ht-nt6d-dim {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ht-nt6d-dim.is-empty {
+  border-style: dashed;
+}
+.ht-nt6d-dim-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--read-heading);
+  font-size: 0.85rem;
+}
+.ht-nt6d-dim-badge {
+  font-size: 0.75rem;
+  color: var(--read-han);
+  font-weight: 600;
+}
+.ht-nt6d-dim-reading {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--read-text);
+}
+.ht-nt6d-dim-cross {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--read-text-soft);
+}
+.ht-nt6d-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+.ht-nt6d-pillar-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--read-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.ht-nt6d-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--read-border);
+  overflow: hidden;
+}
+.ht-nt6d-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--read-jade);
+}
+.ht-nt6d-focus {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--read-jade);
+  background: var(--read-note-bg);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--read-text);
+}
+.ht-nt6d-note {
+  margin: 0;
+  font-size: 0.76rem;
+  font-style: italic;
+  color: var(--read-text-dim);
 }
 
 /* ── Bản in PDF 1 trang A4 sạch ── */
