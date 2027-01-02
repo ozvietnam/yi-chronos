@@ -430,3 +430,193 @@ it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho Bát Môn Trị 
   await cho();
   expect(host.querySelector('[data-test="ky-mon-dual-imagery"]')).toBeNull();
 });
+
+it("giao diện 3 tầng Kỳ Môn theo giờ (decisions/0058): API cũ ẩn gọn, API mới mở Tầng 1 và đóng Tầng 2/3, payload rác không sập", async () => {
+  // (a) API cũ không có hourly_3layer -> không render khối 3 tầng
+  await dung();
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  expect(host.querySelector('[data-test="km-3layer"]')).toBeNull();
+  expect(host.querySelector('[data-test="km-3layer-t1"]')).toBeNull();
+  expect(host.querySelector(".km-personal-count")).toBeTruthy();
+
+  // (b) API có hourly_3layer theo schema R2 (quan_he_cua_cung, huong_tham_khao có co_khoang_dem)
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Đông Chí",
+          bai_cuc: { duong_am: "Dương", cuc_so: 1, nguyen: "Thượng nguyên" },
+        },
+        personal_insights: [
+          { id: "meta_0", title: "Mục không có 3 tầng", category: "structural", elements: [] },
+          {
+            id: "hourly_1",
+            title: "Trục giờ mẫu",
+            category: "cát",
+            elements: [],
+            hourly_3layer: {
+              version: "ky_mon_hourly_3layer_2027_v1",
+              layer_1_doi_thuong: {
+                tieu_de: "Gợi ý khung giờ 09:30 (Đông Chí): Cửa mở",
+                tom_tat_gio: "Khung giờ này hợp mở đầu công việc, đi theo mạch mở rộng từng bước.",
+                nhip_nen: "Giai đoạn mở rộng theo nhịp tiến dần, mức 1/9.",
+                hanh_dong_chinh: "Trọng tâm giờ này là mở đầu và triển khai.",
+                phong_cach_nhin_nhan: "Góc nhìn nổi bật là rõ ràng và có kiểm chứng.",
+                cach_phoi_hop: "Trao đổi gọn, ghi người phụ trách và hạn phản hồi.",
+                quan_he_cua_cung: "Độ khớp giữa nhịp hành động và bối cảnh: tương trợ tốt.",
+                huong_tham_khao: [
+                  { huong: "Bắc", vai_tro: "điểm neo trao đổi bình tĩnh", co_khoang_dem: true },
+                  { huong: "Đông Nam", vai_tro: "mở đầu và triển khai", co_khoang_dem: false },
+                ],
+                khoang_dem_kiem_tra: "Khung giờ này có khoảng đệm cần rà lại ở hướng Bắc.",
+                viec_nen_uu_tien: ["Hoàn tất bản nháp đầu tiên", "Rà lại lịch hẹn"],
+                viec_nen_de_nhip_cham: ["Chưa chốt gấp hợp đồng dài hạn"],
+                cau_goi_y_mot_cau: "Làm một bước vừa sức, kiểm tra lại trước khi chốt.",
+                luu_y_su_dung: "Đây là khung gợi ý tự quan sát đời thường.",
+              },
+              layer_2_cau_truc: {
+                phuong_phap: { ma: "chabu", ten_vn: "Phép Sách Bổ", ghi_chu_da_thanh: "" },
+                bai_cuc: { duong_am: "Dương", cuc_so: 1, nguyen: "Thượng nguyên" },
+                truc_dieu_hanh: {
+                  tri_phu_can_vn: "Giáp Tý",
+                  tri_phu_tinh_vn: "Thiên Bồng",
+                  tri_phu_cung_hien_tai_vn: "Khảm",
+                  tri_su_mon_vn: "Hưu",
+                  tri_su_cung_vn: "Khảm",
+                  tri_su_huong: "Bắc",
+                  tri_su_quan_he_ngu_hanh: "tương sinh",
+                },
+                ghi_chu_ky_thuat: "Trung cung không mang Bát Môn và Bát Thần riêng.",
+              },
+              layer_3_co_truyen: {
+                nguon_co_truyen: "Kỳ Môn Độn Giáp cổ (PUBLIC-DOMAIN, hệ chuyển bàn theo giờ)",
+                he_quy_chieu: "Cửu Cung Lạc Thư · Tam Kỳ Lục Nghi · Bát Môn",
+                thu_tu_doc_co_dien: ["Xác định tiết khí", "Định Tuần Thủ và Trị Phù"],
+                tom_tat_tu_tuong_goc: "Bản đồ tương quan thời–không để người đọc tự soi nhịp ứng xử.",
+                pham_vi_va_gioi_han: "Giữ ở phạm vi PUBLIC_DOMAIN, không khẳng định vận mệnh cố định.",
+              },
+            },
+          },
+        ],
+      });
+    }
+    return tra({});
+  }));
+
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  const wrap = host.querySelector('[data-test="km-3layer"]');
+  const countP = host.querySelector(".km-personal-count");
+  expect(wrap).toBeTruthy();
+  expect(countP).toBeTruthy();
+  // Đặt ngay trên <p class="km-personal-count">
+  expect(wrap.nextElementSibling).toBe(countP);
+
+  const t1 = host.querySelector('[data-test="km-3layer-t1"]');
+  const t2 = host.querySelector('[data-test="km-3layer-t2"]');
+  const t3 = host.querySelector('[data-test="km-3layer-t3"]');
+  expect(t1?.tagName).toBe("SECTION");
+  expect(t1?.getAttribute("data-tier")).toBe("1");
+  expect(t2?.tagName).toBe("DETAILS");
+  expect(t2?.getAttribute("data-tier")).toBe("2");
+  expect(t2?.open).toBe(false);
+  expect(t3?.tagName).toBe("DETAILS");
+  expect(t3?.getAttribute("data-tier")).toBe("3");
+  expect(t3?.open).toBe(false);
+
+  const t1Text = t1.textContent;
+  expect(t1Text).toContain("Gợi ý khung giờ 09:30 (Đông Chí): Cửa mở");
+  expect(t1Text).toContain("Độ khớp giữa nhịp hành động và bối cảnh: tương trợ tốt.");
+  expect(t1Text).toContain("Bắc: điểm neo trao đổi bình tĩnh");
+  expect(t1Text).toContain("có khoảng đệm — nên rà lại");
+  expect(t1Text).toContain("Đông Nam: mở đầu và triển khai");
+  expect(t1Text).toContain("Hoàn tất bản nháp đầu tiên");
+  expect(t1Text).toContain("Chưa chốt gấp hợp đồng dài hạn");
+  expect(t1Text).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(t1Text).not.toMatch(/\[object Object\]|undefined|null/);
+
+  const t2Text = t2.textContent;
+  expect(t2Text).toContain("Phép Sách Bổ (chabu)");
+  expect(t2Text).toContain("Dương cục 1 — Thượng nguyên");
+  expect(t2Text).toContain("Thiên Bồng → Khảm");
+  expect(t2Text).toContain("Hưu → Khảm");
+  expect(t2Text).not.toMatch(/\[object Object\]|undefined|null/);
+
+  const t3Text = t3.textContent;
+  expect(t3Text).toContain("cổ thư phạm vi công cộng");
+  expect(t3Text).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+  expect(t3Text).toContain("Xác định tiết khí");
+  expect(t3Text).not.toMatch(/\[object Object\]|undefined|null/);
+
+  // (c) Payload rác / thiếu khóa con không sập & không hiện [object Object]
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({
+        ky_mon_state: { tiet_khi_vn: "Đông Chí" },
+        personal_insights: [
+          { id: "bad1", hourly_3layer: "not-an-object" },
+          {
+            id: "bad2",
+            hourly_3layer: {
+              layer_1_doi_thuong: { tieu_de: { nested: 1 }, quan_he_cua_cung: "   ", huong_tham_khao: [null, "bad"] },
+              layer_2_cau_truc: { phuong_phap: { x: 1 }, bai_cuc: [] },
+              layer_3_co_truyen: null,
+            },
+          },
+        ],
+      });
+    }
+    return tra({});
+  }));
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  expect(host.querySelector(".km-error")).toBeNull();
+  expect(host.querySelector('[data-test="km-3layer"]')).toBeNull();
+  expect(host.textContent).not.toContain("[object Object]");
+
+  // (d) Có tối thiểu 1 chuỗi không rỗng ở layer_1 nhưng Tầng 2/3 rác -> chỉ hiện Tầng 1, không [object Object]
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({
+        ky_mon_state: { tiet_khi_vn: "Đông Chí" },
+        personal_insights: [
+          {
+            id: "partial",
+            hourly_3layer: {
+              layer_1_doi_thuong: {
+                tieu_de: { oops: true },
+                quan_he_cua_cung: "Nhịp hành động khớp vừa phải với bối cảnh.",
+                huong_tham_khao: [null, { huong: 123 }, { huong: "Nam", co_khoang_dem: "yes" }],
+                viec_nen_uu_tien: [null, 42, "Giữ nhịp đều"],
+              },
+              layer_2_cau_truc: {
+                phuong_phap: { weird: {} },
+                bai_cuc: { duong_am: null, cuc_so: NaN },
+                tri_phu_tri_su: { raw: { bad: 1 } },
+              },
+              layer_3_co_truyen: "bad",
+            },
+          },
+        ],
+      });
+    }
+    return tra({});
+  }));
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  expect(host.querySelector('[data-test="km-3layer-t1"]')).toBeTruthy();
+  expect(host.querySelector('[data-test="km-3layer-t2"]')).toBeNull();
+  expect(host.querySelector('[data-test="km-3layer-t3"]')).toBeNull();
+  expect(host.querySelector('[data-test="km-3layer-t1"]').textContent).toContain("Nhịp hành động khớp vừa phải với bối cảnh.");
+  expect(host.querySelector('[data-test="km-3layer-t1"]').textContent).toContain("Giữ nhịp đều");
+  expect(host.querySelector('[data-test="km-3layer-t1"]').textContent).not.toContain("có khoảng đệm");
+  expect(host.textContent).not.toMatch(/\[object Object\]|undefined|null|NaN/);
+
+  // Bảo vệ CSS: các rule .km-3layer-* không dùng mã màu hex/rgb thô hay !important
+  const vueSrc = fs.readFileSync(path.resolve(__dirname, "KyMonPanel.vue"), "utf8");
+  const layerRules = (vueSrc.match(/\.km-3layer-[^{]*\{[^}]*\}/g) || []).join("\n");
+  expect(layerRules.length).toBeGreaterThan(0);
+  expect(layerRules).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|rgba\(|!important/i);
+  expect(vueSrc).not.toContain("quan_he_nhi_hop");
+});
