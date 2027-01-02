@@ -24,6 +24,13 @@ import {
   setActivePerson,
   loadMyPersons,
 } from "../stores/userDataStore.js";
+import {
+  AVATAR_BADGE_EVENT,
+  AVATAR_ELEMENT_PALETTE,
+  buildAvatarBadgeStorageKey,
+  loadLocalAvatarBadge,
+  formatAvatarBadgeLabel,
+} from "../utils/avatarBadgeLocal.js";
 
 const showLogin = ref(false);
 const loginTab = ref("login"); // 'login' | 'signup' | 'forgot'
@@ -163,6 +170,64 @@ function togglePw(key) { showPw.value[key] = !showPw.value[key]; }
 
 const displayName = computed(() => currentUser.value?.display_name || "Khách");
 const userRole = computed(() => currentUser.value?.role === "owner" ? "Chủ trang" : "Thành viên");
+
+const avatarBadgeUserId = computed(() => {
+  if (!isAuthenticated.value || !currentUser.value) return "";
+  const uid = currentUser.value.user_id ?? currentUser.value.id ?? "";
+  return uid === null || uid === undefined ? "" : String(uid).trim();
+});
+const avatarBadgePersonId = computed(() => {
+  if (!avatarBadgeUserId.value) return "";
+  const p = currentPerson.value;
+  const pid = activePersonKey.value || p?.person_key || p?.person_id || p?.id || "";
+  return pid === null || pid === undefined ? "" : String(pid).trim();
+});
+const avatarBadgeStorageKey = computed(() => (
+  buildAvatarBadgeStorageKey(avatarBadgeUserId.value, avatarBadgePersonId.value)
+));
+const localAvatarBadge = ref(null);
+function refreshAvatarBadge() {
+  if (!avatarBadgeUserId.value || !avatarBadgePersonId.value) {
+    localAvatarBadge.value = null;
+    return;
+  }
+  localAvatarBadge.value = loadLocalAvatarBadge(avatarBadgeUserId.value, avatarBadgePersonId.value);
+}
+function onAvatarBadgeUpdated(e) {
+  const evtKey = e?.detail?.key;
+  if (evtKey && evtKey !== avatarBadgeStorageKey.value) return;
+  refreshAvatarBadge();
+}
+function onAvatarBadgeStorage(e) {
+  if (e?.key === null || (avatarBadgeStorageKey.value && e?.key === avatarBadgeStorageKey.value)) {
+    refreshAvatarBadge();
+  }
+}
+watch(avatarBadgeStorageKey, () => refreshAvatarBadge(), { immediate: true });
+onMounted(() => {
+  window.addEventListener(AVATAR_BADGE_EVENT, onAvatarBadgeUpdated);
+  window.addEventListener("storage", onAvatarBadgeStorage);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener(AVATAR_BADGE_EVENT, onAvatarBadgeUpdated);
+  window.removeEventListener("storage", onAvatarBadgeStorage);
+});
+const avatarBadgeMeta = computed(() => {
+  const el = localAvatarBadge.value?.element;
+  if (!el || !Object.prototype.hasOwnProperty.call(AVATAR_ELEMENT_PALETTE, el)) return null;
+  return AVATAR_ELEMENT_PALETTE[el];
+});
+const avatarBadgeLabel = computed(() => formatAvatarBadgeLabel(localAvatarBadge.value));
+const avatarBadgeStyle = computed(() => {
+  const m = avatarBadgeMeta.value;
+  if (!m) return null;
+  const centerStop = m.element === "kim" || m.element === "moc" ? "72%" : "62%";
+  return {
+    background: `radial-gradient(circle at 28% 24%, ${m.accent} 0%, ${m.primary} ${centerStop})`,
+    borderColor: m.border,
+    color: m.text,
+  };
+});
 function fmtBirthClean(bd) {
   if (!bd) return "";
   const [d, t] = String(bd).split("T");
@@ -337,6 +402,17 @@ async function submitChangePassword() {
       <button class="ub-pill" @click="toggleUserMenu" :title="personLabel" :aria-expanded="showMenu">
         <span class="ub-avatar">名</span>
         <span class="ub-name">{{ displayName }}</span>
+        <span
+          v-if="avatarBadgeMeta"
+          class="ub-avatar-badge"
+          :class="`is-${avatarBadgeMeta.element}`"
+          data-test="ub-avatar-badge"
+          :data-element="avatarBadgeMeta.element"
+          :style="avatarBadgeStyle"
+          :title="avatarBadgeLabel"
+          :aria-label="avatarBadgeLabel"
+          role="img"
+        >{{ avatarBadgeMeta.han }}</span>
         <span class="ub-role" :class="{ 'is-owner': isOwner }">{{ userRole }}</span>
         <span class="ub-caret">▾</span>
       </button>
@@ -566,6 +642,20 @@ async function submitChangePassword() {
 .ub-guest:hover { background: var(--read-cite-bg); }
 
 .ub-avatar { font-size: 0.95em; }
+.ub-avatar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -1px 3px rgba(0, 0, 0, 0.28);
+}
 .ub-name { font-weight: 600; }
 .ub-role {
   font-size: 0.72rem;
