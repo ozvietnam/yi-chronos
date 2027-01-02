@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from api.main import app
+from engine.yi_wiki.strata12 import route_progressive_reading
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 from engine.yi_wiki.strata12_research import search_lexicon_4col
 
@@ -61,6 +62,33 @@ def test_pack_co_tich_nen_structure_and_clean_prose():
         assert not _CAMPBELL_RE.search(joined)
         for bad in _FORBIDDEN_DEV_TOKENS:
             assert bad not in joined, f"{mono['slug']} rò token {bad}"
+
+    rule_cards = doc.get("rule_cards") or []
+    assert len(rule_cards) >= 60
+    seen_card_ids: set[str] = set()
+    for card in rule_cards:
+        cid = card["card_id"]
+        assert cid not in seen_card_ids
+        seen_card_ids.add(cid)
+        assert card["source_license_spdx"] == "PUBLIC-DOMAIN", cid
+        assert card["exact_span_verified"] is True, cid
+        assert card["status"] == "published", cid
+        assert card["when_ast"] != {"op": "HAS_KEY", "field": "school_active"}, cid
+        prose = "\n".join(
+            [
+                card.get("primary_statement_vi", ""),
+                card.get("reversed_statement_vi", ""),
+                card.get("why_root_vi", ""),
+            ]
+        )
+        assert not _CJK_RE.search(prose), f"{cid} lẫn chữ Hán trong lời Việt"
+        assert not _CAMPBELL_RE.search(prose), cid
+        for bad in _FORBIDDEN_DEV_TOKENS:
+            assert bad not in prose, f"{cid} rò token {bad}"
+        for sc in card["demo_scenarios"]:
+            routed = route_progressive_reading(card["school"], sc["facts"], [card], is_paid_reading=True)
+            assert routed["tier"] == "TIER_1_12STRATA", (cid, sc["id"])
+            assert bool(routed["tier1_cards"][0]["is_reversed"]) == bool(sc["expect_reversed"]), (cid, sc["id"])
 
 
 def test_lexicon_4col_exceeds_4100_and_all_16_schools_at_least_100():

@@ -6,7 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from engine.yi_wiki.strata12 import init_strata12_schema
+from engine.yi_wiki.strata12 import init_strata12_schema, route_progressive_reading
 from engine.yi_wiki.strata12_packs import get_merged_monographs, sync_all_to_sqlite
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 from engine.yi_wiki.strata12_research import build_debate_graph, search_lexicon_4col
@@ -36,8 +36,22 @@ def test_pack_mui3_structure_counts_and_diamond_complete():
     assert PACK_PATH.exists()
     pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
     assert pack["pack_id"] == "pack_tam_thuc_thiet_ban_than_so"
-    assert pack["rule_cards"] == []
+    assert len(pack["rule_cards"]) >= 60
     assert len(pack["monographs"]) == 29
+
+    seen_card_ids: set[str] = set()
+    for card in pack["rule_cards"]:
+        cid = card["card_id"]
+        assert cid not in seen_card_ids
+        seen_card_ids.add(cid)
+        assert card["source_license_spdx"] == "PUBLIC-DOMAIN", cid
+        assert card["exact_span_verified"] is True, cid
+        assert card["status"] == "published", cid
+        assert card["when_ast"] != {"op": "HAS_KEY", "field": "school_active"}, cid
+        for sc in card["demo_scenarios"]:
+            routed = route_progressive_reading(card["school"], sc["facts"], [card], is_paid_reading=True)
+            assert routed["tier"] == "TIER_1_12STRATA", (cid, sc["id"])
+            assert bool(routed["tier1_cards"][0]["is_reversed"]) == bool(sc["expect_reversed"]), (cid, sc["id"])
 
     # Kiểm số lượng hợp nhất từ điển 4 cột theo đúng chỉ tiêu Đợt 2 (31/12 21:00)
     assert search_lexicon_4col(query="", school="dai_luc_nham", limit=100)["total"] >= 30

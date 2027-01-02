@@ -5125,5 +5125,4404 @@
       "status": "published"
     }
   ],
-  "rule_cards": []
+  "rule_cards": [
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-01",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:thiet-ban:nguyen-duong",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+      "source_quote_zh": "數自天定，卦因時成，元堂一動而先後天判然。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gio_sinh_giao_canh_23h",
+        "value": true
+      },
+      "primary_statement_vi": "Theo khung tham chiếu cổ số (tính xác suất theo mô hình, không phải phán quyết cố định): hào Nguyên Đường giữ vai trò bản lề lật một trạng thái nhị phân từ quẻ Tiên Thiên nền sang quẻ Hậu Thiên chuyển pha, tách rõ nhịp nửa đầu và nửa sau của chu kỳ.",
+      "reversed_statement_vi": "Khi giờ sinh rơi vào khoảng giao canh 23 giờ đến 0 giờ (Dạ Tý): vị trí hào Nguyên Đường dễ nhảy sang hào khác tùy quy ước đổi ngày, bắt buộc lập song song hai phương án trước khi tra bảng.",
+      "why_root_vi": "Lật một hào trên cấu trúc sáu hào nhị phân làm đổi hoàn toàn quẻ chuyển pha Hậu Thiên, nên sai lệch ranh giới giờ Dạ Tý sẽ kéo lệch toàn bộ chuỗi suy diễn phía sau.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-01-base",
+          "label_vi": "Giờ sinh ổn định ngoài ranh giao canh 23 giờ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 6,
+            "hau_thien_menh_so": 4,
+            "gio_sinh_giao_canh_23h": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-01-rev",
+          "label_vi": "Giờ sinh chạm ngưỡng giao canh 23 giờ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 6,
+            "hau_thien_menh_so": 4,
+            "gio_sinh_giao_canh_23h": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-02",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:2640-2692",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "自“天地定位”，以至“水火不相射”者，先天之為體也。自“帝出乎震”，以至“成言乎艮”者，後天之為用也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_hieu_chinh_mui_gio_mat_troi",
+        "value": true
+      },
+      "primary_statement_vi": "Theo truyền thống Hà Lạc phối Thiết Bản (tham chiếu xác suất, không gán định mệnh): quẻ Tiên Thiên đóng vai trò thể nền giữ khung đối xứng gốc, còn quẻ Hậu Thiên đóng vai trò dụng thể hiện nhịp xoay chuyển thực tế theo thời gian sau khi định hào Nguyên Đường.",
+      "reversed_statement_vi": "Khi chưa hiệu chỉnh lịch sử đổi múi giờ và giờ chân mặt trời tại nơi sinh: mốc giờ Can Chi có thể lệch trọn một canh giờ, khiến cả cặp thể nền Tiên Thiên lẫn dụng pha Hậu Thiên bị trượt.",
+      "why_root_vi": "Tiên Thiên giữ trục đối xứng tĩnh còn Hậu Thiên biểu diễn dòng biến đổi theo thời điểm, nhưng độ chính xác của cả hai đều phụ thuộc vào giờ mặt trời thật lúc sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-02-base",
+          "label_vi": "Đã hiệu chỉnh múi giờ lịch sử và giờ mặt trời",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 3,
+            "khao_khac": "初刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-02-rev",
+          "label_vi": "Thiếu hiệu chỉnh múi giờ và giờ chân mặt trời",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 3,
+            "khao_khac": "初刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-03",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8436-8476",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "是故一分為二，二分為四，四分為八，八分為十六，十六分為三十二，三十二分為六十四。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+        "value": true
+      },
+      "primary_statement_vi": "Không gian sáu mươi bốn quẻ của Thiết Bản vận hành trên cấu trúc chia đôi sáu tầng hoàn chỉnh (đây là phép ánh xạ tổ hợp mang tính tham chiếu xác suất, không khẳng định tiền định): đổi hào Nguyên Đường là phép lật đúng một nấc nhị phân trong sáu vị trí quẻ để chuyển sang trạng thái mới.",
+      "reversed_statement_vi": "Với hồ sơ sinh giáp ranh tiết Lập Xuân mà chưa kiểm phút giao tiết thiên văn: trụ năm và cực âm dương khởi điểm có thể đổi hẳn sang năm kế cận, không chốt quẻ sáu hào duy nhất.",
+      "why_root_vi": "Hệ sáu hào nhị phân phủ kín sáu mươi bốn tổ hợp một cách tất định, song chỉ giữ tính tái lập khi mốc đổi năm theo tiết Lập Xuân được kiểm chứng chính xác tới từng phút.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-03-base",
+          "label_vi": "Ngày sinh cách xa ranh giới Lập Xuân hoặc đã kiểm phút giao tiết",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 9,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-03-rev",
+          "label_vi": "Sinh giáp ranh tiết Lập Xuân nhưng chưa kiểm mốc giao tiết",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 9,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-04",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:1316-1336",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "體無定用，惟變是用。用無定體，惟化是體。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "gio_sinh_giao_canh_23h",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Khi chỉ số Tiên Thiên Mệnh Số đã xác lập trên vòng mười hai cung (từ tháng âm lịch đếm thuận rồi lùi theo chi giờ sinh), bước chuyển sang giai đoạn sau linh hoạt theo bản mệnh số chứ không đóng cứng một khuôn duy nhất; kết quả chỉ mang tính tham chiếu xác suất theo cấu trúc lịch.",
+      "reversed_statement_vi": "Nếu sinh vào giờ giao canh 23 giờ hoặc thiếu bản in gốc đối chiếu: dừng ở tọa độ vòng mười hai nền tảng, tuyệt đối không bịa số điều văn hay tự nối sang quẻ chuyển pha một chiều.",
+      "why_root_vi": "Thể nền trên vòng mười hai cung biến đổi công dụng theo giờ sinh thực và số bản in gốc; thiếu một trong hai điều kiện biên thì không thể khẳng định chỉ số chuyển pha.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-04-base",
+          "label_vi": "Đủ Tiên Thiên Mệnh Số, giờ rõ và có bản in đối chiếu",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 7,
+            "gio_sinh_giao_canh_23h": false,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-04-rev",
+          "label_vi": "Có Tiên Thiên Mệnh Số nhưng thiếu bản in gốc hoặc giờ 23 giờ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 7,
+            "gio_sinh_giao_canh_23h": false,
+            "thieu_ban_in_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-05",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:the-dung-giao",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "體用交而人物之道于是乎備矣。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_tong_thai_huyen_bo_khao_khac",
+        "value": true
+      },
+      "primary_statement_vi": "Thể và dụng phải giao ứng mới trọn phép xét: chỉ số Hậu Thiên Mệnh Số từ một đến tám ánh xạ tọa độ chuyển pha về tám cung bát quái chuẩn (lấy số dư chia tám từ tổng Tiên Thiên và Bản Mệnh Số); đây là chỉ báo phân nhóm mang tính xác suất tham chiếu, phản ánh giai đoạn trưởng thành sau nhịp chuyển giữa thể nền và phần dụng.",
+      "reversed_statement_vi": "Cảnh báo khi bỏ qua Khảo Khắc mà chỉ lấy tổng Thái Huyền tính ra số Hậu Thiên đơn độc: tọa độ tám cung lúc này chỉ là nhãn nén thô, không đủ cơ sở để gán vào điều văn cá nhân.",
+      "why_root_vi": "Khi thể nền Tiên Thiên và dụng chuyển pha Hậu Thiên giao hội đúng nhịp mới hoàn chỉnh cấu trúc tọa độ, song giá trị tham chiếu chỉ đứng vững khi đi qua bước đối chiếu Khảo Khắc chứ không dùng phép cộng đơn lẻ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-05-base",
+          "label_vi": "Tính đủ Hậu Thiên Mệnh Số kèm quy trình Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 5,
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-05-rev",
+          "label_vi": "Dùng tổng Thái Huyền đơn độc bỏ Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 5,
+            "dung_tong_thai_huyen_bo_khao_khac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-06",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat:p51-am-duong-dung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "一陰一陽交，而天之用盡之矣。靜之始，則柔生焉。靜之極，則剛生焉。一柔一剛交，而地之用盡之矣。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_so_khac_cha_me",
+        "value": true
+      },
+      "primary_statement_vi": "Hai nửa Sơ Khắc và Chính Khắc trong hệ mười hai tịch quái hợp thành bảy trăm bốn mươi chín cặp đối cực âm dương chuẩn xác (Phục đối Cấu, Lâm đối Độn, Thái đối Bĩ); phép đối xứng này đóng vai trò thước đo cấu trúc có tính tham chiếu xác suất, không tự khẳng định cát hung.",
+      "reversed_statement_vi": "Khi đối chiếu sinh tiêu cha mẹ thực tế bị lệch với dự đoán Sơ Khắc: phải chuyển hướng dò sang khắc đối cực kế tiếp, tuyệt đối không lấy bảng dự phòng thiên về Sơ Khắc để gán thay Chính Khắc.",
+      "why_root_vi": "Nguyên lý giao hòa âm dương đòi hỏi hai cực Sơ Khắc và Chính Khắc đối xứng chặt chẽ; lệch thông tin phụ huynh là tín hiệu đổi chiều sang cực còn lại.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-06-base",
+          "label_vi": "Khắc sinh xác lập rõ và khớp thông tin cha mẹ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-06-rev",
+          "label_vi": "Lệch sinh tiêu cha mẹ tại khắc hiện hành",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-nguyen-duong-07",
+      "monograph_slug": "thiet-ban-nguyen-duong-va-am-duong-quai",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:am-duong-nap-giap",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "陽生於北而成於南故乾始甲子而終以壬午隂生於南而成於北故坤始乙未而終以癸丑",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "khao_khac",
+            "value": "正刻"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_hieu_chinh_mui_gio_mat_troi",
+        "value": true
+      },
+      "primary_statement_vi": "Ở nhánh Chính Khắc, chiều phân cực dương nam âm nữ hay âm nam dương nữ đảo hướng đếm hào Nguyên Đường và chọn vế quẻ đối cực tương ứng; phép phân loại âm dương này chỉ là khung tham chiếu xác suất cổ truyền.",
+      "reversed_statement_vi": "Nếu chưa hiệu chỉnh múi giờ lịch sử và giờ mặt trời thực ở nơi sinh: nhánh Chính Khắc rất dễ bị lật nhầm sang Sơ Khắc, phải hiển thị song song cả hai quẻ đối cực để người xem tự kiểm chứng.",
+      "why_root_vi": "Cực dương khởi Bắc tiến Nam và cực âm khởi Nam về Bắc tạo quy tắc đổi chiều thuận nghịch theo giới tính và năm âm dương, rất nhạy với sai số giờ đồng hồ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-nd-07-base",
+          "label_vi": "Nhánh Chính Khắc đã hiệu chỉnh giờ mặt trời",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-nd-07-rev",
+          "label_vi": "Nhánh Chính Khắc nhưng thiếu hiệu chỉnh múi giờ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-01",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:thiet-ban:thai-huyen",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+      "source_quote_zh": "甲己子午九，乙庚丑未八，丙辛寅申七，丁壬卯酉六，戊癸辰戌五，巳亥單四數。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_tong_thai_huyen_bo_khao_khac",
+        "value": true
+      },
+      "primary_statement_vi": "Bảng Thái Huyền Số ánh xạ tất định mười Thiên Can và mười hai Địa Chi về dãy số đối xứng từ chín xuống bốn (tham chiếu cấu trúc số học cổ điển, không phải định luật tính cách): đây là từ điển nén giúp quy đổi bốn trụ lịch pháp thành đầu vào số phục vụ tra bảng.",
+      "reversed_statement_vi": "Cấm dùng tổng Thái Huyền Số đơn độc để suy thẳng phẩm chất cá nhân mà bỏ qua bước Khảo Khắc: do phép nén nhiều-về-một có tỷ lệ đụng độ cao, hai người khác hẳn ngày sinh vẫn ra chung một tổng số.",
+      "why_root_vi": "Hàm ánh xạ hai mươi hai ký hiệu Can Chi về sáu giá trị từ bốn đến chín tạo nén thông tin mạnh trên vòng sáu mươi Hoa Giáp nên bắt buộc kèm bước đối chiếu khắc sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-01-base",
+          "label_vi": "Dùng bảng Thái Huyền kết hợp Khảo Khắc đầy đủ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 8,
+            "khao_khac": "初刻",
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-01-rev",
+          "label_vi": "Dùng tổng Thái Huyền đơn độc bỏ Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 8,
+            "khao_khac": "初刻",
+            "dung_tong_thai_huyen_bo_khao_khac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-02",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:nhat-dong-nhat-tinh",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "一動一靜交，而天地之道盡之矣。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 0
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_ban_in_goc",
+        "value": true
+      },
+      "primary_statement_vi": "Một động một tĩnh giao nhau mà phép biến hóa trời đất đủ trọn: từ bộ số Can Chi quy đổi qua Thái Huyền, Thiết Bản tách riêng nhóm số lẻ dương động (Thiên Số) và nhóm số chẵn âm tĩnh (Địa Số) để cân đối hai vế khi lập tọa độ quẻ nền; đây là quy tắc phân hoạch số học mang tính tham chiếu, không gắn ý nghĩa giàu nghèo.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc để đối chiếu bước nạp quái cuối cùng: chỉ giữ kết quả phân tách Thiên Số và Địa Số ở mức cấu trúc toán học, tuyệt đối không suy đoán hay tự điền số điều văn.",
+      "why_root_vi": "Sự đối ngẫu giữa vế động lẻ và vế tĩnh chẵn tạo cặp biến số tất định khi dựng quẻ nền, nhưng bước tra câu thơ vẫn bị khóa cứng theo sự hiện diện của bản in gốc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-02-base",
+          "label_vi": "Đủ bản in gốc đối chiếu sau khi tách Thiên Số và Địa Số",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 5,
+            "hau_thien_menh_so": 2,
+            "dieu_van_found_count": 3,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-02-rev",
+          "label_vi": "Thiếu bản in gốc đối chiếu câu điều văn",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 5,
+            "hau_thien_menh_so": 2,
+            "dieu_van_found_count": 0,
+            "thieu_ban_in_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-03",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:thai-huyen-nap-am",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "大衍之數五十其用四十有九以兩干兩支之合數於四十九内減之餘數滿十去之餘一六為水二七為火三八為木四九為金",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+        "value": true
+      },
+      "primary_statement_vi": "Phép lấy tổng bốn số Thái Huyền của hai trụ Can Chi trừ vào bốn mươi chín rồi rút phần dư chia mười cho ra cùng kết quả Ngũ Hành Nạp Âm (khớp sáu mươi trên sáu mươi cặp giữa Thiết Bản và Bát Tự); đây là đồng nhất thức số học tham chiếu, không mang tính tiên tri cá nhân.",
+      "reversed_statement_vi": "Khi ngày sinh nằm sát ranh giới tiết Lập Xuân mà chưa kiểm phút giao tiết: thiên can và địa chi của trụ năm có thể lệch sang cặp kế cận, làm sai toàn bộ phép trừ bốn mươi chín và Nạp Âm.",
+      "why_root_vi": "Phép rút phần dư từ tổng Thái Huyền khớp trọn vòng năm pha Ngũ Hành trên sáu mươi Hoa Giáp, nên sai một trụ năm ở giao tiết sẽ làm lệch toàn bộ chuỗi quy đổi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-03-base",
+          "label_vi": "Trụ năm xác định rõ ngoài ranh giới Lập Xuân",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 10,
+            "hau_thien_menh_so": 6,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-03-rev",
+          "label_vi": "Sinh sát ranh Lập Xuân nhưng chưa kiểm phút giao tiết",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 10,
+            "hau_thien_menh_so": 6,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-04",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:7241-7283",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "朱子謂其位則太陽一、少陰二、少陽三、太陰四。其數則太陽九、少陰八、少陽七、太陰六。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gio_sinh_giao_canh_23h",
+        "value": true
+      },
+      "primary_statement_vi": "Phải tách rạch ròi giữa Vị (thứ tự đếm cung Tiên Thiên Mệnh Số từ một đến mười hai trên vòng địa chi, vốn luôn lệch số lẻ so với cách đếm Cung Mệnh Tứ Trụ hiện đại) và Số (trọng số Thái Huyền từ bốn đến chín); hai trục này chỉ dùng để định vị tọa độ tham chiếu, không suy đoán số may rủi.",
+      "reversed_statement_vi": "Khi giờ sinh rơi vào giao canh 23 giờ đến 0 giờ: chỉ số chi giờ thay đổi làm vị trí cung Tiên Thiên dịch chuyển một bước, bắt buộc trình bày hai bộ tọa độ song song thay vì chốt một số.",
+      "why_root_vi": "Nhầm lẫn giữa chỉ số thứ tự vị trí và giá trị số Thái Huyền sẽ phá vỡ quy tắc đếm thuận nghịch; độ lệch một chi giờ quanh 23 giờ làm đổi ngay chỉ số Vị.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-04-base",
+          "label_vi": "Tiên Thiên Mệnh Số rõ ràng và tách bạch Vị với Số",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 11,
+            "gio_sinh_giao_canh_23h": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-04-rev",
+          "label_vi": "Giờ sinh giao canh 23 giờ làm dịch tọa độ Vị",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 11,
+            "gio_sinh_giao_canh_23h": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-05",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:235-264",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "大數不足而小數常盈者，何也？以其大者不可見，而小者可見也。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "dung_tong_thai_huyen_bo_khao_khac",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "lech_kiem_chung_luc_than",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Kiểm đo thực nghiệm cho thấy từ hơn một triệu cấu hình ngày giờ sinh, phép quy đổi sang Bản Mệnh Số chỉ giữ lại tối đa bảy trăm năm mươi giá trị (hệ số nén hơn một nghìn ba trăm tám mươi lần) và thu gọn tiếp về tám mức Hậu Thiên Mệnh Số; do đó mọi con số chỉ là khung phân lớp văn hóa có xác suất trùng lớn.",
+      "reversed_statement_vi": "Nếu dùng tổng số Thái Huyền bỏ qua Khảo Khắc hoặc khi đối chiếu Lục Thân bị lệch: độ nén cực đại khiến mã số trùng lặp mất giá trị phân biệt cá nhân, phải dừng suy diễn đặc điểm riêng.",
+      "why_root_vi": "Không gian nhỏ đếm được nhưng thiếu chi tiết so với thực tế phức tạp của đời sống; chính độ nén cao của phép quy đổi đòi hỏi rào chắn kiểm chứng gia đạo.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-05-base",
+          "label_vi": "Nhận thức đúng bản chất nén 750 trạng thái và qua Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 3,
+            "dung_tong_thai_huyen_bo_khao_khac": false,
+            "lech_kiem_chung_luc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-05-rev",
+          "label_vi": "Bỏ Khảo Khắc hoặc lệch Lục Thân trên hệ nén mạnh",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 3,
+            "dung_tong_thai_huyen_bo_khao_khac": true,
+            "lech_kiem_chung_luc_than": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-06",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:thu-han-tru-da",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "暑、寒、晝、夜交，而天之變盡之矣。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_hieu_chinh_mui_gio_mat_troi",
+        "value": true
+      },
+      "primary_statement_vi": "Nhịp nóng lạnh và ngày đêm xoay chuyển liên tục làm nền cho phép tính thời gian cổ học: Thiên Can của giờ sinh được tính tất định từ Thiên Can ngày qua phép Ngũ Thử Độn chu kỳ sáu mươi giờ, từ đó ấn định đồng thời giá trị Thái Huyền của giờ, Nhật Mệnh, Thời Vận và ngưỡng phân định Sơ Khắc hay Chính Khắc (xác suất tham chiếu theo mô hình lịch pháp, không phải tiền định).",
+      "reversed_statement_vi": "Khi thiếu hiệu chỉnh múi giờ lịch sử và giờ mặt trời thực tại địa phương: chỉ số chi giờ dễ sai một nấc, kéo theo sai cả Thiên Can giờ Ngũ Thử Độn lẫn tổng Thái Huyền và nhãn Sơ Khắc hay Chính Khắc.",
+      "why_root_vi": "Chu kỳ nóng lạnh ngày đêm cùng vòng sáu mươi giờ liên kết chặt Can ngày với Can–Chi giờ; sai một canh giờ đồng hồ là đổi ngay cả mã số Thái Huyền lẫn ngưỡng Khảo Khắc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-06-base",
+          "label_vi": "Giờ mặt trời chuẩn xác định đúng Ngũ Thử Độn và khắc sinh",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-06-rev",
+          "label_vi": "Chưa hiệu chỉnh múi giờ mặt trời làm lệch Ngũ Thử Độn",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-thai-huyen-07",
+      "monograph_slug": "thiet-ban-thai-huyen-va-dia-chi-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:phan-bac-so-muc",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "有一物之物，有十物之物，有百物之物，有千物之物，有萬物之物，有億物之物，有兆物之物。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 0
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "dieu_van_found_count",
+            "value": 0
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Hệ thống cổ số phân tầng chỉ mục rõ ràng từ bậc một tới hàng trăm, hàng nghìn, hàng vạn: sau khi quy đổi Can Chi qua bảng Thái Huyền và cộng bước dịch theo số bản mệnh để tra đúng vị trí trong kho điều văn bản in thật, lời văn cổ chỉ được đọc như gợi ý tham chiếu xác suất theo đúng bậc chỉ mục đối chiếu, không phải mệnh đề phán định tuyệt đối.",
+      "reversed_statement_vi": "Khi số lượng câu điều văn tìm thấy trong bản in gốc bằng không hoặc chưa đủ bảng nạp quái đối chiếu: giữ trống phần lời thơ điều văn, tuyệt đối không mượn câu từ ấn bản khác hay tự đặt lời thế chỗ.",
+      "why_root_vi": "Phép phân bậc chỉ số hàng nghìn hàng vạn giúp định vị chính xác từng điều văn trong bản in gốc; nếu khóa chỉ mục trỏ vào ô trống thì phải dừng lại trung thực thay vì ghép nhầm câu bên cạnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-th-07-base",
+          "label_vi": "Tìm thấy điều văn thật trong bản in gốc đối chiếu",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-th-07-rev",
+          "label_vi": "Không tìm thấy điều văn trong bản in gốc (dừng trung thực)",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 0,
+            "thieu_ban_in_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-01",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:thiet-ban:luc-than",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96",
+      "source_quote_zh": "凡數先驗父母兄弟，符合則進，不合則更刻再考。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_kiem_chung_luc_than",
+        "value": true
+      },
+      "primary_statement_vi": "Phép Thiết Bản truyền thống dùng dữ kiện gia đình đã biết (tuổi cha mẹ, số anh chị em) để hiệu chuẩn khắc sinh trước khi đọc các điều văn còn lại; đây là quy trình kiểm chứng tham chiếu theo xác suất khớp lịch sử cá nhân, không phải phép đoán định mệnh.",
+      "reversed_statement_vi": "Khi kiểm chứng Lục Thân bị lệch quá ba lần đổi khắc hoặc thiếu phản hồi xác thực từ quá khứ: dừng gán ghép điều văn ngay lập tức và trả kết quả về trạng thái chưa xác minh.",
+      "why_root_vi": "Nguyên tắc thử sai của cổ nhân đòi hỏi phải khớp dữ kiện Lục Thân đã xảy ra mới đi tiếp; không khớp thì không được ép câu điều văn vào hồ sơ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-01-base",
+          "label_vi": "Dữ kiện Lục Thân đối chiếu khớp trong khung hiệu chuẩn",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "tien_thien_menh_so": 7,
+            "lech_kiem_chung_luc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-01-rev",
+          "label_vi": "Lệch kiểm chứng Lục Thân sau nhiều vòng đổi khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "tien_thien_menh_so": 7,
+            "lech_kiem_chung_luc_than": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-02",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:huu-so-tan",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "物之大者無若天地，然而亦有所盡也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 0
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_ban_in_goc",
+        "value": true
+      },
+      "primary_statement_vi": "Ngay cả hệ thống rộng lớn như trời đất cũng đều có giới hạn bao phủ: đo kiểm thực chứng trên gần mười chín nghìn điều văn cho thấy khoảng bảy mươi phần trăm câu chữ mang sắc thái trung tính chung chung dễ hợp với số đông, còn hơn một phần tư nhắc tới quan hệ gia đình; vì vậy cần đọc bằng lý trí đối chiếu xác suất thay vì tin ngay một câu trùng hợp đơn lẻ.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc để đối soát tỷ lệ nền và ngữ cảnh toàn bộ cụm câu: tuyệt đối không trích rời một câu trung tính để tạo cảm giác đúng chính xác về hoàn cảnh gia đình.",
+      "why_root_vi": "Mọi hệ thống quy nạp đều có điểm giới hạn của nó, nên tỷ lệ câu trung tính chiếm đa số trong kho điều văn đòi hỏi phải đối soát bản in gốc và bối cảnh toàn cụm thay vì đánh giá theo cảm giác trùng khớp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-02-base",
+          "label_vi": "Đọc điều văn kèm nhận thức tỷ lệ câu trung tính trên bản in gốc",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "tien_thien_menh_so": 3,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-02-rev",
+          "label_vi": "Thiếu bản in gốc đối soát cụm câu điều văn",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 0,
+            "tien_thien_menh_so": 3,
+            "thieu_ban_in_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-03",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:can-khon-phu-mau",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "乾坤位隂陽之極故子午丑未配於甲壬乙癸父母總攝内外之義",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_so_khac_cha_me",
+        "value": true
+      },
+      "primary_statement_vi": "Phép Càn Khôn lưu độ số dùng hai bảng số song song ứng với cung Càn (cha) và cung Khôn (mẹ) tách nhau cố định sáu trăm linh hai đơn vị trên mười hai con giáp từ hào Phụ Mẫu; đây là mô hình mã hóa truyền thống để tham chiếu xác suất, không khẳng định quan hệ nhân quả vật lý từ trụ năm.",
+      "reversed_statement_vi": "Nếu sinh tiêu thật của cha mẹ khác với con giáp rút từ hào Phụ Mẫu Sơ Khắc: phải báo lệch Sơ Khắc và yêu cầu dò sâu thêm theo khắc phân, không ép số lưu độ vào câu kết luận.",
+      "why_root_vi": "Cấu trúc song song Càn Khôn là bảng ánh xạ số học cố định theo mười hai chi, cần xác nhận thực tế con giáp cha mẹ trước khi sử dụng bước tiếp theo.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-03-base",
+          "label_vi": "Áp dụng bảng Càn Khôn lưu độ khi sinh tiêu cha mẹ phù hợp",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "hau_thien_menh_so": 2,
+            "lech_so_khac_cha_me": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-03-rev",
+          "label_vi": "Lệch sinh tiêu cha mẹ thật so với hào Phụ Mẫu Sơ Khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "hau_thien_menh_so": 2,
+            "lech_so_khac_cha_me": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-04",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:thap-nhi-sinh-tieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "考原曰十二辰禽象子鼠丑牛寅虎卯辰龍巳蛇午馬未羊申猴酉雞戌狗亥猪其說相沿已久",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "lech_so_khac_cha_me",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "lech_kiem_chung_luc_than",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Kiểm toán toàn phần sáu mươi Hoa Giáp cho thấy dù Phục Thần đã bổ sung đủ sáu mươi trên sáu mươi trụ năm, phân bố con giáp cha mẹ vẫn lệch cực mạnh: ba chi Dần, Thân, Dậu bằng không hoàn toàn, còn Tỵ, Ngọ, Hợi chiếm nửa chu kỳ, và xác suất trùng ngẫu nhiên ít nhất một phụ huynh đạt gần mười sáu phần trăm.",
+      "reversed_statement_vi": "Khi cả sinh tiêu cha mẹ lẫn các mốc Lục Thân đều lệch ở bước Khảo Khắc hiện hành: đây là hệ quả bình thường của thiên lệch bảng số sơ cấp (đặc biệt với gia đình tuổi Dần, Thân, Dậu), cần dừng khẳng định.",
+      "why_root_vi": "Quy tắc chẵn lẻ Hà Lạc chỉ tạo hai mươi bảy trên sáu mươi tư quẻ khiến ba con giáp không bao giờ xuất hiện ở bước sơ khắc, nên không thể dùng độ khớp này như bằng chứng nhân quả.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-04-base",
+          "label_vi": "Đang ở bước Khảo Khắc và nắm rõ tỷ lệ nền 12 con giáp",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": false,
+            "lech_kiem_chung_luc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-04-rev",
+          "label_vi": "Lệch đồng thời sinh tiêu cha mẹ và kiểm chứng Lục Thân",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": true,
+            "lech_kiem_chung_luc_than": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-05",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat:p51-vong-tri",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "以不可得知而知之，是謂妄知也。以不可得言而言之，是謂妄言也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "lech_kiem_chung_luc_than",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dung_tong_thai_huyen_bo_khao_khac",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ngay cả khi bản in có đủ điều văn bản mệnh để đọc, việc thử lần lượt chín mươi sáu hoặc một trăm hai mươi khắc rồi chỉ giữ lại khắc có vẻ khớp nhất với quá khứ dễ tạo ảo giác trúng cao nếu thiếu kiểm định mù trên dữ liệu độc lập ngoài mẫu ban đầu.",
+      "reversed_statement_vi": "Khi việc kiểm chứng Lục Thân bị lệch hoặc người xem tự lấy tổng Thái Huyền bỏ qua bước Khảo Khắc: dừng suy diễn theo các điều văn đã tìm thấy để tránh rơi vào vọng tri và chọn lọc thiên lệch.",
+      "why_root_vi": "Thử hàng trăm khắc trên một kho câu lớn dễ gây khớp ngẫu nhiên quá mức với dữ kiện gia đình có sẵn; giữ ranh giới biết cái chưa kiểm chứng là kỷ luật cốt lõi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-05-base",
+          "label_vi": "Có điều văn bản in thật và chưa vi phạm rào kiểm chứng Lục Thân",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "lech_kiem_chung_luc_than": false,
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-05-rev",
+          "label_vi": "Có điều văn nhưng lệch Lục Thân hoặc bỏ Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "lech_kiem_chung_luc_than": true,
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-06",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:15134-15156",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "曆不能無差。今之學曆者，但知曆法，不知曆理。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_hieu_chinh_mui_gio_mat_troi",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Một giờ đồng hồ sai lệch tương ứng với sự dịch chuyển tới bốn khắc (lưới mười lăm phút mỗi khắc) hoặc năm khắc (lưới mười hai phút mỗi khắc); trước khi dùng thông tin Lục Thân để tinh chỉnh khắc sinh trên cặp Tiên Thiên và Hậu Thiên Mệnh Số, cần hiệu chuẩn lịch và giờ chân mặt trời trước tiên.",
+      "reversed_statement_vi": "Khi chưa hiệu chỉnh múi giờ lịch sử hay chưa kiểm phút giao tiết Lập Xuân: không chốt khắc Lục Thân vì sai số đầu vào lịch pháp đang lớn hơn bề rộng của nhiều khắc liên tiếp.",
+      "why_root_vi": "Mọi hệ lịch và phép chia khắc đều có sai số tích lũy nếu bỏ qua lý lịch pháp; hiệu chuẩn đầu vào là điều kiện tiên quyết trước khi đối chiếu dữ liệu gia đình.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-06-base",
+          "label_vi": "Đủ Tiên Thiên và Hậu Thiên Mệnh Số sau khi hiệu chỉnh lịch pháp",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6,
+            "thieu_hieu_chinh_mui_gio_mat_troi": false,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-06-rev",
+          "label_vi": "Chưa hiệu chỉnh múi giờ mặt trời hoặc ranh Lập Xuân",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6,
+            "thieu_hieu_chinh_mui_gio_mat_troi": true,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s1-luc-than-07",
+      "monograph_slug": "thiet-ban-ba-cua-luc-than-va-gia-dinh",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat:p56-luong-luan",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "齊景公嘗一日問政于孔子。孔子對曰：君君、臣臣、父父、子子。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "khao_khac",
+            "value": "初刻"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "lech_so_khac_cha_me",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ở tầng Sơ Khắc khi tra câu Lục Thân, các mô tả về cha mẹ và anh em chỉ nên đọc như gợi ý bối cảnh trách nhiệm và ứng xử gia đình có xác suất tham khảo theo văn hóa cổ truyền, tuyệt đối không dùng làm lời quy kết bất hòa hay xung khắc gia đạo.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc đối chiếu hoặc sinh tiêu cha mẹ thật lệch với Sơ Khắc: dừng đọc câu điều văn Lục Thân và giữ khuyến nghị chung về đối thoại tôn trọng trách nhiệm từng thành viên.",
+      "why_root_vi": "Đạo lý luân thường cổ điển đặt trọng tâm ở trách nhiệm hành xử giữa cha con và anh em, không phụ thuộc vào việc một ô số sơ khắc có trùng hay thiếu bản in.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s1-lt-07-base",
+          "label_vi": "Sơ Khắc đủ bản in và khớp sinh tiêu phụ huynh",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "thieu_ban_in_goc": false,
+            "lech_so_khac_cha_me": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s1-lt-07-rev",
+          "label_vi": "Sơ Khắc nhưng thiếu bản in gốc hoặc lệch sinh tiêu cha mẹ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "thieu_ban_in_goc": false,
+            "lech_so_khac_cha_me": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-01-bat-khac-thap-khac",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-51:nhat-nguyet-tinh-than",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "日為暑，月為寒，星為晝，辰為夜。暑、寒、晝、夜交，而天之變盡之矣。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_hieu_chinh_mui_gio_mat_troi",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "gio_sinh_giao_canh_23h",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo phép lượng tử hóa thời gian trong Thiết Bản (khung tham chiếu xác suất, không phải phán định cố định): mỗi giờ địa chi dài 120 phút được chia thành Bát Khắc (8 khắc, mỗi khắc 15 phút, tổng 96 ô cả ngày) hoặc Thập Khắc (10 khắc, mỗi khắc 12 phút, tổng 120 ô cả ngày) để xác định tọa độ tra bảng điều văn.",
+      "reversed_statement_vi": "Khi giờ sinh chưa quy đổi đúng lịch sử thay đổi múi giờ dân sự Bắc hoặc Nam trước năm 1975, chưa hiệu chỉnh giờ chân mặt trời địa phương, hoặc rơi sát ranh giới giao canh 23 giờ đến 0 giờ: sai lệch 1 giờ đồng hồ tương ứng dịch 4 đến 5 khắc liên tiếp, bắt buộc lập song song hai phương án khắc trước khi tra bảng.",
+      "why_root_vi": "Bám nguyên lý phân tầng thời gian đa quy mô (ngày đêm chia nhỏ thành từng khắc đều nhau) và giữ tính tái lập khi đổi thời gian liên tục sang ô rời rạc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-01-chuan",
+          "label_vi": "Giờ sinh đã quy đổi múi giờ thực và rõ khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": false,
+            "gio_sinh_giao_canh_23h": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-01-dao",
+          "label_vi": "Chưa hiệu chỉnh giờ mặt trời hoặc rơi giao canh 23 giờ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "thieu_hieu_chinh_mui_gio_mat_troi": true,
+            "gio_sinh_giao_canh_23h": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-02-doi-cuc-so-chinh-khac",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-51:am-duong-doi-cuc",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "動之始，則陽生焉。動之極，則陰生焉。一陰一陽交，而天之用盡之矣。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "khao_khac",
+            "value": "正刻"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "khong_co_chi_muc_ban_in",
+        "value": true
+      },
+      "primary_statement_vi": "Kiểm toán toàn bộ bảng 1.500 ô Tịch Quái (750 giá trị Bản Mệnh Số nhân hai khắc) cho thấy 749 trên 749 cặp giữa Sơ Khắc và Chính Khắc tuân thủ đối xứng đối cực tuyệt đối (như Phục đối Cấu, Lâm đối Độn, Thái đối Phủ); vì vậy ô Chính Khắc khuyết duy nhất ở số 700 phải suy từ quẻ đối cực thay vì dùng bảng đơn giản dự phòng vốn thiên lệch 91,74 phần trăm về phía Sơ Khắc.",
+      "reversed_statement_vi": "Khi hệ thống thiếu hoàn toàn chỉ mục bản in cho cặp khắc và Bản Mệnh Số đang xét: dừng suy diễn quẻ Tịch Quái và không mượn bảng đơn giản dự phòng để tránh lật ngược cực tính âm dương của cấu trúc tra bảng.",
+      "why_root_vi": "Đối xứng nhị cực âm dương bảo đảm hai pha Sơ Khắc và Chính Khắc luôn tạo cặp đối lập hoàn chỉnh, ngăn lỗi tráo quẻ khi một ô đơn lẻ bị mờ trên bản khắc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-02-chuan",
+          "label_vi": "Chính Khắc có chỉ mục bản in đối cực hợp lệ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "khong_co_chi_muc_ban_in": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-02-dao",
+          "label_vi": "Thiếu chỉ mục bản in tại Chính Khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "khong_co_chi_muc_ban_in": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-03-dinh-ly-chenh-le-cung-menh",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:thuan-so-nghich-so",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "自甲為一至壬為九陽數之始終也故歸乾易順數也乙為二至癸為十隂數之始終也故歸坤易逆數也",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_tong_thai_huyen_bo_khao_khac",
+        "value": true
+      },
+      "primary_statement_vi": "Tiên Thiên Mệnh Số trong Thiết Bản (đếm thuận từ cung Dần qua tháng sinh rồi đếm nghịch tới giờ sinh trên vòng 12 chi) luôn chênh một số lẻ so với công thức Cung Mệnh của Tứ Trụ hiện đại nên hai đại lượng cùng tên này khớp nhau đúng 0 trên 144 lá số; đây là phép gán tọa độ quy ước của từng môn học thuật, cần giữ tách bạch hoàn toàn khi tra bảng dịch số.",
+      "reversed_statement_vi": "Nếu bỏ qua bước Khảo Khắc phân định vị trí mà lấy thẳng tổng Thái Huyền Số hoặc ép ghép chỉ số Cung Mệnh của môn khác làm trục khởi số: dữ liệu sẽ trộn hệ quy chiếu và bị nén đụng độ mạnh, phải dừng gán số điều văn và quay lại kiểm chứng đúng bảng của Thiết Bản.",
+      "why_root_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư phân biệt rõ phép đếm thuận và phép đếm nghịch trên vòng số; giữ nguyên chiều đếm của từng cổ môn tránh sai lệch toàn bộ bảng tra.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-03-chuan",
+          "label_vi": "Giữ đúng Tiên Thiên Mệnh Số vòng 12 và qua Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 11,
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-03-dao",
+          "label_vi": "Dùng tổng Thái Huyền thay cho bước Khảo Khắc",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 11,
+            "dung_tong_thai_huyen_bo_khao_khac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-04-con-ban-khuyet-bi-so",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-61:tien-thoai-the-dung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "進太陽、少陽、太剛、少剛之體數，退太陰、少陰、太柔、少柔之體數，是謂太陽、少陽、太剛、少剛之用數。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khong_co_chi_muc_ban_in",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dieu_van_found_count",
+            "value": 0
+          }
+        ]
+      },
+      "primary_statement_vi": "Phép Cổn Bàn cộng bước nhảy bí số cố định vào số nền theo Hậu Thiên Mệnh Số (1 đến 8) và quẻ Tịch Quái để mở nhóm điều văn liên quan; hồ sơ kiểm toán ghi nhận 256 trên 288 cấu hình bản mệnh (88,89 phần trăm) đủ cả 4 mục, còn 32 ô vẫn khuyết ít nhất một bí số nên chỉ hiển thị các mục đã xác minh.",
+      "reversed_statement_vi": "Khi bảng tra rơi vào 1 trong 32 ô chưa khôi phục đủ chỉ mục bản in hoặc không tìm thấy câu điều văn nào trong kho gốc: tuyệt đối để trống mục thiếu và báo rõ giới hạn tài liệu thay vì tự điền bước nhảy ước đoán.",
+      "why_root_vi": "Phép tiến thoái từ Thể sang Dụng trong Hoàng Cực Kinh Thế đòi hỏi đầy đủ bước dịch đã kiểm chứng; ô nào còn khuyết bí số thì để trống thay vì phỏng đoán.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-04-chuan",
+          "label_vi": "Có Hậu Thiên Mệnh Số và tìm thấy điều văn sạch",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 4,
+            "dieu_van_found_count": 4,
+            "khong_co_chi_muc_ban_in": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-04-dao",
+          "label_vi": "Khuyết chỉ mục bản in hoặc không có điều văn khớp",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 4,
+            "dieu_van_found_count": 0,
+            "khong_co_chi_muc_ban_in": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-05-luu-do-can-khon-ham-nen",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:can-khon-luu-do",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "乾天也故稱乎父坤地也故稱乎母震一索而得男故謂之長男巽一索而得女故謂之長女",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tron_truc_bac_nam_co_do",
+        "value": true
+      },
+      "primary_statement_vi": "Hai bảng Hệ Số Lưu Độ chạy song song theo cấp số cộng bước 50 (cung Càn cho cha từ 9003 đến 9553, cung Khôn cho mẹ từ 9605 đến 10155, cách nhau cố định 602 đơn vị và không giao nhau); đồng thời phép Bản Mệnh Số nén toàn bộ không gian hơn một triệu lá số về đúng 750 ô (tỷ lệ nén 1.382,4 trên 1) nên chỉ đóng vai trò khung tham chiếu văn hóa chung.",
+      "reversed_statement_vi": "Nếu trộn lẫn quy ước trục Nam trên của cổ đồ Hậu Thiên với bản đồ hiện đại hoặc gán nhầm dải Lưu Độ giữa hai cung: tọa độ chi và bước dịch số sẽ lệch khỏi bảng chuẩn, phải khóa lại đúng quy ước trục cổ trước khi giải mã.",
+      "why_root_vi": "Thuyết Quái quy định Càn tượng trưng cha và Khôn tượng trưng mẹ, tạo hai dải số song hành tách biệt nhưng mang tính nén cao nên không đồng nhất với định mệnh cá nhân.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-05-chuan",
+          "label_vi": "Đúng trục cổ đồ và tách bạch dải Càn – Khôn",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 6,
+            "tron_truc_bac_nam_co_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-05-dao",
+          "label_vi": "Trộn trục Bắc – Nam cổ đồ với quy ước hiện đại",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 6,
+            "tron_truc_bac_nam_co_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-06-cam-suy-chu-so-duoi",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:du-so-bo-thap",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "今按大衍之數五十其用四十有九以兩干兩支之合數於四十九内減之餘數滿十去之",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Trong quy trình tính số dư bỏ hàng chục (như phép cộng trừ theo mô-đun 10 và định vị 8 quái theo Lạc Thư Hậu Thiên), chữ số hàng đơn vị thu được chỉ là chỉ số tọa độ để mở đúng ô trong bảng tra cổ điển, hoàn toàn không mang hàm ý may rủi hay tốt xấu tự thân.",
+      "reversed_statement_vi": "Khi người đọc suy thẳng tốt hay xấu, cát hay hung chỉ từ chữ số đuôi của kết quả phép cộng dịch số: bác bỏ lối gán nhãn mê tín theo con số lẻ và nhắc rõ chữ số cuối chỉ là khóa tra mục lục.",
+      "why_root_vi": "Phép bỏ bội số mười trong thuật toán cổ nhằm thu gọn không gian địa chỉ tra cứu, không phải định luật đánh giá giá trị đạo đức hay phúc họa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-06-chuan",
+          "label_vi": "Dùng chữ số hàng đơn vị đúng vai trò chỉ mục tra bảng",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 5,
+            "suy_tot_xau_tu_chu_so_duoi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-06-dao",
+          "label_vi": "Suy tốt xấu trực tiếp từ chữ số đuôi",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 5,
+            "suy_tot_xau_tu_chu_so_duoi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-07-ngu-am-phoi-hau-thien",
+      "monograph_slug": "thiet-ban-ba-dai-bang-va-he-so-dich",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:ngu-am-phoi-so",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "蓋納音者以干支分配於五音而本音所生之五行即為其干支所納之音也",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_don_le_ngu_am_suy_tinh_cach",
+        "value": true
+      },
+      "primary_statement_vi": "Bảng phối Ngũ Âm ánh xạ cặp Tiên Thiên Mệnh Số và Can năm thành năm trọng số từ 1 đến 5 (Vũ đến Cung) để cộng vào bước lập Bản Mệnh Số; cấu trúc bảng phân bổ đều mỗi âm 24 trên 120 ô nhưng hai hàng (3, 4) và (11, 12) trùng hệt nhau, cho thấy đây chỉ là lớp trọng số trung gian có tính nén cao.",
+      "reversed_statement_vi": "Nếu tách rời một nhãn Ngũ Âm đơn lẻ (như Cung, Thương, Giác, Chủy, Vũ) để suy thẳng tính cách hay phẩm chất con người mà không đối chiếu toàn bộ bảng số: dừng suy diễn tâm lý từ một trọng số trung gian vốn có sẵn các cặp hàng trùng lặp.",
+      "why_root_vi": "Hệ Ngũ Âm trong cổ thư nối âm luật với vòng năm pha Ngũ hành để lập tọa độ số học, không thể dùng thay cho quan sát hành vi thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-07-chuan",
+          "label_vi": "Dùng Ngũ Âm làm trọng số lập Bản Mệnh kèm điều văn",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "dung_don_le_ngu_am_suy_tinh_cach": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-07-dao",
+          "label_vi": "Dùng đơn lẻ Ngũ Âm để suy đoán tính cách",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "dung_don_le_ngu_am_suy_tinh_cach": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-08-hien-phuc-60-hoa-giap",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:luc-giap-bat-quai",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "納之為言受也容受六甲於八卦中也",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_xau_cho_phuc_than",
+        "value": true
+      },
+      "primary_statement_vi": "Kiểm toán toàn bộ 60 trụ Lục Thập Hoa Giáp trong phép Khảo Khắc cho thấy cấu trúc phủ kín 60 trên 60 trụ năm với 0 trường hợp bỏ sót: 48 trụ (80 phần trăm) có hào Phụ Mẫu hiện trực tiếp và 12 trụ (20 phần trăm) dùng cơ chế mượn Phục Thần ẩn dưới bản cung để giữ đủ ánh xạ.",
+      "reversed_statement_vi": "Tuyệt đối không gán định kiến xấu hoặc kém may mắn cho 12 trụ năm rơi vào trạng thái Phục Thần: ẩn hay hiện chỉ là quy ước phân hoạch tổ hợp trên vòng 60 trạng thái nhằm tránh lỗi khuyết hào khi tra bảng.",
+      "why_root_vi": "Phép nạp Lục Giáp vào tám quẻ bảo đảm mọi trụ Can Chi đều có chỗ quy chiếu xác định, giúp thuật toán khép kín hoàn toàn trên chu kỳ 60.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-08-chuan",
+          "label_vi": "Đọc trung tính phân hoạch 48 Hiển và 12 Phục Thần",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "gan_nhan_xau_cho_phuc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-08-dao",
+          "label_vi": "Gán nhãn xấu cho 12 trụ Phục Thần",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "gan_nhan_xau_cho_phuc_than": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-09-chan-le-ha-quai-27-que",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:thiet-ban-ha-quai",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "天地定位山澤通氣雷風相薄水火不相射八卦相錯",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_tong_thai_huyen_bo_khao_khac",
+        "value": true
+      },
+      "primary_statement_vi": "Vì bước lập quẻ Khảo Khắc tách tổng số chẵn chia dư 10 làm hạ quái nên chữ số dư luôn rơi vào tập chẵn gồm 0, 2, 4, 6, 8; ràng buộc chẵn lẻ này khóa cứng hạ quái chỉ xuất hiện 4 trên 8 quái (Cấn 25/60, Khôn 12/60, Càn 12/60, Tốn 11/60), thu hẹp toàn bộ không gian 60 Hoa Giáp xuống 27 trên 64 quẻ và bỏ trống hoàn toàn cung Khảm hành Thủy (0 trên 60).",
+      "reversed_statement_vi": "Nếu thay thế phép phối số Hà Lạc chẵn lẻ của Khảo Khắc bằng tổng Thái Huyền Số mà vẫn gắn nhãn quẻ sơ khắc: cấu trúc phân bố 27 quẻ sẽ bị phá vỡ và cho kết quả sai lệch nguyên bản, phải giữ tách riêng hai bảng số.",
+      "why_root_vi": "Tính chất đồng dư chẵn lẻ của Bát Quái tạo ra độ nén cấu trúc có thể kiểm chứng toán học, nhắc người đọc hiểu giới hạn tổ hợp trước khi diễn giải.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-09-chuan",
+          "label_vi": "Lập quẻ Khảo Khắc đúng phép phối số Hà Lạc chẵn lẻ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 3,
+            "dung_tong_thai_huyen_bo_khao_khac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-09-dao",
+          "label_vi": "Trộn tổng Thái Huyền bỏ phép Khảo Khắc chẵn lẻ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 3,
+            "dung_tong_thai_huyen_bo_khao_khac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-10-thien-lech-con-giap-so-khac",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:hoan-hao-thuyet",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "所為換爻者亦人之換之以凑合其說非理氣自然不得不換者也",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_SINH",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_so_khac_cha_me",
+        "value": true
+      },
+      "primary_statement_vi": "Ngay cả khi đã bổ sung 12 trụ Phục Thần giúp chi Mão xuất hiện 3 trên 60 lần, ba con giáp Dần, Thân, Dậu vẫn bằng 0 trên 60 ở bước sơ khắc trong khi ba con giáp Tỵ (12), Ngọ (9), Hợi (9) gom tới 50 phần trăm chu kỳ 60 Hoa Giáp; vì vậy khoảng 6,25 phần trăm gia đình có cha mẹ thuộc nhóm khuyết chỉ có thể đối chiếu qua bước dò sâu từng khắc chứ không khớp tại sơ khắc.",
+      "reversed_statement_vi": "Khi sinh tiêu cha mẹ thực tế khác với con giáp dự đoán từ hào Phụ Mẫu sơ khắc: dừng khẳng định khắc đầu, không gượng ép đổi hào giải thích mà chuyển sang dò sâu cộng trừ khắc phân tới khi khớp sự thật gia đạo.",
+      "why_root_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư cảnh báo chống lối tự đổi hào để gượng ép cho khớp lời sách; khi dữ liệu gia đình lệch sơ khắc phải chuyển bước kiểm khắc sâu hơn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-10-chuan",
+          "label_vi": "Khớp sơ khắc hoặc chưa phát hiện lệch cha mẹ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-10-dao",
+          "label_vi": "Sinh tiêu cha mẹ thực tế lệch với sơ khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "lech_so_khac_cha_me": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-11-ty-le-khop-ngau-nhien",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-57:thien-nhan-bang-chung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "雖聖君在上，不能無小人，是難其為小人。雖庸君在上，不能無君子，是難其為君子。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_kiem_chung_luc_than",
+        "value": true
+      },
+      "primary_statement_vi": "Dưới mô hình xác suất độc lập đồng đều 1 trên 12 cho tuổi cha và mẹ, xác suất khớp ngẫu nhiên ít nhất một trong hai phụ huynh ngay ở sơ khắc là 23 trên 144 (15,97 phần trăm); nhận thức rõ mức nền gần 1 trên 6 này giúp người xem giữ tỉnh táo, xem việc khớp sơ khắc là bước sàng lọc giả thuyết chứ không phải bằng chứng siêu nhiên.",
+      "reversed_statement_vi": "Khi đối chiếu Lục Thân liên tiếp nhiều lần vẫn lệch hoặc thiếu phản hồi xác thực từ gia đình: tạm dừng gán điều văn mới, trả về trạng thái chưa xác minh để tránh rơi vào ngộ nhận trúng ngẫu nhiên.",
+      "why_root_vi": "Đặt đối chiếu Lục Thân dưới góc nhìn xác suất nền bảo vệ người dùng khỏi ảo giác chính xác giả tạo khi thử qua nhiều khung khắc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-11-chuan",
+          "label_vi": "Đối chiếu Lục Thân thuận và hiểu rõ xác suất nền 15,97 phần trăm",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 7,
+            "lech_kiem_chung_luc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-11-dao",
+          "label_vi": "Lệch kiểm chứng Lục Thân nhiều lần",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 7,
+            "lech_kiem_chung_luc_than": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-12-da-hao-phu-mau-gan-the",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:can-khon-luc-tu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "大五行出於乾坤者十二位出於六子者亦十二位合六子足以當乾坤之數",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "khao_khac",
+            "value": "初刻"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_xau_cho_phuc_than",
+        "value": true
+      },
+      "primary_statement_vi": "Trong 48 trụ Hoa Giáp có hào Phụ Mẫu hiện ở bước sơ khắc, có tới 35 trụ (72,92 phần trăm) xuất hiện từ 2 hào Phụ Mẫu trở lên và 28 trụ (58,33 phần trăm) mang từ 2 con giáp khác nhau nên phải chọn hào gần vị trí hào Thế nhất; ngược lại, cả 12 trụ Phục Thần đều duy nhất và không cạnh tranh.",
+      "reversed_statement_vi": "Nếu coi sự xuất hiện duy nhất của Phục Thần là điềm khuyết hãm hay đánh giá thấp hơn trường hợp đa hào hiện: đính chính ngay rằng Phục Thần giúp loại bỏ nhập nhằng đa hào và chỉ đóng vai trò nhánh tra cứu kỹ thuật.",
+      "why_root_vi": "Đối xứng sáu hào Nạp Giáp phân bố đều giữa Càn Khôn và Lục Tử; quy tắc ưu tiên gần hào Thế tạo bước chọn tất định khi có nhiều ứng viên.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-12-chuan",
+          "label_vi": "Áp dụng quy tắc gần hào Thế khi gặp đa hào Phụ Mẫu",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "gan_nhan_xau_cho_phuc_than": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-12-dao",
+          "label_vi": "Hiểu sai và gán nhãn xấu cho Phục Thần",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "gan_nhan_xau_cho_phuc_than": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-13-nap-am-dong-nhat-60",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:nap-am-cach-bat",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "法曰甲娶乙妻隔八生子子生孫而後行繼代其位",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_don_le_ngu_am_suy_tinh_cach",
+        "value": true
+      },
+      "primary_statement_vi": "Bảng 60 Hoa Giáp Nạp Âm theo chu kỳ 30 cặp (Kim, Hỏa, Mộc, Thủy, Thổ qua quy luật cách tám sinh con) trùng khớp 60 trên 60 giữa Thiết Bản và Bát Tự; giá trị Ngũ hành Nạp Âm của trụ ngày và trụ giờ quyết định tham số Nhật Mệnh và Thời Vận để xác lập bước Sơ Khắc hay Chính Khắc.",
+      "reversed_statement_vi": "Tuyệt đối không lấy đơn lẻ nhãn Ngũ Âm hay một hành Nạp Âm (ví dụ sinh năm hành Kim hay Mộc) để kết luận tính cách, nghề nghiệp hay cát hung hôn nhân mà tách khỏi cấu trúc tổng hợp của bảng số và bối cảnh sống thực.",
+      "why_root_vi": "Cơ chế cách tám sinh con tạo vòng tuần hoàn khép kín 60 trạng thái trên 5 pha, đảm bảo đồng nhất giữa hai môn ở lớp lịch pháp sơ cấp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-13-chuan",
+          "label_vi": "Dùng Nạp Âm 60 Hoa Giáp tính tham số Sơ Khắc và Chính Khắc",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 2,
+            "dung_don_le_ngu_am_suy_tinh_cach": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-13-dao",
+          "label_vi": "Dùng đơn lẻ Ngũ Âm hoặc Nạp Âm suy đoán tính cách",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 2,
+            "dung_don_le_ngu_am_suy_tinh_cach": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-14-can-bang-24-o-ngu-am",
+      "monograph_slug": "thiet-ban-khac-ban-hoa-giap-va-than-cu",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:luc-thap-nap-am",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "六十甲子之納音以金木水火土之音而明之也一六為水二七為火三八為木四九為金五十為土",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Ma trận 120 ô phối giữa 12 vị trí Tiên Thiên và 10 Thiên Can năm phân chia đồng đều tuyệt đối cho mỗi Ngũ Âm đúng 24 ô (20,00 phần trăm), cung cấp trọng số số học từ 1 đến 5 phục vụ bước dựng Bản Mệnh Số trong phạm vi bảng 60 Hoa Giáp.",
+      "reversed_statement_vi": "Khi gắn ý nghĩa hên xui hoặc phán tốt xấu dựa vào chữ số đuôi của trọng số âm luật hay mã số thu được từ bảng phối: phải loại bỏ ngay suy diễn dựa trên con số và trả về giải thích thuần túy về sự cân bằng tổ hợp.",
+      "why_root_vi": "Cân bằng 24 ô mỗi âm trên 120 ô thể hiện tính đối xứng của nhóm 10 nhân 12, không có con số hay âm vị nào mang định kiến tốt xấu tự thân.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-14-chuan",
+          "label_vi": "Giữ ma trận 120 ô Ngũ Âm ở vai trò tọa độ đối xứng",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 8,
+            "suy_tot_xau_tu_chu_so_duoi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-14-dao",
+          "label_vi": "Suy tốt xấu từ chữ số đuôi của trọng số",
+          "facts": {
+            "school_active": true,
+            "hau_thien_menh_so": 8,
+            "suy_tot_xau_tu_chu_so_duoi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-15-dai-van-cuong-luu-nien-muc",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:mo-long:dong-chi-tu-thuy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "上年冬至已屬今年今年冬至即屬明年天地之運皆自子始也",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+        "value": true
+      },
+      "primary_statement_vi": "Theo nguyên lý đa tầng thời gian (khung tham chiếu có xác suất, không phải phán định cố định): phép xem vận niên luôn đặt từng năm Lưu Niên lồng trong cửa sổ Đại Vận kéo dài 6 đến 10 năm để đọc xu hướng chuyển pha theo bối cảnh dài hạn, thay vì trích tách rời một câu thơ của năm đơn lẻ.",
+      "reversed_statement_vi": "Với người sinh vào tháng 1 hoặc tháng 2 dương lịch gần ranh giới tiết Lập Xuân và mùng 1 Tết âm lịch mà chưa kiểm chứng năm gốc: hai quy ước chuyển năm sẽ lệch toàn bộ chuỗi Can Chi năm sinh và kéo lệch hàng loạt điều văn Lưu Niên, bắt buộc đối chiếu rõ mốc giao tiết trước khi đọc.",
+      "why_root_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư chỉ rõ mốc chuyển vận năm theo tiết khí thiên văn; giữ đúng ranh giới giao tiết giúp tầng Đại Vận và Lưu Niên đồng bộ hệ quy chiếu.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-15-chuan",
+          "label_vi": "Năm gốc đã xác minh rõ ràng theo tiết Lập Xuân",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 9,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-15-dao",
+          "label_vi": "Sinh giáp ranh Lập Xuân tháng 1–2 chưa kiểm chứng",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 9,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-16-lech-tuoi-mu-song-nien",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-55:ton-ich-ba-doi",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "仲尼曰：『殷因于夏禮，所損益可知也。周因于殷禮，所損益可知也。其或繼周者，雖百世可知也。』",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+        "value": true
+      },
+      "primary_statement_vi": "Đo thực nghiệm trên 40.000 lượt Lưu Niên (21.653 lượt có nhãn tuổi rõ) chứng minh bảng đánh số không bị trôi chỉ số (đỉnh khớp tại độ lệch 0 đạt 1.369 lượt): tỷ lệ khớp chính xác đạt 64,60 phần trăm, và khi tính trong biên cộng trừ 1 tuổi do chênh tuổi mụ và câu song niên thì đạt tới 87,66 phần trăm (và đạt 100 phần trăm trên 436 câu chữ Hán ghi tuổi trực tiếp).",
+      "reversed_statement_vi": "Khi năm sinh nằm giáp ranh tiết Lập Xuân hoặc chuyển đổi giữa tuổi mụ âm lịch và tuổi dương chưa được ghi chú minh bạch: độ lệch biên cộng trừ 1 tuổi sẽ chồng lên độ lệch năm gốc, yêu cầu hiển thị song song cả tuổi mụ lẫn tuổi tròn thay vì chốt cứng một năm.",
+      "why_root_vi": "Chu kỳ lịch nối tiếp qua các thế hệ chỉ duy trì độ chính xác khi các phần tăng giảm cộng trừ một năm ở điểm giao thời được làm rõ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-16-chuan",
+          "label_vi": "Đồng bộ rõ tuổi mụ và có điều văn khớp biên tuổi",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-16-dao",
+          "label_vi": "Chưa kiểm chứng mốc Lập Xuân làm lệch thêm 1 tuổi",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-17-letter-walk-80-tuoi",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:ban-nguyen:hoa-giap-tuan-hoan",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "從甲至巳越五年共六十月花甲周而復始",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trung_ma_luu_nien_chi_xet_don_le",
+        "value": true
+      },
+      "primary_statement_vi": "Chuỗi Lưu Niên tự động từ 1 đến 80 tuổi đi qua vòng 12 thanh xoay theo nhóm Tam Hợp năm sinh, Hậu Thiên Mệnh Số và Sơ hoặc Chính Khắc để chọn một trong 40 chữ cái (20 chữ lẻ cho tuổi 1 đến 79 và 20 chữ chẵn cho tuổi 2 đến 80, phủ đủ 1.600 trên 1.600 ô, riêng dải mở rộng khuyết tuổi 106).",
+      "reversed_statement_vi": "Khi hai cấu hình sinh khác nhau trùng vào cùng một mã chữ cái Lưu Niên hoặc xét đơn lẻ một chi năm hạn mà bỏ qua nền Đại Vận và Khảo Khắc: dừng suy diễn trực tiếp từ mã chữ cái trùng lặp, phải đối chiếu toàn bộ khung nền trước khi diễn giải.",
+      "why_root_vi": "Vòng Hoa Giáp tuần hoàn khiến các mã chữ cái lặp lại có quy luật giữa nhiều nhóm người; đọc độc lập một mã trùng mà thiếu khung nền sẽ mất độ phân biệt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-17-chuan",
+          "label_vi": "Tra chuỗi Lưu Niên 1..80 đầy đủ bối cảnh Đại Vận và Khắc",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "hau_thien_menh_so": 2,
+            "trung_ma_luu_nien_chi_xet_don_le": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-17-dao",
+          "label_vi": "Trùng mã chữ cái Lưu Niên nhưng xét đơn lẻ tách rời nền",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "初刻",
+            "hau_thien_menh_so": 2,
+            "trung_ma_luu_nien_chi_xet_don_le": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-18-luu-nien-thu-so-nen-81",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-54:tinh-tinh-hinh-the",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "夫意也者，盡物之性也。言也者，盡物之情也。象也者，盡物之形也。數也者，盡物之體也。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Phép Lưu Niên Thủ Số lấy chỉ số cơ sở 4 chữ số của Tứ Trụ cộng với số Can Chi từng năm (trừ 12.000 nếu vượt 13.000) để tra 2 điều văn mỗi năm; tuy nhiên mỗi chữ số cơ sở chỉ nhận 3 giá trị là 3, 4 hoặc 6 nên toàn bộ 518.400 lá số bị nén vào tối đa 81 nhóm (tỷ lệ nén 6.400 trên 1).",
+      "reversed_statement_vi": "Không được nhìn vào chữ số đuôi của chỉ số cơ sở hay mã điều văn Lưu Niên để đoán tốt xấu cát hung cá nhân: chỉ số này chỉ có sức phân biệt 81 nhóm thô, mọi điều văn thu được chỉ dùng làm gợi ý suy ngẫm.",
+      "why_root_vi": "Số học Hoàng Cực chỉ phản ánh cấu trúc khung thể đại cương chứ không nắm hết biến động cá thể, đặc biệt khi hàm tính có độ nén 6.400 trên 1.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-18-chuan",
+          "label_vi": "Đọc Lưu Niên Thủ Số như khung thể 81 nhóm tham khảo",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 7,
+            "suy_tot_xau_tu_chu_so_duoi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-18-dao",
+          "label_vi": "Suy tốt xấu từ chữ số đuôi của số Lưu Niên",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 7,
+            "suy_tot_xau_tu_chu_so_duoi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-19-di-ban-thiet-ban-luu-nien",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat-56:danh-thuc-di-ban",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+      "source_quote_zh": "是知名存實亡者，猶愈于名實俱亡者矣。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khong_co_chi_muc_ban_in",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chua_doi_chieu_di_ban_khac_go",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Đối chiếu 6.419 số điều văn giao nhau giữa hai ấn bản Thiết Bản lớn cho thấy 59,46 phần trăm khớp nguyên văn và 17,64 phần trăm bất đồng nội dung thực sự; bản chính đạt tỷ lệ khớp biên tuổi 87,69 phần trăm trong khi các dòng dùng bản dự phòng hay dị bản chỉ khớp tuyệt đối 11,39 đến 44,44 phần trăm, nên luôn phải giữ nguyên dấu nguồn bản in khi tra Lưu Niên.",
+      "reversed_statement_vi": "Khi mục tuổi hoặc số điều văn thiếu chỉ mục bản in hoặc chưa đối chiếu giữa các dị bản khắc gỗ khác nhau: dừng ghép nối câu giải thay thế, thông báo rõ phần dị bản khuyết thiếu để giữ trung thực văn bản.",
+      "why_root_vi": "Bảo toàn dấu vết văn bản (giữ cái danh và ghi chú độ tin cậy dị bản) tốt hơn nhiều so với việc trộn lẫn hay bịa nối câu chữ mất gốc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-19-chuan",
+          "label_vi": "Đủ chỉ mục bản in và đã ghi rõ nguồn bản chính hay dị bản",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "khong_co_chi_muc_ban_in": false,
+            "chua_doi_chieu_di_ban_khac_go": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-19-dao",
+          "label_vi": "Thiếu chỉ mục bản in hoặc chưa đối chiếu dị bản khắc gỗ",
+          "facts": {
+            "school_active": true,
+            "khao_khac": "正刻",
+            "khong_co_chi_muc_ban_in": true,
+            "chua_doi_chieu_di_ban_khac_go": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-20-kiem-mu-da-nien-bat-phan",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q12:thuong-hanh-bat-vong",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_quote_zh": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dieu_van_gay_hoang_mang_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Thử nghiệm kiểm mù trên 100 danh nhân lịch sử cho thấy điểm cảm xúc điều văn Lưu Niên ở năm đỉnh cao (+0,06) và năm biến cố (+0,12) không khác biệt có ý nghĩa thống kê, đồng thời 69,46 phần trăm trong số 11.238 câu Hán là câu trung tính phổ quát; vì vậy điều văn Lưu Niên chỉ dùng để soi chiếu kỷ luật hành động, không phải dự báo chắc chắn.",
+      "reversed_statement_vi": "Khi gặp điều văn cổ mang lời cảnh báo nặng nề về thọ yểu, tai họa hay gây hoang mang cực đoan: tuyệt đối bác bỏ lối đọc định mệnh hù dọa, giải nghĩa thành lời nhắc chủ động phòng ngừa rủi ro và giữ thói quen sống lành mạnh.",
+      "why_root_vi": "Hoàng Cực Kinh Thế nhấn mạnh lấy thực hành chân chất làm chuẩn; kết quả kiểm mù xác nhận điều văn cổ không có khả năng tiên tri biến cố nên càng cần giữ ranh giới đạo đức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-20-chuan",
+          "label_vi": "Điều văn Lưu Niên trung tính đọc như gợi ý tự rèn",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "dieu_van_gay_hoang_mang_cuc_doan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-20-dao",
+          "label_vi": "Điều văn mang nội dung gây hoang mang cực đoan",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "dieu_van_gay_hoang_mang_cuc_doan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s2-21-tu-phu-chuyen-pha-luu-nien",
+      "monograph_slug": "thiet-ban-luu-nien-va-van-han-cua-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q11:tu-phu-sinh-truong-thu-tang",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%2F%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "《易》之《易》者，生生之謂也。《易》之《書》者，生長之謂也。《易》之《詩》者，生收之謂也。《易》之《春秋》者，生藏之謂也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "trung_ma_luu_nien_chi_xet_don_le",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "sinh_giap_ranh_lap_xuan_chua_kiem",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Kết hợp hai trục Tiên Thiên và Hậu Thiên Mệnh Số trong cửa sổ Đại Vận 10 năm và nhịp từng Lưu Niên phản ánh bốn pha chu kỳ tự nhiên gồm mở đầu, phát triển, thu chọn và tích lũy; đọc một năm chùng xuống trong pha tích lũy là nhịp điều chỉnh cần thiết để chuẩn bị cho chu kỳ tiếp theo.",
+      "reversed_statement_vi": "Nếu xét đơn lẻ một năm trùng mã Lưu Niên tách khỏi bức tranh Đại Vận hoặc chưa rà soát ranh giới Lập Xuân của năm sinh: tạm dừng gán pha thịnh suy cho năm đó cho tới khi đồng bộ đủ cả năm gốc và bối cảnh nhiều năm.",
+      "why_root_vi": "Bốn pha sinh, trưởng, thu, tàng của Hoàng Cực Kinh Thế nối chu kỳ năm đơn vào nhịp phát triển dài hơi, tránh phản ứng cực đoan trước dao động ngắn hạn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sc-ttts-s2-21-chuan",
+          "label_vi": "Đọc trọn nhịp bốn pha trong khung Đại Vận và Lưu Niên đồng bộ",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6,
+            "trung_ma_luu_nien_chi_xet_don_le": false,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "sc-ttts-s2-21-dao",
+          "label_vi": "Xét đơn lẻ năm trùng mã hoặc lệch biên Lập Xuân",
+          "facts": {
+            "school_active": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6,
+            "trung_ma_luu_nien_chi_xet_don_le": true,
+            "sinh_giap_ranh_lap_xuan_chua_kiem": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-01",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:q01:bien-ngoa",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "書經數傳，刻劃多訛，必參互考訂而後可信。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chua_doi_chieu_di_ban_khac_go",
+        "value": true
+      },
+      "primary_statement_vi": "Theo kinh nghiệm hiệu khám cổ tịch (mang tính tham chiếu xác suất, không phán định cứng): khi đã tra được ít nhất một điều văn có đối chiếu bản khắc gỗ sạch, câu thơ vẫn cần được đọc như tài liệu văn bản học đã trải qua nhiều đời sao chép và khắc in.",
+      "reversed_statement_vi": "Khi chưa đối chiếu chéo với dị bản khắc gỗ khác: tạm gác kết luận chi tiết về từng chữ trong điều văn và ghi chú rõ cần kiểm chứng thêm ấn bản gốc.",
+      "why_root_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư nhấn mạnh sách truyền qua nhiều đời khắc chạm rất dễ sai nét, nên đối chiếu nhiều bản là hàng rào chống ngộ nhận từ lỗi khắc tự.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-01-base",
+          "label_vi": "Đã đối chiếu dị bản khắc gỗ và có điều văn hợp lệ",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "chua_doi_chieu_di_ban_khac_go": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-01-rev",
+          "label_vi": "Có điều văn nhưng chưa đối chiếu chéo dị bản khắc gỗ",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "chua_doi_chieu_di_ban_khac_go": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-02",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:hu-tu-khao-khac",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E8%A7%80%E7%89%A9%E5%A4%96%E7%AF%87%E8%A1%8D%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+      "source_quote_zh": "《傳》稱子貢欲去魯告朔之餼羊。孔子曰：賜也，爾愛其羊，我愛其禮。是知名存實亡者，猶愈于名實俱亡者矣。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 0
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dieu_van_found_count",
+            "value": 0
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo chuẩn bảo toàn văn bản cổ (mang tính tham chiếu xác suất, không phán định cứng): khi giữ được khung vị trí in và chữ gốc còn nguyên vẹn, các câu điều văn được trình bày như chứng tích văn hóa giúp người đọc tự soi hoàn cảnh có kiểm chứng.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc đối chiếu hoặc ô tra cứu không tìm thấy điều văn thực: dừng ngay việc diễn giải chi tiết, không tự bịa lời thơ hay mượn câu số lân cận để lấp chỗ trống.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quan Vật giữ tinh thần bảo tồn dấu vết hình thức cũ để còn đường khôi phục nguyên bản, thay vì xóa bỏ hoặc tùy tiện điền thêm chữ không có nguồn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-02-base",
+          "label_vi": "Đủ bản in gốc và tìm thấy điều văn đối chiếu",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": false,
+            "dieu_van_found_count": 3,
+            "tien_thien_menh_so": 6
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-02-rev",
+          "label_vi": "Thiếu bản in gốc hoặc số điều văn tìm thấy bằng không",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": true,
+            "dieu_van_found_count": 0,
+            "tien_thien_menh_so": 6
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-03",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:phan-so:cuu-hinh-dong-di",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "羽毛鱗角，無不究其形象，較其同異，推論其所以然之故。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "chua_doi_chieu_di_ban_khac_go",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo tinh thần khảo chứng từ chi tiết đến căn nguyên (mang tính tham chiếu xác suất, không phán định cứng): khi đọc câu thơ điều văn đã xác minh bản in, cần xét kỹ hình tượng câu chữ, đối chiếu chỗ giống và khác nhau để truy tìm nguyên lý lập bảng phía sau thay vì tin thụ động vào bề mặt văn chương.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc hoặc chưa đối chiếu dị bản khắc gỗ: không mặc định công thức truyền miệng là bất biến mà chỉ ghi nhận ở mức giả thuyết cần khảo cứu thêm.",
+      "why_root_vi": "Hà Lạc Tinh Uẩn nhấn mạnh phép khảo cứu từng hình tượng nhỏ, so sánh chỗ đồng dị và suy luận đến tận căn nguyên vì sao lại như thế, nhắc người đọc phân biệt điều đã kiểm chứng với thói quen truyền miệng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-03-base",
+          "label_vi": "Có điều văn, đủ bản in gốc và đã kiểm chéo dị bản",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "chua_doi_chieu_di_ban_khac_go": false,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-03-rev",
+          "label_vi": "Có điều văn nhưng thiếu bản gốc hoặc chưa đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "chua_doi_chieu_di_ban_khac_go": true,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-04",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p6:8325-8355",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "天下之數出於理，違乎理則入於術。世人以數而入術，故失於理也。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chua_doi_chieu_di_ban_khac_go",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo nguyên lý số học gắn với cấu trúc gốc (mang tính tham chiếu xác suất, không phán định cứng): mã số tra điều văn chỉ có ý nghĩa khi bám đúng tọa độ khối mười hàng trên trang in gốc, không được tách rời con số khỏi vị trí vật lý của bản khắc.",
+      "reversed_statement_vi": "Khi vừa thiếu bản in gốc vừa chưa đối chiếu dị bản khắc gỗ: tuyệt đối không chấp nhận kết quả đếm dòng trôi số, bởi chạy theo con số rời gốc dễ rơi vào suy diễn sai vị trí.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 13 răn rằng số tách khỏi lý sẽ sa vào mẹo thuật rời rạc; trong cổ số cũng vậy, mất tọa độ bản in thì tra số mất chuẩn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-04-base",
+          "label_vi": "Còn ít nhất một lớp neo bản in hoặc đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": false,
+            "chua_doi_chieu_di_ban_khac_go": false,
+            "tien_thien_menh_so": 6,
+            "khao_khac": "正刻"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-04-rev",
+          "label_vi": "Thiếu cả bản in gốc lẫn đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": true,
+            "chua_doi_chieu_di_ban_khac_go": true,
+            "tien_thien_menh_so": 6,
+            "khao_khac": "正刻"
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-05",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:q01:nhi-thuyet",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "二說未知孰是將以質諸専門之學造理之士云",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 2
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chua_doi_chieu_di_ban_khac_go",
+        "value": true
+      },
+      "primary_statement_vi": "Theo quy tắc phân tách hai hệ thống ấn bản (mang tính tham chiếu xác suất, không phán định cứng): khi tra được từ hai điều văn trở lên, mỗi câu phải giữ nguyên dấu vết thuộc bản khắc nào và lời dịch phải đi theo đúng câu chữ Hán thực tế chứ không mượn chéo thiếu kiểm tra.",
+      "reversed_statement_vi": "Khi chưa đối chiếu dị bản khắc gỗ giữa các dòng sách: giữ song song hai cách đọc dị bản và không tự ý gộp chữ bản này đè lên bản kia.",
+      "why_root_vi": "Hiệp Kỷ Biện Phương Thư làm mẫu về sự trung thực học thuật: khi hai thuyết còn khác nhau thì trình bày rõ cả hai để giới chuyên môn kiểm tra thay vì che lấp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-05-base",
+          "label_vi": "Tra từ hai điều văn trở lên và đã đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "chua_doi_chieu_di_ban_khac_go": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-05-rev",
+          "label_vi": "Tra từ hai điều văn trở lên nhưng chưa đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 4,
+            "chua_doi_chieu_di_ban_khac_go": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-06",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:truyen-ban:trung-gian-that-truyen",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "中間失傳，至趙宋諸儒出，而後大著。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_ban_in_goc",
+        "value": true
+      },
+      "primary_statement_vi": "Theo bài học truyền bản và phục hồi văn bản cổ (mang tính tham chiếu xác suất, không phán định cứng): mọi bảng tra lưu truyền qua nhiều đời thường dễ thất lạc hoặc tích lũy độ lệch ở quãng trung gian; chỉ khi đối chiếu lại với bản in chuẩn mới nhận ra phần cần hiệu đính.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc để đối chiếu độ lệch tích lũy: dừng sử dụng bảng tra máy móc và báo rõ giới hạn dữ liệu hiện có.",
+      "why_root_vi": "Hà Lạc Tinh Uẩn ghi nhận mạch học thuật cổ từng trải qua thời kỳ thất truyền rồi mới được chư Nho đời Tống khảo đính sáng tỏ lại, nhắc ta luôn kiểm bản in gốc trước khi dùng bảng số.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-06-base",
+          "label_vi": "Có bản in gốc để kiểm sai số truyền bản",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": false,
+            "tien_thien_menh_so": 5,
+            "hau_thien_menh_so": 3
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-06-rev",
+          "label_vi": "Thiếu bản in gốc không thể hiệu chuẩn độ lệch",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": true,
+            "tien_thien_menh_so": 5,
+            "hau_thien_menh_so": 3
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-phien-am-07",
+      "monograph_slug": "thiet-ban-phien-am-dieu-van-va-tinh-truyen-ban",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:luan-ban:dai-nhi-nang-cai",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "諸人之議論，而斷其是非，如數白黑然，洵可謂大而能該，雜而不越者。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dieu_van_gay_hoang_mang_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo phương pháp xét nghĩa bao quát mà giữ chuẩn mực (mang tính tham chiếu xác suất, không phán định cứng): thơ điều văn dùng ngôn ngữ ẩn dụ cô đọng bốn chữ hoặc bảy chữ; cần gạn lọc các lớp bàn giải theo mạch văn và giữ trong khuôn phép lý trí thay vì dịch từng chữ rời rạc.",
+      "reversed_statement_vi": "Khi lời dịch điều văn gây hoang mang cực đoan: kiểm tra lại lớp ẩn dụ cổ ngữ và dị bản chữ Hán, ưu tiên an toàn tâm lý và tuyệt đối không coi câu thơ cổ là kết cục bất khả kháng.",
+      "why_root_vi": "Hà Lạc Tinh Uẩn đề cao cách tổng hợp ý kiến nhiều nhà để phân định đúng sai rõ như đếm trắng đen, rộng mà bao quát, phong phú nhưng không vượt khuôn phép lý trí.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-pa-07-base",
+          "label_vi": "Điều văn mang ngôn ngữ ẩn dụ ôn hòa",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 1,
+            "dieu_van_gay_hoang_mang_cuc_doan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-pa-07-rev",
+          "label_vi": "Lời dịch điều văn gây hoang mang cực đoan",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 1,
+            "dieu_van_gay_hoang_mang_cuc_doan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-01",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:q01:ha-do-ngu-hanh",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "河圖一六為水居北，二七為火居南，三八為木居東，四九為金居西，五十為土居中。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tron_truc_bac_nam_co_do",
+        "value": true
+      },
+      "primary_statement_vi": "Theo cấu trúc đối xứng Hà Đồ trong cổ số học (mang tính tham chiếu xác suất, không phán định cứng): năm cặp số sinh–thành gắn với năm phương và năm hành tuần hoàn sinh hóa (Bắc Thủy, Đông Mộc, Nam Hỏa, Trung Thổ, Tây Kim) giúp chuẩn hóa phép quy đổi số và phương vị.",
+      "reversed_statement_vi": "Khi trộn lẫn trục bản đồ hiện đại đặt Bắc ở trên với quy ước cổ đồ đặt Nam ở trên và Bắc ở dưới: dừng gán phương vị cho tới khi cố định lại đúng hệ quy chiếu cổ điển.",
+      "why_root_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư và Đồ Thư Biên đều lấy sơ đồ phương vị Hà Đồ làm nền quy ước vòng năm hành; sai chiều Bắc–Nam sẽ đảo ngược toàn bộ cung vị.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-01-base",
+          "label_vi": "Giữ đúng trục phương vị cổ đồ (Nam trên Bắc dưới)",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": false,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-01-rev",
+          "label_vi": "Trộn trục bản đồ hiện đại với trục cổ đồ",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": true,
+            "tien_thien_menh_so": 4,
+            "hau_thien_menh_so": 6
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-02",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:q01:lac-thu-cuu-cung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+      "source_quote_zh": "洛書戴九履一，左三右七，二四為肩，六八為足，五居中央。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "tron_truc_bac_nam_co_do",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "suy_tot_xau_tu_chu_so_duoi",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo định lý tổ hợp của ma phương Lạc Thư (mang tính tham chiếu xác suất, không phán định cứng): chín số từ một đến chín xếp trên lưới ba nhân ba sao cho mọi hàng ngang, cột dọc và đường chéo đều cộng bằng mười lăm, chỉ có một cấu trúc duy nhất sai khác phép quay và phản xạ.",
+      "reversed_statement_vi": "Khi trộn trục Bắc–Nam của cổ đồ hoặc suy diễn tốt xấu mê tín từ chữ số đuôi của ô cung: trở về góc nhìn toán học thuần túy, khẳng định tổng mười lăm là tính chất bất biến chứ không phải điềm may rủi.",
+      "why_root_vi": "Cấu trúc chín cung đội chín đạp một trong Hiệp Kỷ Biện Phương Thư và Đồ Thư Biên là tính chất đối xứng tổ hợp, độc lập với thói quen gán nhãn cát hung vào từng con số lẻ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-02-base",
+          "label_vi": "Đọc Lạc Thư đúng trục cổ đồ và không suy tốt xấu từ chữ số đuôi",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": false,
+            "suy_tot_xau_tu_chu_so_duoi": false,
+            "hau_thien_menh_so": 5
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-02-rev",
+          "label_vi": "Trộn trục Bắc–Nam hoặc suy tốt xấu từ chữ số đuôi",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": false,
+            "suy_tot_xau_tu_chu_so_duoi": true,
+            "hau_thien_menh_so": 5
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-03",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12320-12355",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "河圖主全，故極於十，而奇偶之位均。論其實積實，然後見其偶贏而奇乏也。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Theo phép đối chiếu lượng và vị trên Hà Đồ (mang tính tham chiếu xác suất, không phán định cứng): tuy năm vị trí lẻ và năm vị trí chẵn cân đều trên mười số, nhưng tổng tích lũy phía chẵn (ba mươi) lớn hơn phía lẻ (hai mươi lăm), nhắc tách bạch giữa số lượng vị trí và tổng lượng.",
+      "reversed_statement_vi": "Khi suy đoán tốt xấu từ chữ số đuôi chẵn lẻ của mã số: dừng đánh đồng giá trị chẵn hay lẻ với cát hung, vì chênh lệch hai mươi lăm và ba mươi chỉ là tính chất cộng sơ cấp của tập mười số.",
+      "why_root_vi": "Hà Lạc Tinh Uẩn và Quan Vật Ngoại Thiên chỉ rõ Hà Đồ cân vị nhưng chẵn trội tổng lượng; hiểu đúng bản chất số học giúp tránh mê tín con số đuôi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-03-base",
+          "label_vi": "Đọc đúng cân bằng vị trí và tổng lượng Hà Đồ",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": false,
+            "tien_thien_menh_so": 8
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-03-rev",
+          "label_vi": "Suy tốt xấu từ chữ số đuôi chẵn lẻ",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": true,
+            "tien_thien_menh_so": 8
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-04",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12355-12377",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "洛書主變，故極於九，而其位與實，皆奇贏而偶乏。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tron_truc_bac_nam_co_do",
+        "value": true
+      },
+      "primary_statement_vi": "Theo cơ chế động lực của Lạc Thư chín cung (mang tính tham chiếu xác suất, không phán định cứng): khi bỏ số mười để dừng ở chín vị trí, bốn trục chính đều mang số lẻ (một, ba, bảy, chín) quay quanh tâm năm, tạo thế lệch nhẹ thúc đẩy phép biến đổi theo thời gian.",
+      "reversed_statement_vi": "Khi trộn trục Bắc–Nam của cổ đồ: khóa lại các bước luận phương vị biến động của chín cung vì toàn bộ hướng Đông–Tây–Nam–Bắc đã bị lật ngược so với bảng Lạc Thư chuẩn.",
+      "why_root_vi": "Quan Vật Ngoại Thiên ví Hà Đồ tròn mà Lạc Thư vuông: Lạc Thư chủ biến nhờ chín vị trí lẻ trội, nhưng bắt buộc giữ đúng chiều quy chiếu cổ điển.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-04-base",
+          "label_vi": "Áp dụng mô hình Lạc Thư chín cung đúng trục cổ đồ",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": false,
+            "hau_thien_menh_so": 7,
+            "khao_khac": "初刻"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-04-rev",
+          "label_vi": "Đặt sai hoặc trộn trục Bắc–Nam khi đọc Lạc Thư",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": true,
+            "hau_thien_menh_so": 7,
+            "khao_khac": "初刻"
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-05",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p1:12192-12234",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+      "source_quote_zh": "河圖之一二三四，各居其五像本方之外，而六七八九十者各因五而得數，以附於其生數之外。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Theo quy luật sinh–thành cộng năm của Hà Đồ (mang tính tham chiếu xác suất, không phán định cứng): bốn số nền một, hai, ba, bốn sau khi đi qua trục trung tâm năm đều chuyển thành sáu, bảy, tám, chín ở lớp ngoài cùng phương vị, lý giải phép ghép cặp đồng pha trong các bảng tra số cổ.",
+      "reversed_statement_vi": "Khi suy đoán tốt xấu từ chữ số đuôi của kết quả tính: giải thích rõ các chữ số đuôi một đến chín chỉ là phép lấy phần dư quanh mốc năm và mười để chia nhóm hành, không mang nghĩa cát hung cá nhân.",
+      "why_root_vi": "Hà Lạc Tinh Uẩn và Đồ Thư Biên trình bày phép cộng năm thành số nhằm giải thích đối xứng đồng dư, hoàn toàn không phải thuật bói may rủi theo chữ số tận cùng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-05-base",
+          "label_vi": "Dùng phép cộng năm phân nhóm hành theo Hà Đồ",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": false,
+            "tien_thien_menh_so": 3,
+            "hau_thien_menh_so": 8
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-05-rev",
+          "label_vi": "Suy đoán may rủi trực tiếp từ chữ số đuôi",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": true,
+            "tien_thien_menh_so": 3,
+            "hau_thien_menh_so": 8
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-06",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q13:hao-quai-sach-so",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "故爻止于六，卦盡于八，策窮于三十六，而重卦極于六十四也。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_ban_in_goc",
+        "value": true
+      },
+      "primary_statement_vi": "Theo nguyên tắc giữ đúng bậc chỉ số trong cổ số học (mang tính tham chiếu xác suất, không phán định cứng): khi đã tra được điều văn hợp lệ, cần phân định rạch ròi từng tầng cấu trúc như sáu hào, tám quẻ, ba mươi sáu sách và sáu mươi bốn trùng quẻ để không đánh tráo mã vị trí với trọng số tra bảng.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc đối chiếu chỉ mục: dừng quy đổi mã vị trí thành số điều văn vì sai lệch giữa chỉ số thứ tự và trọng số sẽ dẫn tới mở nhầm câu của người khác.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 13 ấn định ranh giới riêng cho từng bậc số (sáu, tám, ba mươi sáu, sáu mươi bốn); giữ đúng ranh giới giữa vị trí và trọng số là khóa bảo toàn tính đúng của bảng tra Thiết Bản.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-06-base",
+          "label_vi": "Đủ bản in gốc và tách đúng vị trí với trọng số",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "thieu_ban_in_goc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-06-rev",
+          "label_vi": "Có chỉ số nhưng thiếu bản in gốc kiểm chứng",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "thieu_ban_in_goc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-ha-lac-07",
+      "monograph_slug": "thiet-ban-so-ha-do-lac-thu-trong-co-so",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q13:trong-quai-36",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "重卦之象不易者八，反易者二十八，以三十六變而成六十四也。",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "tron_truc_bac_nam_co_do",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dieu_van_gay_hoang_mang_cuc_doan",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo phép đối xứng tám quẻ bất biến và hai mươi tám cặp phản dịch thành ba mươi sáu thế biến của sáu mươi bốn trùng quẻ (mang tính tham chiếu xác suất, không phán định cứng): toàn bộ khung bát quái và trùng quẻ được tổ chức bằng phép quay và lật đối xứng thuần túy như hình học tổ hợp.",
+      "reversed_statement_vi": "Khi trộn trục Bắc–Nam cổ đồ hoặc biến sơ đồ đối xứng thành lời đe dọa cực đoan: quay về đọc cấu trúc Tiên–Hậu như mô hình toán học tổ hợp đơn thuần, không gán nhãn định mệnh lên phương vị.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 13 chứng minh sáu mươi bốn trùng quẻ gom gọn thành ba mươi sáu đơn vị nhờ tám quẻ giữ nguyên và hai mươi tám cặp lật ngược; nhầm trục phương vị hay hù dọa cảm xúc đều phá vỡ tính đối xứng toán học ấy.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-hl-07-base",
+          "label_vi": "Đọc đúng trục Tiên–Hậu Thiên, không phóng đại cảm xúc",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": false,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "tien_thien_menh_so": 9,
+            "hau_thien_menh_so": 4
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-hl-07-rev",
+          "label_vi": "Trộn trục Bắc–Nam hoặc biến sơ đồ thành hù dọa cực đoan",
+          "facts": {
+            "school_active": true,
+            "tron_truc_bac_nam_co_do": true,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "tien_thien_menh_so": 9,
+            "hau_thien_menh_so": 4
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-01",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q12:vo-qua-tam-su",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_quote_zh": "是故知聖人所以能立乎無過之地者，謂其善事于心者也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dieu_van_gay_hoang_mang_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo phép giữ tâm sáng suốt không thiên lệch của Thiệu Ung (mang tính tham chiếu xác suất, không phán định cứng): khi đọc điều văn Thiết Bản, giữ thái độ nhìn sự việc theo dữ kiện khách quan và rèn tâm vững chãi thay vì phóng chiếu nỗi sợ hay kỳ vọng chủ quan lên vài dòng thơ cổ.",
+      "reversed_statement_vi": "Khi nội dung điều văn gây hoang mang cực đoan: đặt an toàn tâm lý lên trước, nhắc rõ câu thơ chỉ mang tính biểu trưng văn hóa và cần kiểm lại tỷ lệ nền trước khi tự gán vào mình.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 12 chỉ rõ người đứng được ở chỗ không sai lầm là nhờ khéo chăm giữ cái tâm điềm tĩnh, coi đó là chốt đạo đức chống thiên lệch khi đọc cổ số.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-01-base",
+          "label_vi": "Đọc điều văn bằng thái độ Phản Quan điềm tĩnh",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "dieu_van_gay_hoang_mang_cuc_doan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-01-rev",
+          "label_vi": "Điều văn chứa câu chữ gây hoang mang cực đoan",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 2,
+            "dieu_van_gay_hoang_mang_cuc_doan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-02",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:p5:6226-6268",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_quote_zh": "天所以謂之觀物者，非以目觀之也。非觀之以目，而觀之以心也。非觀之以心、而觀之以理也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dieu_van_gay_hoang_mang_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo ba tầng nhận thức Mắt, Tâm và Lý (mang tính tham chiếu xác suất, không phán định cứng): không dừng ở chữ nghĩa bề mặt (Mắt) hay cảm xúc bất an nhất thời (Tâm), mà dùng lý lẽ thực tế để chuyển hóa điều văn cổ thành câu hỏi tự rà soát hành động.",
+      "reversed_statement_vi": "Khi điều văn kích động nỗi lo cực đoan: dừng ngay cách đọc theo nghĩa đen gây sợ hãi, ưu tiên ổn định tinh thần và đối chiếu bằng sự thật đời sống hiện tại.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 12 phân ba bậc quan sát để giữ người học cổ số đứng trên nền lý trí thay vì bị chi phối bởi cảm xúc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-02-base",
+          "label_vi": "Quan sát cổ số theo ba tầng nâng lên Lý",
+          "facts": {
+            "school_active": true,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "tien_thien_menh_so": 7,
+            "khao_khac": "正刻"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-02-rev",
+          "label_vi": "Câu chữ điều văn gây hoang mang cực đoan",
+          "facts": {
+            "school_active": true,
+            "dieu_van_gay_hoang_mang_cuc_doan": true,
+            "tien_thien_menh_so": 7,
+            "khao_khac": "正刻"
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-03",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q12:thanh-nhan-huu-bat-cap",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_quote_zh": "其間有幸與不幸者，雖聖人力有不及者矣。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ban_in_goc",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dieu_van_gay_hoang_mang_cuc_doan",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo lằn ranh tri thức nhìn thẳng vào giới hạn năng lực con người (mang tính tham chiếu xác suất, không phán định cứng): cổ số là tấm gương gợi mở chiêm nghiệm bản thân trước những biến số bất định, tuyệt đối không dùng câu thơ cổ để thay thế chẩn đoán y khoa, quyết định tài chính hay phán đoán pháp lý.",
+      "reversed_statement_vi": "Khi thiếu bản in gốc hoặc điều văn gây hoang mang cực đoan: từ chối mọi suy đoán vượt quá phạm vi kiểm chứng và khuyến nghị người đọc tham khảo chuyên gia thực tế nếu có vấn đề sức khỏe hoặc tài chính.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 12 thừa nhận ngay cả bậc thánh nhân cũng có chỗ bất lực trước yếu tố may rủi khách quan, nhắc người đọc không tự huyễn hoặc biết trước mọi chuyện.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-03-base",
+          "label_vi": "Đọc cổ số trong ranh giới chiêm nghiệm tự soi",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": false,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "tien_thien_menh_so": 10,
+            "hau_thien_menh_so": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-03-rev",
+          "label_vi": "Thiếu bản gốc hoặc câu chữ gây hoang mang cực đoan",
+          "facts": {
+            "school_active": true,
+            "thieu_ban_in_goc": false,
+            "dieu_van_gay_hoang_mang_cuc_doan": true,
+            "tien_thien_menh_so": 10,
+            "hau_thien_menh_so": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-04",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:quan-vat:danh-nghia-cong-duc",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E7%B4%A2%E9%9A%B1_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+      "source_quote_zh": "名不以仁，無以守業。利不以義，無以居功。利不自尸以功居，名不以業守，則亂矣。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "field": "khao_khac",
+            "values": [
+              "初刻",
+              "正刻"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Theo chuẩn đạo đức hành động trong Hoàng Cực Kinh Thế (mang tính tham chiếu xác suất, không phán định cứng): công việc và thành quả bền vững phải bám vào nhân nghĩa và thực lực tích lũy (như phép đủ sáu vật mới đi câu), không phó mặc cho nhãn số may rủi.",
+      "reversed_statement_vi": "Khi có xu hướng suy tốt xấu từ chữ số đuôi để chọn lối tắt cầu lợi: nhắc rõ danh và lợi rời nền tảng nhân nghĩa sẽ sinh loạn, nên quay về chuẩn bị đủ năng lực thực tế.",
+      "why_root_vi": "Quan Vật Nội Thiên và Tác Ẩn khẳng định phần chuẩn bị nằm ở con người, còn nhãn số không thay thế được sự ngay chính và công sức tích lũy.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-04-base",
+          "label_vi": "Đặt nhân nghĩa và thực lực lên trên nhãn số may rủi",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": false,
+            "hau_thien_menh_so": 3,
+            "khao_khac": "初刻"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-04-rev",
+          "label_vi": "Suy đoán tốt xấu cầu lợi từ chữ số đuôi",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": true,
+            "hau_thien_menh_so": 3,
+            "khao_khac": "初刻"
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-05",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p3:959-1006",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%BA%8C",
+      "source_quote_zh": "夫天下將治，則人必尚行也。天下將亂，則人必尚言也。尚行，則篤實之風行焉。尚言，則詭譎之風行焉。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dieu_van_gay_hoang_mang_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo thước đo thực làm hơn lời nói suông của Thiệu Ung (mang tính tham chiếu xác suất, không phán định cứng): giá trị của việc đọc cổ số nằm ở chỗ gợi ý một bước chỉnh sửa thiết thực trong đời sống hôm nay, chứ không phải tranh luận câu thơ kỳ bí.",
+      "reversed_statement_vi": "Khi lời văn gây hoang mang cực đoan dễ cuốn người đọc vào suy diễn lo âu: chuyển ngay sang hướng hành động cụ thể, đôn hậu và có thể kiểm chứng được trong sinh hoạt hằng ngày.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 12 chỉ rõ thời thịnh chuộng hành động đôn hậu, thời suy sa vào lời hay xảo trá; giữ trọng tâm thực hành giúp tránh mê tín thụ động.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-05-base",
+          "label_vi": "Chuyển hóa gợi ý cổ số thành hành động đôn hậu",
+          "facts": {
+            "school_active": true,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "tien_thien_menh_so": 11,
+            "hau_thien_menh_so": 7
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-05-rev",
+          "label_vi": "Câu thơ gây hoang mang cực đoan làm tê liệt hành động",
+          "facts": {
+            "school_active": true,
+            "dieu_van_gay_hoang_mang_cuc_doan": true,
+            "tien_thien_menh_so": 11,
+            "hau_thien_menh_so": 7
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-06",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:hoang-cuc-kinh-the:q13:tri-tien-muoi-hau",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%89",
+      "source_quote_zh": "是以人知其前，昧其後，而略其左右也。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "tien_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "tien_thien_menh_so",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "field": "hau_thien_menh_so",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "hau_thien_menh_so",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_tot_xau_tu_chu_so_duoi",
+        "value": true
+      },
+      "primary_statement_vi": "Theo bài học giới hạn tầm quan sát của con người (mang tính tham chiếu xác suất, không phán định cứng): những con số tra ra trước mắt chỉ soi được phần hẹp phía trước trong khi còn nhiều yếu tố phía sau và hai bên chưa lường hết, nên luôn cần chừa khoảng trống khiêm tốn trong cuộc sống.",
+      "reversed_statement_vi": "Khi suy đoán tốt xấu tuyệt đối từ chữ số đuôi nhỏ lẻ: cảnh báo sai lầm nhìn số chi tiết mà ngộ nhận mình đã nắm trọn vận lớn, nhắc giữ quyền tự chủ trước mọi con số.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 13 ví con người chỉ thấy rõ phía trước mà mờ mịt phía sau và bỏ sót hai bên, nhắc giữ biên an toàn khiêm tốn trước vùng bất định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-06-base",
+          "label_vi": "Giữ biên an toàn khiêm tốn trước biến số lớn",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": false,
+            "tien_thien_menh_so": 2,
+            "hau_thien_menh_so": 6
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-06-rev",
+          "label_vi": "Suy tốt xấu từ chữ số đuôi rời rạc",
+          "facts": {
+            "school_active": true,
+            "suy_tot_xau_tu_chu_so_duoi": true,
+            "tien_thien_menh_so": 2,
+            "hau_thien_menh_so": 6
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-ttts-s3-dao-duc-07",
+      "monograph_slug": "thiet-ban-dao-duc-han-tu-va-hanh-dong",
+      "school": "thiet_ban",
+      "source_wave": "W_AST_2027",
+      "cts_urn": "urn:yi:wikisource:ha-lac-tinh-uan:p2:4946-4978",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96/%E5%8D%B7%E5%8D%81%E4%B8%80",
+      "source_quote_zh": "時有消長，經有因革。時有消長，否泰盡之矣。經有因革，損益盡之矣。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "GTE",
+            "field": "dieu_van_found_count",
+            "value": 1
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "dieu_van_gay_hoang_mang_cuc_doan",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "chua_doi_chieu_di_ban_khac_go",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Theo quy luật thời thế tiêu trưởng và chủ động điều chỉnh (mang tính tham chiếu xác suất, không phán định cứng): khi gặp điều văn nhắc giai đoạn thuận hay nghịch, hiểu đó là nhịp lên xuống tất yếu để chủ động giữ chuẩn mực gốc và cải biến phương cách cho hợp thời.",
+      "reversed_statement_vi": "Khi điều văn gây hoang mang cực đoan hoặc chưa đối chiếu dị bản khắc gỗ: tuyệt đối không biến cảnh báo chu kỳ thành án định buông xuôi, nhắc rõ con người luôn có quyền chọn cách ứng xử chủ động.",
+      "why_root_vi": "Hoàng Cực Kinh Thế Quyển 11 ghép Bĩ–Thái (khách quan) với Tổn–Ích (chủ động sửa đổi), biến việc đọc cổ số thành bản đồ hành động chứ không phải bản án thụ động.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "s3-dd-07-base",
+          "label_vi": "Có điều văn sạch dị bản và đọc theo tinh thần chủ động",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "dieu_van_gay_hoang_mang_cuc_doan": false,
+            "chua_doi_chieu_di_ban_khac_go": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "s3-dd-07-rev",
+          "label_vi": "Điều văn gây hoang mang cực đoan hoặc chưa đối chiếu dị bản",
+          "facts": {
+            "school_active": true,
+            "dieu_van_found_count": 3,
+            "dieu_van_gay_hoang_mang_cuc_doan": true,
+            "chua_doi_chieu_di_ban_khac_go": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
 }
