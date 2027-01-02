@@ -69,13 +69,42 @@ describe("nhanTuongKhiSacAnalyzer (24 Tiết Khí · Ngũ Sắc · Khóa ảnh t
     const p4Cards = resFastLowConf.matchedCards.filter((c) => c.requiresDynamicMode);
     expect(p4Cards).toHaveLength(1);
     expect(p4Cards[0].isReversed).toBe(true);
+    // Thẻ đảo chiều cảnh báo phải xếp đầu (trước thẻ chưa đảo chiều) và phản ánh vào Trụ 4
+    expect(resFastLowConf.matchedCards[0].isReversed).toBe(true);
+    expect(resFastLowConf.pillars[3].status).toBe("rest");
+    expect(resFastLowConf.pillars[3].observationVi).toBe(p4Cards[0].statementVi);
+    expect(resFastLowConf.confidencePct).toBe(35);
+
+    // Không làm tròn lên ở biên 89.6 khung hoặc 2999.6 ms
+    const nearEdge = analyzeKhiSac24Tiet({
+      mode: KHI_SAC_MODES.DYNAMIC,
+      frameCount: 89.6,
+      durationMs: 2999.6,
+      confidence: 0.9,
+    });
+    expect(nearEdge.dynamicQualified).toBe(false);
+    expect(nearEdge.confidenceCapPct).toBe(65);
+
+    // BPM âm / 0 không được kẹp thành 35 để khen nhịp êm dịu
+    const negBpm = buildKhiSacFacts({
+      mode: KHI_SAC_MODES.DYNAMIC,
+      frameCount: 120,
+      durationMs: 4000,
+      bpmEstimate: -20,
+    });
+    expect(negBpm.facts.khi_sac.bpm_estimate).toBeUndefined();
   });
 
-  it("chuẩn hóa an toàn với NaN / null / string và đủ 5 cặp Cẩm Nang Ngũ Sắc", () => {
+  it("chuẩn hóa an toàn với null gốc / chuỗi trắng / NaN / string và đủ 5 cặp Cẩm Nang Ngũ Sắc", () => {
+    const nullRes = analyzeKhiSac24Tiet(null);
+    expect(nullRes.mode).toBe(KHI_SAC_MODES.STATIC);
+    expect(nullRes.confidenceCapPct).toBe(65);
+    expect(nullRes.pillars).toHaveLength(4);
+
     const built = buildKhiSacFacts({
       tietKhiIndex: "99",
-      sleepHours: Number.NaN,
-      stressLevel: null,
+      sleepHours: "   ",
+      stressLevel: Number.NaN,
       observedTone: "unknown",
     });
     expect(built.facts.khi_sac.tiet_khi_index).toBe(24);

@@ -29,7 +29,10 @@ function clamp(val, lo, hi) {
 }
 
 function toFinite(val, fallback = null) {
-  if (val === undefined || val === null || val === "" || typeof val === "boolean") {
+  if (val === undefined || val === null || typeof val === "boolean" || typeof val === "object") {
+    return fallback;
+  }
+  if (typeof val === "string" && val.trim() === "") {
     return fallback;
   }
   const n = Number(val);
@@ -45,39 +48,42 @@ function normalizeUnit(val, fallback = 0.7) {
 
 /** Chuẩn hóa đầu vào Khí Sắc sang bảng khóa AST cục bộ. */
 export function buildKhiSacFacts(input = {}) {
+  const raw = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const minFrames = Number(handbook?.pos_min_frames ?? 90);
   const minDurationMs = Number(handbook?.pos_min_duration_ms ?? 3000);
-  const frameCount = Math.max(0, Math.round(toFinite(input.frameCount, 0)));
-  const durationMs = Math.max(0, Math.round(toFinite(input.durationMs, 0)));
-  const requestedDynamic = input.mode === KHI_SAC_MODES.DYNAMIC;
+  const frameCount = Math.max(0, Math.floor(toFinite(raw.frameCount, 0)));
+  const durationMs = Math.max(0, Math.floor(toFinite(raw.durationMs, 0)));
+  const requestedDynamic = raw.mode === KHI_SAC_MODES.DYNAMIC;
   const dynamicQualified = requestedDynamic && frameCount >= minFrames && durationMs >= minDurationMs;
   const captureMode = dynamicQualified ? KHI_SAC_MODES.DYNAMIC : KHI_SAC_MODES.STATIC;
 
-  const observedTone = VALID_OBSERVED_TONES.has(input.observedTone)
-    ? input.observedTone
+  const observedTone = VALID_OBSERVED_TONES.has(raw.observedTone)
+    ? raw.observedTone
     : "hoang";
-  const baseElement = ["kim", "moc", "thuy", "hoa", "tho"].includes(input.baseToneElement)
-    ? input.baseToneElement
+  const baseElement = ["kim", "moc", "thuy", "hoa", "tho"].includes(raw.baseToneElement)
+    ? raw.baseToneElement
     : TONE_TO_ELEMENT[observedTone];
 
-  const clarityScore = normalizeUnit(input.clarityScore, 0.72);
-  const hydrationLevel = normalizeUnit(input.hydrationLevel, 0.74);
-  const lightingEvenness = normalizeUnit(input.lightingEvenness, 0.78);
-  const mentalComposure = normalizeUnit(input.mentalComposure, 0.76);
-  const recoveryIndex = normalizeUnit(input.recoveryIndex, 0.72);
+  const clarityScore = normalizeUnit(raw.clarityScore, 0.72);
+  const hydrationLevel = normalizeUnit(raw.hydrationLevel, 0.74);
+  const lightingEvenness = normalizeUnit(raw.lightingEvenness, 0.78);
+  const mentalComposure = normalizeUnit(raw.mentalComposure, 0.76);
+  const recoveryIndex = normalizeUnit(raw.recoveryIndex, 0.72);
 
-  const sleepRaw = toFinite(input.sleepHours, 7.5);
+  const sleepRaw = toFinite(raw.sleepHours, 7.5);
   const sleepHours = clamp(sleepRaw, 0, 24);
-  const stressLevel = Math.round(clamp(toFinite(input.stressLevel, 2), 1, 5));
+  const stressLevel = Math.round(clamp(toFinite(raw.stressLevel, 2), 1, 5));
 
-  const tietKhiIndex = Math.round(clamp(toFinite(input.tietKhiIndex, 1), 1, 24));
-  const naturalDaylight = input.naturalDaylight !== false;
-  const lightingColored = Boolean(input.lightingColored);
-  const lightingFlicker = Boolean(input.lightingFlicker);
-  const surfaceLuster = input.surfaceLuster === "kho_tieu" ? "kho_tieu" : "nhuan_trach";
+  const tietKhiIndex = Math.round(clamp(toFinite(raw.tietKhiIndex, 1), 1, 24));
+  const naturalDaylight = raw.naturalDaylight !== false;
+  const lightingColored = Boolean(raw.lightingColored);
+  const lightingFlicker = Boolean(raw.lightingFlicker);
+  const surfaceLuster = raw.surfaceLuster === "kho_tieu" ? "kho_tieu" : "nhuan_trach";
 
-  const confidence = clamp(toFinite(input.confidence, dynamicQualified ? 0.72 : 0.6), 0, 1);
-  const bpmEstimate = dynamicQualified ? toFinite(input.bpmEstimate, 72) : null;
+  const hasExplicitConfidence = toFinite(raw.confidence, null) !== null;
+  const confidence = clamp(toFinite(raw.confidence, dynamicQualified ? 0.72 : 0.6), 0, 1);
+  const bpmRaw = dynamicQualified ? toFinite(raw.bpmEstimate, 72) : null;
+  const bpmEstimate = bpmRaw !== null && bpmRaw > 0 ? bpmRaw : null;
 
   const khiSacNode = {
     available: true,
@@ -94,14 +100,14 @@ export function buildKhiSacFacts(input = {}) {
     base_tone_element: baseElement,
     observed_tone: observedTone,
     surface_luster: surfaceLuster,
-    skin_hydrated: input.skinHydrated !== undefined ? Boolean(input.skinHydrated) : hydrationLevel >= 0.6,
-    compare_with_routine: input.compareWithRoutine !== false,
-    under_eye_clear: input.underEyeClear !== undefined ? Boolean(input.underEyeClear) : sleepHours >= 6,
-    brow_ridge_even: input.browRidgeEven !== undefined ? Boolean(input.browRidgeEven) : stressLevel < 4,
-    breath_calm: input.breathCalm !== undefined ? Boolean(input.breathCalm) : stressLevel < 4,
-    rest_foundation_ok: input.restFoundationOk !== undefined ? Boolean(input.restFoundationOk) : sleepHours >= 6,
-    balanced_posture: input.balancedPosture !== false,
-    hierarchy_acknowledged: input.hierarchyAcknowledged !== false,
+    skin_hydrated: raw.skinHydrated !== undefined ? Boolean(raw.skinHydrated) : hydrationLevel >= 0.6,
+    compare_with_routine: raw.compareWithRoutine !== false,
+    under_eye_clear: raw.underEyeClear !== undefined ? Boolean(raw.underEyeClear) : sleepHours >= 6,
+    brow_ridge_even: raw.browRidgeEven !== undefined ? Boolean(raw.browRidgeEven) : stressLevel < 4,
+    breath_calm: raw.breathCalm !== undefined ? Boolean(raw.breathCalm) : stressLevel < 4,
+    rest_foundation_ok: raw.restFoundationOk !== undefined ? Boolean(raw.restFoundationOk) : sleepHours >= 6,
+    balanced_posture: raw.balancedPosture !== false,
+    hierarchy_acknowledged: raw.hierarchyAcknowledged !== false,
     frame_count: frameCount,
     duration_ms: durationMs,
     confidence: Number(confidence.toFixed(3)),
@@ -114,6 +120,7 @@ export function buildKhiSacFacts(input = {}) {
   return {
     dynamicQualified,
     captureMode,
+    hasExplicitConfidence,
     sleepHours,
     stressLevel,
     facts: {
@@ -133,7 +140,7 @@ function resolveStatus(score, measured, reversedCount) {
 
 /** Đánh giá toàn diện 4 trụ Khí Sắc, các thẻ AST khớp thực tế và cẩm nang Ngũ Sắc tại thiết bị. */
 export function analyzeKhiSac24Tiet(input = {}) {
-  const { dynamicQualified, captureMode, facts } = buildKhiSacFacts(input);
+  const { dynamicQualified, captureMode, hasExplicitConfidence, facts } = buildKhiSacFacts(input);
   const ks = facts.khi_sac;
 
   const staticCap = Number(handbook?.static_mode_cap_pct ?? 65);
@@ -157,7 +164,7 @@ export function analyzeKhiSac24Tiet(input = {}) {
       breathTip60sVi: String(rule.bai_duong_khi_sac_60s_vi || ""),
     });
   }
-  matchedCards.sort((a, b) => Number(a.isReversed) - Number(b.isReversed));
+  matchedCards.sort((a, b) => Number(b.isReversed) - Number(a.isReversed));
 
   const penaltyLighting = (ks.lighting_colored ? 18 : 0) + (ks.lighting_flicker ? 16 : 0);
   const penaltyFatigue = (facts.sleepHours < 6 ? 18 : 0) + (facts.stressLevel >= 4 ? 14 : 0);
@@ -217,11 +224,14 @@ export function analyzeKhiSac24Tiet(input = {}) {
       ? Math.round(measuredScores.reduce((a, b) => a + b, 0) / measuredScores.length)
       : null;
 
+  const rawConfPct = dynamicQualified
+    ? ks.confidence * 100
+    : hasExplicitConfidence
+      ? Math.min(staticCap, ks.confidence * 100)
+      : staticCap;
   const baseConfidencePct = Math.round(
     clamp(
-      (dynamicQualified ? Math.max(68, ks.confidence * 100) : staticCap) -
-        (ks.lighting_colored ? 10 : 0) -
-        (ks.lighting_flicker ? 10 : 0),
+      rawConfPct - (ks.lighting_colored ? 10 : 0) - (ks.lighting_flicker ? 10 : 0),
       20,
       confidenceCapPct,
     ),
