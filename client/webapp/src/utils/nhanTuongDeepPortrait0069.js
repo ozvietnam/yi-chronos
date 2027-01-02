@@ -115,6 +115,38 @@ function findBangGiamPair(pillarId) {
   );
 }
 
+function isHand3dActive(hand3d) {
+  if (!hand3d || typeof hand3d !== "object") return false;
+  return (
+    isNum(hand3d.ratio2d4d) ||
+    Boolean(hand3d.tamTai) ||
+    (isNum(hand3d.confidencePct) && hand3d.confidencePct > 0)
+  );
+}
+
+function pushDedupCitation(list, familyIndex, item) {
+  const bookVi = String(item?.bookVi || "").trim();
+  if (!bookVi) return;
+  const family = normalizeBookFamily(bookVi);
+  if (familyIndex.has(family)) {
+    const existing = list[familyIndex.get(family)];
+    if (existing && !existing.anchorZh && item.anchorZh) {
+      existing.anchorZh = item.anchorZh;
+      if (!existing.bookVi.includes(" · ") && bookVi.includes(" · ")) {
+        existing.bookVi = bookVi;
+      }
+    }
+    return;
+  }
+  familyIndex.set(family, list.length);
+  list.push({
+    pillarId: item.pillarId || "",
+    bookVi,
+    anchorZh: item.anchorZh || "",
+    titleVi: item.titleVi || "",
+  });
+}
+
 function collectClassicalCitations(eyeShen, hand3d, extraCitations = []) {
   const seenPillars = new Set();
   const familyIndex = new Map();
@@ -128,53 +160,28 @@ function collectClassicalCitations(eyeShen, hand3d, extraCitations = []) {
     const pair = findBangGiamPair(id);
     if (!pair || seenPillars.has(pair.pillar_id)) continue;
     seenPillars.add(pair.pillar_id);
-    const bookVi = pair.source_book_vi || "Cổ thư Nhân Tướng";
-    const family = normalizeBookFamily(bookVi);
-    if (!familyIndex.has(family)) familyIndex.set(family, list.length);
-    list.push({
+    pushDedupCitation(list, familyIndex, {
       pillarId: pair.pillar_id,
-      bookVi,
+      bookVi: pair.source_book_vi || "Cổ thư Nhân Tướng",
       anchorZh: pair.classical_anchor_zh || "",
       titleVi: pair.title_vi || "",
     });
   }
-  if (hand3d) {
+  if (isHand3dActive(hand3d) && (isNum(hand3d.ratio2d4d) || hand3d.tamTai)) {
     for (const hid of ["ban_tay_bat_quai_va_long_ban_tay", "ranh_gioi_do_3d_va_ty_le_ngon"]) {
       const hpair = findBanTayPair(hid);
       if (!hpair || seenPillars.has(hpair.pillar_id)) continue;
       seenPillars.add(hpair.pillar_id);
-      const bookVi = hpair.source_book_vi || "Ma Y Thần Tướng · Bát Thủ Túc";
-      const family = normalizeBookFamily(bookVi);
-      if (!familyIndex.has(family)) familyIndex.set(family, list.length);
-      list.push({
+      pushDedupCitation(list, familyIndex, {
         pillarId: hpair.pillar_id,
-        bookVi,
+        bookVi: hpair.source_book_vi || "Ma Y Thần Tướng · Bát Thủ Túc",
         anchorZh: hpair.classical_anchor_zh || "",
         titleVi: hpair.title_vi || "",
       });
     }
   }
   for (const extra of extraCitations) {
-    const bookVi = String(extra?.bookVi || "").trim();
-    const family = normalizeBookFamily(bookVi);
-    if (!bookVi) continue;
-    if (familyIndex.has(family)) {
-      const existing = list[familyIndex.get(family)];
-      if (existing && !existing.anchorZh && extra.anchorZh) {
-        existing.anchorZh = extra.anchorZh;
-        if (!existing.bookVi.includes(" · ") && bookVi.includes(" · ")) {
-          existing.bookVi = bookVi;
-        }
-      }
-      continue;
-    }
-    familyIndex.set(family, list.length);
-    list.push({
-      pillarId: extra.pillarId || "",
-      bookVi,
-      anchorZh: extra.anchorZh || "",
-      titleVi: extra.titleVi || "",
-    });
+    pushDedupCitation(list, familyIndex, extra);
   }
   return list;
 }
@@ -536,7 +543,20 @@ function buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, cont
   };
 }
 
-function buildSection4TayVaThanhAm(hand3d, palmResult, voiceMetrics, voiceTone, breathRatePerMin) {
+function appendBanTayConfounder(paragraphs, pairId, isReversed = false) {
+  const handPair = findBanTayPair(pairId);
+  if (!handPair) return;
+  const signalText =
+    isReversed && handPair.caution_signal_vi
+      ? handPair.caution_signal_vi
+      : handPair.positive_signal_vi;
+  const confTail = Array.isArray(handPair.confounders_vi) && handPair.confounders_vi.length > 0
+    ? ` Yếu tố dễ gây nhiễu cần loại trừ: ${handPair.confounders_vi.slice(0, 3).join(", ")}.`
+    : "";
+  paragraphs.push(`• ${handPair.title_vi} (${handPair.source_book_vi}): ${signalText}${confTail}`);
+}
+
+function buildSection4TayVaThanhAm(hand3d, palmResult, voiceMetrics, voiceTone, breathRatePerMin, extraCitations = []) {
   const paragraphs = [];
   const cues = [];
 
@@ -563,15 +583,69 @@ function buildSection4TayVaThanhAm(hand3d, palmResult, voiceMetrics, voiceTone, 
         `Đối chiếu cổ thư Bàn Tay 21 Khớp (${handRule.source_book_vi}: “${handRule.source_quote_zh}”): ${handRule.why_root_vi}`,
       );
     }
-    const handPair = isNum(hand3d.ratio2d4d)
-      ? findBanTayPair("ranh_gioi_do_3d_va_ty_le_ngon")
-      : findBanTayPair("ban_tay_bat_quai_va_long_ban_tay");
-    if (handPair) {
-      const confTail = Array.isArray(handPair.confounders_vi) && handPair.confounders_vi.length > 0
-        ? ` Yếu tố dễ gây nhiễu cần loại trừ: ${handPair.confounders_vi.slice(0, 3).join(", ")}.`
-        : "";
-      paragraphs.push(`• ${handPair.title_vi} (${handPair.source_book_vi}): ${handPair.positive_signal_vi}${confTail}`);
+    appendBanTayConfounder(
+      paragraphs,
+      isNum(hand3d.ratio2d4d) ? "ranh_gioi_do_3d_va_ty_le_ngon" : "ban_tay_bat_quai_va_long_ban_tay",
+      false,
+    );
+  } else if (
+    hand3d &&
+    isNum(hand3d.confidencePct) &&
+    hand3d.confidencePct > 0 &&
+    (Array.isArray(hand3d.matchedCards) || Array.isArray(hand3d.pillars))
+  ) {
+    if (palmResult?.shapeLabel) {
+      paragraphs.push(`Dáng bàn tay đang chọn tham khảo: ${palmResult.shapeLabel}.`);
+      cues.push(`Bàn tay: ${palmResult.shapeLabel}`);
     }
+    const capPct = isNum(hand3d.confidenceCapPct) && hand3d.confidenceCapPct > 0 ? hand3d.confidenceCapPct : 65;
+    const pctRounded = Math.round(hand3d.confidencePct);
+    cues.push(hand3d.calibrated3d ? "Tay 3D đạt chuẩn" : `Tay 2D · trần ${pctRounded}%/${Math.round(capPct)}%`);
+    if (hand3d.limitationNoteVi) {
+      paragraphs.push(String(hand3d.limitationNoteVi));
+    }
+    const topCard = Array.isArray(hand3d.matchedCards) ? hand3d.matchedCards[0] || null : null;
+    if (topCard) {
+      const bookVi = String(topCard.sourceBookVi || "Cổ thư Bàn Tay").trim();
+      let emittedCardParagraph = false;
+      if (!topCard.isReversed && topCard.sourceQuoteZh) {
+        paragraphs.push(
+          `Đối chiếu cổ học thực chứng (${bookVi}: “${topCard.sourceQuoteZh}”): ${topCard.whyRootVi || topCard.statementVi || ""}`.trim(),
+        );
+        emittedCardParagraph = true;
+      } else if (topCard.statementVi || topCard.whyRootVi) {
+        paragraphs.push(
+          `Đối chiếu thận trọng (${bookVi}): ${topCard.statementVi || topCard.whyRootVi}`,
+        );
+        emittedCardParagraph = true;
+      }
+      if (emittedCardParagraph) {
+        cues.push("Dẫn nguồn cổ thư tay (1)");
+      }
+      extraCitations.push({
+        pillarId: topCard.pillarId || "ban_tay_bat_quai_va_long_ban_tay",
+        bookVi,
+        anchorZh: topCard.isReversed ? "" : String(topCard.sourceQuoteZh || ""),
+        titleVi: "",
+      });
+    }
+    const fallbackPillarId =
+      (Array.isArray(hand3d.pillars)
+        ? hand3d.pillars.find((p) => p?.measured)?.key || hand3d.pillars[0]?.key
+        : "") || "ban_tay_bat_quai_va_long_ban_tay";
+    const resolvedPairId = topCard?.pillarId || fallbackPillarId;
+    if (!topCard) {
+      const fallbackPair = findBanTayPair(resolvedPairId);
+      if (fallbackPair?.source_book_vi) {
+        extraCitations.push({
+          pillarId: fallbackPair.pillar_id || resolvedPairId,
+          bookVi: fallbackPair.source_book_vi,
+          anchorZh: fallbackPair.classical_anchor_zh || "",
+          titleVi: fallbackPair.title_vi || "",
+        });
+      }
+    }
+    appendBanTayConfounder(paragraphs, resolvedPairId, Boolean(topCard?.isReversed));
   } else if (palmResult?.shapeLabel) {
     paragraphs.push(`Dáng bàn tay đang chọn tham khảo: ${palmResult.shapeLabel}. Bạn có thể đối chiếu thêm chiều dài 3 đốt ngón tay khi quét Trạm Chỉ Tay để có bức tranh đầy đủ hơn.`);
     cues.push(`Bàn tay: ${palmResult.shapeLabel}`);
@@ -730,7 +804,7 @@ export function buildDeepPortrait0069(input = {}) {
     buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, contextFacts, extraCitations),
     buildSection2NhanThan(eyeShen, m18, astFacts3d, contextFacts, extraCitations),
     buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, contextFacts, safe.hierarchyAcknowledged === true, extraCitations),
-    buildSection4TayVaThanhAm(hand3d, palmResult, safe.voiceMetrics || null, safe.voiceTone || "", safe.breathRatePerMin ?? null),
+    buildSection4TayVaThanhAm(hand3d, palmResult, safe.voiceMetrics || null, safe.voiceTone || "", safe.breathRatePerMin ?? null, extraCitations),
     buildSection5NhipSong({
       sleepHours: safe.sleepHours ?? null,
       stressLevel: safe.stressLevel ?? 3,

@@ -992,7 +992,7 @@ function generateLocalReport() {
     metrics18: lastFace3dRawMetrics.value,
     eyeShen: eyeShenAnalysis.value,
     posRppg: null,
-    hand3d: null,
+    hand3d: banTay3dAnalysis.value.confidencePct > 0 ? banTay3dAnalysis.value : null,
     faceResult,
     palmResult,
     voiceMetrics: voiceMetrics.value,

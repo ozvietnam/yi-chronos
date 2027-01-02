@@ -1280,6 +1280,24 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     await nextTick();
     expect(khiSacComp.props.analysis.confidenceCapPct).toBe(65);
     expect(khiSacComp.props.analysis.confidencePct).toBe(55);
+
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+
+    const deepBox = host.querySelector('[data-test="deep-portrait-0069"]');
+    expect(deepBox).not.toBeNull();
+    const sec4Card = Array.from(deepBox.querySelectorAll(".lsm-dp-card")).find((el) =>
+      (el.textContent || "").includes("4. Dáng Tay 3D & Thanh Âm"),
+    );
+    expect(sec4Card).not.toBeUndefined();
+    const sec4Text = sec4Card.textContent || "";
+    expect(sec4Text).toContain("46%");
+    expect(sec4Text).toContain("Đối chiếu thận trọng");
+    expect(sec4Text).not.toContain("đo trong không gian 3D");
+    expect(deepBox.textContent || "").not.toMatch(/card-nt-|https?:\/\/|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/i);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
