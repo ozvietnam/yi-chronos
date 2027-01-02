@@ -93,3 +93,55 @@ def test_bao_menh_pdf_content_disposition_sanitizes_filename() -> None:
             resp_empty_chars.headers.get("content-disposition")
             == 'attachment; filename="BaoMenh_la-so.pdf"'
         )
+
+
+def test_bao_menh_pdf_forwards_birth_location_and_rejects_invalid_params() -> None:
+    client = TestClient(app)
+    with patch(
+        "engine.bat_tu.bao_menh_pdf.generate_bao_menh_pdf",
+        return_value=b"%PDF-1.4\n%%EOF",
+    ) as mock_gen:
+        resp_ok = client.post(
+            "/api/bat-tu/bao-menh-pdf",
+            json={
+                "birth_datetime_local": "1990-02-15T23:10",
+                "timezone": "Asia/Ho_Chi_Minh",
+                "gender": "nam",
+                "birth_province": "Điện Biên",
+                "birth_longitude": 103.02,
+            },
+        )
+        assert resp_ok.status_code == 200
+        assert mock_gen.call_args.kwargs["birth_province"] == "Điện Biên"
+        assert mock_gen.call_args.kwargs["birth_longitude"] == 103.02
+
+        resp_default = client.post(
+            "/api/bat-tu/bao-menh-pdf",
+            json={"birth_datetime_local": "1990-02-15T23:10", "gender": "nam"},
+        )
+        assert resp_default.status_code == 200
+        assert mock_gen.call_args.kwargs["birth_province"] is None
+        assert mock_gen.call_args.kwargs["birth_longitude"] is None
+
+    for raw_lon in ("NaN", "Infinity", "-Infinity", "181.0", "-181.0", "true", "false"):
+        resp_bad = client.post(
+            "/api/bat-tu/bao-menh-pdf",
+            content=(
+                '{"birth_datetime_local":"1990-02-15T23:10","gender":"nam",'
+                f'"birth_longitude":{raw_lon}}}'
+            ),
+            headers={"Content-Type": "application/json"},
+        )
+        assert resp_bad.status_code == 422, (raw_lon, resp_bad.status_code, resp_bad.text)
+        assert "traceback" not in resp_bad.text.lower()
+
+    for bad_prov in (123, "x" * 81):
+        resp_prov = client.post(
+            "/api/bat-tu/bao-menh-pdf",
+            json={
+                "birth_datetime_local": "1990-02-15T23:10",
+                "gender": "nam",
+                "birth_province": bad_prov,
+            },
+        )
+        assert resp_prov.status_code == 422, (bad_prov, resp_prov.status_code, resp_prov.text)

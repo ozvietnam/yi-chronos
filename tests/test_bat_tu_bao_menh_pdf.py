@@ -349,3 +349,151 @@ def test_luan_sau_0069_reference_year_missing_and_1850():
     assert "Lưu niên: Canh Tuất · 1850" in sec_1850
     assert "Điểm rơi Lưu niên × Đại vận · 1850" in sec_1850
     assert "2027" not in sec_1850
+
+
+def test_compose_bao_menh_html_true_solar_flips_hour_pillar_and_matches_cast(monkeypatch) -> None:
+    import re
+    from datetime import datetime as real_datetime, timezone as dt_tz
+    from unittest.mock import MagicMock, patch
+    from core.true_solar_time import province_mien, resolve_longitude
+    from engine.bat_tu import cast_bat_tu
+    import engine.bat_tu.bao_menh_pdf as mod
+
+    fixed_utc = real_datetime(2027, 1, 2, 12, 0, tzinfo=dt_tz.utc)
+
+    class _FakeDatetime:
+        @classmethod
+        def now(cls, tz=None):
+            return fixed_utc.astimezone(tz) if tz is not None else fixed_utc.replace(tzinfo=None)
+
+    monkeypatch.setattr(mod, "datetime", _FakeDatetime)
+
+    def _cover_hour_and_day(html: str) -> tuple[str, str]:
+        cover = html.split('<div class="cover">', 1)[1].split("</div>\n\n", 1)[0]
+        m_day = re.search(r'Trụ Ngày</div><div class="ganzhi"[^>]*>([^<]+)<br>([^<]+)</div>', cover)
+        m_hour = re.search(r'Trụ Giờ</div><div class="ganzhi"[^>]*>([^<]+)<br>([^<]+)</div>', cover)
+        assert m_day and m_hour
+        return f"{m_day.group(1)} {m_day.group(2)}", f"{m_hour.group(1)} {m_hour.group(2)}"
+
+    # Mặc định None giữ nguyên tương thích ngược 100%
+    html_default = compose_bao_menh_html("1990-02-15T23:10", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    html_none = compose_bao_menh_html(
+        "1990-02-15T23:10",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province=None,
+        birth_longitude=None,
+    )
+    assert html_default == html_none
+    assert "Nơi sinh" not in html_default
+    assert _cover_hour_and_day(html_default) == ("Nhâm Tý", "Canh Tý")
+
+    # Điện Biên (103.02°Đ) sát ranh 23:10 -> đổi cả trụ ngày lẫn trụ giờ khớp hệt cast_bat_tu
+    html_db = compose_bao_menh_html(
+        "1990-02-15T23:10",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="Điện Biên",
+    )
+    state_db = cast_bat_tu(
+        birth_datetime_local="1990-02-15T23:10",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_longitude=resolve_longitude(birth_province="Điện Biên"),
+        birth_mien=province_mien("Điện Biên"),
+    )
+    assert _cover_hour_and_day(html_db) == (
+        f"{state_db['tu_tru']['pillars']['day']['stem']} {state_db['tu_tru']['pillars']['day']['branch']}",
+        f"{state_db['tu_tru']['pillars']['hour']['stem']} {state_db['tu_tru']['pillars']['hour']['branch']}",
+    )
+    assert _cover_hour_and_day(html_db) == ("Tân Hợi", "Kỷ Hợi")
+    assert "Điện Biên (103.02°Đ)" in html_db
+    assert "Hà Lạc hiện tính theo giờ đồng hồ múi giờ đã chọn" in html_db
+
+    # TP. Hồ Chí Minh (106.70°Đ) sát ranh Mão/Thìn 06:55 -> Kỷ Mão đổi sang Canh Thìn
+    html_0655_none = compose_bao_menh_html("1990-05-15T06:55", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    html_0655_hcm = compose_bao_menh_html(
+        "1990-05-15T06:55",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="TP. Hồ Chí Minh",
+    )
+    assert _cover_hour_and_day(html_0655_none)[1] == "Kỷ Mão"
+    assert _cover_hour_and_day(html_0655_hcm)[1] == "Canh Thìn"
+    assert "TP. Hồ Chí Minh (106.70°Đ)" in html_0655_hcm
+
+    # Kinh độ tường minh ghi đè tên tỉnh
+    html_explicit = compose_bao_menh_html(
+        "1990-05-15T06:55",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="Điện Biên",
+        birth_longitude=109.22,
+    )
+    assert _cover_hour_and_day(html_explicit)[1] == "Canh Thìn"
+    assert "Điện Biên · kinh độ 109.22°Đ" in html_explicit
+
+    # 1970-06-15T07:30 miền Nam (ADR-0040): truyền birth_mien="nam" qua province_mien
+    html_1970_none = compose_bao_menh_html("1970-06-15T07:30", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    html_1970_hcm = compose_bao_menh_html(
+        "1970-06-15T07:30",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="TP. Hồ Chí Minh",
+    )
+    assert _cover_hour_and_day(html_1970_none)[1] == "Nhâm Thìn"
+    assert _cover_hour_and_day(html_1970_hcm)[1] == "Tân Mão"
+
+    # generate_bao_menh_pdf truyền xuống HTML thật cho WeasyPrint
+    fake_html_obj = MagicMock()
+    fake_html_obj.write_pdf.return_value = b"%PDF-1.4\n%%EOF"
+    fake_weasy = MagicMock()
+    fake_weasy.HTML.return_value = fake_html_obj
+    with patch.dict("sys.modules", {"weasyprint": fake_weasy}):
+        pdf_bytes = generate_bao_menh_pdf(
+            "1990-02-15T23:10",
+            timezone="Asia/Ho_Chi_Minh",
+            gender="nam",
+            birth_province="Điện Biên",
+        )
+    assert pdf_bytes == b"%PDF-1.4\n%%EOF"
+    rendered_html = fake_weasy.HTML.call_args.kwargs["string"]
+    assert _cover_hour_and_day(rendered_html) == ("Tân Hợi", "Kỷ Hợi")
+
+
+def test_compose_bao_menh_html_birth_location_validation_and_xss() -> None:
+    for bad_lon in (float("nan"), float("inf"), -float("inf"), 181.0, -181.0, True, False, "abc"):
+        with pytest.raises(ValueError):
+            compose_bao_menh_html(
+                "1990-05-15T06:55",
+                timezone="Asia/Ho_Chi_Minh",
+                gender="nam",
+                birth_longitude=bad_lon,  # type: ignore[arg-type]
+            )
+
+    for bad_prov in (123, ["Hà Nội"], "x" * 81):
+        with pytest.raises(ValueError):
+            compose_bao_menh_html(
+                "1990-05-15T06:55",
+                timezone="Asia/Ho_Chi_Minh",
+                gender="nam",
+                birth_province=bad_prov,  # type: ignore[arg-type]
+            )
+
+    html_ws = compose_bao_menh_html(
+        "1990-05-15T06:55",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="   ",
+    )
+    assert "Nơi sinh" not in html_ws
+
+    html_unknown = compose_bao_menh_html(
+        "1990-05-15T06:55",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_province="<script>alert(1)</script>",
+    )
+    assert "<script>alert(1)</script>" not in html_unknown
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_unknown
+    assert "chưa khớp bảng kinh độ tỉnh" in html_unknown

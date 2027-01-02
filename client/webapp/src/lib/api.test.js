@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { castBatTu, castLucHao, downloadBatTuBaoMenhPdf, getSkyNow, request, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
+import { batTuLuanGiai, castBatTu, castLucHao, downloadBatTuBaoMenhPdf, getSkyNow, request, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
 import { logout, sessionToken } from "../stores/authStore.js";
 
 afterEach(() => {
@@ -460,5 +460,101 @@ describe("downloadBatTuBaoMenhPdf (Ca 409)", () => {
         gender: "nam",
       }),
     ).rejects.toBe(abortErr);
+  });
+
+  it("gửi birth_province và birth_longitude (camelCase/snake_case, gồm 0°) và bỏ qua giá trị rỗng hoặc xấu", async () => {
+    const pdfBlob = new Blob(["%PDF-1.4 sample"], { type: "application/pdf" });
+    const mockFetch = vi.fn(async (url) => {
+      if (String(url).includes("/bao-menh-pdf")) {
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => pdfBlob,
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        text: async () => '{"luan_giai":{}}',
+      };
+    });
+    vi.stubGlobal("fetch", mockFetch);
+
+    // camelCase hợp lệ (gồm 0°)
+    await batTuLuanGiai({
+      birthDatetimeLocal: "1990-02-15T23:10",
+      gender: "nam",
+      birthProvince: "Điện Biên",
+      birthLongitude: 103.02,
+    });
+    await downloadBatTuBaoMenhPdf({
+      birthDatetimeLocal: "1990-02-15T23:10",
+      gender: "nam",
+      birthProvince: "  TP. Hồ Chí Minh  ",
+      birthLongitude: 0,
+    });
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toMatchObject({
+      birth_province: "Điện Biên",
+      birth_longitude: 103.02,
+    });
+    expect(JSON.parse(mockFetch.mock.calls[1][1].body)).toMatchObject({
+      birth_province: "TP. Hồ Chí Minh",
+      birth_longitude: 0,
+    });
+
+    // snake_case hợp lệ (và bỏ qua camelCase rỗng)
+    await batTuLuanGiai({
+      birthDatetimeLocal: "1990-02-15T23:10",
+      gender: "nam",
+      birthProvince: "   ",
+      birth_province: "Hà Nội",
+      birth_longitude: 105.85,
+    });
+    await downloadBatTuBaoMenhPdf({
+      birthDatetimeLocal: "1990-02-15T23:10",
+      gender: "nam",
+      birth_province: "Đà Nẵng",
+      birth_longitude: 108.22,
+    });
+    expect(JSON.parse(mockFetch.mock.calls[2][1].body)).toMatchObject({
+      birth_province: "Hà Nội",
+      birth_longitude: 105.85,
+    });
+    expect(JSON.parse(mockFetch.mock.calls[3][1].body)).toMatchObject({
+      birth_province: "Đà Nẵng",
+      birth_longitude: 108.22,
+    });
+
+    // Giá trị rỗng hoặc không hợp lệ -> không gửi khóa
+    for (const [prov, lon] of [
+      [null, null],
+      [undefined, undefined],
+      ["", ""],
+      ["   ", Number.NaN],
+      [null, Number.POSITIVE_INFINITY],
+      [null, 181],
+      [null, -181],
+      [null, true],
+      [null, "106.7"],
+    ]) {
+      await batTuLuanGiai({
+        birthDatetimeLocal: "1990-02-15T23:10",
+        gender: "nam",
+        birthProvince: prov,
+        birthLongitude: lon,
+      });
+      await downloadBatTuBaoMenhPdf({
+        birthDatetimeLocal: "1990-02-15T23:10",
+        gender: "nam",
+        birth_province: prov,
+        birth_longitude: lon,
+      });
+    }
+    for (let i = 4; i < mockFetch.mock.calls.length; i += 1) {
+      const parsed = JSON.parse(mockFetch.mock.calls[i][1].body);
+      expect(Object.hasOwn(parsed, "birth_province")).toBe(false);
+      expect(Object.hasOwn(parsed, "birth_longitude")).toBe(false);
+    }
   });
 });
