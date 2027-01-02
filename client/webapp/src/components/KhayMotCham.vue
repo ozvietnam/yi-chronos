@@ -177,7 +177,7 @@ const stepStatus = ref("");
 const stepStatusTone = ref("error");
 const feedbackOutcome = ref("");
 const feedbackSaving = ref(false);
-const feedbackStatus = ref(""); // "", "saving", "saved", "login", "unavailable", "error"
+const feedbackStatus = ref(""); // "", "saving", "saved", "saved_local", "login", "unavailable", "error"
 
 let alive = true;
 let feedbackSeq = 0;
@@ -276,7 +276,12 @@ const showFeedbackStep = computed(
 );
 const showTray = computed(() => {
   if (!props.hideAnswered) return true;
-  return showConcernStep.value || showProvinceStep.value || showFeedbackStep.value;
+  return (
+    showConcernStep.value ||
+    showProvinceStep.value ||
+    showFeedbackStep.value ||
+    feedbackStatus.value === "saved_local"
+  );
 });
 
 function persistLocal() {
@@ -449,6 +454,30 @@ async function submitFeedback(outcome) {
 
   try {
     const body = buildFeedbackBody(outcome);
+    if (!effectiveLoggedIn.value) {
+      const prevCal = soulmateProfile.layers.value.calibration || {};
+      const layerRes = await soulmateProfile.saveLayer(
+        "calibration",
+        { ...prevCal, outcome },
+        {
+          userId: "",
+          personId: "",
+          isLoggedIn: false,
+          sessionToken: "",
+          requireServer: false,
+        },
+      );
+      if (!alive || seq !== feedbackSeq || safePersonKey.value !== activeKey) return;
+      if (!layerRes?.ok) {
+        feedbackOutcome.value = prevOutcome;
+        feedbackStatus.value = "error";
+        return;
+      }
+      feedbackStatus.value = "saved_local";
+      emit("feedback-saved", { outcome, domain: body.domain });
+      return;
+    }
+
     const res = await fetch("/api/cross-paradigm/trang-hoi-tu/ung-nghiem", {
       method: "POST",
       headers: authHeaders(),
@@ -496,6 +525,9 @@ async function submitFeedback(outcome) {
 const feedbackMessage = computed(() => {
   if (feedbackStatus.value === "saving") return "Đang ghi nhận phản hồi…";
   if (feedbackStatus.value === "saved") return "Đã ghi nhận dấu ấn ứng nghiệm cho hồ sơ này.";
+  if (feedbackStatus.value === "saved_local") {
+    return "Đã lưu tạm trên máy này — đăng nhập để đồng bộ xuyên thiết bị.";
+  }
   if (feedbackStatus.value === "login") {
     return "Bạn vẫn đọc bình thường — đăng nhập khi muốn lưu dấu ấn đối chiếu dài hạn.";
   }
@@ -642,17 +674,17 @@ onBeforeUnmount(() => {
           Thực tế hơi khác
         </button>
       </div>
-      <p
-        v-if="feedbackMessage"
-        class="kmc-fb-status"
-        :class="`is-${feedbackStatus}`"
-        role="status"
-        aria-live="polite"
-        data-test="kmc-fb-status"
-      >
-        {{ feedbackMessage }}
-      </p>
     </div>
+    <p
+      v-if="feedbackMessage"
+      class="kmc-fb-status"
+      :class="`is-${feedbackStatus}`"
+      role="status"
+      aria-live="polite"
+      data-test="kmc-fb-status"
+    >
+      {{ feedbackMessage }}
+    </p>
   </section>
 </template>
 
@@ -837,7 +869,8 @@ onBeforeUnmount(() => {
   color: var(--read-text-soft);
 }
 
-.kmc-fb-status.is-saved {
+.kmc-fb-status.is-saved,
+.kmc-fb-status.is-saved_local {
   background: var(--read-note-bg);
   color: var(--read-note-accent);
 }

@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { castLucHao, getSkyNow, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
+import { castBatTu, castLucHao, getSkyNow, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
+import { sessionToken } from "../stores/authStore.js";
 
 afterEach(() => {
+  sessionToken.value = null;
+  if (typeof window !== "undefined") window.localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -212,5 +215,39 @@ describe("lib/api.js loiDeHieu formatting", () => {
     await expect(
       thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
     ).rejects.not.toThrow(/<html>|Bad Gateway/);
+  });
+
+  it("P1-Auth-Cast: POST /api/bat-tu/cast đính X-Session-Token khi localStorage có token và không gửi header rỗng khi thiếu", async () => {
+    const mockFetch = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => '{"bat_tu_state":{}}',
+    }));
+    vi.stubGlobal("fetch", mockFetch);
+
+    // 1. Có token tiêm thẳng trong localStorage (sessionToken trong bộ nhớ còn null)
+    sessionToken.value = null;
+    window.localStorage.setItem("yi-chronos-auth-v1", JSON.stringify({ token: "tok-ls-406" }));
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url1, opts1] = mockFetch.mock.calls[0];
+    expect(url1).toContain("/api/bat-tu/cast");
+    expect(opts1.credentials).toBe("include");
+    expect(opts1.headers["Content-Type"]).toBe("application/json");
+    expect(opts1.headers["X-Session-Token"]).toBe("tok-ls-406");
+
+    // 2. Không có token (và localStorage trống / whitespace) -> không gửi X-Session-Token rỗng
+    window.localStorage.setItem("yi-chronos-auth-v1", JSON.stringify({ token: "   " }));
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    const [, opts2] = mockFetch.mock.calls[1];
+    expect(opts2.credentials).toBe("include");
+    expect(opts2.headers).not.toHaveProperty("X-Session-Token");
+
+    window.localStorage.clear();
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+    const [, opts3] = mockFetch.mock.calls[2];
+    expect(opts3.headers).not.toHaveProperty("X-Session-Token");
   });
 });

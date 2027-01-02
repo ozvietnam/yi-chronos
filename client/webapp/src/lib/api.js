@@ -1,5 +1,27 @@
 import { MUI_CHUNG, muiCua } from "./dongHo.js";
 import { loiDeHieu } from "./loiDeHieu.js";
+import { sessionToken } from "../stores/authStore.js";
+
+const AUTH_STORAGE_KEY = "yi-chronos-auth-v1";
+
+function readStoredSessionToken() {
+  const inMemory = typeof sessionToken?.value === "string" ? sessionToken.value.trim() : "";
+  if (inMemory) return inMemory;
+  if (typeof window === "undefined") return "";
+  try {
+    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed.token === "string" ? parsed.token.trim() : "";
+  } catch {
+    return "";
+  }
+}
+
+function hasHeaderIgnoreCase(headers, name) {
+  const target = name.toLowerCase();
+  return Object.keys(headers).some((k) => k.toLowerCase() === target);
+}
 
 /**
  * VITE_API_BASE = origin backend, KHÔNG thêm /api (path request đã có /api/...).
@@ -99,11 +121,18 @@ function isHttp404(err) {
 
 async function request(path, options = {}) {
   const url = `${API_BASE}${path}`;
+  const { headers: optionHeaders, credentials, ...restOptions } = options;
+  const headers = { "Content-Type": "application/json", ...(optionHeaders || {}) };
+  if (!hasHeaderIgnoreCase(headers, "X-Session-Token")) {
+    const token = readStoredSessionToken();
+    if (token) headers["X-Session-Token"] = token;
+  }
   let response;
   try {
     response = await fetch(url, {
-      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-      ...options,
+      ...restOptions,
+      credentials: credentials ?? "include",
+      headers,
     });
   } catch (err) {
     if (import.meta.env.DEV) {
