@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createFaceMesh3dAdapter, isLocalAssetPath } from "./faceMesh3dAdapter.js";
 import { computeTamTai3Phalanges } from "./hand3dAdapter.js";
-import { analyzeEyeShen } from "./nhanTuongEyeShenAnalyzer.js";
+import { analyzeEyeShen, zeroizeEyeShenInput } from "./nhanTuongEyeShenAnalyzer.js";
 import { createPosRppgCollector } from "./nhanTuongPosRppg.js";
 import { createNguHanhPhysicalMaterial, isAllowedBrandHex } from "./nguHanhPbrMaterials.js";
 import { NGU_HANH_MATERIALS, buildAvatarGiftSpec } from "./nhanTuongAvatar3dGift.js";
@@ -71,12 +71,47 @@ describe("Tích hợp đầu–cuối decisions/0065 → 0068 SOTA 2027", () => 
     expect(dyn.confidenceCapPct).toBe(100);
     expect(dyn.pillars.find((p) => p.key === "dinh_quang").score).toBeGreaterThan(80);
     expect(stat.confidenceCapPct).toBe(65);
+
+    const eyeInput = { mode: "multi_frame_dynamic", purkinjeInput: { ...purkinjeInput, innerCorner: { ...purkinjeInput.innerCorner }, outerCorner: { ...purkinjeInput.outerCorner }, irisCenter: { ...purkinjeInput.irisCenter }, glintPoint: { ...purkinjeInput.glintPoint }, radius: 0.04 } };
+    expect(zeroizeEyeShenInput(eyeInput)).toEqual({ zeroized: true });
+    expect(eyeInput.purkinjeInput.innerCorner).toEqual({ x: 0, y: 0 });
+    expect(eyeInput.purkinjeInput.outerCorner).toEqual({ x: 0, y: 0 });
+    expect(eyeInput.purkinjeInput.irisCenter).toEqual({ x: 0, y: 0 });
+    expect(eyeInput.purkinjeInput.glintPoint).toEqual({ x: 0, y: 0 });
+    expect(eyeInput.purkinjeInput.radius).toBe(0);
   });
 
   it("POS-rPPG bao gồm đúng bin 2.80 Hz (P3-1) và PBR 5 hành sạch màu tím khớp AvatarGift", () => {
     const rppg = createPosRppgCollector();
     expect(rppg.estimate().reason).toBe("can_da_khung_dong");
+    const fps = 30;
+    const totalFrames = 180; // 6 giây @ 30 fps
+    const targetHz = 2.8;
+    for (let i = 0; i < totalFrames; i += 1) {
+      const tSec = i / fps;
+      const wave = Math.sin(2 * Math.PI * targetHz * tSec);
+      rppg.pushSample({
+        r: 160 + 1.0 * wave,
+        g: 120 + 6.0 * wave,
+        b: 100 + 0.5 * wave,
+        timestampMs: tSec * 1000,
+      });
+    }
+    const rppgRes = rppg.estimate();
+    expect(rppgRes.ok).toBe(true);
+    expect(rppgRes.bpmEstimate).toBe(168);
+    expect(rppgRes.confidence).toBeGreaterThan(0.7);
     rppg.zeroize();
+    expect(rppg.getBufferState()).toEqual({
+      disposed: true,
+      frameCount: 0,
+      maxFrames: 300,
+      staticLocked: false,
+      rSumAbs: 0,
+      gSumAbs: 0,
+      bSumAbs: 0,
+      tsSumAbs: 0,
+    });
 
     for (const id of Object.keys(NGU_HANH_MATERIALS)) {
       const m = createNguHanhPhysicalMaterial(id, { lowPower: true });
