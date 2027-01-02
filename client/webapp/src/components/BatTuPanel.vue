@@ -650,6 +650,14 @@ let baoMenhPdfController = null;
 const canDownloadBaoMenhPdf = computed(() =>
   Boolean(batTuData.value && String(inputBirth.value || "").trim()),
 );
+const hasBirthLocationForPdf = computed(() => {
+  const loc = activeBirthLocation();
+  return Boolean(
+    loc.birthProvince
+    || loc.birthLongitude !== null
+    || String(activeTrayProvince.value || "").trim(),
+  );
+});
 
 function abortBaoMenhPdf() {
   if (baoMenhPdfController) {
@@ -2811,6 +2819,13 @@ const doiGio1943Note = computed(() => {
           {{ baoMenhPdfLoading ? "Đang tạo Báo Mệnh PDF..." : "Tải Báo Mệnh PDF" }}
         </button>
       </div>
+      <p
+        v-if="canDownloadBaoMenhPdf && hasBirthLocationForPdf"
+        class="bt-bao-menh-pdf-location-note"
+        data-test="battu-bao-menh-pdf-location-note"
+      >
+        Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.
+      </p>
       <p v-if="luanGiaiError" class="status-message error" role="alert">{{ luanGiaiError }}</p>
       <p
         v-if="baoMenhPdfError"
@@ -3834,6 +3849,12 @@ const doiGio1943Note = computed(() => {
 .bt-bao-menh-pdf-btn:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+.bt-bao-menh-pdf-location-note {
+  margin: 0;
+  color: var(--read-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
 }
 .bt-bao-menh-pdf-error {
   margin: 0;

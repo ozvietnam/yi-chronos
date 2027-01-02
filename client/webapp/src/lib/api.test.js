@@ -447,4 +447,18 @@ describe("downloadBatTuBaoMenhPdf (Ca 409)", () => {
       downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
     ).rejects.toThrow(/rỗng/i);
   });
+
+  it("ném lại AbortError nguyên vẹn khi hủy tải Báo Mệnh PDF", async () => {
+    const abortErr = new DOMException("The operation was aborted.", "AbortError");
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      throw abortErr;
+    }));
+    await expect(
+      downloadBatTuBaoMenhPdf({
+        birthDatetimeLocal: "1990-03-15T08:20",
+        timezone: "Asia/Ho_Chi_Minh",
+        gender: "nam",
+      }),
+    ).rejects.toBe(abortErr);
+  });
 });

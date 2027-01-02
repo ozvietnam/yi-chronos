@@ -3922,6 +3922,119 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
+  it("chú thích trung thực nơi sinh cho Báo Mệnh PDF + hủy tải khi reset()/unmount() (Ca 409 V2)", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const createObjectURL = vi.fn(() => "blob:mock-v2");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const pdfCalls = [];
+    const pendingResolvers = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/bao-menh-pdf")) {
+        return new Promise((resolve) => {
+          pdfCalls.push({ signal: opt.signal });
+          pendingResolvers.push(() => resolve({
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/pdf" }),
+            blob: async () => new Blob(["%PDF-1.4 stale-v2"], { type: "application/pdf" }),
+          }));
+        });
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    let unmounted = false;
+    try {
+      const flush = async () => {
+        for (let i = 0; i < 8; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      // 1. Không có nơi sinh -> ẩn chú thích nơi sinh
+      activePerson.value = {
+        person_key: "pdf_loc_none",
+        relationship: "self",
+        display_name: "Không nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+      };
+      a.mount(h);
+      await flush();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+
+      // 2. Có birth_province = "Điện Biên" -> hiện đúng chú thích trung thực
+      activePerson.value = {
+        person_key: "pdf_loc_db",
+        relationship: "self",
+        display_name: "Có nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        birth_province: "Điện Biên",
+      };
+      await flush();
+      const note = h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]');
+      expect(note).not.toBeNull();
+      expect(note.textContent?.trim()).toBe(
+        "Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.",
+      );
+
+      // 3. Đang tải PDF rồi bấm reset() -> abort + ẩn nút + ẩn chú thích + chặn stale blob
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(1);
+      expect(pdfCalls[0].signal.aborted).toBe(false);
+
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await flush();
+      expect(pdfCalls[0].signal.aborted).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+      pendingResolvers[0]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+
+      // 4. Lập lại lá số, bấm tải PDF rồi unmount() khi đang bay -> abort + chặn stale blob
+      h.querySelector("button.apply-btn").click();
+      await flush();
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(2);
+      expect(pdfCalls[1].signal.aborted).toBe(false);
+
+      a.unmount();
+      unmounted = true;
+      expect(pdfCalls[1].signal.aborted).toBe(true);
+      pendingResolvers[1]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      if (!unmounted) a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
     expect(PANEL_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(PANEL_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
