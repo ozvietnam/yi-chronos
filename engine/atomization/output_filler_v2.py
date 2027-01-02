@@ -240,6 +240,16 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
     dong = [f"## Chuyện về {x}", "",
             f"{xung} sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} (tính theo năm âm lịch). "
             "Lá số Tử Vi xếp các sao vào 12 cung; mỗi cung nói về một mặt của đời sống."]
+    try:
+        from engine.tinh_hoa.lens_0060 import xac_dinh_thau_kinh
+        tk = xac_dinh_thau_kinh(la_so)
+        if tk.get("co_du_lieu_tuoi"):
+            dong += ["", f"**Góc đọc riêng cho {x} ({tk['khoang_tuoi']}, {tk['ten_giai_doan']}):**"]
+            dong += [f"- {d}" for d in tk["ba_diem_cham"]]
+            dong += ["", f"**Năm {tk['nam_am_xem']} {tk['nam_xem']}:** {tk['loi_ich_2027']}"]
+            dong += [f"**Một việc áp dụng ngay tuần này:** {tk['nuoc_di_tuan_nay']}"]
+    except Exception:
+        _log.exception("lỗi dựng thấu kính decisions/0060 ở lớp 1")
     menh, than = la_so.get("menh_palace"), la_so.get("than_palace")
     if menh:
         cau = f"**Cung Mệnh** ({_CUNG_LA_GI['menh']}) ở {vi_chi(menh)}: {sao_o(menh)}."
