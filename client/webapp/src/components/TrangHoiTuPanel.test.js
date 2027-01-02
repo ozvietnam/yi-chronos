@@ -857,3 +857,26 @@ it("decisions/0069 preview cục bộ: fail-closed badge 65% khi thiếu trụ �
   expect(solarCard.textContent).toContain("khi chưa xác nhận đa khung động");
   clearLocalMirrorSummary();
 });
+
+it("Ca 410: 0 rule CSS font-size dưới 12px / 0.75rem (gồm em/pt/calc SCALE_MIN=0.9 và <small>) trong TrangHoiTuPanel.vue", () => {
+  const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
+  const styleIdx = src.indexOf("<style");
+  const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+  const hits = [];
+  for (const m of style.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+    const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+    const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)$/i);
+    const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+    const mm = plain || scaled;
+    if (!mm) continue;
+    const unit = mm[2].toLowerCase();
+    const val = Number(mm[1]);
+    const basePx = unit === "px" ? val : unit === "pt" ? val * (4 / 3) : val * 16;
+    const effPx = scaled ? basePx * 0.9 : basePx;
+    if (effPx < 12) hits.push(raw);
+  }
+  expect(hits).toEqual([]);
+  expect(style).toMatch(/\.ht-history-row small\s*\{[^}]*font-size:\s*0\.75rem\s*;/);
+  expect(style).toMatch(/\.ht-axis-title small\s*\{[^}]*font-size:\s*0\.76rem\s*;/);
+  expect(style).toMatch(/\.ht-code\s*\{[^}]*font-size:\s*0\.75rem\s*;/);
+});

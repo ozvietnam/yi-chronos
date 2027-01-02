@@ -1,6 +1,11 @@
 // @vitest-environment jsdom
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
 
 const getTransitHits = vi.hoisted(() => vi.fn());
 vi.mock("../lib/api", () => ({ getTransitHits }));
@@ -81,5 +86,30 @@ describe("TransitTimelinePanel (0054 + Việt hóa cung quá cảnh)", () => {
     expect(host.querySelector('[data-test="transit-dual-imagery"]')).toBeNull();
     expect(host.textContent).not.toContain("[object Object]");
     expect(host.textContent).not.toContain("[native code]");
+  });
+
+  it("Ca 410: 0 rule CSS < 12px / 0.75rem (gồm nhãn SVG) và ghi đè .panel-title small trong TransitTimelinePanel.vue", () => {
+    const src = fs.readFileSync(path.join(DIR, "TransitTimelinePanel.vue"), "utf8");
+    const styleIdx = src.indexOf("<style");
+    const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+    const hits = [];
+    for (const m of style.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      const mm = plain || scaled;
+      if (!mm) continue;
+      const unit = mm[2].toLowerCase();
+      const val = Number(mm[1]);
+      const basePx = unit === "px" ? val : unit === "pt" ? val * (4 / 3) : val * 16;
+      const effPx = scaled ? basePx * 0.9 : basePx;
+      if (effPx < 12) hits.push(raw);
+    }
+    expect(hits).toEqual([]);
+    expect(style).toMatch(/\.panel-title small\s*\{\s*font-size:\s*0\.75rem\s*;/);
+    expect(style).toMatch(/\.t-svg\s*\{[^}]*min-width:\s*720px\s*;/);
+    expect(style).toMatch(/\.ax-tick\s*\{[^}]*font-size:\s*12px\s*;/);
+    expect(style).toMatch(/\.row-label\s*\{[^}]*font-size:\s*12px\s*;/);
+    expect(style).toMatch(/\.today-lbl\s*\{[^}]*font-size:\s*12px\s*;/);
   });
 });

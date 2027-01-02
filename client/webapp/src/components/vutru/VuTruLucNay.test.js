@@ -1,9 +1,14 @@
 // Dựng trang "Vũ trụ hiện tại" từ đúng thứ máy chủ trả (tệp mẫu được test máy chủ giữ cho khớp),
 // để bắt tên trường gõ sai trong template: `vite build` không bắt được loại lỗi này.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick, ref } from "vue";
 
 import mau from "./mau_luc.json";
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
 
 const nguoi = ref(null);
 const chupLuc = vi.fn();
@@ -205,5 +210,29 @@ describe("VuTruLucNay", () => {
     expect(dong.filter((x) => x.querySelector("small")).length).toBe(mau.nay.sky.bodies.filter((b) => b.is_retrograde).length);
     expect(w.tat(".gia-3d")).toHaveLength(1);
     expect(w.tat("details.ban-do-sao .gia-ban-do")).toHaveLength(1);
+  });
+
+  it("Ca 410: 0 rule CSS hay nhãn JS nhanLaSo dưới 12px / 0.75rem trong UniverseCore.vue", () => {
+    const src = fs.readFileSync(path.resolve(DIR, "../UniverseCore.vue"), "utf8");
+    const styleIdx = src.indexOf("<style");
+    const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+    const hits = [];
+    for (const m of style.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      const mm = plain || scaled;
+      if (!mm) continue;
+      const unit = mm[2].toLowerCase();
+      const val = Number(mm[1]);
+      const basePx = unit === "px" ? val : unit === "pt" ? val * (4 / 3) : val * 16;
+      const effPx = scaled ? basePx * 0.9 : basePx;
+      if (effPx < 12) hits.push(raw);
+    }
+    expect(hits).toEqual([]);
+    expect(src).not.toMatch(/nhanLaSo\([^;]*Math\.max\(\s*(?:[0-9]|1[01])(?:\.\d+)?\s*,/);
+    expect(src).not.toMatch(/nhanLaSo\([^;]*,\s*(?:[0-9]|1[01])(?:\.\d+)?\s*,/);
+    expect(style).toMatch(/\.view-controls button\s*\{[^}]*min-height:\s*44px\s*;/);
+    expect(style).toMatch(/\.hang-nut button\s*\{[^}]*min-height:\s*44px\s*;/);
   });
 });
