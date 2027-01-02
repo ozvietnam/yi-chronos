@@ -171,7 +171,6 @@ function renderOnce() {
 }
 
 function syncThreeMaterial() {
-  const mat = giftSpec.value.material;
   const pbr = getNguHanhPbrPreset(selectedElement.value);
   if (glPrimaryMat) {
     glPrimaryMat.color.set(pbr.colorHex);
@@ -194,7 +193,7 @@ function syncThreeMaterial() {
     glSecondaryMat.needsUpdate = true;
   }
   if (glPointsMat) {
-    glPointsMat.color.set(mat.secondary);
+    glPointsMat.color.set(pbr.accentHex);
     glPointsMat.needsUpdate = true;
   }
   renderOnce();
