@@ -909,12 +909,14 @@ defineExpose({
 .f3d-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(158, 203, 179, 0.45);
-  background: rgba(158, 203, 179, 0.12);
-  color: #9ecbb3;
+  border: 1px solid var(--read-jade, #6fa388);
+  background: var(--read-note-bg, #221b14);
+  color: var(--read-jade-soft, #9ecbb3);
   font-size: calc(0.76rem * var(--reading-scale, 1));
   font-weight: 600;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .f3d-stage {
@@ -1024,7 +1026,7 @@ defineExpose({
   margin: 0;
   text-align: center;
   font-size: calc(0.78rem * var(--reading-scale, 1));
-  color: var(--read-text-soft, #e0d2bc);
+  color: #e0d2bc;
   line-height: 1.4;
   max-width: 34ch;
 }
@@ -1038,7 +1040,7 @@ defineExpose({
   border: 1px solid rgba(232, 190, 90, 0.28);
   background: rgba(22, 17, 13, 0.82);
   color: #e8be5a;
-  font-size: calc(0.72rem * var(--reading-scale, 1));
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -1072,8 +1074,8 @@ defineExpose({
 
 .f3d-btn.is-active {
   border-color: var(--read-han, #e8be5a);
-  background: rgba(232, 190, 90, 0.14);
-  color: #e8be5a;
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.14));
+  color: var(--read-han, #e8be5a);
 }
 
 .f3d-btn:focus-visible {
