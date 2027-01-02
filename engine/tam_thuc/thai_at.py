@@ -459,7 +459,7 @@ _SOLAR_TERM_PLAIN: dict[str, str] = {
     "Tiểu mãn": "Nóng ẩm tăng, bù nước lọc và ăn trưa nhẹ bụng.",
     "Mang chủng": "Việc đầu hè dày hơn, khóa danh sách trước tối.",
     "Hạ chí": "Ngày dài nhất năm, chợp mắt ngắn giữa trưa.",
-    "Tiểu thử": "Oai nóng mới lên, chọn khung mát để di chuyển.",
+    "Tiểu thử": "Oi nóng mới lên, chọn khung mát để di chuyển.",
     "Đại thử": "Nắng đỉnh giữa hè, làm chặng ngắn rồi vươn vai.",
     "Lập thu": "Gió heo may nhẹ, rà gọn kế hoạch nửa cuối năm.",
     "Xử thử": "Nắng chiều dịu bớt, xem lại ghi chú và bớt đồ thừa.",

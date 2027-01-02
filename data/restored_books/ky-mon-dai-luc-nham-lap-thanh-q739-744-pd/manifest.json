@@ -1,0 +1,27 @@
+{
+  "book_id": "ky-mon-dai-luc-nham-lap-thanh-q739-744-pd",
+  "title_vi": "Đại Lục Nhâm Lập Thành Đại Toàn Kiềm · Hạ Tập (Đồ Thư Tích Thành · Q.739–744)",
+  "title_orig": "Co Kim Do Thu Tich Thanh Nghe Thuat Dien Quyen 739-744 (Dai Luc Nham Lap Thanh Dai Toan Kiem Ha)",
+  "author": "Trần Mộng Lôi & Tưởng Đình Tích tổng toản (Khâm Định Cổ Kim Đồ Thư Tập Thành · Thuật Số Bộ)",
+  "year": "Đời Thanh (Ung Chính thứ 4, 1726)",
+  "school": "dai_luc_nham",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC739%E5%8D%B7",
+  "bytes_utf8": 40780,
+  "notes_vi": "Phục dựng chuẩn mười trang tiếng Việt cho bộ Đại Lục Nhâm Lập Thành Đại Toàn Kiềm phần Hạ (Cổ Kim Đồ Thư Tập Thành, Nghệ Thuật Điển, Thuật Số Bộ Quyển 739 đến 744): 2.746 dòng sạch, 105.676 ký tự thô và bỏ thẻ, 76.539 ký tự không trắng, 47.974 chữ Hán (47.971 thông dụng trên 1.326 mặt chữ riêng biệt, 1 chữ mở rộng nhóm A mang mã thập lục phân 0x445b ở Q.742 dòng 1774, và 2 vị trí mở rộng nhóm B mang mã 0x284e6 ở Q.741 dòng 1147 và 1285). Hệ thống hóa trọn vẹn 360 cục của ba tuần Lục Giáp từ Giáp Ngọ đến Quý Hợi theo lệ Quý Nhân Ngưu Dương, Cửu Tông Môn, hơn năm mươi Khóa Cách, hai chú giải Thiệu Sư và kỵ húy Nguyên Vũ (7 lần viết đầy đủ cộng dạng tắt Thừa Nguyên 5 lần, Dạ Nguyên 3 lần)."
+}

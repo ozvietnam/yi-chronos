@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-than-phong-thong-khao-q4-6-pd",
+  "title_vi": "Thần Phong Thông Khảo · Quyển 4–6 Ca Quyết Cốt Tủy và Biện Cách Thực Nghiệm",
+  "title_orig": "Than Phong Thong Khao Quyen 4-6 (Truong Nam bien soan)",
+  "author": "Trương Nam (hiệu Lâm Xuyên Tây Khê Dật Tẩu, con là Hy Văn biên tập)",
+  "author_vi": "Trương Nam hiệu Lâm Xuyên Tây Khê Dật Tẩu soạn thuật, con là Hy Văn tu tập Tịnh Độ san định",
+  "year": "Minh Vạn Lịch (sau năm 1589)",
+  "era_vi": "Minh (lưu bản cuối thế kỷ XVI trở về sau)",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Thần Phong Thông Khảo (Mệnh Lý Chính Tông) · Quyển 4–6 phạm vi công cộng (4.077 dòng sạch)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9E%E5%B3%B0%E9%80%9A%E8%80%83",
+  "bytes_utf8": 40921,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng chuẩn mười trang tiếng Việt từ khối Quyển 4 tới Quyển 6 bộ Thần Phong Thông Khảo (4.077 dòng sạch, 85.053 ký tự thô, 85.053 bỏ thẻ, 79.848 không trắng, 67.598 chữ Hán thông dụng thuộc 2.112 chữ Hán riêng, 0 chữ hiếm hay ký tự vùng dùng riêng): tổng hợp Nhận Cách Cục Sinh Tử Ca, Ngũ Tinh Luận, 119 bài Kim Bất Hoán Cốt Tủy Ca Đoán, Thể Tượng Thập Can và Thập Nhị Chi, Cát Hung Thần Sát, đồ biểu Trường Sinh và Địa Chi Tạo Hóa, Định Cách Cục Quyết, bộ Tòng Hóa, Nguyệt Kiến Sinh Khắc 12 tháng, Tiết Khí Ca Đoán, Hỷ Kỵ Thiên, Kế Thiện Thiên, Lục Thần Thiên, Khí Tượng Thiên, Vị Kinh Luận, Định Chân Thiên, Ngũ Hành Nguyên Lý Tiêu Tức Phú, Ngũ Hành Sinh Khắc Phú, Nhất Hạnh Thiền Sư Thiên Nguyên Phú và cụm 15 thiên phú hậu tập tới Bệnh Nguyên Phú."
+}

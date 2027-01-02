@@ -13,6 +13,7 @@ const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },
+  comfort: { type: Boolean, default: false },
 })
 const emit = defineEmits(['province-change'])
 
@@ -264,7 +265,7 @@ function moNguonToanCuc() {
 </script>
 
 <template>
-  <details v-if="birthDatetimeLocal" ref="drawerRef" class="htv-drawer" @toggle="khiMo">
+  <details v-if="birthDatetimeLocal" ref="drawerRef" class="htv-drawer" :class="{ 'htv-comfort': comfort }" @toggle="khiMo">
     <summary class="htv-summary">
       Kiểm chứng toàn cục · Cân đối Thanh–Trọc &amp; 5 trục khí chất
     </summary>
@@ -395,11 +396,16 @@ function moNguonToanCuc() {
 
 <style scoped>
 .htv-drawer {
+  --btk-scale: 1;
+  font-size: calc(1rem * var(--btk-scale, 1));
   margin-top: 0.9rem;
   border: 1px solid rgba(94, 126, 108, 0.38);
   border-radius: 10px;
   background: rgba(248, 246, 239, 0.88);
   padding: 0.65rem 0.9rem;
+}
+.htv-drawer.htv-comfort {
+  --btk-scale: 1.15;
 }
 .htv-summary {
   cursor: pointer;
@@ -418,9 +424,9 @@ function moNguonToanCuc() {
   gap: 0.45rem 0.65rem;
   margin-bottom: 0.65rem;
 }
-.htv-prov-label { font-size: 0.82rem; font-weight: 600; color: #433a2b; }
+.htv-prov-label { font-size: calc(0.82rem * var(--btk-scale, 1)); font-weight: 600; color: #433a2b; }
 .htv-prov-select {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   padding: 0.28rem 0.55rem;
   border: 1px solid rgba(138, 106, 53, 0.42);
   border-radius: 6px;
@@ -434,25 +440,25 @@ function moNguonToanCuc() {
   border-radius: 0 8px 8px 0;
   margin-bottom: 0.7rem;
 }
-.htv-metaphor p { margin: 0.2rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #352d20; }
+.htv-metaphor p { margin: 0.2rem 0 0; font-size: calc(0.86rem * var(--btk-scale, 1)); line-height: 1.45; color: #352d20; }
 .htv-cam-lai {
   margin-top: 0.3rem;
   padding-top: 0.25rem;
   border-top: 1px dashed rgba(180, 150, 95, 0.38);
   color: #4f3c20;
 }
-.htv-note, .htv-err { font-size: 0.92rem; color: #4f4635; margin: 0.25rem 0; }
+.htv-note, .htv-err { font-size: calc(0.92rem * var(--btk-scale, 1)); color: #4f4635; margin: 0.25rem 0; }
 .htv-err { color: #8c3b2b; }
 .htv-headline {
   margin: 0 0 0.55rem;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--btk-scale, 1));
   font-weight: 600;
   line-height: 1.5;
   color: #262e29;
 }
 .htv-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
 .htv-badge {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   line-height: 1.35;
   padding: 0.22rem 0.6rem;
   border-radius: 10px;
@@ -480,13 +486,13 @@ function moNguonToanCuc() {
   margin-bottom: 0.45rem;
 }
 .htv-lbl {
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--btk-scale, 1));
   font-weight: 700;
   color: #5b4d34;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
-.htv-ratio-txt { font-size: 0.84rem; font-weight: 600; color: #363026; }
+.htv-ratio-txt { font-size: calc(0.84rem * var(--btk-scale, 1)); font-weight: 600; color: #363026; }
 .htv-dual-bar {
   display: flex;
   height: 11px;
@@ -496,14 +502,14 @@ function moNguonToanCuc() {
 }
 .htv-bar-thanh { background: #3e6b54; height: 100%; }
 .htv-bar-troc { background: #b06a34; height: 100%; }
-.htv-sub { margin: 0.45rem 0 0; font-size: 0.84rem; color: #544a3a; line-height: 1.45; }
+.htv-sub { margin: 0.45rem 0 0; font-size: calc(0.84rem * var(--btk-scale, 1)); color: #544a3a; line-height: 1.45; }
 .htv-axes { display: grid; gap: 0.55rem; margin-top: 0.5rem; }
-.htv-axis-meta { display: flex; justify-content: space-between; font-size: 0.86rem; color: #2f2a21; }
+.htv-axis-meta { display: flex; justify-content: space-between; font-size: calc(0.86rem * var(--btk-scale, 1)); color: #2f2a21; }
 .htv-axis-name { font-weight: 600; }
 .htv-axis-pct { font-variant-numeric: tabular-nums; color: #4f3c20; }
 .htv-axis-track { height: 7px; border-radius: 999px; background: #ede6d7; overflow: hidden; margin-top: 0.2rem; }
 .htv-axis-fill { height: 100%; background: #8a6a35; border-radius: 999px; }
-.htv-axis-desc { margin: 0.15rem 0 0; font-size: 0.8rem; color: #675a45; }
+.htv-axis-desc { margin: 0.15rem 0 0; font-size: calc(0.8rem * var(--btk-scale, 1)); color: #675a45; }
 .htv-solar {
   padding: 0.5rem 0.75rem;
   border-left: 3px solid #4d735d;
@@ -515,8 +521,8 @@ function moNguonToanCuc() {
   border-left-color: #b06a34;
   background: #fdf6ee;
 }
-.htv-solar p { margin: 0.2rem 0 0; font-size: 0.86rem; color: #363026; line-height: 1.45; }
-.htv-signals { margin: 0 0 0.7rem; padding-left: 1.15rem; font-size: 0.87rem; color: #332d22; line-height: 1.48; }
+.htv-solar p { margin: 0.2rem 0 0; font-size: calc(0.86rem * var(--btk-scale, 1)); color: #363026; line-height: 1.45; }
+.htv-signals { margin: 0 0 0.7rem; padding-left: 1.15rem; font-size: calc(0.87rem * var(--btk-scale, 1)); color: #332d22; line-height: 1.48; }
 .htv-signals li + li { margin-top: 0.25rem; }
 .htv-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.25rem; }
 .htv-pill {
@@ -528,7 +534,7 @@ function moNguonToanCuc() {
   border-radius: 7px;
   background: #f2f6f3;
   color: #2c4336;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -538,8 +544,8 @@ function moNguonToanCuc() {
   color: #5b4628;
 }
 .htv-t3 { margin-top: 0.5rem; border-top: 1px dashed rgba(154, 134, 98, 0.42); padding-top: 0.4rem; }
-.htv-t3 > summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: #4f4635; }
-.htv-t3-list { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: 0.83rem; color: #4b402f; line-height: 1.45; }
-.htv-t3-src { margin: 0.35rem 0 0; font-size: 0.8rem; color: #675a45; }
-.htv-disclaimer { margin: 0.7rem 0 0; font-size: 0.81rem; color: #5f5340; font-style: italic; }
+.htv-t3 > summary { cursor: pointer; font-size: calc(0.84rem * var(--btk-scale, 1)); font-weight: 600; color: #4f4635; }
+.htv-t3-list { margin: 0.35rem 0 0; padding-left: 1.15rem; font-size: calc(0.83rem * var(--btk-scale, 1)); color: #4b402f; line-height: 1.45; }
+.htv-t3-src { margin: 0.35rem 0 0; font-size: calc(0.8rem * var(--btk-scale, 1)); color: #675a45; }
+.htv-disclaimer { margin: 0.7rem 0 0; font-size: calc(0.81rem * var(--btk-scale, 1)); color: #5f5340; font-style: italic; }
 </style>

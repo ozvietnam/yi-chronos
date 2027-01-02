@@ -1,0 +1,27 @@
+{
+  "book_id": "bat-tu-than-phong-thong-khao-q2-3-pd",
+  "title_vi": "Thần Phong Thông Khảo · Quyển 2–3 Cách Cục Chính Tông và Ngoại Cách",
+  "title_orig": "Than Phong Thong Khao Quyen 2-3 (Truong Nam bien soan)",
+  "author": "Trương Nam (hiệu Lâm Xuyên Tây Khê Dật Tẩu, con là Hy Văn biên tập)",
+  "year": "Minh (bản cổ tịch công cộng)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9E%E5%B3%B0%E9%80%9A%E8%80%83",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 40535,
+  "notes_vi": "Phục dựng chuẩn 10 trang Quyển 2–3 bộ Thần Phong Thông Khảo của Trương Nam (1.873 dòng sạch trên 4 phần nguồn, 62.077 ký tự thô và bỏ thẻ, 59.022 ký tự không khoảng trắng, 50.167 chữ Hán thông dụng với 1.682 chữ Hán riêng, không có chữ mở rộng hiếm hay ký tự vùng dùng riêng): trình bày trọn vẹn Chính Quan, Thất Sát, Thời Thượng Nhất Vị Quý, Chính Thiên Tài, Thương Quan Thực Thần, Ấn Thụ, Dương Nhận, Kiến Lộc, Tạp Khí, Kim Thần, nhóm Dao Hợp Ngoại Cách, Ngũ Cách Tứ Tượng, Tòng Hóa và Thần Thú Bát Pháp kèm chứng liệu gia phả họ Trương."
+}

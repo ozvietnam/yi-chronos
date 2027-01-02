@@ -83,6 +83,7 @@ GET /api/auth/my/persons
 POST /api/auth/my/persons
 DELETE /api/auth/my/persons/{person_id}
 PATCH /api/auth/my/persons/{person_id}
+PATCH /api/auth/my/persons/{person_id}/layer
 GET /api/auth/persons
 POST /api/auth/register
 POST /api/auth/reset-password
