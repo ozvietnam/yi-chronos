@@ -464,7 +464,7 @@ function formatSolarDateTime(iso) {
 }
 .tvls-form label { display: flex; flex-direction: column; gap: 4px; }
 .tvls-form span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
