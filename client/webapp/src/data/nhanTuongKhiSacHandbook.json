@@ -34,7 +34,7 @@
     },
     {
       "pillar_id": "nhip_khi_quang_hoc_va_ranh_gioi",
-      "title_vi": "Nhịp Khí Quang Học Từ Camera & Ranh Giới Ảnh Tĩnh",
+      "title_vi": "Nhịp Khí Quang Học Từ Máy Ảnh & Ranh Giới Ảnh Tĩnh",
       "classic_axis_vi": "Nhịp Khí Tại Máy · Luận Động Tĩnh & Tuân Chuẩn Phi Y Tế",
       "mode_requirement": "multi_frame_dynamic",
       "available_in_single_image": false,
@@ -55,7 +55,7 @@
         "confounders_vi": [
           "Ánh đèn huỳnh quang hoặc màn hình xanh",
           "Thiếu ngủ, mất nước",
-          "Mệt mỏi thần kinh kéo dài"
+          "Căng thẳng và mệt mỏi kéo dài"
         ],
         "classical_anchor_zh": "色忌白、忌青。青常見於眼底，白常發於眉端。",
         "source_book_vi": "Băng Giám · Khí Sắc Chương 7"
@@ -64,7 +64,7 @@
         "pair_id": "hong_hoa_nhuan_vs_kho",
         "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
         "title_vi": "Sắc Hồng (Hạ Hỏa): Hồng ấm ẩn dưới da ↔ Bầm gắt khô cháy",
-        "positive_signal_vi": "Hai gò má ửng hồng ấm dịu ẩn dưới bề mặt da mịn ẩm đều, thể hiện tuần hoàn điều hòa và phong thái phấn chấn cởi mở khi trao đổi với đồng đội và người thân.",
+        "positive_signal_vi": "Hai gò má ửng hồng ấm dịu ẩn dưới bề mặt da mịn ẩm đều, gợi nét tươi tắn hài hòa và phong thái phấn chấn cởi mở khi trao đổi với đồng đội và người thân.",
         "caution_signal_vi": "Sắc đỏ rát khô nóng hoặc ám bầm gắt do ánh đèn vàng gắt, đi nắng lâu hay vừa căng thẳng dồn dập dễ khiến giọng nói vội vã — nên hạ nhiệt bằng nước mát và nghỉ ngơi.",
         "confounders_vi": [
           "Ánh đèn vàng đỏ ấm",
@@ -107,10 +107,10 @@
         "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
         "title_vi": "Sắc Hoàng (Tứ Quý Thổ): Vàng ấm sáng tươi ↔ Úa xỉn lá rụng",
         "positive_signal_vi": "Vùng Ấn Đường và hai má sáng ấm dịu dàng, ổn định sắc độ biểu trưng nhịp ăn ngủ đúng giờ và tâm thế điềm tĩnh ít chao đảo trước biến động ngắn hạn.",
-        "caution_signal_vi": "Sắc vàng sẫm khô úa kèm uể oải thường đi với bỏ bữa, căng thẳng hệ tiêu hóa hoặc làm việc phòng kín thiếu khí trời — hãy ăn ấm đúng bữa và mở thoáng không gian.",
+        "caution_signal_vi": "Sắc vàng sẫm khô úa kèm uể oải thường đi với bỏ bữa, ăn uống thất thường hoặc làm việc phòng kín thiếu khí trời — hãy ăn ấm đúng bữa và mở thoáng không gian.",
         "confounders_vi": [
           "Ánh đèn dây tóc ngả vàng cam",
-          "Căng thẳng tiêu hóa, bỏ bữa",
+          "Ăn uống thất thường, bỏ bữa",
           "Làm việc trong phòng kín thiếu khí trời"
         ],
         "classical_anchor_zh": "黄如鹅而有润泽。",
@@ -175,7 +175,7 @@
       "primary_statement_vi": "Trời đất chuyển dịch qua hai mươi bốn tiết khí trong năm và sắc diện con người cũng thay đổi nhẹ khoảng mười lăm ngày một nhịp theo nhiệt độ, độ ẩm và ánh sáng mặt trời. Theo dõi sắc diện gắn đúng mốc giao tiết giúp bạn chủ động chỉnh giờ ngủ, bữa ăn ấm mát và lượng nước uống hợp thời tiết thay vì ép một nhịp làm việc máy móc quanh năm. Nhờ giữ được nhịp sinh học thuận mùa này, bạn duy trì được độ tỉnh táo đều đặn trong các tuần cao điểm mà vẫn giữ vững tôn ti Hình < Khí < Thần < Tâm.",
       "reversed_statement_vi": "Khi vừa thức khuya làm việc, chịu áp lực thời hạn căng thẳng hoặc đứng dưới ánh đèn trang trí đổi màu không đều, sắc diện hiện tại chỉ phản chiếu sự quá tải tức thời hoặc nhiễu quang học. Đừng suy đoán thành nhịp khí hậu hay vận số cả nửa tháng; hãy nghỉ đủ giấc tối nay rồi quan sát lại dưới sáng ban ngày dịu vào hôm sau.",
       "why_root_vi": "Ma Y Thần Tướng dạy khí sắc chuyển hai mươi bốn lần theo tiết khí ('nhân diện nhất niên khí sắc, diệc nhị thập tứ biến') để nhấn mạnh bản chất động của con người. Nhân quả rõ ràng: vì sắc mặt đổi theo mùa và giờ nghỉ nên không bao giờ được đóng khung số phận cố định từ một bức ảnh.",
-      "bai_duong_khi_sac_60s_vi": "Mở rèm đón ánh sáng ban ngày tự nhiên, hít sâu chậm bằng mũi bốn nhịp, giữ nhẹ hai nhịp rồi thở ra êm sáu nhịp giúp hệ thần kinh điều nhiệt và tuần hoàn dịu lại."
+      "bai_duong_khi_sac_60s_vi": "Mở rèm đón ánh sáng ban ngày tự nhiên, hít sâu chậm bằng mũi bốn nhịp, giữ nhẹ hai nhịp rồi thở ra êm sáu nhịp để toàn thân được thả lỏng và dịu lại."
     },
     {
       "card_id": "card-nt-khisac-02",
@@ -289,7 +289,7 @@
       "primary_statement_vi": "Mỗi tạng người và nền da bẩm sinh mang một gam sắc chủ đạo khác nhau theo quy ước Ngũ hành cổ điển, lấy độ ẩm mượt, đều màu và hài hòa với chính thể trạng bản thân làm chuẩn mực cao nhất. Hiểu đúng điều này giải tỏa hoàn toàn tâm lý tự so sánh màu da sáng tối khi giao tiếp hay xuất hiện trước đám đông: phong thái đáng tin cậy đến từ vẻ rạng rỡ khỏe mạnh, giọng nói rõ ấm và thái độ ngay thẳng chứ không thuộc về bất kỳ tông da cụ thể nào.",
       "reversed_statement_vi": "Nếu đang thiếu nước, chịu căng thẳng kéo dài làm sắc mặt khô sạm hoặc ngồi dưới ánh đèn ám vàng hay đèn huỳnh quang gắt, nền da thật bị biến sắc sai lệch nhiều. Tạm thời bỏ qua phân nhóm ngũ hành cho tới khi bạn bù đủ nước, ngủ đủ giấc và đứng nơi ánh sáng tự nhiên trung tính.",
       "why_root_vi": "Cổ thư Ma Y chia năm dáng người theo năm gam sắc tự nhiên để khẳng định tạng nào cũng có sắc chính nếu đủ độ nhuận khỏe, dứt khoát bác bỏ mọi định kiến phân biệt màu da sáng hay sẫm trong đánh giá con người.",
-      "bai_duong_khi_sac_60s_vi": "Uống một cốc nước ấm từng ngụm nhỏ, nhả khớp hàm dưới và xoay nhẹ cổ theo vòng tròn chậm để thúc đẩy tuần hoàn vùng đầu mặt."
+      "bai_duong_khi_sac_60s_vi": "Uống một cốc nước ấm từng ngụm nhỏ, nhả khớp hàm dưới và xoay nhẹ cổ theo vòng tròn chậm để vùng đầu mặt nhẹ nhõm, bớt căng mỏi."
     },
     {
       "card_id": "card-nt-khisac-04",
@@ -394,9 +394,9 @@
           }
         ]
       },
-      "primary_statement_vi": "Vùng dưới hốc mắt và quanh đầu chân mày sáng thoáng, đều sắc mà không lộ quầng xanh xám hay mảng nhợt mệt mỏi — dấu hiệu trực tiếp cho thấy giấc ngủ sâu vừa qua và nhịp tuần hoàn vi mô đang hỗ trợ tốt cho thị giác lẫn sự tập trung. Với nền hồi phục ổn như vậy, đầu óc giữ được độ sáng suốt để xử lý chuỗi công việc phức tạp mà ít bị xao nhãng hay cáu gắt vào buổi chiều.",
+      "primary_statement_vi": "Vùng dưới hốc mắt và quanh đầu chân mày sáng thoáng, đều sắc mà không lộ quầng xanh xám hay mảng nhợt mệt mỏi — nét bề mặt dễ thấy sau những đêm ngủ sâu, giúp đôi mắt đỡ mỏi và giữ sự tập trung ổn định. Với nền nghỉ ngơi êm như vậy, đầu óc giữ được độ sáng suốt để xử lý chuỗi công việc phức tạp mà ít bị xao nhãng hay cáu gắt vào buổi chiều.",
       "reversed_statement_vi": "Quầng tối hanh xanh dưới mắt hoặc vẻ nhợt trắng quanh đầu mày thường xuất hiện sớm nhất sau vài đêm thức khuya, nhìn màn hình xanh quá lâu hoặc căng thẳng lo nghĩ thầm lặng. Đó là tín hiệu rõ nhất nhắc cơ thể cần nghỉ ngơi bù giấc sớm tối nay (nếu quầng mệt kèm triệu chứng bất thường kéo dài, hãy khám bác sĩ).",
-      "why_root_vi": "Băng Giám chỉ thẳng hai vị trí nhạy cảm nhất ('thanh thường kiến ư nhãn để, bạch thường phát ư mi đoan') để nhắc người bận rộn phát hiện sớm dấu hiệu suy nhược giấc ngủ và áp lực thần kinh thay vì đợi tới khi kiệt lực.",
+      "why_root_vi": "Băng Giám chỉ thẳng hai vị trí dễ lộ nét mệt nhất ('thanh thường kiến ư nhãn để, bạch thường phát ư mi đoan') để nhắc người bận rộn nhận ra sớm dấu hiệu thiếu ngủ và căng thẳng kéo dài thay vì đợi tới khi kiệt lực.",
       "bai_duong_khi_sac_60s_vi": "Xoa ấm hai lòng bàn tay rồi áp nhẹ lên vùng hốc mắt mười giây, tiếp đó vuốt dịu hai bên cánh mũi và cung mày theo chiều ngang."
     },
     {
@@ -503,8 +503,8 @@
         ]
       },
       "primary_statement_vi": "Nền da sáng thanh giữ được ánh ẩm mịn mượt như ngọc mài nhẵn — dấu hiệu cho thấy sự cân bằng độ ẩm bề mặt, chế độ ngủ nghỉ đều đặn và tâm thế gọn gàng ít vướng bận. Khi kết hợp với ánh mắt tĩnh và giọng nói ôn hòa, sắc diện trong dịu này củng cố cảm giác tin cậy, sáng suốt trong những buổi trao đổi chuyên môn hoặc cần giữ sự khách quan.",
-      "reversed_statement_vi": "Ngồi lâu trong phòng máy lạnh quá khô, đèn trắng công suất cao rọi thẳng vào mặt hoặc thức khuya kiệt sức làm bề mặt da trông trắng bệch khô mốc như rắc phấn. Tạm thời ngừng tự soi màu da, uống thêm nước ấm, bù độ ẩm phòng và ưu tiên nghỉ ngơi hồi phục sức bền.",
-      "why_root_vi": "Nguyên văn Ma Y đối lập rất sắc nét giữa trắng trong nhuận ngọc với trắng xốp mốc phấn ('bạch như ngọc nhi hữu nhuận trạch... như phấn như tuyết nhi khởi túc') nhằm ngăn nhầm lẫn làn da thiếu ẩm hay ánh đèn gắt với sắc khỏe tự nhiên.",
+      "reversed_statement_vi": "Ngồi lâu trong phòng máy lạnh quá khô, đèn trắng công suất cao rọi thẳng vào mặt hoặc thức khuya kiệt sức làm bề mặt da trông trắng bệch khô mốc như rắc phấn và sần khô nổi hạt li ti. Tạm thời ngừng tự soi màu da, uống thêm nước ấm, bù độ ẩm phòng và ưu tiên nghỉ ngơi hồi phục sức bền.",
+      "why_root_vi": "Nguyên văn Ma Y đối lập rất sắc nét giữa trắng trong nhuận ngọc với trắng xốp mốc phấn, sần khô nổi hạt kê ('bạch như ngọc nhi hữu nhuận trạch... như phấn như tuyết nhi khởi túc') nhằm ngăn nhầm lẫn làn da thiếu ẩm hay ánh đèn gắt với sắc khỏe tự nhiên.",
       "bai_duong_khi_sac_60s_vi": "Chớp mắt chậm năm nhịp, nhấp vài ngụm nước lọc ấm rồi xoa ấm hai lòng bàn tay áp nhẹ lên gò má để kích hoạt sự dịu ấm bề mặt da."
     },
     {
@@ -610,8 +610,8 @@
           }
         ]
       },
-      "primary_statement_vi": "Vùng Ấn Đường và trung tâm khuôn mặt giữ sắc vàng ấm tươi nhẹ, đều sắc — gam trung hòa biểu trưng nhịp sinh hoạt ăn uống đúng bữa, tiêu hóa ổn định và tinh thần giữ thế quân bình giữa áp lực. Ở nhịp độ đời thường, sự ổn định này hỗ trợ đầu óc ít dao động theo tin tức gấp, giúp bạn giữ được cái đầu tỉnh táo khi cân nhắc những quyết định cần tính đường dài.",
-      "reversed_statement_vi": "Ánh đèn sợi đốt vàng cam hắt thẳng, ăn uống thất thường bỏ bữa hoặc mệt mỏi hệ tiêu hóa vì căng thẳng dễ tạo tông vàng úa xỉn giả trên da. Hãy kiểm tra lại dưới ánh sáng ban ngày trung tính, ưu tiên ăn uống ấm lành đúng giờ và ngủ đủ giấc tối nay (nếu da vàng sậm khác thường kéo dài, cần đi khám bác sĩ).",
+      "primary_statement_vi": "Vùng Ấn Đường và trung tâm khuôn mặt giữ sắc vàng ấm tươi nhẹ, đều sắc — gam trung hòa gợi nhắc nhịp sinh hoạt ăn uống đúng bữa, nghỉ ngơi đều đặn và tinh thần giữ thế quân bình giữa áp lực. Ở nhịp độ đời thường, sự ổn định này hỗ trợ đầu óc ít dao động theo tin tức gấp, giúp bạn giữ được cái đầu tỉnh táo khi cân nhắc những quyết định cần tính đường dài.",
+      "reversed_statement_vi": "Ánh đèn sợi đốt vàng cam hắt thẳng, ăn uống thất thường bỏ bữa hoặc ngủ nghỉ kém vì căng thẳng dễ tạo tông vàng úa xỉn giả trên da. Hãy kiểm tra lại dưới ánh sáng ban ngày trung tính, ưu tiên ăn uống ấm lành đúng giờ và ngủ đủ giấc tối nay (nếu da vàng sậm khác thường kéo dài, cần đi khám bác sĩ).",
       "why_root_vi": "Băng Giám xem sắc vàng ấm trong nhuận là sắc trung hòa dễ gặp ở người rèn luyện bền bỉ, giữ nề nếp sinh hoạt ổn định ('dĩ hoàng sắc vi chủ, thử chính sắc dã') chứ không liên quan tới vận số hên xui bẩm sinh.",
       "bai_duong_khi_sac_60s_vi": "Đặt nhẹ lòng bàn tay lên vùng bụng dưới, cảm nhận nhịp thở bụng phồng lên xẹp xuống êm ái qua mười hơi thở chậm."
     },
@@ -771,7 +771,7 @@
           }
         ]
       },
-      "primary_statement_vi": "Giữ tư thế cột sống ngay ngắn không gồng cứng cùng nền thể lực điều độ giúp phổi mở hết dung tích, nhịp thở thông suốt và thần thái tự nhiên điềm tĩnh. Thói quen ngồi gọn và thở đều giữa ngày làm việc không chỉ giảm mỏi cổ vai gáy mà còn giữ cho sắc mặt tươi tắn ổn định tới cuối buổi chiều, tạo sự vững vàng trước mọi người xung quanh.",
+      "primary_statement_vi": "Giữ tư thế cột sống ngay ngắn không gồng cứng cùng nền thể lực điều độ giúp lồng ngực thoáng nhẹ, nhịp thở thông suốt và thần thái tự nhiên điềm tĩnh. Thói quen ngồi gọn và thở đều giữa ngày làm việc không chỉ giảm mỏi cổ vai gáy mà còn giữ cho sắc mặt tươi tắn ổn định tới cuối buổi chiều, tạo sự vững vàng trước mọi người xung quanh.",
       "reversed_statement_vi": "Khi mới trải qua đợt căng thẳng kéo dài hoặc ngủ ít dưới sáu tiếng khiến lưng chùng và nét mặt mệt mỏi, đừng vội quy kết sắc thái đi xuống; hãy chỉnh lại chiều cao ghế, vươn thẳng lưng nhẹ nhàng và ưu tiên dưỡng lại giờ ngủ tối.",
       "why_root_vi": "Thần Giải tóm gọn chu trình dưỡng sinh ba bước rất thiết thực: ăn ngủ thực chất giữ tinh lực ('tinh thực khí cố'), hơi thở vững giúp tâm trí an ('tắc thần an'), giúp người học xây thói quen tốt từng ngày.",
       "bai_duong_khi_sac_60s_vi": "Ngồi thẳng trục cột sống cách nhẹ lưng ghế, khép hờ mắt và đếm ngược mười nhịp thở ra chậm đều đặn."
@@ -895,7 +895,7 @@
         ]
       },
       "primary_statement_vi": "Chuỗi đa khung ổn định tối thiểu ba giây cho thấy nhịp khí quang học vùng trán – gò má đang giữ tốc độ êm dịu trong vùng thư thái (tối đa tám mươi lăm nhịp tham khảo). Mọi tính toán chạy hoàn toàn tại trình duyệt để làm thước tham khảo thư giãn phi y tế giúp bạn nhận ra mình đang ở trạng thái nghỉ ngơi hợp lý để bước vào việc cần sự tập trung cao, rồi xóa trắng bộ đệm tức thì.",
-      "reversed_statement_vi": "Khi đèn phòng nhấp nháy tần số cao, ánh sáng nhuộm màu mạnh, độ tin cậy quang học còn thấp hoặc cơ thể thiếu ngủ dưới sáu tiếng kèm stress cao, hệ thống tự hạ trọng số và tạm không lấy nhịp đo này làm chuẩn; hãy di chuyển ra nơi sáng dịu đều và nghỉ ngơi trước.",
+      "reversed_statement_vi": "Khi đèn phòng nhấp nháy tần số cao, ánh sáng nhuộm màu mạnh, độ tin cậy quang học còn thấp hoặc cơ thể thiếu ngủ dưới sáu tiếng kèm căng thẳng cao, hệ thống gắn trạng thái nghỉ và tạm không dùng nhịp đo này làm chuẩn; riêng nhiễu ánh sáng sẽ tự hạ độ tin cậy. Hãy di chuyển ra nơi sáng dịu đều và nghỉ ngơi trước.",
       "why_root_vi": "Băng Giám chỉ rõ những sắc xanh sạm hay nhợt mệt sâu bắt nguồn từ ưu lao, thiếu nghỉ ngơi hay sinh hoạt quá sức — phép đo nhịp quang học hiện đại chỉ làm tấm gương tức thời về độ thư giãn chứ không phán số mệnh.",
       "bai_duong_khi_sac_60s_vi": "Tiếp tục duy trì nhịp thở êm bốn giây hít vào, sáu giây thở ra kết hợp thả lỏng trán và vùng quanh hai mắt."
     },
@@ -964,7 +964,7 @@
         ]
       },
       "primary_statement_vi": "Nhịp khí quang học đo qua chuỗi khung mặt đang ở mức hoạt động nhanh (trên tám mươi lăm nhịp tham khảo) — kịch bản rất bình thường ngay sau khi bạn đi cầu thang, nói chuyện say sưa hoặc vừa thưởng thức đồ uống ấm. Kết quả này thuần túy đóng vai trò lời nhắc thư giãn phi y tế ngay tại máy: hãy dành sáu mươi giây thở chậm trước khi đưa ra quyết định vội hoặc phản hồi tin nhắn gấp.",
-      "reversed_statement_vi": "Nếu ánh sáng xung quanh nhấp nháy chập chờn, độ tin cậy chuỗi khung chưa đạt mức ổn định hoặc đầu còn rung lắc lúc quét, con số nhịp nhanh có thể là nhiễu chuyển động camera; giữ máy cố định nơi sáng đều và thở chậm trước khi thử lại.",
+      "reversed_statement_vi": "Nếu ánh sáng xung quanh nhấp nháy chập chờn, độ tin cậy chuỗi khung chưa đạt mức ổn định hoặc đầu còn rung lắc lúc quét, con số nhịp nhanh có thể là nhiễu chuyển động ống kính; giữ máy cố định nơi sáng đều và thở chậm trước khi thử lại.",
       "why_root_vi": "Tâm Tướng Thiên khẳng định huyết khí và tinh thần liên thông biểu hiện ra bên ngoài — tuy nhiên một lát cắt nhịp nhanh thoáng qua sau vận động hay giao tiếp sôi nổi tuyệt đối không thay thế chẩn đoán tim mạch y khoa.",
       "bai_duong_khi_sac_60s_vi": "Ngồi yên tựa thoải mái, đặt hai tay thả lỏng lên đùi và kéo dài hơi thở ra gấp rưỡi hơi hít vào trong sáu nhịp liên tục."
     },
