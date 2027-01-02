@@ -184,16 +184,16 @@ function openSelfMirror() {
 .t8-head-copy { flex: 1 1 220px; min-width: 0; }
 .t8-kicker {
   display: block;
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-han);
   letter-spacing: 0.015em;
 }
-.t8-title { margin: 2px 0 0; font-size: 1rem; line-height: 1.35; color: var(--read-text); }
+.t8-title { margin: 2px 0 0; font-size: calc(1rem * var(--reading-scale, 1)); line-height: 1.35; color: var(--read-text); }
 .t8-card.is-vermilion .t8-title { color: var(--read-vermilion-text); }
 .t8-card.is-jade .t8-title { color: var(--read-jade-soft); }
 .t8-meter { min-width: 84px; text-align: right; }
-.t8-meter strong { font-size: 0.92rem; color: var(--read-text); }
+.t8-meter strong { font-size: calc(0.92rem * var(--reading-scale, 1)); color: var(--read-text); }
 .t8-track {
   display: block;
   margin-top: 3px;
@@ -207,7 +207,7 @@ function openSelfMirror() {
 .t8-fill { display: block; height: 100%; background: var(--read-accent); }
 .t8-card.is-jade .t8-fill { background: var(--read-jade-soft); }
 .t8-card.is-vermilion .t8-fill { background: var(--read-vermilion); }
-.t8-alert, .t8-habit, .t8-season { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--read-text-soft); }
+.t8-alert, .t8-habit, .t8-season { margin: 0; font-size: calc(0.86rem * var(--reading-scale, 1)); line-height: 1.48; color: var(--read-text-soft); }
 .t8-habit strong { color: var(--read-text); }
 .t8-picker-grid {
   display: grid;
@@ -218,7 +218,7 @@ function openSelfMirror() {
   .t8-picker-grid { grid-template-columns: 1fr; }
 }
 .t8-group { display: flex; flex-direction: column; gap: 5px; }
-.t8-label { font-size: 0.78rem; font-weight: 600; color: var(--read-text-soft); }
+.t8-label { font-size: calc(0.78rem * var(--reading-scale, 1)); font-weight: 600; color: var(--read-text-soft); }
 .t8-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .t8-chip {
   min-height: 44px;
@@ -227,7 +227,7 @@ function openSelfMirror() {
   border: 1px solid var(--read-border-strong);
   background: var(--read-surface);
   color: var(--read-text);
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -249,7 +249,7 @@ function openSelfMirror() {
   justify-content: space-between;
   gap: 8px;
 }
-.t8-mirror-pill { font-size: 0.78rem; font-weight: 600; color: var(--read-jade-soft); }
+.t8-mirror-pill { font-size: calc(0.78rem * var(--reading-scale, 1)); font-weight: 600; color: var(--read-jade-soft); }
 .t8-mirror-btn {
   min-height: 44px;
   padding: 8px 14px;
@@ -257,7 +257,7 @@ function openSelfMirror() {
   border: 1px solid var(--read-vermilion);
   background: var(--read-vermilion-soft);
   color: var(--read-vermilion-text);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -269,7 +269,7 @@ function openSelfMirror() {
   padding-top: 6px;
   border-top: 1px dashed var(--read-rule);
 }
-.t8-trace summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--read-text-soft); }
-.t8-trace ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.82rem; line-height: 1.48; color: var(--read-text-soft); }
+.t8-trace summary { cursor: pointer; font-size: calc(0.8rem * var(--reading-scale, 1)); font-weight: 600; color: var(--read-text-soft); }
+.t8-trace ul { margin: 6px 0 0; padding-left: 18px; font-size: calc(0.82rem * var(--reading-scale, 1)); line-height: 1.48; color: var(--read-text-soft); }
 .t8-pdf-link { color: var(--read-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 </style>
