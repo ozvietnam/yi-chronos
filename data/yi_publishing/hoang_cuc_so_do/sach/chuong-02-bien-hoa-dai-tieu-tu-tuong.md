@@ -1,7 +1,7 @@
 # Chương 2 — Đồ Sinh Hóa & Bảng Đối Ứng Tổng
-### 经世变化图 + 大小四象图 · Cơ chế BIẾN–HÓA và mạng đồng dạng của vạn vật
+### 經世變化圖 + 大小四象圖 · Cơ chế BIẾN–HÓA và mạng đồng dạng của vạn vật
 
-> *Phục dựng từ tr.262–264 bản 皇极经世书今说. Đọc → hiểu → vẽ lại.*
+> *Phục dựng từ tr.262–264 bản 皇極經世書今說. Đọc → hiểu → vẽ lại.*
 
 ---
 
@@ -9,22 +9,22 @@
 
 Chương 1 cho ta **lưới SỐ** (64 ô = quẻ × thời gian). Chương này trả lời câu hỏi sâu hơn: **vũ trụ ấy VẬN HÀNH thế nào, và vạn vật quy về đâu?** Hai đồ:
 
-- **经世变化图 (Đồ sinh hóa)** — cơ chế: Thái Cực phân thành Trời/Đất, mỗi bên 4 đẳng, **Trời BIẾN, Đất HÓA** ra vạn vật.
-- **大小四象图 (Đồ đại tiểu tứ tượng)** — bảng đối ứng tổng: 8 đẳng × 10 tầng (thời gian, quẻ, thiên thể, khí hậu, mùa/kinh, chính trị, đạo đức, sinh vật, giai đoạn, số).
+- **經世變化圖 (Đồ sinh hóa)** — cơ chế: Thái Cực phân thành Trời/Đất, mỗi bên 4 đẳng, **Trời BIẾN, Đất HÓA** ra vạn vật.
+- **大小四象圖 (Đồ đại tiểu tứ tượng)** — bảng đối ứng tổng: 8 đẳng × 10 tầng (thời gian, quẻ, thiên thể, khí hậu, mùa/kinh, chính trị, đạo đức, sinh vật, giai đoạn, số).
 
-## 2. Cơ chế BIẾN–HÓA (经世变化图)
+## 2. Cơ chế BIẾN–HÓA (經世變化圖)
 
 ![Đồ sinh hóa Kinh Thế Biến Hóa](../kinh_the_bien_hoa.svg)
 
 Thái Cực → hai nghi:
-- **TRỜI** (động · dương): bốn thiên thể **Nhật Nguyệt Tinh Thần** hiện thành khí hậu **Thử–Hàn–Trú–Dạ** (nóng–lạnh–ngày–đêm). Trời **BIẾN** (变) cái *bên trong* của vạn vật: **Tính–Tình–Hình–Thể**.
+- **TRỜI** (động · dương): bốn thiên thể **Nhật Nguyệt Tinh Thần** hiện thành khí hậu **Thử–Hàn–Trú–Dạ** (nóng–lạnh–ngày–đêm). Trời **BIẾN** (變) cái *bên trong* của vạn vật: **Tính–Tình–Hình–Thể**.
   - *Thử biến TÍNH · Hàn biến TÌNH · Trú biến HÌNH · Dạ biến THỂ* (tr.264, Bá Ôn)
 - **ĐẤT** (tĩnh · âm): bốn thể đất **Thủy Hỏa Thổ Thạch** hiện thành thời tiết **Vũ–Phong–Lộ–Lôi** (mưa–gió–sương–sấm). Đất **HÓA** (化) cái *bên ngoài* — các loài: **Tẩu–Phi–Thảo–Mộc** (thú–chim–cỏ–cây).
   - *Lôi hóa TẨU · Lộ hóa PHI · Phong hóa THẢO · Vũ hóa MỘC*
 
 Một câu cốt: **Trời tác động vào BẢN CHẤT (biến), Đất tác động vào HÌNH HÀI (hóa).** Vạn vật là kết quả giao nhau của hai dòng này — đúng tinh thần "động tĩnh giao mà sinh vạn vật" đã gặp ở Nội Thiên (vòng 4).
 
-## 3. Bảng đối ứng tổng (大小四象图) — mạng đồng dạng đầy đủ
+## 3. Bảng đối ứng tổng (大小四象圖) — mạng đồng dạng đầy đủ
 
 ![Bảng đối ứng tổng Đại Tiểu Tứ Tượng](../dai_tieu_tu_tuong.svg)
 
@@ -50,7 +50,7 @@ Một câu cốt: **Trời tác động vào BẢN CHẤT (biến), Đất tác 
 
 ## 4. Vì sao gọi "ĐẠI TIỂU tứ tượng"
 
-Để ý cột Số ở đây là **1 · 10 · 100 · 1.000** (lũy thừa 10) — khác cột số chương 1 là **1 · 12 · 360 · 4.320** (hệ 经世). Đó là lý do tên đồ:
+Để ý cột Số ở đây là **1 · 10 · 100 · 1.000** (lũy thừa 10) — khác cột số chương 1 là **1 · 12 · 360 · 4.320** (hệ 經世). Đó là lý do tên đồ:
 - **ĐẠI số (大)** = hệ Nguyên-Hội-Vận-Thế ×12/×30 (chương 1) — đo **thời gian vũ trụ thực**.
 - **TIỂU số (小)** = hệ thập phân 1·10·100·1.000 — đo **thứ bậc/loại** (bao nhiêu hạng).
 

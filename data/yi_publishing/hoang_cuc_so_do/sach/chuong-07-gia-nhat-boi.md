@@ -10,7 +10,7 @@
 
 Sáu chương trước dùng lưới số — 64 ô, 8 đẳng, các con số khổng lồ — để đọc thời và vật. Nhưng **cái gì sinh ra cái lưới ấy?** Ngoại Thiên trả lời bằng một câu gọn mà chứa cả vũ trụ (tr.30):
 
-> *"道生一，一为太极；一生二，二为两仪；二生四，四为四象；四生八，八为八卦；八生六十四，有了六十四卦。而后，天地万物之道，因而完备。"*
+> *"道生一，一為太極；一生二，二為兩儀；二生四，四為四象；四生八，八為八卦；八生六十四，有了六十四卦。而後，天地萬物之道，因而完備。"*
 >
 > *"Đạo sinh **một** — một là Thái Cực; một sinh **hai** — hai là Lưỡng Nghi; hai sinh **bốn** — bốn là Tứ Tượng; bốn sinh **tám** — tám là Bát Quái; tám sinh **sáu mươi tư**. Sau đó, đạo của trời-đất-vạn-vật mới hoàn bị."*
 
@@ -30,9 +30,9 @@ Một phép duy nhất, lặp đi lặp lại: **cứ thêm một hào thì gấ
 
 Vì sao chỉ một phép nhân đôi mà đủ sinh vạn vật? Vì gốc là **MỘT** (tr.31):
 
-> *"天地万物莫不从一开始，故以一为本" — trời-đất-vạn-vật không gì chẳng khởi từ MỘT, nên lấy MỘT làm gốc.*
+> *"天地萬物莫不從一開始，故以一為本" — trời-đất-vạn-vật không gì chẳng khởi từ MỘT, nên lấy MỘT làm gốc.*
 
-Và đường đi là: **một → phân thành vạn → rồi quy về một**. Điều đáng kinh ngạc: chính sách (bản 今说) **tự nối sang khoa học hiện đại** (tr.31):
+Và đường đi là: **một → phân thành vạn → rồi quy về một**. Điều đáng kinh ngạc: chính sách (bản 今說) **tự nối sang khoa học hiện đại** (tr.31):
 
 > *"Khoa học gia cận đại cải tạo gen, nhân bản sự sống, cũng từ nguyên lý 'một' này: trời-đất-vạn-vật, từ **một tế bào** phân thành nghìn nghìn vạn vạn tế bào — mà sở dĩ sinh sinh bất tức, lại do ở **một**."*
 
@@ -52,10 +52,10 @@ Và một vòng khép thật đẹp cho riêng Anh: Chương 4 nói Anh sống �
 ## 5. Ranh giới phải nói thẳng (GIỚI HẠN)
 
 - **Phép nhân đôi 1→2→4→8→…→64** và tên **加一倍法**: chính văn nói rõ, không suy diễn.
-- **Tương ứng nhị phân Leibniz**: là **sự thật lịch sử** (Leibniz 1703, qua Bouvet), em đưa vào như **cầu nối** — *không* phải bản 今说 viết (bản này nối sang gen/tế bào, tr.31). Em phân biệt rạch ròi: cái nào của sách, cái nào là cầu nối hiện đại.
+- **Tương ứng nhị phân Leibniz**: là **sự thật lịch sử** (Leibniz 1703, qua Bouvet), em đưa vào như **cầu nối** — *không* phải bản 今說 viết (bản này nối sang gen/tế bào, tr.31). Em phân biệt rạch ròi: cái nào của sách, cái nào là cầu nối hiện đại.
 - **Thứ tự bit chính xác** (đồ Tiên Thiên Phục Hy cho 0–63, khác thứ tự Văn Vương) là một điểm tinh vi; em nói đúng dãy *tiên thiên* mới khớp 0–63, **không** vơ đũa mọi cách sắp quẻ.
-- **Đồ Tiên Thiên tròn-vuông (圆图/方图)** và **đồ 256 vị** đầy đủ là bước vẽ sau — chương này dựng *nguyên lý sinh* (cây nhân đôi), chưa dựng trọn các đại đồ.
+- **Đồ Tiên Thiên tròn-vuông (圓圖/方圖)** và **đồ 256 vị** đầy đủ là bước vẽ sau — chương này dựng *nguyên lý sinh* (cây nhân đôi), chưa dựng trọn các đại đồ.
 
 ---
 
-*Chương 7 chỉ ra cái MÁY sinh — gia-nhất-bội — đứng sau toàn bộ lưới số. Còn lại: dựng trọn đồ Tiên Thiên tròn-vuông, bảng 声音唱和图 ngữ âm, và các tiết Ngoại Thiên khác.*
+*Chương 7 chỉ ra cái MÁY sinh — gia-nhất-bội — đứng sau toàn bộ lưới số. Còn lại: dựng trọn đồ Tiên Thiên tròn-vuông, bảng 聲音唱和圖 ngữ âm, và các tiết Ngoại Thiên khác.*
