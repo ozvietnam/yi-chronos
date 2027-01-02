@@ -221,3 +221,54 @@ def test_p0_5_tom_tat_doi_thuong_thien_di_clear_label() -> None:
 
     assert _NHAN_NGAN_CUNG["thien_di"] != "Mở mang"
     assert "Đi xa" in _NHAN_NGAN_CUNG["thien_di"]
+
+
+def test_p0_tb_verse_12450_reframed_keeps_zh(monkeypatch, tmp_path) -> None:
+    import sqlite3
+    from api.thiet_ban import _MISSING_VI_WITH_ZH, _clean_public_tb
+    from engine.thiet_ban import verses
+
+    db_path = tmp_path / "mini_12450.sqlite3"
+    con = sqlite3.connect(db_path)
+    con.execute(
+        "CREATE TABLE tabular_verses ("
+        "verse_id INTEGER PRIMARY KEY, book_corpus_id TEXT, volume TEXT, seq_no INT, "
+        "zh TEXT, vi TEXT, seq_confidence TEXT, age_marks_raw TEXT, page_pdf INT)"
+    )
+    con.execute(
+        "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            1,
+            "thiet-ban-than-so",
+            "亥集",
+            12450,
+            "母死之年女之不幸",
+            "là năm mẫu thân qua đời, nữ mệnh bất hạnh.",
+            "vi-tri-2",
+            "39",
+            564,
+        ),
+    )
+    con.commit()
+    con.close()
+
+    monkeypatch.setattr(verses, "DB_PATH", db_path)
+    c = TestClient(app)
+    r = c.get("/api/thiet-ban/verse/12450")
+    assert r.status_code == 200, r.text
+    verse = r.json()["verse"]
+    assert verse["zh"] == "母死之年女之不幸"
+    vi_low = (verse["vi"] or "").lower()
+    assert "mẫu thân qua đời" not in vi_low
+    assert "nữ mệnh bất hạnh" not in vi_low
+    assert "bất hạnh" not in vi_low
+    assert "sức khỏe và sự gắn kết với mẹ" in vi_low
+    assert "tham chiếu" in vi_low
+
+    # Thiếu vi vẫn phải điền nhãn thiếu bản dịch công khai
+    empty_clean = _clean_public_tb({"seq_no": 12450, "zh": "母死之年女之不幸", "vi": None})
+    assert empty_clean["vi"] == _MISSING_VI_WITH_ZH
+
+    # Không còn cụm "ví chưa bị trừ xu" trong api/main.py
+    main_src = (_REPO_ROOT / "api" / "main.py").read_text(encoding="utf-8")
+    assert "ví chưa bị trừ xu" not in main_src

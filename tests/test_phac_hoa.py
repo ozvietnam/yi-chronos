@@ -282,3 +282,27 @@ def test_service_phac_hoa_cache_khong_tru_lai(monkeypatch):
     out = S.run_phac_hoa_phoi_ngau(1, person, gen_anh=False)
     assert out["cached"] is True and out["charged_xu"] == 0
     assert not calls["spend"], "cache hit KHÔNG được trừ xu lại"
+
+
+def test_service_phac_hoa_no_image_note_khong_nhac_xu(monkeypatch):
+    import engine.cross_paradigm.service as S
+
+    monkeypatch.setattr(S, "_cached", lambda uid, m, sig, ttl=S.CACHE_TTL_SEC: (None, None))
+    monkeypatch.setattr(S, "_save", lambda uid, m, sig, result: 7)
+    monkeypatch.setattr(S.xu_wallet, "spend", lambda uid, amount, reason, ref=None: {"ok": True, "balance": 100})
+    grants = []
+    monkeypatch.setattr(S.xu_wallet, "grant", lambda uid, amount, reason: grants.append((uid, amount, reason)) or amount)
+    monkeypatch.setattr(
+        P,
+        "ve_anh_phoi_ngau",
+        lambda *a, **k: {"image_b64": None, "image_path": None, "note": "chưa sẵn sàng"},
+    )
+
+    person = {"birth_datetime_local": _BIRTH, "gender": "nữ", "timezone": _TZ}
+    out = S.run_phac_hoa_phoi_ngau(1, person, gen_anh=True)
+    assert out["refunded_xu"] == 50 and out["charged_xu"] == 0
+    assert grants == [(1, 50, "refund_phac_hoa_no_image")]
+    note_low = (out["image_note"] or "").lower()
+    assert "chưa tạo được ảnh lúc này" in note_low
+    assert "hoàn xu" not in note_low
+    assert "xu" not in note_low

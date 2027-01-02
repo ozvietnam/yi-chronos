@@ -711,4 +711,18 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     const fallbackText = await submitAndReadBalliett(emptyViCast);
     expect(fallbackText).toContain("gold");
   });
+
+  it(".ts-hero-glow nằm gọn trong khung .ts-hero (không tràn inset âm trên 360px/390px)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const vueSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/ThanSoPanel.vue"), "utf8");
+    const m = vueSrc.match(/\.ts-hero-glow\s*\{([^}]*)\}/);
+    expect(m).not.toBeNull();
+    const block = m[1];
+    expect(block).toContain("inset: 0;");
+    expect(block).toContain("radial-gradient(circle at 100% 0%, var(--read-note-bg), transparent 65%)");
+    expect(block).toContain("pointer-events: none;");
+    expect(block).not.toMatch(/inset:\s*-/);
+    expect(block).not.toContain("height: 140%");
+  });
 });

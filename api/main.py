@@ -4296,7 +4296,7 @@ def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> 
         return {"status": "processing", "job_id": job_id}
     except Exception as e:
         logging.getLogger(__name__).warning("council enqueue failed (broker?) (%s)", type(e).__name__)
-        raise HTTPException(503, "Máy đọc tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
+        raise HTTPException(503, "Máy đọc tạm chưa sẵn sàng. Bạn thử lại sau ít phút, bạn có thể quay lại sau.")
 
 
 @app.get("/api/hermes/council/job/{job_id}")
@@ -4341,7 +4341,7 @@ def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Reques
         return {"status": "processing", "job_id": job_id}
     except Exception as e:
         logging.getLogger(__name__).warning("deep-reading enqueue failed (broker?) (%s)", type(e).__name__)
-        raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
+        raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng. Bạn thử lại sau ít phút, bạn có thể quay lại sau.")
 
 
 @app.get("/api/hermes/deep-reading/job/{job_id}")

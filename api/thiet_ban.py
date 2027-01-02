@@ -16,6 +16,7 @@ from api.schemas import normalize_gender_nfc
 
 from engine.thiet_ban import METHOD_ID, SOURCE_REF
 from engine.thiet_ban import verses as V
+from engine.thiet_ban.van_nien import loc_va_chuyen_khung_dieu_van
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/thiet-ban", tags=["thiet-ban"])
@@ -165,8 +166,40 @@ def _fill_missing_vi_dieu_van(obj):
     return obj
 
 
+def _reframe_public_vi_dieu_van(obj):
+    """Chuyển khung nhân văn các điều văn tang chế/bất hạnh ở biên HTTP công khai.
+
+    Dùng chung `loc_va_chuyen_khung_dieu_van` với `luu-nien-so` (`gender=None` để không lọc bỏ
+    bản ghi tra cứu cổ văn theo giới tính), đồng thời giữ nguyên nguyên văn `zh`/`dieu_van`.
+    """
+    if isinstance(obj, dict):
+        out = {k: _reframe_public_vi_dieu_van(v) for k, v in obj.items()}
+        if "seq_no" in out and "zh" in out and "vi" in out:
+            raw_vi = out.get("vi")
+            if isinstance(raw_vi, str) and raw_vi.strip():
+                vi_clean, _ = loc_va_chuyen_khung_dieu_van(raw_vi, gender=None, zh=out.get("zh"))
+                if vi_clean is not None:
+                    out["vi"] = vi_clean
+        elif "so" in out and "dieu_van" in out and "vi" in out:
+            raw_vi = out.get("vi")
+            if isinstance(raw_vi, str) and raw_vi.strip():
+                vi_clean, _ = loc_va_chuyen_khung_dieu_van(raw_vi, gender=None, zh=out.get("dieu_van"))
+                if vi_clean is not None:
+                    out["vi"] = vi_clean
+        return out
+    if isinstance(obj, list):
+        return [_reframe_public_vi_dieu_van(v) for v in obj]
+    if isinstance(obj, tuple):
+        return tuple(_reframe_public_vi_dieu_van(v) for v in obj)
+    return obj
+
+
 def _clean_public_tb(obj):
-    return _fill_missing_vi_dieu_van(_normalize_public_tb_trad(_strip_internal_thiet_ban_keys(obj)))
+    return _fill_missing_vi_dieu_van(
+        _reframe_public_vi_dieu_van(
+            _normalize_public_tb_trad(_strip_internal_thiet_ban_keys(obj))
+        )
+    )
 
 
 def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
