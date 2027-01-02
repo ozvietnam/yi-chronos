@@ -4,16 +4,16 @@
 
 *Đại Lục Nhâm Lập Thành Đại Toàn Kiềm* là bộ tổng bảng tra cứu thành cục kinh điển của khoa **Đại Lục Nhâm** trong *Khâm Định Cổ Kim Đồ Thư Tập Thành* (*Bác Vật Hối Biên*, *Nghệ Thuật Điển*, *Thuật Số Bộ Vựng Khảo* thứ 47 đến 52, Quyển 733 đến Quyển 738), do **Trần Mộng Lôi** khởi thảo và **Tưởng Đình Tích** tổng toản hoàn tất năm Ung Chính thứ tư (1726). Nối liền sau phần lý pháp nền tảng và *Sáu Mươi Tư Khóa Kinh* tại các quyển 715–732, sáu quyển 733–738 chuyển toàn bộ quy trình lập Thiên Địa Bàn, Tứ Khóa và Tam Truyền thành hệ thống bảng tra sẵn cho **360 cục** nửa đầu chu kỳ 720 khóa Lục Nhâm, trải trọn ba tuần *Giáp Tý*, *Giáp Tuất* và *Giáp Thân* (30 ngày, mỗi ngày đủ 12 cục).
 
-Trong thư viện cổ tịch phạm vi công cộng, toàn tập nguồn gồm sáu quyển liên hoàn đạt **2.793 dòng** sạch và **53.583 chữ Hán** gốc, giữ nguyên thể lệ trình bày song song đồ hình, đoán ngữ phân tầng *Sĩ Hoạn* với *Thường Nhân*, cùng chuyên mục *Phát Dụng* và *Đán–Mộ Thiên Tướng*.
+Trong thư viện cổ tịch phạm vi công cộng, toàn tập nguồn gồm sáu quyển liên hoàn đạt **2.793 dòng** sạch và **53.585 chữ Hán** gốc, giữ nguyên thể lệ trình bày song song đồ hình, đoán ngữ phân tầng *Sĩ Hoạn* với *Thường Nhân*, cùng chuyên mục *Phát Dụng* và *Đán–Mộ Thiên Tướng*.
 
 ## Bảng Kiểm Định Dữ Liệu Văn Bản Nguồn
 
 | Nhóm văn bản nguồn đã kiểm định | Phần | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng*) |
 | :--- | :---: | :---: | :--- | :--- |
-| **Tuần Giáp Tý · Quyển 733 và Quyển 734 (Giáp Tý đến Quý Dậu · 120 cục)** | **2** | **967** | **39.352 / 39.352 / 31.024** | **20.032 Hán** (*20.031 thông dụng*) |
-| **Tuần Giáp Tuất · Quyển 735 và Quyển 736 (Giáp Tuất đến Quý Mùi · 120 cục)** | **2** | **922** | **37.219 / 37.219 / 28.530** | **17.175 Hán** (*17.175 thông dụng*) |
+| **Tuần Giáp Tý · Quyển 733 và Quyển 734 (Giáp Tý đến Quý Dậu · 120 cục)** | **2** | **967** | **39.352 / 39.352 / 31.024** | **20.033 Hán** (*20.031 thông dụng*) |
+| **Tuần Giáp Tuất · Quyển 735 và Quyển 736 (Giáp Tuất đến Quý Mùi · 120 cục)** | **2** | **922** | **37.219 / 37.219 / 28.530** | **17.176 Hán** (*17.175 thông dụng*) |
 | **Tuần Giáp Thân · Quyển 737 và Quyển 738 (Giáp Thân đến Quý Tỵ · 120 cục)** | **2** | **904** | **38.565 / 38.565 / 28.928** | **16.376 Hán** (*16.376 thông dụng*) |
-| **Tổng cộng trọn bộ nguồn tài liệu** | **6** | **2.793** | **115.136 / 115.136 / 88.482** | **53.583 Hán** (*53.582 thông dụng*) |
+| **Tổng cộng trọn bộ nguồn tài liệu** | **6** | **2.793** | **115.136 / 115.136 / 88.482** | **53.585 Hán** (*53.582 thông dụng*) |
 
 ## Quy Chuẩn Dựng Cục, Ký Cung và Phàm Lệ Đọc Tra
 
@@ -47,7 +47,7 @@ Quyển 733 (Vựng Khảo 47, dòng 1–489, **10.538 chữ Hán**) mở nửa 
 
 ## Quyển 734 · Tuần Giáp Tý Hạ: Kỷ Tỵ đến Quý Dậu (Dòng 490–967)
 
-Quyển 734 (Vựng Khảo 48, dòng 490–967, **9.494 chữ Hán**) nối tiếp 60 cục từ *Kỷ Tỵ* đến *Quý Dậu*, khép trọn **120 cục Tuần Giáp Tý** (Tuần Không tại **Tuất Hợi**). Tầng lý luận trong quyển này nổi bật nhờ trích dẫn trực tiếp *Kinh văn* cổ, *Tất Pháp* và các thế tương tác giữa Niên Mệnh với Tam Truyền.
+Quyển 734 (Vựng Khảo 48, dòng 490–967, **9.495 chữ Hán**) nối tiếp 60 cục từ *Kỷ Tỵ* đến *Quý Dậu*, khép trọn **120 cục Tuần Giáp Tý** (Tuần Không tại **Tuất Hợi**). Tầng lý luận trong quyển này nổi bật nhờ trích dẫn trực tiếp *Kinh văn* cổ, *Tất Pháp* và các thế tương tác giữa Niên Mệnh với Tam Truyền.
 
 ### Kỷ Tỵ và Canh Ngọ (Dòng 500–681)
 
@@ -66,7 +66,7 @@ Quyển 734 (Vựng Khảo 48, dòng 490–967, **9.494 chữ Hán**) nối ti�
 
 ## Quyển 735 · Tuần Giáp Tuất Thượng: Giáp Tuất đến Mậu Dần (Dòng 968–1427)
 
-Quyển 735 (Vựng Khảo 49, dòng 968–1427, **8.801 chữ Hán**) mở đầu Tuần *Giáp Tuất* với **60 cục** từ *Giáp Tuất* đến *Mậu Dần*. Khi bước sang Tuần này, Tuần Không dịch từ *Tuất Hợi* sang **Thân Dậu**, làm Tuất Hợi hồi phục thực khí còn Thân Kim (Trường Sinh Thủy, Lộc Canh và Dịch Mã của Dần Ngọ Tuất) rơi vào Không Vong, đảo chiều toàn bộ cục diện cát hung của cùng Thiên Địa Bàn.
+Quyển 735 (Vựng Khảo 49, dòng 968–1427, **8.802 chữ Hán**) mở đầu Tuần *Giáp Tuất* với **60 cục** từ *Giáp Tuất* đến *Mậu Dần*. Khi bước sang Tuần này, Tuần Không dịch từ *Tuất Hợi* sang **Thân Dậu**, làm Tuất Hợi hồi phục thực khí còn Thân Kim (Trường Sinh Thủy, Lộc Canh và Dịch Mã của Dần Ngọ Tuất) rơi vào Không Vong, đảo chiều toàn bộ cục diện cát hung của cùng Thiên Địa Bàn.
 
 ### Giáp Tuất và Ất Hợi (Dòng 980–1157)
 
@@ -153,9 +153,9 @@ Xuyên suốt **360 cục** từ Quyển 733 đến Quyển 738, *Đại Lục N
 
 ### Bốn Trục Thực Dụng Trong Đời Sống và Phép Chế Giải
 
-- **Bế Khẩu giữ thân giữa hiểm cục:** Xuất hiện **49** lần trên toàn văn bản, *Bế Khẩu* (Tuần Vĩ gia Tuần Thủ) là chiến lược phòng thủ chủ đạo — khuyên im lặng, thu liễm, không tranh chấp khẩu thiệt để vô hiệu hóa *Sát Khắc*.
-- **Đinh Mã, Hoàn Hồn Trái và Tam Kỳ – Lục Nghi:** Hệ kích hoạt biến động gồm **16** lần luận *Đinh Mã* (thúc đẩy dịch chuyển và dòng tiền), **9** lần luận *Hoàn Hồn Trái* (ân đức cũ hồi báo thành tài), cùng **39** lượt *Tam Kỳ* và **37** lượt *Lục Nghi* giúp chuyển nguy thành an.
-- **Trạch Nhân, Hôn Nhân và Kiện Tụng:** Sách đối chiếu cán cân *Người* (Can) và *Nhà* (Chi) qua cặp *Nhân thịnh Trạch suy* với *Nhân suy Trạch khoan*, xét hôn nhân theo *Ngưu Nữ tương hội* (**5** lần) đối lập *Giảo Đồng – Dật Nữ*, và xử kiện tụng theo *Hại Quý tụng trực tác khúc đoạn*.
+- **Bế Khẩu giữ thân giữa hiểm cục:** Xuất hiện **59** lần trên toàn văn bản, *Bế Khẩu* (Tuần Vĩ gia Tuần Thủ) là chiến lược phòng thủ chủ đạo — khuyên im lặng, thu liễm, không tranh chấp khẩu thiệt để vô hiệu hóa *Sát Khắc*.
+- **Đinh Mã, Hoàn Hồn Trái và Tam Kỳ – Lục Nghi:** Hệ kích hoạt biến động gồm **21** lần luận *Đinh Mã* (thúc đẩy dịch chuyển và dòng tiền), **7** lần luận *Hoàn Hồn Trái* (ân đức cũ hồi báo thành tài), cùng **39** lượt *Tam Kỳ* và **37** lượt *Lục Nghi* giúp chuyển nguy thành an.
+- **Trạch Nhân, Hôn Nhân và Kiện Tụng:** Sách đối chiếu cán cân *Người* (Can) và *Nhà* (Chi) qua cặp *Nhân thịnh Trạch suy* với *Nhân suy Trạch khoan*, xét hôn nhân theo *Ngưu Nữ tương hội* (**6** lần nhắc cặp *Ngưu Nữ*) đối lập *Giảo Đồng – Dật Nữ*, và xử kiện tụng theo *Hại Quý tụng trực tác khúc đoạn*.
 - **Y Lý, Gia Trạch và Nhương Giải Hỏa Quỷ:** Khi Hỏa Quỷ thừa Chu Tước hoặc Đằng Xà lâm Chi khắc Trạch theo mùa (hạ ở Dậu, thu ở Tý, đông ở Mão), bốn vị trí (dòng 351, 406, 643, 1378) đều chép thống nhất cổ pháp dân gian lấy **bùn đáy giếng** (*tỉnh để nê*) trát bếp (*táo*) hóa giải hỏa hoạn, phản ánh tính thực dụng mật thiết của Lục Nhâm thời Tống – Minh – Thanh.
 
 ---
@@ -169,8 +169,8 @@ Xuyên suốt **360 cục** từ Quyển 733 đến Quyển 738, *Đại Lục N
 | Phần nguồn | Phạm vi dòng & nội dung | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng*) |
 | :--- | :--- | :---: | :--- | :--- |
 | **Quyển 733 · Vựng khảo 47** | Dòng 1–489 · Ngũ nhật đầu Tuần Giáp Tý (Giáp Tý đến Mậu Thìn · 60 cục) | 489 | 20.417 / 20.417 / 16.218 | 10.538 Hán (*10.537 thông dụng*) |
-| **Quyển 734 · Vựng khảo 48** | Dòng 490–967 · Ngũ nhật cuối Tuần Giáp Tý (Kỷ Tỵ đến Quý Dậu · 60 cục) | 478 | 18.935 / 18.935 / 14.806 | 9.494 Hán (*9.494 thông dụng*) |
-| **Quyển 735 · Vựng khảo 49** | Dòng 968–1427 · Ngũ nhật đầu Tuần Giáp Tuất (Giáp Tuất đến Mậu Dần · 60 cục) | 460 | 19.273 / 19.273 / 15.267 | 8.801 Hán (*8.801 thông dụng*) |
+| **Quyển 734 · Vựng khảo 48** | Dòng 490–967 · Ngũ nhật cuối Tuần Giáp Tý (Kỷ Tỵ đến Quý Dậu · 60 cục) | 478 | 18.935 / 18.935 / 14.806 | 9.495 Hán (*9.494 thông dụng*) |
+| **Quyển 735 · Vựng khảo 49** | Dòng 968–1427 · Ngũ nhật đầu Tuần Giáp Tuất (Giáp Tuất đến Mậu Dần · 60 cục) | 460 | 19.273 / 19.273 / 15.267 | 8.802 Hán (*8.801 thông dụng*) |
 | **Quyển 736 · Vựng khảo 50** | Dòng 1428–1889 · Ngũ nhật cuối Tuần Giáp Tuất (Kỷ Mão đến Quý Mùi · 60 cục) | 462 | 17.946 / 17.946 / 13.263 | 8.374 Hán (*8.374 thông dụng*) |
 | **Quyển 737 · Vựng khảo 51** | Dòng 1890–2337 · Ngũ nhật đầu Tuần Giáp Thân (Giáp Thân đến Mậu Tý · 60 cục) | 448 | 19.549 / 19.549 / 14.815 | 8.486 Hán (*8.486 thông dụng*) |
 | **Quyển 738 · Vựng khảo 52** | Dòng 2338–2793 · Ngũ nhật cuối Tuần Giáp Thân (Kỷ Sửu đến Quý Tỵ · 60 cục) | 456 | 19.016 / 19.016 / 14.113 | 7.890 Hán (*7.890 thông dụng*) |
@@ -179,7 +179,7 @@ Xuyên suốt **360 cục** từ Quyển 733 đến Quyển 738, *Đại Lục N
 
 - **Tính cân đối giữa sáu quyển:** Cả sáu quyển đều giữ trọn **60 cục** cho đúng năm ngày Hoa Giáp, dao động chặt từ **448 dòng** (Quyển 737) tới **489 dòng** (Quyển 733), đạt trung bình **465,5 dòng mỗi quyển** và **7,76 dòng mỗi cục**. Tổng số dòng sạch cộng khít **2.793 dòng**, phân bổ đều giữa ba tuần (967, 922 và 904 dòng).
 - **Ký tự thô, bỏ thẻ và không trắng:** Văn bản nguồn sạch hoàn toàn về mặt thẻ đánh dấu nên tổng ký tự thô và bỏ thẻ trùng khít ở **115.136 ký tự** cho cả sáu quyển, trong khi tổng ký tự không tính khoảng trắng đạt **88.482 ký tự**. Khoảng chênh **26.654 ký tự trắng** (chiếm **23,15 phần trăm** toàn văn) chủ yếu đến từ các cột khoảng trắng toàn giác dùng để căn thẳng hai nửa Tứ Khóa và Thiên Địa Bàn trên **360 đồ hình**.
-- **Mật độ chữ Hán và hệ thống dẫn chiếu liên cục:** Tổng số **53.583 chữ Hán** trên kiểm kê chuẩn chiếm **60,56 phần trăm** tổng ký tự không khoảng trắng, trải trên **1.602 mặt chữ Hán riêng biệt**. Phần ký tự phi Hán còn lại gồm dấu câu cổ, dấu ngoặc kép đơn, ngoặc nhọn tựa cục và sáu khối bản quyền cuối mỗi quyển. Nhờ sử dụng **231 dòng** mang chỉ dẫn chéo *tường mỗ cục*, người biên soạn nén trọn **360 cục** và **720 thế Đán–Mộ** vào quy mô hơn năm vạn ba ngàn chữ mà vẫn giữ trọn tính tra cứu độc lập từng ngày.
+- **Mật độ chữ Hán và hệ thống dẫn chiếu liên cục:** Tổng số **53.585 chữ Hán** chiếm **60,56 phần trăm** tổng ký tự không khoảng trắng, trải trên **1.602 mặt chữ thông dụng riêng biệt** cùng **3 mặt chữ mở rộng khối A và B**. Phần ký tự phi Hán còn lại gồm dấu câu cổ, dấu ngoặc kép đơn, ngoặc nhọn tựa cục và sáu khối bản quyền cuối mỗi quyển. Nhờ sử dụng **233 dòng** mang chỉ dẫn chéo *tường/kiến mỗ cục*, người biên soạn nén trọn **360 cục** và **720 thế Đán–Mộ** vào quy mô hơn năm vạn ba ngàn chữ mà vẫn giữ trọn tính tra cứu độc lập từng ngày.
 
 ---
 
@@ -199,7 +199,7 @@ Bộ *Đại Lục Nhâm Lập Thành Đại Toàn Kiềm · Thượng Tập* (Q
 
 Qua kiểm toán toàn văn **2.793 dòng**, văn bản nguồn ghi nhận nhiều dữ kiện văn bản học giá trị:
 
-- **Thống kê mặt chữ Hán và chữ mở rộng:** Trong tổng số **53.583 chữ Hán** theo kiểm kê chuẩn có **53.582 chữ thông dụng** và đúng **1 chữ mở rộng khối A** mang mã thập lục phân 0x4b7e (chữ *đà* trong *Mã Đà Hổ Quỷ* tại Quyển 733 dòng 18, viết bằng chữ *đà* thông dụng tại dòng 448), phân bố trên **1.602 mặt chữ Hán riêng biệt**. Ngoài tập cơ sở còn ghi nhận hai chữ hiếm khối mở rộng B tại Quyển 734 (dòng 505, mã 0x284e6) và Quyển 735 (dòng 1014, mã 0x20374).
+- **Thống kê mặt chữ Hán và chữ mở rộng:** Trong tổng số **53.585 chữ Hán** toàn tệp có **53.582 chữ thông dụng** (trên **1.602 mặt chữ thông dụng riêng biệt**), **1 chữ mở rộng khối A** mang mã thập lục phân 0x4b7e (chữ *đà* trong *Mã Đà Hổ Quỷ* tại Quyển 733 dòng 18, viết bằng chữ *đà* thông dụng tại dòng 448), cùng **2 chữ mở rộng khối B** tại Quyển 734 (dòng 505, mã 0x284e6) và Quyển 735 (dòng 1014, mã 0x20374).
 - **Bảo tồn kỵ húy triều Khang Hy và ký hiệu đồ hình:** Tên Thiên Tướng *Huyền Vũ* được đổi nhất quán thành **Nguyên Vũ** (viết tắt chữ *Nguyên* trong bảng) ở toàn bộ **8** lần viết đầy đủ nhằm giữ chuẩn kỵ húy Hoàng đế Khang Hy khi ấn hành năm 1726. Đồng thời, Thiên Ất Quý Nhân trong bảng địa bàn được ký hiệu xen kẽ bằng chữ *Ất* (**510 lượt**) và chữ *Quý* (**313 lượt**), phản ánh thói quen viết tắt của thợ khắc thời Thanh.
 - **Dấu vết biên tập và sai sót tự dạng trong bản gốc:** Toàn bộ **360 cục** đều hiện diện đầy đủ, với **359** dòng chữ *Đồ* đứng độc lập và **1** dòng dính dấu chấm cuối Quyển 736 (dòng 1886). Văn bản vẫn còn **84** ký tự độ rộng bằng không (0x200b), **42** nhãn biên tập sót ở tiêu đề, **6** khối mã bản quyền cuối mỗi quyển (dòng 487–488, 965–966, 1425–1426, 1887–1888, 2335–2336, 2792–2793) và **3** khung thông báo biên tập chèn giữa mạch văn (dòng 1176, 2331, 2402). Một số lỗi tự dạng cổ đáng lưu ý gồm đầu đề *Mậu Tý bát cục* viết nhầm *Tuất* thành *Mậu* (dòng 2299), *Tân Tỵ nhị cục* chép nhầm Can *Tân* thành *Thân* (dòng 1622), *Mậu Tý cửu cục* chép nhầm Chi *Thân* thành *Giáp* (dòng 2307), *Trưởng Ách* thành *Trường Bì Ách* (dòng 2584) và *Điếu Tang* thành *Khai Đô* (dòng 1850).
 

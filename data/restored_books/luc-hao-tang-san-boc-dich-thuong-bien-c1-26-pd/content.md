@@ -7,11 +7,11 @@
 
 | Nhóm văn bản nguồn đã kiểm định | Phần | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng*) |
 | :--- | :---: | :---: | :--- | :--- |
-| **Phần 1 · Chương 1–4 · Bát Quái Tượng Lệ, Bát Cung Nạp Giáp Lục Thân và Ngũ Hành Sinh Khắc** | **1** | **138** | **5.803 / 5.803 / 5.647** | **4.664 Hán** (*4.664 thông dụng*) |
-| **Phần 2 · Chương 5–12 · Tứ Thời Vượng Tướng, Lục Thân Phát Động và Dụng Nguyên Kỵ Cừu Thần** | **1** | **123** | **3.535 / 3.535 / 3.327** | **2.710 Hán** (*2.710 thông dụng*) |
-| **Phần 3 · Chương 13–18 · Hợp Xung Tam Hình Lục Hại, Ám Động, Phản Ngâm và Phục Ngâm** | **1** | **141** | **4.561 / 4.561 / 4.287** | **3.629 Hán** (*3.629 thông dụng*) |
-| **Phần 4 · Chương 19–26 · Tuần Không, Tiến Thối Thần, Phi Phục Thần và Đa Chiếm Pháp** | **1** | **205** | **7.776 / 7.776 / 7.396** | **6.248 Hán** (*6.248 thông dụng*) |
-| **Tổng cộng** | **4** | **607** | **21.675 / 21.675 / 20.657** | **17.251 Hán** (*17.251 thông dụng*) |
+| **Phần 1 · Chương 1–4 · Bát Quái Tượng Lệ, Bát Cung Nạp Giáp Lục Thân và Ngũ Hành Sinh Khắc** | **1** | **138** | **5.803 / 5.803 / 5.647** | **4.666 Hán** (*4.664 thông dụng*) |
+| **Phần 2 · Chương 5–12 · Tứ Thời Vượng Tướng, Lục Thân Phát Động và Dụng Nguyên Kỵ Cừu Thần** | **1** | **123** | **3.535 / 3.535 / 3.327** | **2.718 Hán** (*2.710 thông dụng*) |
+| **Phần 3 · Chương 13–18 · Hợp Xung Tam Hình Lục Hại, Ám Động, Phản Ngâm và Phục Ngâm** | **1** | **141** | **4.561 / 4.561 / 4.287** | **3.634 Hán** (*3.629 thông dụng*) |
+| **Phần 4 · Chương 19–26 · Tuần Không, Tiến Thối Thần, Phi Phục Thần và Đa Chiếm Pháp** | **1** | **205** | **7.776 / 7.776 / 7.396** | **6.262 Hán** (*6.248 thông dụng*) |
+| **Tổng cộng** | **4** | **607** | **21.675 / 21.675 / 20.657** | **17.280 Hán** (*17.251 thông dụng*) |
 
 Khác với lối giải quẻ lệ thuộc sách cổ như *Hoàng Kim Sách*, *Dịch Mạo*, *Bốc Phệ Nguyên Quy* hay *Dịch Lâm Bổ Di*, hai mươi sáu chương đầu đặt thực nghiệm lên trên sáo ngữ: dùng **607 dòng** cùng các quẻ án ghi rõ ngày tháng năm ứng nghiệm để chứng minh từng nguyên lý sinh khắc, đồng thời bảo lưu ba chú án của **Nguyên Kiếm** (*dòng 153, 204, 272*) và năm lời bình phản biện của **Lý Ngã Bình** (*dòng 383, 524, 530–531, 562, 607*).
 
@@ -156,14 +156,14 @@ Bảng kiểm toán dưới đây giữ nguyên số đo thực tế trên bốn
 
 | Phần nguồn | Phạm vi dòng & nội dung | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng*) |
 | :--- | :--- | :---: | :--- | :--- |
-| **Phần 1 · Chương 1–4** | Dòng 1–138 · Bát Quái Tượng Lệ, Bát Cung Nạp Giáp Lục Thân và Ngũ Hành Sinh Khắc | **138** | **5.803 / 5.803 / 5.647** | **4.664 Hán** (*4.664 thông dụng*) |
-| **Phần 2 · Chương 5–12** | Dòng 139–261 · Tứ Thời Vượng Tướng, Lục Thân Phát Động và Dụng Nguyên Kỵ Cừu Thần | **123** | **3.535 / 3.535 / 3.327** | **2.710 Hán** (*2.710 thông dụng*) |
-| **Phần 3 · Chương 13–18** | Dòng 262–402 · Hợp Xung Tam Hình Lục Hại, Ám Động, Phản Ngâm và Phục Ngâm | **141** | **4.561 / 4.561 / 4.287** | **3.629 Hán** (*3.629 thông dụng*) |
-| **Phần 4 · Chương 19–26** | Dòng 403–607 · Tuần Không, Tiến Thối Thần, Phi Phục Thần và Đa Chiếm Pháp | **205** | **7.776 / 7.776 / 7.396** | **6.248 Hán** (*6.248 thông dụng*) |
+| **Phần 1 · Chương 1–4** | Dòng 1–138 · Bát Quái Tượng Lệ, Bát Cung Nạp Giáp Lục Thân và Ngũ Hành Sinh Khắc | **138** | **5.803 / 5.803 / 5.647** | **4.666 Hán** (*4.664 thông dụng*) |
+| **Phần 2 · Chương 5–12** | Dòng 139–261 · Tứ Thời Vượng Tướng, Lục Thân Phát Động và Dụng Nguyên Kỵ Cừu Thần | **123** | **3.535 / 3.535 / 3.327** | **2.718 Hán** (*2.710 thông dụng*) |
+| **Phần 3 · Chương 13–18** | Dòng 262–402 · Hợp Xung Tam Hình Lục Hại, Ám Động, Phản Ngâm và Phục Ngâm | **141** | **4.561 / 4.561 / 4.287** | **3.634 Hán** (*3.629 thông dụng*) |
+| **Phần 4 · Chương 19–26** | Dòng 403–607 · Tuần Không, Tiến Thối Thần, Phi Phục Thần và Đa Chiếm Pháp | **205** | **7.776 / 7.776 / 7.396** | **6.262 Hán** (*6.248 thông dụng*) |
 
 ### 1. Phân Bố Định Lượng Qua Bốn Khối Văn Bản (607 Dòng)
 
-- **Toàn tệp 607 dòng sạch:** Đạt **21.675 ký tự thô** bằng **21.675 ký tự sau bỏ thẻ**, **20.657 ký tự không trắng** và **17.251 chữ Hán thông dụng** trên **973** chữ Hán riêng lẻ; khoảng chênh **1.018 ký tự** gồm dấu ngắt dòng và khoảng trắng căn cột quẻ.
+- **Toàn tệp 607 dòng sạch:** Đạt **21.675 ký tự thô** bằng **21.675 ký tự sau bỏ thẻ**, **20.657 ký tự không trắng** và **17.280 chữ Hán** (**17.251 chữ Hán thông dụng** trên **973** mặt chữ riêng cùng **29** lượt chữ dị thể tại mã **0x28ffd**); khoảng chênh **1.018 ký tự** gồm dấu ngắt dòng và khoảng trắng căn cột quẻ.
 - **Phần 1 (dòng 1–138):** Chiếm **22,73 phần trăm** số dòng và **27,04 phần trăm** chữ Hán qua Chương 1 (*4 dòng*), Chương 2 (*63 dòng*), Chương 3 (*52 dòng*) và Chương 4 (*19 dòng*).
 - **Phần 2 (dòng 139–261):** Chiếm **20,26 phần trăm** số dòng và **15,71 phần trăm** chữ Hán qua tám chương gọn: Chương 5 (*16 dòng*), Chương 6 (*7 dòng*), Chương 7 (*25 dòng*), Chương 8 (*7 dòng*), Chương 9 (*12 dòng*), Chương 10 (*23 dòng*), Chương 11 (*12 dòng*) và Chương 12 (*21 dòng*).
 - **Phần 3 (dòng 262–402):** Chiếm **23,23 phần trăm** số dòng và **21,04 phần trăm** chữ Hán gồm Chương 13 (*12 dòng*), Chương 14 (*19 dòng*), Chương 15 (*11 dòng*), Chương 16 (*58 dòng*), Chương 17 (*22 dòng*) và Chương 18 (*19 dòng*).
@@ -190,6 +190,6 @@ Trong truyền thống Lục Hào Nạp Giáp, hai mươi sáu chương đầu c
 
 Tác phẩm thuộc chuyên mục **Mai Hoa và Lục Hào**, phạm vi công cộng theo bản *Tăng San Bốc Dịch* năm Khang Hy thứ 29 (1690), mở đầu trực tiếp cho *Trung Biên (chương 33–67)* và *Hạ Biên (chương 68–130)*. Kiểm định từng dòng trên trọn **607 dòng** ghi nhận:
 
-- **Chỉ số ký tự và độ sạch thẻ:** Tổng **21.675 ký tự thô** trùng **21.675 ký tự bỏ thẻ**, **0 thẻ sót lại**, **20.657 ký tự không trắng**, **17.251 chữ Hán thông dụng** trên **973** mặt chữ riêng, **0 chữ mở rộng A**, **0 chữ tương thích**, **0 vùng dùng riêng** và **0 cặp Can Chi nghịch cực** trong văn bản phục dựng.
+- **Chỉ số ký tự và độ sạch thẻ:** Tổng **21.675 ký tự thô** trùng **21.675 ký tự bỏ thẻ**, **0 thẻ sót lại**, **20.657 ký tự không trắng**, **17.280 chữ Hán** (**17.251 chữ Hán thông dụng** trên **973** mặt chữ riêng cùng **29** lượt mở rộng B mã **0x28ffd**), **0 chữ mở rộng A**, **0 chữ tương thích**, **0 vùng dùng riêng** và **0 cặp Can Chi nghịch cực** trong văn bản phục dựng.
 - **Chú án Nguyên Kiếm và dị thể mở rộng:** Bản nguồn giữ ba chú án **Nguyên Kiếm** (*dòng 153, 204, 272*) cùng **29 lượt** chữ dị thể của chữ *Tuy* tại mã thập lục phân **0x28ffd** trên **22 dòng** (*2 lượt Phần 1, 8 lượt Phần 2, 5 lượt Phần 3, 14 lượt Phần 4*), ngoài bộ 973 chữ thông dụng, kèm ký hiệu quẻ đơn – hào động và hai dấu chú biên tập tại *dòng 14* và *dòng 50*.
 - **Dấu vết khắc bản được bảo lưu:** *Dòng 123* chép *Thìn* thay cho *Cấn* trong phép Nạp Giáp; *dòng 158* chép *Thiên Địa Quán* thay cho *Phong Địa Quán*; *dòng 107, 217* chép *tự không* thay cho *tuần không*; *dòng 163* dư một ngoặc đóng cổ; *dòng 218* chép nhầm *thoái* thay cho *tiến*; *dòng 505* khắc lệch nét chữ *Kỷ* trước *Mùi*; *dòng 530* chép *Dịch Mạo* thành *Dịch Vị*; *dòng 554* lược chữ *nhật* sau ngày *Quý Tỵ*; *dòng 561* giữ từ địa phương *miêu độc*; và *dòng 607* giữ trợ từ cổ trước cụm *lý luận*.

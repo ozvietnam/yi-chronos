@@ -22,9 +22,9 @@
   "maturity_rung": "NAC_4_XUAT_BAN",
   "is_reference_stub": false,
   "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC733%E5%8D%B7",
-  "bytes_utf8": 40304,
+  "bytes_utf8": 40312,
   "language": "vi",
   "lang": "vi",
   "language_orig": "lzh",
-  "notes_vi": "Phục dựng 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Quyển 733 đến Quyển 738 Khâm Định Cổ Kim Đồ Thư Tập Thành (Đại Lục Nhâm Lập Thành Đại Toàn Kiềm Thượng Tập): trọn 6 phần nguồn gồm 2.793 dòng sạch, 115.136 ký tự thô và bỏ thẻ, 88.482 ký tự không trắng, 53.583 chữ Hán kiểm kê chuẩn (53.582 chữ thông dụng và 1 chữ mở rộng khối A mang mã 0x4b7e tại Quyển 733 dòng 18, trải trên 1.602 mặt chữ Hán riêng biệt). Hệ thống hóa đủ 360 cục đầu của ba tuần Giáp Tý, Giáp Tuất và Giáp Thân (mỗi tuần 120 cục, chia đều 60 cục mỗi quyển), quy luật ký cung Thập Can, Đán–Mộ Quý Nhân, phân tầng Sĩ Hoạn với Thường Nhân, 231 lượt dẫn chiếu liên cục, 49 lượt Bế Khẩu, 39 lượt Tam Kỳ, 37 lượt Lục Nghi, 16 lượt Đinh Mã, 9 lượt Hoàn Hồn Trái, kỵ húy Nguyên Vũ thời Khang Hy và các tồn nghi tự dạng bản khắc cổ."
+  "notes_vi": "Phục dựng 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Quyển 733 đến Quyển 738 Khâm Định Cổ Kim Đồ Thư Tập Thành (Đại Lục Nhâm Lập Thành Đại Toàn Kiềm Thượng Tập): trọn 6 phần nguồn gồm 2.793 dòng sạch, 115.136 ký tự thô và bỏ thẻ, 88.482 ký tự không trắng, 53.585 chữ Hán (53.582 chữ thông dụng trên 1.602 mặt chữ riêng biệt, 1 chữ mở rộng khối A mã 0x4b7e tại Q.733 dòng 18, và 2 chữ mở rộng khối B mã 0x284e6 ở Q.734 dòng 505, mã 0x20374 ở Q.735 dòng 1014). Hệ thống hóa đủ 360 cục đầu của ba tuần Giáp Tý, Giáp Tuất và Giáp Thân (mỗi tuần 120 cục, chia đều 60 cục mỗi quyển), quy luật ký cung Thập Can, Đán–Mộ Quý Nhân, phân tầng Sĩ Hoạn với Thường Nhân, 233 dòng dẫn chiếu liên cục, 59 lượt Bế Khẩu, 39 lượt Tam Kỳ, 37 lượt Lục Nghi, 21 lượt Đinh Mã, 7 lượt Hoàn Hồn Trái, kỵ húy Nguyên Vũ thời Khang Hy và các tồn nghi tự dạng bản khắc cổ."
 }

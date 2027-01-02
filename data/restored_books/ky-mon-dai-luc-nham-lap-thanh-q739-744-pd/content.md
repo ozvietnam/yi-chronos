@@ -10,9 +10,9 @@ Sáu quyển *Hạ Tập* chia đều thành ba cụm tuần Lục Giáp kế ti
 | Cụm tuần Lục Giáp trong Hạ Tập | Phần | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng*) |
 | :--- | :---: | :---: | :--- | :--- |
 | **Tuần Giáp Ngọ · Quyển 739–740 (Giáp Ngọ đến Quý Mão)** | **2** | **925** | **35.895 / 35.895 / 26.147** | **16.475 Hán** (*16.475 thông dụng*) |
-| **Tuần Giáp Thìn · Quyển 741–742 (Giáp Thìn đến Quý Sửu)** | **2** | **893** | **35.374 / 35.374 / 25.626** | **16.043 Hán** (*16.042 thông dụng · 1 mở rộng A*) |
+| **Tuần Giáp Thìn · Quyển 741–742 (Giáp Thìn đến Quý Sửu)** | **2** | **893** | **35.374 / 35.374 / 25.626** | **16.045 Hán** (*16.042 thông dụng · 3 mở rộng*) |
 | **Tuần Giáp Dần · Quyển 743–744 (Giáp Dần đến Quý Hợi)** | **2** | **928** | **34.407 / 34.407 / 24.766** | **15.454 Hán** (*15.454 thông dụng*) |
-| **Tổng cộng** | **6** | **2.746** | **105.676 / 105.676 / 76.539** | **47.972 Hán** (*47.971 thông dụng*) |
+| **Tổng cộng** | **6** | **2.746** | **105.676 / 105.676 / 76.539** | **47.974 Hán** (*47.971 thông dụng*) |
 
 ## II. Lệ Đặt Cục, Quý Nhân Ngưu Dương & Cấu Trúc Năm Tầng Của Mỗi Cục
 
@@ -86,7 +86,7 @@ Quyển 742 (*Thuật Số Bộ Vựng Khảo* thứ 56, dòng 1367–1818) hoà
 ### 1. Ngày Kỷ Dậu & Ngày Canh Tuất (Dòng 1377–1549, 24 Cục)
 
 - **Ngày Kỷ Dậu (dòng 1377–1464):** Cục 1 *Tự Tín – Long Chiến – Tĩnh Táo Bất Thường* khuyên giữ *dũng thoái bế khẩu* (dòng 1377–1383). Cục 2 *Lưỡng Giáp Tứ Hổ* luận *Hổ Thị*, đồng thời ứng hôn hỉ hoặc khai trương cửa hàng gấm lụa *thải phô* (dòng 1384–1391). Cục 4 *Tam Giao* mang Trú Không gọi *Thức Tự* (dòng 1397–1404). Cục 5 *Thiệp Hại – Tòng Cách* định thức nguyên tắc cốt lõi: **trong khóa có Quỷ thì Tử Tôn là Cứu Thần, không Quỷ thì Tử Tôn hóa Thoát Khí** (dòng 1405–1411). Cục 7 *Long Chiến – Cửu Sửu* dạy giữ miệng tránh thị phi (dòng 1419–1426). Cục 9 *Cửu Sửu – Tam Kỳ* mang tượng **Lợi Nhận Trí Mật** ví tài bên Quỷ như mật trên lưỡi dao (dòng 1435–1441). Cục 11 *Thị Hộ* (biến tự của *Xuất Hộ*) phối Trú Hậu gọi *Thâu Khuy* (dòng 1450–1456).
-- **Ngày Canh Tuất (dòng 1465–1549):** Cục 1 *Lộng Xảo Thành Chuyết* khuyên *tị nạn đào sinh* về Tuất (dòng 1465–1471). Cục 2 *Hao Thỉ – Thiên Ngục* ghi câu *Mãn Đường Kim Ngọc, Danh Bá Tứ Hải* (dòng 1472–1479). Cục 3 *Cố Tổ* nói kẻ xúi giục rơi Không thành *đồ vi oan tắng* (dòng 1480–1486). Cục 4 *Hợp Bản Sinh Kế* (dòng 1487–1493). Cục 6 *Trác Hủ Mộc Luân* ví Mão Không như gỗ mục khó chạm trổ (dòng 1501–1507). Cục 8 *Thân Tại Quan Lý* phân định bệnh nguy vào tháng Ba (dòng 1515–1521). Cục 9 *Tác Hoàn Hồn Trái* (dòng 1522–1528). Cục 10 *Vọng Phong Bộ Ảnh* (dòng 1529–1535). Cục 11 *Tự Tại – Hướng Tam Dương* gọi Huyền Vũ ngồi Thân là *Hiện Hình* (dòng 1536–1542).
+- **Ngày Canh Tuất (dòng 1465–1549):** Cục 1 *Lộng Xảo Thành Chuyết* khuyên *tị nạn đào sinh* về Tuất (dòng 1465–1471). Cục 2 *Hao Thỉ – Thiên Ngục* ghi câu *Mãn Đường Kim Ngọc, Danh Bá Tứ Hải* (dòng 1472–1479). Cục 3 *Cố Tổ* nói kẻ xúi giục rơi Không thành *đồ vi oan tắng* (dòng 1480–1486). Cục 4 *Hợp Bản Sinh Kế* (dòng 1487–1493). Cục 6 *Trác Hủ Mộc Luân* ví Mão Không như gỗ mục khó chạm trổ (dòng 1501–1507). Cục 8 *Thân Tại Quan Lý* phân định bệnh nguy vào tháng Ba (dòng 1515–1521). Cục 9 *Tác Hoàn Hồn Trái* (dòng 1522–1528). Cục 10 *Vọng Phong Bộ Ảnh* (dòng 1529–1535). Cục 11 *Tự Tại – Hướng Tam Dương* gọi Nguyên Vũ (viết tránh húy cho Huyền Vũ) ngồi Thân là *Hiện Hình* (dòng 1536–1542).
 
 ### 2. Ngày Tân Hợi, Nhâm Tý & Quý Sửu (Dòng 1550–1818, 36 Cục)
 
@@ -158,16 +158,16 @@ Bảng dưới đây đối chiếu đầy đủ số liệu kiểm định trê
 | :--- | :--- | :---: | :--- | :--- |
 | **Quyển 739 · Thuật Số Bộ 53** | Dòng 1–461 · Tuần Giáp Ngọ thượng (Giáp Ngọ đến Mậu Tuất, sáu mươi cục) | **461** | **17.956 / 17.956 / 13.086** | **8.231 Hán** (*8.231 thông dụng*) |
 | **Quyển 740 · Thuật Số Bộ 54** | Dòng 462–925 · Tuần Giáp Ngọ hạ (Kỷ Hợi đến Quý Mão, sáu mươi cục) | **464** | **17.939 / 17.939 / 13.061** | **8.244 Hán** (*8.244 thông dụng*) |
-| **Quyển 741 · Thuật Số Bộ 55** | Dòng 926–1366 · Tuần Giáp Thìn thượng (Giáp Thìn đến Mậu Thân, sáu mươi cục) | **441** | **17.938 / 17.938 / 13.099** | **8.275 Hán** (*8.275 thông dụng*) |
+| **Quyển 741 · Thuật Số Bộ 55** | Dòng 926–1366 · Tuần Giáp Thìn thượng (Giáp Thìn đến Mậu Thân, sáu mươi cục) | **441** | **17.938 / 17.938 / 13.099** | **8.277 Hán** (*8.275 thông dụng · 2 mở rộng B*) |
 | **Quyển 742 · Thuật Số Bộ 56** | Dòng 1367–1818 · Tuần Giáp Thìn hạ (Kỷ Dậu đến Quý Sửu, sáu mươi cục) | **452** | **17.436 / 17.436 / 12.527** | **7.768 Hán** (*7.767 thông dụng · 1 mở rộng A*) |
 | **Quyển 743 · Thuật Số Bộ 57** | Dòng 1819–2282 · Tuần Giáp Dần thượng (Giáp Dần đến Mậu Ngọ, sáu mươi cục) | **464** | **17.177 / 17.177 / 12.369** | **7.707 Hán** (*7.707 thông dụng*) |
 | **Quyển 744 · Thuật Số Bộ 58** | Dòng 2283–2746 · Tuần Giáp Dần hạ (Kỷ Mùi đến Quý Hợi, sáu mươi cục) | **464** | **17.230 / 17.230 / 12.397** | **7.747 Hán** (*7.747 thông dụng*) |
 
 Phân tích định lượng toàn bộ sáu quyển cho thấy bốn đặc trưng cấu trúc rõ rệt:
 
-- **Tính cân xứng tuyệt đối về dung lượng:** Sáu quyển dao động hẹp từ **441 đến 464 dòng**, tổng **2.746 dòng sạch**, **105.676 ký tự thô** (bằng **105.676 bỏ thẻ**), **76.539 ký tự không trắng** và **47.972 chữ Hán gốc** (**47.971 thông dụng** cùng **1** mở rộng nhóm A).
+- **Tính cân xứng tuyệt đối về dung lượng:** Sáu quyển dao động hẹp từ **441 đến 464 dòng**, tổng **2.746 dòng sạch**, **105.676 ký tự thô** (bằng **105.676 bỏ thẻ**), **76.539 ký tự không trắng** và **47.974 chữ Hán gốc** (**47.971 thông dụng** cùng **1** mở rộng nhóm A và **2** mở rộng nhóm B).
 - **Tỷ lệ khoảng trắng dàn lưới cao đặc thù:** Khoảng trắng và ngắt dòng chiếm **29.137 ký tự** (**27,57 phần trăm** dung lượng thô) do mỗi cục trong **360 cục** đều dành năm dòng canh cột đặt *Tứ Khóa* bên trái và *Thiên Địa Bàn* bên phải.
-- **Vốn từ vựng công thức cô đọng:** Toàn tệp **47.972 chữ Hán** chiếm **62,68 phần trăm** ký tự không trắng nhưng chỉ dùng **1.327 chữ Hán riêng biệt**, chứng tỏ bộ sách dùng hệ thuật ngữ quy chuẩn lặp lại chặt chẽ qua sáu mươi ngày Hoa Giáp.
+- **Vốn từ vựng công thức cô đọng:** Toàn tệp **47.974 chữ Hán** chiếm **62,68 phần trăm** ký tự không trắng nhưng chỉ dùng **1.327 mặt chữ thông dụng riêng biệt** (cộng hai mặt chữ hiếm mở rộng A/B thành 1.329), chứng tỏ bộ sách dùng hệ thuật ngữ quy chuẩn lặp lại chặt chẽ qua sáu mươi ngày Hoa Giáp.
 - **Mật độ đánh dấu đồng bộ giữa sáu quyển:** Mỗi quyển giữ đúng **60 thẻ đồ hình** ứng với ba trăm sáu mươi cục và **7 thẻ biên tập**, tạo cấu trúc hình học đồng đều bậc nhất trong *Nghệ Thuật Điển*.
 
 ---
@@ -187,7 +187,7 @@ Bộ **Đại Lục Nhâm Lập Thành Đại Toàn Kiềm · Hạ Tập (Quyể
 
 Kiểm toán sáu quyển xác nhận độ nguyên vẹn cao của tư liệu nguồn cùng bốn dấu vết văn bản học:
 
-- **Chữ hiếm và độ sạch ký tự:** Toàn văn đạt **47.972 chữ Hán** (**47.971 thông dụng**), **0 ký tự vùng dùng riêng**, có **1 chữ mở rộng nhóm A mã thập lục phân 0x445b** ở *Quyển 742 dòng 1774* trong cụm **Nhẫn mật nan thỉ/liếm** (*Quý Sửu 7 cục*), cùng **2** vị trí dị tự mở rộng nhóm B mã 0x284e6 (chữ *lỵ* trong *dĩ lỵ*) tại *Quyển 741 dòng 1147* và *dòng 1285*.
-- **Kiêng húy đời Thanh:** Thần tướng *Huyền Vũ* được đổi nhất quán thành **Nguyên Vũ** tổng cộng **126 lần** khắp sáu quyển (23, 25, 14, 23, 18 và 23 lần), **0 lần** giữ chữ *Huyền* cũ nhằm tránh húy Khang Hy Huyền Diệp.
+- **Chữ hiếm và độ sạch ký tự:** Toàn văn đạt **47.974 chữ Hán** (**47.971 thông dụng**), **0 ký tự vùng dùng riêng**, có **1 chữ mở rộng nhóm A mã thập lục phân 0x445b** ở *Quyển 742 dòng 1774* trong cụm **Nhẫn mật nan thỉ/liếm** (*Quý Sửu 7 cục*), cùng **2** vị trí dị tự mở rộng nhóm B mã 0x284e6 (chữ *lỵ* trong *dĩ lỵ*) tại *Quyển 741 dòng 1147* và *dòng 1285*.
+- **Kiêng húy đời Thanh:** Thần tướng *Huyền Vũ* được đổi nhất quán thành **Nguyên Vũ** (**7 lần** viết đầy đủ ở Q.739 2 lần, Q.740 1 lần, Q.742 2 lần, Q.744 2 lần, cộng dạng viết tắt *Thừa Nguyên* 5 lần và *Dạ Nguyên* 3 lần), **0 lần** giữ chữ *Huyền* cũ nhằm tránh húy Khang Hy Huyền Diệp.
 - **Đổi chữ Quý thành chữ Ất ở nửa sau Hạ Tập:** Trong lưới Thiên Tướng và chú *Trú–Dạ*, chữ *Quý* (Thiên Ất Quý Nhân) dần chép thành chữ *Ất*: Quyển 739 có 36 chữ *Quý* và 42 chữ *Ất* trong lưới (28 chú *Trú–Dạ Quý*, 0 *Ất*); Quyển 742 còn 1 chữ *Quý* và 56 chữ *Ất*; Quyển 744 còn 0 chữ *Quý* và 54 chữ *Ất* (8 *Trú–Dạ Quý*, 9 *Ất*).
 - **Các lỗi khắc bản và tạp dư nguồn:** Cần hiệu đính sáu điểm: *Giáp Can nhất cục* thay cho *Giáp Ngọ nhất cục* (*Quyển 739 dòng 13*); *Thiệp Tam Giản* thay cho *Thiệp Tam Uyên* (*Quyển 739 dòng 173*); *Hợi Tý* khắc sai thay cho *Hợi Đinh* ở *Đinh Mùi 9 cục* (*Quyển 741 dòng 1251*); *Thị Hộ* thay cho *Xuất Hộ* ở *Kỷ Dậu 11 cục* (*Quyển 742 dòng 1450*); *Tuất* khắc nhầm thành can *Mậu* ở *Giáp Dần 5 cục* (*Quyển 743 dòng 1860*) và mục *Nhâm Tuất* đầu Quyển 744 (*dòng 2287*); *Biệt Quý* thay cho *Biệt Trách* ở *Tân Dậu 2 cục* (*Quyển 744 dòng 2481*). Mỗi quyển giữ 7 thẻ biên tập, 14 ký tự độ rộng bằng không và 1 khối bản quyền công cộng cuối quyển, bảo toàn trọn vẹn 360 cục tra cứu.
