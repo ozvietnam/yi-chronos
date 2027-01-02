@@ -555,7 +555,7 @@ function mergeServerAndCacheLayers(serverLayers, cacheLayers) {
 function extractLayersFromPerson(person) {
   if (!isPlainObject(person)) return {};
   const seeded = {};
-  const rawJson = person.layers_json;
+  const rawJson = isPlainObject(person.layers) ? person.layers : person.layers_json;
   let parsed = null;
   if (typeof rawJson === "string" && rawJson.trim()) {
     try {
@@ -898,8 +898,21 @@ export function useSoulmateProfile(options = {}) {
           body: JSON.stringify({ layer: ringId, data: cleanPayload }),
         });
         if (res?.ok) {
-          commitLocal(info, ringId, cleanPayload);
-          return { ok: true, persisted: "server", layer: ringId, data: cleanPayload };
+          let persistedData = cleanPayload;
+          if (typeof res.json === "function") {
+            try {
+              const body = await res.json();
+              const serverLayer = isPlainObject(body?.layers) ? body.layers[ringId] : undefined;
+              if (serverLayer !== undefined) {
+                const checked = sanitizeLayerPayload(ringId, serverLayer);
+                if (checked.ok) persistedData = checked.data;
+              }
+            } catch {
+              /* phản hồi 200 rỗng hoặc không phải JSON — giữ bản đã sanitize tại client */
+            }
+          }
+          commitLocal(info, ringId, persistedData);
+          return { ok: true, persisted: "server", layer: ringId, data: persistedData };
         }
         if (res?.status === 404 || res?.status === 405) {
           commitLocal(info, ringId, cleanPayload);

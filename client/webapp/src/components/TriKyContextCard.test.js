@@ -272,10 +272,52 @@ describe("useSoulmateProfile — lưu máy chủ & fallback localStorage", () =>
     });
     expect(pDCacheNewer.layers.value.journal.note).toBe("Bản mới cache");
 
+    // Hỗ trợ hợp đồng #2165: person.layers (object đã parse, không cần layers_json) & PATCH trả { layers }
+    const pParsed = useSoulmateProfile({
+      userId: "user_e",
+      personId: "self",
+      isLoggedIn: true,
+      activePerson: {
+        id: "self",
+        layers: {
+          career: { role: "quan_ly", industry: "y_duoc_giao_duc" },
+        },
+      },
+    });
+    expect(pParsed.layers.value.career).toEqual({
+      role: "quan_ly",
+      industry: "y_duoc_giao_duc",
+    });
+
+    const patchSyncMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        layers: {
+          dilemma: { active_dilemma: "mua_nha", deadline_hint: "quý 2" },
+        },
+      }),
+    });
+    const patchRes = await pParsed.saveLayer(
+      "dilemma",
+      { active_dilemma: "mua_nha" },
+      { fetchFn: patchSyncMock },
+    );
+    expect(patchRes).toMatchObject({
+      ok: true,
+      persisted: "server",
+      data: { active_dilemma: "mua_nha", deadline_hint: "quý 2" },
+    });
+    expect(pParsed.layers.value.dilemma).toEqual({
+      active_dilemma: "mua_nha",
+      deadline_hint: "quý 2",
+    });
+
     clearSoulmateSessionState();
     expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_a:self")).toBeNull();
     expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_c:self")).toBeNull();
     expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_d:self")).toBeNull();
+    expect(localStorage.getItem("yi_soulmate_layers_v1:user:user_e:self")).toBeNull();
   });
 
   it("khi isLoggedIn=true mà thiếu userId thì chỉ giữ in-memory, tuyệt đối không ghi guest", async () => {

@@ -226,6 +226,7 @@ async function handleSave() {
   if (!ring || saving.value) return;
   saving.value = true;
   statusText.value = "";
+  const prevEditingRingId = editingRingId.value;
   if (ring.id === "full_name") {
     editingRingId.value = "full_name";
   }
@@ -239,6 +240,7 @@ async function handleSave() {
   });
 
   if (!res.ok) {
+    editingRingId.value = prevEditingRingId;
     statusTone.value = "warn";
     if (res.error === "empty_payload") {
       statusText.value = "Bạn hãy chọn hoặc nhập một thông tin nhỏ trước khi lưu.";
