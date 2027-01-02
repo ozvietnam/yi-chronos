@@ -90,7 +90,8 @@ const MOCK_CAST = {
     life_song: {
       birth_digit: 6,
       keynote: "La",
-      colors: ["vàng ấm"],
+      colors: ["gold"],
+      colors_vi: ["vàng ấm"],
       spiritual_birthday: { days_in_month: [6, 15, 24], yi_reframe: "Ngày tự soi lại nhịp sống." },
       practice_vi: "Hít thở chậm 5 phút.",
     },

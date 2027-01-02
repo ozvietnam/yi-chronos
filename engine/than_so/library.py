@@ -290,11 +290,13 @@ def balliett_life_song(month: int, day: int, year: int, expression_value: int | 
         "keynote": notes[0] if notes else None,
         "keynotes": notes,
         "colors": colors,
+        "colors_vi": (tone or {}).get("colors_vi") or [],
         "archetype_vi": (tone or {}).get("archetype_vi", ""),
         "name_motif": {
             "expression": expression_value,
             "tones": (ex_tone or {}).get("tones"),
             "colors": (ex_tone or {}).get("colors"),
+            "colors_vi": (ex_tone or {}).get("colors_vi") or [],
         }
         if ex_tone
         else None,

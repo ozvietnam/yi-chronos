@@ -1089,6 +1089,9 @@ async function copyXongDatSummary() {
             ưu tiên cao {{ fmtNum(xdResult.base_rate_3600.bands.uu_tien_cao.pct, 2) }}%.
           </template>
         </p>
+        <p v-if="xdResult.luu_y_pham_vi_loc" class="pt-muted pt-xd-symmetry" data-test="xong-dat-filter-note">
+          {{ String(xdResult.luu_y_pham_vi_loc).replace("tại trường luu_y_hinh_hai", "ngay trong cột Cơ sở đối chiếu") }}
+        </p>
         <div class="pt-actions pt-scan-actions">
           <button
             v-if="(xdResult.top_guests || []).length"
@@ -1120,7 +1123,12 @@ async function copyXongDatSummary() {
                 <td>{{ g.guest.nap_am }}</td>
                 <td class="pt-good">{{ g.total_score }}</td>
                 <td>{{ bandLabelVi(g.band) }}</td>
-                <td>{{ (g.reasons || []).join("; ") }}</td>
+                <td>
+                  <span>{{ (g.reasons || []).join("; ") }}</span>
+                  <div v-if="(g.luu_y_hinh_hai || []).length" class="pt-xd-notes" data-test="xong-dat-hinh-hai-notes">
+                    <span v-for="note in g.luu_y_hinh_hai" :key="note" class="pt-xd-note-chip">Lưu ý: {{ note }}</span>
+                  </div>
+                </td>
               </tr>
               <tr v-if="!(xdResult.top_guests || []).length" class="pt-xd-empty">
                 <td colspan="6" class="pt-muted">Chưa có tuổi khách phù hợp trong khoảng đã chọn — hãy nới rộng khoảng năm sinh.</td>
@@ -1407,6 +1415,16 @@ async function copyXongDatSummary() {
   overflow-wrap: anywhere;
 }
 .pt-xd-symmetry { margin-top: 8px; }
+.pt-xd-notes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pt-xd-note-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--read-vermilion-text, #f27e68);
+  color: var(--read-vermilion-text, #f27e68);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
 .pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }
 .pt-pdf-box {
   margin-top: 14px;
