@@ -188,7 +188,6 @@ const TANG7_RELATION_MAP = Object.freeze({
   child_2: "child",
   con: "child",
   con_cai: "child",
-  parent_child: "child",
   partner: "partner",
   colleague: "partner",
   cong_su: "partner",
@@ -203,6 +202,7 @@ const TANG7_GENDER_MAP = Object.freeze({
   female: "nữ",
   f: "nữ",
 });
+const tang7Open = ref(false);
 
 const tang7SelfProfile = computed(() => {
   const birth = String(inputBirth.value || "").trim();
@@ -1587,12 +1587,17 @@ const doiGio1943Note = computed(() => {
           :timezone="inputTimezone"
         />
 
-        <details class="bt-tang7-details" data-test="battu-tang7-details">
+        <details
+          class="bt-tang7-details"
+          data-test="battu-tang7-details"
+          @toggle="tang7Open = Boolean($event.currentTarget?.open)"
+        >
           <summary class="bt-tang7-summary">
             Người thương, Con cái &amp; Cộng sự (Tầng 7)
           </summary>
           <div class="bt-tang7-body">
             <BuKhuyetTang7Card
+              v-if="tang7Open"
               :self-profile="tang7SelfProfile"
               :companions="tang7Companions"
               :timezone="inputTimezone"

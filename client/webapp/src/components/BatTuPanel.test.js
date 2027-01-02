@@ -2484,6 +2484,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(tang7Details.tagName).toBe("DETAILS");
     expect(tang7Details.classList.contains("bt-tang7-details")).toBe(true);
     expect(tang7Details.hasAttribute("open")).toBe(false);
+    expect(tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
     expect(tang7Details.querySelector("summary")?.textContent).toContain("Người thương, Con cái & Cộng sự (Tầng 7)");
     expect(tsCard.compareDocumentPosition(tang7Details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     if (traceDrawer) {
@@ -2573,6 +2574,17 @@ describe("BatTuPanel: năm mục đời sống", () => {
       await cho();
       await cho();
 
+      const tang7Details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(tang7Details).not.toBeNull();
+      expect(tang7Details.hasAttribute("open")).toBe(false);
+      expect(tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+      expect(tang7Payloads).toHaveLength(0);
+
+      tang7Details.open = true;
+      tang7Details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+
       expect(tang7Payloads).toHaveLength(1);
       expect(tang7Payloads[0]).toEqual({
         self_profile: {
@@ -2589,11 +2601,6 @@ describe("BatTuPanel: năm mục đời sống", () => {
       });
       const serialized = JSON.stringify(tang7Payloads[0]);
       expect(serialized).not.toContain("Tên riêng");
-
-      const tang7Details = h.querySelector('[data-test="battu-tang7-details"]');
-      tang7Details.open = true;
-      tang7Details.dispatchEvent(new Event("toggle"));
-      await cho();
 
       const card = tang7Details.querySelector('[data-test="bu-khuyet-tang-7"]');
       expect(card.querySelector('[data-test="bkt7-year-cross"]')?.textContent).toContain("Giao thoa Năm Cá Nhân × Lưu Niên");
