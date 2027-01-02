@@ -14,6 +14,7 @@ const props = defineProps({
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },
   birthProvince: { type: String, default: '' },
+  comfort: { type: Boolean, default: false },
 })
 
 const drawerRef = ref(null)
@@ -137,7 +138,7 @@ function moNguonTruc(truc) {
 </script>
 
 <template>
-  <details v-if="birthDatetimeLocal" ref="drawerRef" class="ctp-drawer" @toggle="khiMo">
+  <details v-if="birthDatetimeLocal" ref="drawerRef" class="ctp-drawer" :class="{ 'ctp-comfort': comfort }" @toggle="khiMo">
     <summary class="ctp-summary">
       Nhìn xuyên suốt cả lá · 4 cặp trục đời sống
     </summary>
@@ -223,11 +224,16 @@ function moNguonTruc(truc) {
 
 <style scoped>
 .ctp-drawer {
+  --btk-scale: 1;
+  font-size: calc(1rem * var(--btk-scale, 1));
   margin-top: 1.25rem;
   border: 1px solid rgba(168, 134, 78, 0.42);
   border-radius: 10px;
   background: rgba(251, 247, 239, 0.8);
   padding: 0.65rem 0.9rem;
+}
+.ctp-drawer.ctp-comfort {
+  --btk-scale: 1.15;
 }
 .ctp-summary {
   cursor: pointer;
@@ -239,7 +245,7 @@ function moNguonTruc(truc) {
 .ctp-summary::before { content: '▸ '; color: #9a7438; }
 .ctp-drawer[open] > .ctp-summary::before { content: '▾ '; }
 .ctp-body { margin-top: 0.75rem; }
-.ctp-note, .ctp-err { font-size: 0.92rem; color: #5b4628; margin: 0.25rem 0; }
+.ctp-note, .ctp-err { font-size: calc(0.92rem * var(--btk-scale, 1)); color: #5b4628; margin: 0.25rem 0; }
 .ctp-err { color: #8c3b2b; }
 .ctp-lead-ht {
   padding: 0.6rem 0.8rem;
@@ -248,17 +254,17 @@ function moNguonTruc(truc) {
   border-radius: 0 8px 8px 0;
   margin-bottom: 0.75rem;
 }
-.ctp-lead-ht p, .ctp-mini-ht p { margin: 0.2rem 0 0; font-size: 0.9rem; line-height: 1.48; color: #362c1e; }
+.ctp-lead-ht p, .ctp-mini-ht p { margin: 0.2rem 0 0; font-size: calc(0.9rem * var(--btk-scale, 1)); line-height: 1.48; color: #362c1e; }
 .ctp-lead-ht .ctp-lai, .ctp-mini-ht .ctp-lai {
   margin-top: 0.35rem;
   padding-top: 0.3rem;
   border-top: 1px dashed rgba(180, 150, 95, 0.38);
   color: #4f3c20;
 }
-.ctp-lbl { font-size: 0.78rem; font-weight: 700; color: #7b5d2b; text-transform: uppercase; letter-spacing: 0.03em; }
+.ctp-lbl { font-size: calc(0.78rem * var(--btk-scale, 1)); font-weight: 700; color: #7b5d2b; text-transform: uppercase; letter-spacing: 0.03em; }
 .ctp-portrait {
   margin: 0 0 0.85rem;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--btk-scale, 1));
   line-height: 1.58;
   color: #2f2618;
 }
@@ -269,22 +275,22 @@ function moNguonTruc(truc) {
   background: #fffdf9;
   padding: 0.7rem 0.85rem;
 }
-.ctp-card-title { margin: 0; font-size: 0.98rem; color: #3c2f1c; }
-.ctp-card-sub { margin: 0.15rem 0 0.55rem; font-size: 0.85rem; color: #6e5c42; }
+.ctp-card-title { margin: 0; font-size: calc(0.98rem * var(--btk-scale, 1)); color: #3c2f1c; }
+.ctp-card-sub { margin: 0.15rem 0 0.55rem; font-size: calc(0.85rem * var(--btk-scale, 1)); color: #6e5c42; }
 .ctp-mini-ht {
   padding: 0.45rem 0.65rem;
   background: rgba(245, 238, 223, 0.6);
   border-radius: 6px;
   margin-bottom: 0.5rem;
 }
-.ctp-row { margin: 0.3rem 0; font-size: 0.9rem; line-height: 1.5; color: #2f281d; }
+.ctp-row { margin: 0.3rem 0; font-size: calc(0.9rem * var(--btk-scale, 1)); line-height: 1.5; color: #2f281d; }
 .ctp-khe {
   margin: 0.45rem 0 0;
   padding: 0.4rem 0.65rem;
   border-left: 3px solid #8a6a35;
   background: rgba(242, 234, 216, 0.55);
   border-radius: 0 6px 6px 0;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--btk-scale, 1));
   line-height: 1.48;
   color: #3a2e1d;
 }
@@ -298,13 +304,13 @@ function moNguonTruc(truc) {
   border-radius: 7px;
   background: #f7f1e5;
   color: #3c2f1c;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
 .ctp-pill-src { background: #f2ead8; color: #6b5026; }
 .ctp-t2 { margin-top: 0.5rem; border-top: 1px dashed rgba(180, 150, 95, 0.4); padding-top: 0.35rem; }
-.ctp-t2 > summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #6b5431; }
-.ctp-t2-body { margin: 0.3rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #4b3e2a; }
-.ctp-disclaimer { margin: 0.75rem 0 0; font-size: 0.82rem; color: #6e5c42; font-style: italic; }
+.ctp-t2 > summary { cursor: pointer; font-size: calc(0.85rem * var(--btk-scale, 1)); font-weight: 600; color: #6b5431; }
+.ctp-t2-body { margin: 0.3rem 0 0; font-size: calc(0.86rem * var(--btk-scale, 1)); line-height: 1.45; color: #4b3e2a; }
+.ctp-disclaimer { margin: 0.75rem 0 0; font-size: calc(0.82rem * var(--btk-scale, 1)); color: #6e5c42; font-style: italic; }
 </style>

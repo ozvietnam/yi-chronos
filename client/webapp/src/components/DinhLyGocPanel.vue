@@ -5,6 +5,10 @@
  */
 import { computed, ref } from 'vue'
 
+defineProps({
+  comfort: { type: Boolean, default: false },
+})
+
 const NHAN_5_TANG = [
   ['bao_toan', 'Phần bù trừ'],
   ['pho_thanh_troc', 'Khi sáng và khi căng'],
@@ -74,7 +78,7 @@ async function khiMo(e) {
 </script>
 
 <template>
-  <details class="dlg-drawer" @toggle="khiMo">
+  <details class="dlg-drawer" :class="{ 'dlg-comfort': comfort }" @toggle="khiMo">
     <summary class="dlg-summary">
       Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length ? `${danhSach.length} quy luật gốc` : 'bộ quy luật gốc' }}
     </summary>
@@ -126,11 +130,16 @@ async function khiMo(e) {
 
 <style scoped>
 .dlg-drawer {
+  --btk-scale: 1;
+  font-size: calc(1rem * var(--btk-scale, 1));
   margin-top: 1.25rem;
   border: 1px solid rgba(180, 150, 95, 0.35);
   border-radius: 10px;
   background: rgba(250, 246, 238, 0.72);
   padding: 0.65rem 0.9rem;
+}
+.dlg-drawer.dlg-comfort {
+  --btk-scale: 1.15;
 }
 .dlg-summary {
   cursor: pointer;
@@ -142,7 +151,7 @@ async function khiMo(e) {
 .dlg-summary::before { content: '▸ '; color: #9a7438; }
 .dlg-drawer[open] > .dlg-summary::before { content: '▾ '; }
 .dlg-body { margin-top: 0.75rem; }
-.dlg-note, .dlg-err { font-size: 0.92rem; color: #5b4628; margin: 0.25rem 0; }
+.dlg-note, .dlg-err { font-size: calc(0.92rem * var(--btk-scale, 1)); color: #5b4628; margin: 0.25rem 0; }
 .dlg-err { color: #8c3b2b; }
 .dlg-filters {
   display: flex;
@@ -160,7 +169,7 @@ async function khiMo(e) {
   border: 1px solid rgba(154, 116, 56, 0.38);
   background: #fffdf9;
   color: #5b4628;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
   cursor: pointer;
 }
 .dlg-chip:hover { background: #f4ecdc; }
@@ -170,7 +179,7 @@ async function khiMo(e) {
   color: #fffaf0;
 }
 .dlg-chip-count {
-  font-size: 0.74rem;
+  font-size: calc(0.74rem * var(--btk-scale, 1));
   opacity: 0.82;
 }
 .dlg-list { display: grid; gap: 0.6rem; }
@@ -188,9 +197,9 @@ async function khiMo(e) {
   justify-content: space-between;
   gap: 0.4rem;
 }
-.dlg-card-title { color: #3c2f1c; font-size: 0.95rem; }
+.dlg-card-title { color: #3c2f1c; font-size: calc(0.95rem * var(--btk-scale, 1)); }
 .dlg-mon-tag {
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--btk-scale, 1));
   font-weight: 600;
   color: #7b5d2b;
   background: rgba(242, 234, 216, 0.75);
@@ -199,7 +208,7 @@ async function khiMo(e) {
   padding: 0.08rem 0.5rem;
   white-space: nowrap;
 }
-.dlg-card-short { color: #594b36; font-size: 0.9rem; line-height: 1.45; }
+.dlg-card-short { color: #594b36; font-size: calc(0.9rem * var(--btk-scale, 1)); line-height: 1.45; }
 .dlg-tiers { margin: 0.65rem 0 0.15rem; display: grid; gap: 0.45rem; }
 .dlg-ht {
   margin-top: 0.55rem;
@@ -207,9 +216,9 @@ async function khiMo(e) {
   background: rgba(245, 238, 223, 0.6);
   border-radius: 6px;
 }
-.dlg-ht p { margin: 0.15rem 0; font-size: 0.87rem; line-height: 1.45; color: #362c1e; }
-.dlg-tier dt { font-size: 0.8rem; font-weight: 700; color: #7b5d2b; margin-bottom: 0.1rem; }
-.dlg-tier dd { margin: 0; font-size: 0.88rem; color: #2f281d; line-height: 1.5; }
+.dlg-ht p { margin: 0.15rem 0; font-size: calc(0.87rem * var(--btk-scale, 1)); line-height: 1.45; color: #362c1e; }
+.dlg-tier dt { font-size: calc(0.8rem * var(--btk-scale, 1)); font-weight: 700; color: #7b5d2b; margin-bottom: 0.1rem; }
+.dlg-tier dd { margin: 0; font-size: calc(0.88rem * var(--btk-scale, 1)); color: #2f281d; line-height: 1.5; }
 .dlg-tier-khe {
   border-left: 3px solid #8a6a35;
   padding-left: 0.6rem;
