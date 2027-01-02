@@ -63,6 +63,7 @@ function removeKey(key) {
 }
 
 const dismissedTerm = ref("");
+const dismissedForever = ref(false);
 const localMissingElement = ref("");
 const localCareerRole = ref("");
 const clearedCareerRole = ref("");
@@ -70,12 +71,14 @@ const clearedCareerRole = ref("");
 function hydrateFromScope() {
   if (!canPersist.value) {
     dismissedTerm.value = "";
+    dismissedForever.value = false;
     clearedCareerRole.value = "";
     localMissingElement.value = props.missingElement;
     localCareerRole.value = props.careerRole;
     return;
   }
   const savedDismiss = readJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`);
+  dismissedForever.value = Boolean(savedDismiss?.permanent);
   dismissedTerm.value = typeof savedDismiss?.term_vi === "string" ? savedDismiss.term_vi : "";
 
   const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
@@ -140,9 +143,9 @@ const card = computed(() =>
   }),
 );
 
-// Chỉ ẩn trong đúng tiết khí đã gạt; sang tiết khí mới sẽ tự chào lại.
+// Ẩn vĩnh viễn khi người dùng chọn "Đã rõ · Ẩn thiệp"; "Để lúc khác" chỉ tạm ẩn đúng tiết hiện tại.
 const isDismissed = computed(
-  () => dismissedTerm.value !== "" && dismissedTerm.value === card.value.term.term_vi,
+  () => dismissedForever.value || (dismissedTerm.value !== "" && dismissedTerm.value === card.value.term.term_vi),
 );
 
 function persistPrefs() {
@@ -185,14 +188,26 @@ function handleOpenMirror() {
 
 function handleDismiss() {
   const term = card.value.term.term_vi;
+  dismissedForever.value = false;
   dismissedTerm.value = term;
   if (canPersist.value) {
-    writeJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`, { term_vi: term });
+    writeJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`, { term_vi: term, permanent: false });
+  }
+  emit("dismiss", term);
+}
+
+function handleHideForever() {
+  const term = card.value.term.term_vi;
+  dismissedForever.value = true;
+  dismissedTerm.value = term;
+  if (canPersist.value) {
+    writeJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`, { term_vi: term, permanent: true });
   }
   emit("dismiss", term);
 }
 
 function handleReopen() {
+  dismissedForever.value = false;
   dismissedTerm.value = "";
   if (canPersist.value) {
     removeKey(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`);
@@ -259,6 +274,12 @@ function handleReopen() {
         {{ localMirrorSummaryRef ? "Soi lại Phòng Tự Soi" : "Ghép Tự Soi (30s)" }}
       </button>
       <button type="button" class="tkg-dismiss" @click="handleDismiss">Để lúc khác</button>
+      <button
+        type="button"
+        class="tkg-dismiss"
+        data-test="tiet-khi-hide-forever"
+        @click="handleHideForever"
+      >Đã rõ · Ẩn thiệp</button>
     </div>
 
     <details class="tkg-trace">

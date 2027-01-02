@@ -200,6 +200,23 @@ describe("TietKhiGreetingCard (decisions/0062)", () => {
     await nextTick();
     expect(c3.host.textContent).toContain("Trước khi ký hay mở rộng");
     c3.unmount();
+
+    // decisions/0064: "Đã rõ · Ẩn thiệp" ẩn vĩnh viễn ngay cả khi sang tiết khí khác
+    const f1 = mountCard({ termVi: "Đông Chí", storageScope: "u_404_1" });
+    await nextTick();
+    f1.host.querySelector('[data-test="tiet-khi-hide-forever"]').click();
+    await nextTick();
+    expect(f1.host.querySelector('[data-test="tiet-khi-greeting-card"]')).toBeNull();
+    f1.unmount();
+
+    const f2 = mountCard({ termVi: "Lập Xuân", storageScope: "u_404_1" });
+    await nextTick();
+    expect(f2.host.querySelector('[data-test="tiet-khi-greeting-card"]')).toBeNull();
+    expect(f2.host.querySelector('[data-test="tiet-khi-reopen-pill"]')).not.toBeNull();
+    f2.host.querySelector('[data-test="tiet-khi-reopen-pill"]').click();
+    await nextTick();
+    expect(f2.host.querySelector('[data-test="tiet-khi-greeting-card"]')).not.toBeNull();
+    f2.unmount();
     window.localStorage.clear();
   });
 });
