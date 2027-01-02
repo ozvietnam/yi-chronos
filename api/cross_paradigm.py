@@ -5,9 +5,9 @@ kênh service-keyed AppChat ở `api/sync.py`. CÙNG lõi (`engine.cross_paradig
 → cùng ví xu TRUNG TÂM, cùng cache "một việc một lần" (Iron #4), không double-charge.
 
 Privacy: các tuyến lưu hồ sơ/tính xu dùng `require_caller` (session cookie / X-API-Key) — KHÁCH
-ẩn danh → 401; riêng tuyến công khai 0-LLM, Zero-PII (`/api/cross-paradigm/tong-van-2027`) dùng
-`optional_caller` + `rate_limit_caller` (60 lượt/phút). User chỉ luận trên person CỦA CHÍNH MÌNH
-(resolve theo user_id của caller) → không IDOR.
+ẩn danh → 401; riêng các tuyến công khai 0-LLM, Zero-PII (`/api/cross-paradigm/tong-van-2027`,
+`/api/cross-paradigm/tam-su-6-the*`) dùng `optional_caller` + `rate_limit_caller`. User chỉ luận
+trên person CỦA CHÍNH MÌNH (resolve theo user_id của caller) → không IDOR.
 """
 from __future__ import annotations
 
@@ -309,6 +309,119 @@ def post_tong_van_2027(
     out["status"] = "ok"
     out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return out
+
+
+class TamSuSauTheRequest(BaseModel):
+    card_id: str = Field(..., min_length=1, max_length=64)
+    birth_datetime_local: Optional[str] = Field(default=None, max_length=40)
+    gender: Optional[str] = Field(default=None, max_length=20)
+    full_birth_name: Optional[str] = Field(default=None, max_length=120)
+    current_name: Optional[str] = Field(default=None, max_length=120)
+    as_of_iso: Optional[str] = Field(default=None, max_length=40)
+    reference_year: Optional[int] = Field(default=None, ge=1900, le=2100, strict=True)
+    timezone: str = Field(default="Asia/Ho_Chi_Minh", max_length=64)
+
+
+def _validate_optional_date_or_datetime(raw: Optional[str], field_label: str, code_422: int) -> Optional[str]:
+    """Kiểm tra chuỗi ngày YYYY-MM-DD hoặc ISO datetime hợp lệ trong biên 1900–2100 (không lặp lại dữ liệu gốc)."""
+    import re
+    from datetime import date as _date
+    from datetime import datetime as _dt
+    from core import doi_gio
+
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        try:
+            d = _date.fromisoformat(s)
+        except ValueError as exc:
+            raise HTTPException(code_422, f"Định dạng {field_label} chưa hợp lệ.") from exc
+        if not (1900 <= d.year <= 2100):
+            raise HTTPException(code_422, f"Năm trong {field_label} cần nằm trong khoảng 1900–2100.")
+        return d.isoformat()
+    norm = doi_gio.norm_iso_z(s.replace(" ", "T"))
+    try:
+        parsed = _dt.fromisoformat(norm)
+    except ValueError as exc:
+        raise HTTPException(code_422, f"Định dạng {field_label} chưa hợp lệ.") from exc
+    if not (1900 <= parsed.year <= 2100):
+        raise HTTPException(code_422, f"Năm trong {field_label} cần nằm trong khoảng 1900–2100.")
+    return norm
+
+
+@router.get("/api/cross-paradigm/tam-su-6-the/cards")
+def get_tam_su_6_the_cards(
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Trả danh sách 6 Thẻ Tâm Sự Đời Thực tất định 0-LLM (công khai, không yêu cầu đăng nhập)."""
+    from engine.cross_paradigm.tam_su_6_the import list_tam_su_cards
+
+    rate_limit_caller(caller, bucket="tam-su-6-the-cards", limit=120, window_sec=60)
+    return {"cards": list_tam_su_cards(), "zero_llm": True}
+
+
+@router.post("/api/cross-paradigm/tam-su-6-the")
+def post_tam_su_6_the(
+    req: TamSuSauTheRequest,
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Giải đáp tất định 0-LLM, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
+    import unicodedata
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+    from engine.cross_paradigm.tam_su_6_the import list_tam_su_cards, resolve_tam_su_card
+
+    rate_limit_caller(caller, bucket="tam-su-6-the", limit=60, window_sec=60)
+    code_422 = status.HTTP_422_UNPROCESSABLE_CONTENT
+
+    card_id = str(req.card_id or "").strip()
+    valid_ids = {card["id"] for card in list_tam_su_cards()}
+    if card_id not in valid_ids:
+        raise HTTPException(code_422, "Thẻ tâm sự chưa hợp lệ. Vui lòng chọn một trong 6 thẻ có sẵn.")
+
+    tz_name = str(req.timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(code_422, "Múi giờ chưa hợp lệ.") from exc
+
+    gender_norm: Optional[str] = None
+    if req.gender is not None and str(req.gender).strip():
+        g_raw = unicodedata.normalize("NFC", str(req.gender)).strip().lower()
+        if g_raw in ("nam", "male", "m"):
+            gender_norm = "nam"
+        elif g_raw in ("nữ", "nu", "female", "f"):
+            gender_norm = "nữ"
+        else:
+            raise HTTPException(code_422, "Giới tính chưa hợp lệ (chỉ nhận nam hoặc nữ).")
+
+    birth_dt_clean = _validate_optional_date_or_datetime(
+        req.birth_datetime_local, "ngày giờ sinh", code_422
+    )
+    if birth_dt_clean:
+        birth_dt_clean = doi_gio.gio_chuan(birth_dt_clean, tz_name)
+    as_of_clean = _validate_optional_date_or_datetime(
+        req.as_of_iso, "thời điểm tham chiếu", code_422
+    )
+    full_name_clean = str(req.full_birth_name).strip() if req.full_birth_name and str(req.full_birth_name).strip() else None
+    current_name_clean = str(req.current_name).strip() if req.current_name and str(req.current_name).strip() else None
+
+    try:
+        return resolve_tam_su_card(
+            card_id,
+            birth_datetime_local=birth_dt_clean,
+            gender=gender_norm,
+            full_birth_name=full_name_clean,
+            current_name=current_name_clean,
+            as_of_iso=as_of_clean,
+            reference_year=req.reference_year,
+            timezone=tz_name,
+        )
+    except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
+        raise HTTPException(code_422, "Thông tin đầu vào chưa hợp lệ để mở thẻ tâm sự.") from exc
 
 
 @router.get("/api/cross-paradigm/nganh-nghe-ngu-hanh-2027")
