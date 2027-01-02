@@ -271,6 +271,7 @@ GET /api/sync/wallet/{firebase_uid}/transactions
 GET /api/tam-thuc-thiet-ban/dai-luc-nham/720-summary
 POST /api/tam-thuc-thiet-ban/dai-luc-nham/lap
 GET /api/tam-thuc-thiet-ban/thai-at/chu-ky
+POST /api/tam-thuc-thiet-ban/thai-at/thoi-gia
 POST /api/tam-thuc-thiet-ban/thai-at/tinh
 GET /api/tam-thuc-thiet-ban/thiet-ban/overview
 POST /api/than-so/cast

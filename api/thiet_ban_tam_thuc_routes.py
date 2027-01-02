@@ -27,7 +27,10 @@ from engine.tam_thuc import (
     tinh_thai_at_nien_gia,
 )
 from engine.tam_thuc.dai_luc_nham import BRANCHES, STEMS
-from engine.tam_thuc.thai_at import audit_thai_at_360_cycle
+from engine.tam_thuc.thai_at import (
+    audit_thai_at_360_cycle,
+    tinh_thai_at_thoi_gia_from_datetime,
+)
 from engine.thiet_ban import METHOD_ID, SOURCE_REF
 
 router = APIRouter(prefix="/api/tam-thuc-thiet-ban", tags=["thiet-ban", "tam-thuc"])
@@ -46,6 +49,11 @@ class DaiLucNhamReq(BaseModel):
 
 class ThaiAtReq(BaseModel):
     year_ce: int = Field(..., ge=-5000, le=5000, description="Năm Công lịch")
+
+
+class ThaiAtThoiGiaReq(BaseModel):
+    datetime_local: str = Field(..., max_length=40, description="Thời điểm ISO dương lịch (không rỗng)")
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64, description="Múi giờ IANA")
 
 
 def _safe_thiet_ban_counts() -> dict:
@@ -154,6 +162,21 @@ def thai_at_tinh(req: ThaiAtReq, caller: dict = Depends(optional_caller)) -> dic
         return {"status": "ok", **tinh_thai_at_nien_gia(req.year_ce)}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@router.post("/thai-at/thoi-gia")
+def thai_at_thoi_gia(req: ThaiAtThoiGiaReq, caller: dict = Depends(optional_caller)) -> dict:
+    rate_limit_caller(caller, bucket="thai_at_thoi_gia", limit=60, window_sec=60)
+    if not req.datetime_local.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Ngày giờ không được để trống (dùng định dạng YYYY-MM-DDTHH:MM).",
+        )
+    try:
+        res = tinh_thai_at_thoi_gia_from_datetime(req.datetime_local, req.timezone)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
+        raise HTTPException(status_code=400, detail=_format_dln_error_vi(exc)) from exc
+    return {"status": "ok", **res}
 
 
 @router.get("/thai-at/chu-ky")
