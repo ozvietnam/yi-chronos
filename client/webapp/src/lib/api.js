@@ -638,14 +638,26 @@ export function batTuLuanGiai({
   gender = "nam",
   currentAge = null,
   referenceYear = undefined,
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
   signal = undefined,
 }) {
-  const body = {
-    birth_datetime_local: birthDatetimeLocal,
-    timezone,
-    gender,
-    current_age: currentAge,
-  };
+  const prov = typeof birthProvince === "string" && birthProvince.trim() ? birthProvince : birth_province;
+  const lon = birthLongitude !== null && birthLongitude !== undefined && birthLongitude !== ""
+    ? birthLongitude
+    : birth_longitude;
+  const body = withBirthLocation(
+    {
+      birth_datetime_local: birthDatetimeLocal,
+      timezone,
+      gender,
+      current_age: currentAge,
+    },
+    prov,
+    lon,
+  );
   if (Number.isInteger(referenceYear) && referenceYear >= 1 && referenceYear <= 9999) {
     body.reference_year = referenceYear;
   }
@@ -913,6 +925,10 @@ export async function downloadBatTuBaoMenhPdf({
   timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
   signal = undefined,
 }) {
   const path = "/api/bat-tu/bao-menh-pdf";
@@ -923,11 +939,19 @@ export async function downloadBatTuBaoMenhPdf({
     const token = readStoredSessionToken();
     if (token) headers["X-Session-Token"] = token;
   }
-  const payload = {
-    birth_datetime_local: birthDatetimeLocal,
-    timezone,
-    gender,
-  };
+  const prov = typeof birthProvince === "string" && birthProvince.trim() ? birthProvince : birth_province;
+  const lon = birthLongitude !== null && birthLongitude !== undefined && birthLongitude !== ""
+    ? birthLongitude
+    : birth_longitude;
+  const payload = withBirthLocation(
+    {
+      birth_datetime_local: birthDatetimeLocal,
+      timezone,
+      gender,
+    },
+    prov,
+    lon,
+  );
   if (typeof currentAge === "number" && Number.isInteger(currentAge) && currentAge >= 0 && currentAge <= 150) {
     payload.current_age = currentAge;
   }

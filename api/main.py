@@ -2577,8 +2577,18 @@ class BatTuBaoMenhPDFRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = Field(default=None, ge=0, le=150)
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ/ngày Tứ Trụ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = Field(default=None, max_length=80)
+    birth_longitude: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
+    @field_validator("birth_longitude", mode="before")
+    @classmethod
+    def _reject_bool_birth_longitude(cls, value: object) -> object:
+        if isinstance(value, bool):
+            raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+        return value
 
 
 @app.post("/api/bat-tu/bao-menh-pdf")
@@ -2597,8 +2607,10 @@ def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
             timezone=request.timezone,
             gender=request.gender,
             current_age=request.current_age,
+            birth_province=request.birth_province,
+            birth_longitude=request.birth_longitude,
         )
-    except (ValueError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(
             status_code=422,
             detail="Ngày giờ sinh hoặc tham số không hợp lệ.",

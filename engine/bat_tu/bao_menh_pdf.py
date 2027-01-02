@@ -17,6 +17,7 @@ Output: data/user_publications/Bao_Menh_<sanitized_birth>.pdf
 from __future__ import annotations
 
 import html as html_lib
+import math
 import re
 import unicodedata
 from datetime import datetime
@@ -595,6 +596,83 @@ def _format_kv_note(state: dict) -> str:
 # ─── Cover & Plain Dual Block ───────────────────────────────────────────────
 
 
+def _resolve_birth_location(
+    birth_province: str | None = None,
+    birth_longitude: float | None = None,
+) -> tuple[str | None, float | None, str | None, str]:
+    """Chuẩn hóa nơi sinh & kinh độ theo fail-closed cho giờ mặt trời thật.
+
+    Trả về `(prov_clean, resolved_lon, mien, source)`:
+    `source` ∈ {"none", "explicit", "province", "unmatched_province"}.
+    """
+    from core.true_solar_time import province_mien, resolve_longitude
+
+    prov_clean: str | None = None
+    if birth_province is not None:
+        if not isinstance(birth_province, str):
+            raise ValueError("birth_province phải là chuỗi ký tự.")
+        prov_clean = birth_province.strip() or None
+        if prov_clean is not None and len(prov_clean) > 80:
+            raise ValueError("birth_province vượt quá độ dài cho phép.")
+
+    explicit_lon: float | None = None
+    if birth_longitude is not None:
+        if isinstance(birth_longitude, bool):
+            raise ValueError("birth_longitude không nhận giá trị boolean.")
+        try:
+            num = float(birth_longitude)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("birth_longitude phải là số hữu hạn trong [-180, 180].") from exc
+        if not math.isfinite(num) or num < -180.0 or num > 180.0:
+            raise ValueError("birth_longitude phải là số hữu hạn trong [-180, 180].")
+        explicit_lon = num
+
+    resolved_lon = resolve_longitude(birth_longitude=explicit_lon, birth_province=prov_clean)
+    mien = province_mien(prov_clean)
+    if explicit_lon is not None:
+        source = "explicit"
+    elif resolved_lon is not None:
+        source = "province"
+    elif prov_clean is not None:
+        source = "unmatched_province"
+    else:
+        source = "none"
+    return prov_clean, resolved_lon, mien, source
+
+
+def _format_longitude_vi(lon: float) -> str:
+    hemisphere = "Đ" if lon >= 0 else "T"
+    return f"{abs(lon):.2f}°{hemisphere}"
+
+
+def _format_birth_location_note(
+    prov_clean: str | None,
+    resolved_lon: float | None,
+    source: str,
+) -> str:
+    if source == "none":
+        return ""
+    if source == "explicit" and resolved_lon is not None:
+        lon_txt = _format_longitude_vi(resolved_lon)
+        place_part = f"{_safe_text(prov_clean)} · " if prov_clean else ""
+        return (
+            f"<b>Nơi sinh &amp; giờ mặt trời thật</b>: {place_part}kinh độ {lon_txt} "
+            f"(Tứ Trụ áp giờ mặt trời thật; Hà Lạc hiện tính theo giờ đồng hồ múi giờ đã chọn)<br>"
+        )
+    if source == "province" and prov_clean and resolved_lon is not None:
+        lon_txt = _format_longitude_vi(resolved_lon)
+        return (
+            f"<b>Nơi sinh &amp; giờ mặt trời thật</b>: {_safe_text(prov_clean)} ({lon_txt}) "
+            f"(Tứ Trụ áp giờ mặt trời thật; Hà Lạc hiện tính theo giờ đồng hồ múi giờ đã chọn)<br>"
+        )
+    if source == "unmatched_province" and prov_clean:
+        return (
+            f"<b>Nơi sinh</b>: {_safe_text(prov_clean)} "
+            f"(chưa khớp bảng kinh độ tỉnh — Tứ Trụ và Hà Lạc tính theo giờ đồng hồ múi giờ đã chọn)<br>"
+        )
+    return ""
+
+
 def _compose_cover(
     birth: str,
     gender: str,
@@ -602,6 +680,7 @@ def _compose_cover(
     issued_at: datetime | None = None,
     *,
     state: dict | None = None,
+    birth_location_note: str = "",
 ) -> str:
     from .compatibility import NAP_AM_NAMES
 
@@ -638,6 +717,8 @@ def _compose_cover(
             f'<b>Cân bằng hành</b>: dụng {_safe_text(st_info["dung"])} · '
             f'hỉ {_safe_text(st_info["hy"])} · kỵ {_safe_text(st_info["ky"])}<br>'
         )
+    if birth_location_note:
+        extra_lines.append(birth_location_note)
 
     return f"""
 <div class="cover">
@@ -2047,6 +2128,8 @@ def compose_bao_menh_html(
     timezone: str = "Asia/Ho_Chi_Minh",
     gender: str = "nam",
     current_age: int | None = None,
+    birth_province: str | None = None,
+    birth_longitude: float | None = None,
 ) -> str:
     """Compose full Báo Mệnh as HTML string (ready to convert to PDF)."""
     from . import (
@@ -2061,9 +2144,19 @@ def compose_bao_menh_html(
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai, tuoi_ha_lac
     from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
 
+    prov_clean, resolved_lon, birth_mien, loc_source = _resolve_birth_location(
+        birth_province=birth_province,
+        birth_longitude=birth_longitude,
+    )
+
     # Cast trước để múi giờ không hợp lệ fail-fast (HTTP 422), sau đó lấy giờ theo đúng múi giờ người xem.
-    state = cast_bat_tu(birth_datetime_local=birth_datetime_local,
-                        timezone=timezone, gender=gender)
+    state = cast_bat_tu(
+        birth_datetime_local=birth_datetime_local,
+        timezone=timezone,
+        gender=gender,
+        birth_longitude=resolved_lon,
+        birth_mien=birth_mien,
+    )
     now_local = _now_in_tz(timezone)
 
     # Auto-compute current_age
@@ -2094,8 +2187,16 @@ def compose_bao_menh_html(
     ha_lac_luan = sanitize_bat_tu_public(ha_lac_luan)
 
     anchor = _chart_anchor(state)
+    birth_location_note = _format_birth_location_note(prov_clean, resolved_lon, loc_source)
     body_parts = [
-        _compose_cover(birth_datetime_local, gender, state["tu_tru"], issued_at=now_local, state=state),
+        _compose_cover(
+            birth_datetime_local,
+            gender,
+            state["tu_tru"],
+            issued_at=now_local,
+            state=state,
+            birth_location_note=birth_location_note,
+        ),
         _compose_plain_dual_block(state),
         _compose_luan_giai_section(luan, state=state),
         _compose_luu_nien_section(luu_nien, state=state),
@@ -2156,12 +2257,14 @@ def generate_bao_menh_pdf(
     gender: str = "nam",
     current_age: int | None = None,
     output_path: str | Path | None = None,
+    birth_province: str | None = None,
+    birth_longitude: float | None = None,
 ) -> bytes:
     """Generate Báo Mệnh PDF.
 
     Args:
         birth_datetime_local: ISO datetime
-        timezone, gender, current_age: as cast_bat_tu
+        timezone, gender, current_age, birth_province, birth_longitude: as cast_bat_tu
         output_path: optional path to save the PDF. If None, only returns bytes.
 
     Returns:
@@ -2174,6 +2277,8 @@ def generate_bao_menh_pdf(
         timezone=timezone,
         gender=gender,
         current_age=current_age,
+        birth_province=birth_province,
+        birth_longitude=birth_longitude,
     )
     pdf_bytes = weasyprint.HTML(string=html).write_pdf()
     if output_path:
