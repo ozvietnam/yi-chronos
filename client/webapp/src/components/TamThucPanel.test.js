@@ -142,3 +142,277 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
   expect(pdfLink?.getAttribute("target")).toBe("_blank");
   expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 });
+
+it("tương thích API cũ không có reading_3_layers: không render khối 3 tầng ở cả hai tab", async () => {
+  await mountPanel();
+  host.querySelector(".tt-dln-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="dln-3layer-t1"]')).toBeNull();
+  expect(host.querySelector('[data-test="dln-3layer-t2"]')).toBeNull();
+  expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
+
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
+  expect(host.querySelector('[data-test="thai-at-3layer-t2"]')).toBeNull();
+  expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
+});
+
+it("hiển thị 3 tầng Đại Lục Nhâm: Tầng 1 mở sẵn, Tầng 2/3 đóng mặc định và lọc PUBLIC-DOMAIN", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1970-06-15T07:30" });
+    }
+    if (String(url).includes("/dai-luc-nham/lap")) {
+      return tra({
+        status: "ok",
+        tong_mon: "Tặc Khắc (Trọng Thẩm)",
+        inputs: { day_ganzhi: "Giáp Tý", nguyet_tuong_name: "Đăng Minh (Vũ Thủy)" },
+        tuan_khong: ["Tuất", "Hợi"],
+        tu_khoa: [{ khoa: 1, tren: "Dần", duoi: "Dần", thien_tuong: "Quý Nhân" }],
+        tam_truyen: [{ bac: "Sơ Truyền", chi: "Tỵ", ngu_hanh: "Hỏa", luc_than: "Tử Tôn", thien_tuong: "Thanh Long" }],
+        reading_3_layers: {
+          schema_version: "dai_luc_nham_3layer_2027_v1",
+          layer_1_doi_thuong: {
+            title_vi: "Nhịp giờ Tý (23:00–01:00) — Kiểm soát rồi mở",
+            opening_mood_vi: "Khung giờ yên tĩnh, hợp rà lại đầu việc.",
+            summary_vi: "Mạch đi qua ba nhịp rõ ràng.",
+            nhip_3_buoc: {
+              mo_dau: {
+                buoc: "Mở đầu",
+                title_vi: "Khởi động gọn nhẹ",
+                detail_vi: "Tập trung vào phần việc sáng tỏ trước.",
+                goi_y_thuc_hanh_vi: "Liệt kê ba việc ưu tiên.",
+              },
+              chuyen_tiep: {
+                buoc: "Chuyển tiếp",
+                title_vi: "Giữ đều tốc độ",
+                detail_vi: "Kiểm tra lại thông tin giữa chặng.",
+                goi_y_thuc_hanh_vi: "Trao đổi ngắn để chốt tiến độ.",
+              },
+              thu_hoach: {
+                buoc: "Thu hoạch",
+                title_vi: "Đóng gói gọn gàng",
+                detail_vi: "Ghi nhận kết quả đã xác nhận.",
+                goi_y_thuc_hanh_vi: "Lưu lại bài học thực tế.",
+              },
+            },
+            mach_van_hanh_vi: "Từ Mở đầu sang Chuyển tiếp giữ nhịp đều.",
+            nhip_chinh_2027_vi: "Ưu tiên chắc từng bước nhỏ.",
+            diem_dung_kiem_tra_vi: "Tạm dừng rà soát giữa các chặng.",
+            ranh_gioi_vi: "Đây là khung gợi ý sắp xếp công việc, không khẳng định tương lai.",
+          },
+          layer_2_cau_truc: {
+            title_vi: "Cấu trúc Đại Lục Nhâm — Giáp Tý",
+            tong_mon: { ten: "Tặc Khắc (Trọng Thẩm)", so_khoa_phan_biet: 4, so_khoa_co_khac: 2 },
+            thien_dia_ban: { dang_xoay: "Lệch pha vòng tròn", offset_mod12: 3 },
+            tuong_tac_ngu_hanh: { so_sang_trung: "Tương sinh", phan_bo_hanh_tam_truyen: { Hỏa: 1, Thổ: 2 } },
+            tuan_khong: { cap_chi_khong: ["Tuất", "Hợi"], so_o_ban_12_cham_khong: 2 },
+            than_tuong_chu_dao: { so_truyen: "Thanh Long", tu_khoa_tuong: ["Quý Nhân"] },
+            tu_khoa_phan_tich: [{ khoa: 1, nhan: "Khóa 1", duoi: "Dần", tren: "Dần", hanh_duoi: "Mộc", hanh_tren: "Mộc", quan_he_khoa: "Không khắc", thien_tuong: "Quý Nhân" }],
+            tam_truyen_phan_tich: [{ bac: "Sơ Truyền", chi: "Tỵ", ngu_hanh: "Hỏa", luc_than: "Tử Tôn", thien_tuong: "Thanh Long", is_tuan_khong: false }],
+          },
+          layer_3_co_truyen: {
+            title_vi: "Nguồn cổ truyền Đại Lục Nhâm (Public Domain)",
+            source_name: "Lục Nhâm Đại Toàn — Tứ Khố Toàn Thư",
+            license_spdx: "PUBLIC-DOMAIN",
+            nguyen_tac_tham_chieu_vi: "Dùng quy tắc đại số phạm vi công cộng.",
+            co_che_duoc_cai_dat: ["Phép xoay Thiên Bàn trên Địa Bàn."],
+            ghi_chu_nhan_thuc: "Khung khảo cứu lịch pháp.",
+          },
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  host.querySelector(".tt-dln-run").click();
+  await cho();
+
+  const t1 = host.querySelector('[data-test="dln-3layer-t1"]');
+  const t2 = host.querySelector('[data-test="dln-3layer-t2"]');
+  const t3 = host.querySelector('[data-test="dln-3layer-t3"]');
+  expect(t1).toBeTruthy();
+  expect(t1.getAttribute("data-tier")).toBe("1");
+  expect(t1.tagName).toBe("SECTION");
+  expect(t1.textContent).toContain("Nhịp giờ Tý");
+  expect(t1.textContent).toContain("Mở đầu");
+  expect(t1.textContent).toContain("Chuyển tiếp");
+  expect(t1.textContent).toContain("Thu hoạch");
+  expect(t1.textContent).toContain("Mạch vận hành:");
+  expect(t1.textContent).toContain("Nhịp chính 2027:");
+  expect(t1.textContent).toContain("Điểm dừng kiểm tra:");
+  expect(t1.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(t1.textContent).not.toContain("[object Object]");
+
+  expect(t2?.tagName).toBe("DETAILS");
+  expect(t2?.getAttribute("data-tier")).toBe("2");
+  expect(t2?.open).toBe(false);
+  expect(t2?.textContent).toContain("4 khóa phân biệt");
+  expect(t2?.textContent).toContain("Hỏa: 1 · Thổ: 2");
+  expect(t2?.textContent).not.toContain("[object Object]");
+
+  expect(t3?.tagName).toBe("DETAILS");
+  expect(t3?.getAttribute("data-tier")).toBe("3");
+  expect(t3?.open).toBe(false);
+  expect(t3?.textContent).toContain("cổ thư phạm vi công cộng");
+  expect(t3?.textContent).not.toContain("PUBLIC-DOMAIN");
+  expect(t3?.textContent).not.toContain("[object Object]");
+});
+
+it("hiển thị 3 tầng Thái Ất: Tầng 1 mở sẵn, Tầng 2/3 đóng mặc định và lọc PUBLIC-DOMAIN", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).includes("/thai-at/tinh")) {
+      return tra({
+        status: "ok",
+        year_ce: 2027,
+        can_chi_nam: "Đinh Mùi",
+        tich_nien: 10155944,
+        cuc_72: 56,
+        nguyen_5: "Nhâm Tý Nguyên",
+        thai_at: { cung: 3, ten: "Cấn (艮)", nam_trong_cung: 2 },
+        toan_so: {
+          chu_toan: 13,
+          khach_toan: 9,
+          tuong_quan: "Chủ > Khách",
+          ghi_chu_phap: "chỉ số đại số rút gọn",
+        },
+        reading_3_layers: {
+          schema_version: "thai_at_3layer_v1",
+          mode: "nien_gia",
+          layer_1_doi_thuong: {
+            moc_thoi_gian_vi: "Năm 2027 (Đinh Mùi)",
+            nhan_dien_nhanh: "Nhịp ổn định, phù hợp củng cố nền tảng.",
+            nhip_hanh_dong: "Giữ nhịp chắc tay và rà kỹ kế hoạch.",
+            viec_nen_lam: "Hoàn thiện quy trình và kiểm đếm nguồn lực.",
+            dieu_nen_giam: "Giảm dàn trải nhiều mục tiêu cùng lúc.",
+            goi_y_2027: "Chọn một trọng tâm theo từng quý.",
+            tong_ket: "Năm 2027 hợp củng cố nền móng bền vững.",
+          },
+          layer_2_cau_truc: {
+            che_do: "Niên Gia (theo năm Công lịch)",
+            cuc_72: 56,
+            don_loai: "Dương Độn",
+            hanh_khi_tom_tat: "Thái Ất cư cung 3 — Cấn.",
+            ghi_chu_phap: "chỉ số đại số rút gọn",
+          },
+          layer_3_co_truyen: {
+            nguon_co_truyen: "Thái Ất Kim Kính Thức Kinh (Tứ Khố Toàn Thư)",
+            license_spdx: "PUBLIC-DOMAIN",
+            nguyen_tac_chu_ky: "Chu kỳ 360 năm gồm 5 vòng 72 cục.",
+            ghi_chu_do_phu_mo_hinh: "Mô hình rút gọn để khảo cứu cấu trúc.",
+            ranh_gioi_nhan_thuc: "Không dự báo thắng thua hay số phận.",
+          },
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+
+  const t1 = host.querySelector('[data-test="thai-at-3layer-t1"]');
+  const t2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
+  const t3 = host.querySelector('[data-test="thai-at-3layer-t3"]');
+  expect(t1?.tagName).toBe("SECTION");
+  expect(t1?.getAttribute("data-tier")).toBe("1");
+  expect(t1?.textContent).toContain("Năm 2027 (Đinh Mùi)");
+  expect(t1?.textContent).toContain("Nhịp ổn định");
+  expect(t1?.textContent).toContain("Việc nên làm:");
+  expect(t1?.textContent).toContain("Điều nên giảm:");
+  expect(t1?.textContent).toContain("Gợi ý 2027:");
+  expect(t1?.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(t1?.textContent).not.toContain("[object Object]");
+
+  expect(t2?.tagName).toBe("DETAILS");
+  expect(t2?.getAttribute("data-tier")).toBe("2");
+  expect(t2?.open).toBe(false);
+  expect(t2?.textContent).toContain("Niên Gia");
+  expect(t2?.textContent).toContain("56");
+  expect(t2?.textContent).toContain("Dương Độn");
+  expect(t2?.textContent).toContain("Thái Ất cư cung 3");
+
+  expect(t3?.tagName).toBe("DETAILS");
+  expect(t3?.getAttribute("data-tier")).toBe("3");
+  expect(t3?.open).toBe(false);
+  expect(t3?.textContent).toContain("cổ thư phạm vi công cộng");
+  expect(t3?.textContent).not.toContain("PUBLIC-DOMAIN");
+  expect(t3?.textContent).toContain("Chu kỳ 360 năm");
+});
+
+it("payload reading_3_layers rác hoặc thiếu khóa con không sập và không hiện [object Object]", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1970-06-15T07:30" });
+    }
+    if (String(url).includes("/dai-luc-nham/lap")) {
+      return tra({
+        status: "ok",
+        tong_mon: "Tặc Khắc",
+        inputs: { day_ganzhi: "Giáp Tý", nguyet_tuong_name: "Đăng Minh" },
+        tuan_khong: ["Tuất", "Hợi"],
+        tu_khoa: [{ khoa: 1, tren: "Dần", duoi: "Dần", thien_tuong: "Quý Nhân" }],
+        tam_truyen: [{ bac: "Sơ Truyền", chi: "Tỵ", ngu_hanh: "Hỏa", luc_than: "Tử Tôn", thien_tuong: "Thanh Long" }],
+        reading_3_layers: {
+          layer_1_doi_thuong: {
+            title_vi: "Tiêu đề hợp lệ",
+            summary_vi: { bad: "object" },
+            nhip_3_buoc: { mo_dau: null, chuyen_tiep: { title_vi: {}, detail_vi: 42 }, thu_hoach: "sai-kieu" },
+            nhip_chinh_2027_vi: ["bad"],
+          },
+          layer_2_cau_truc: {
+            tong_mon: { ten: { nested: 1 } },
+            tu_khoa_phan_tich: [null, 123, { khoa: {}, duoi: {} }],
+            tam_truyen_phan_tich: ["bad"],
+          },
+          layer_3_co_truyen: "khong-phai-object",
+        },
+      });
+    }
+    if (String(url).includes("/thai-at/tinh")) {
+      return tra({
+        status: "ok",
+        year_ce: 2027,
+        can_chi_nam: "Đinh Mùi",
+        tich_nien: 10155944,
+        cuc_72: 56,
+        nguyen_5: "Nhâm Tý Nguyên",
+        thai_at: { cung: 3, ten: "Cấn (艮)", nam_trong_cung: 2 },
+        toan_so: { chu_toan: 13, khach_toan: 9, tuong_quan: "Chủ > Khách", ghi_chu_phap: "" },
+        reading_3_layers: {
+          layer_1_doi_thuong: { moc_thoi_gian_vi: {}, nhan_dien_nhanh: 123 },
+          layer_2_cau_truc: { cuc_72: { bad: true } },
+          layer_3_co_truyen: null,
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  host.querySelector(".tt-dln-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="dln-3layer-t1"]')?.textContent).toContain("Tiêu đề hợp lệ");
+  expect(host.querySelector('[data-test="dln-3layer-t2"]')).toBeNull();
+  expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
+  expect(host.textContent).not.toContain("[object Object]");
+  expect(host.textContent).not.toContain("undefined");
+  expect(host.textContent).not.toContain("null");
+
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
+  expect(host.querySelector('[data-test="thai-at-3layer-t2"]')).toBeNull();
+  expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
+  expect(host.textContent).not.toContain("[object Object]");
+  expect(host.textContent).not.toContain("undefined");
+});
