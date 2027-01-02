@@ -24,7 +24,13 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from api.cross_paradigm import router
-from engine.cross_paradigm.tong_van_2027 import _clean_thanh_troc_label, build_tong_van_dinh_mui_2027
+from engine.cross_paradigm.tong_van_2027 import (
+    _clean_thanh_troc_label,
+    _moving_line_plain_vi,
+    _phe_minh_tier_vi,
+    _plain_the_dung_summary_vi,
+    build_tong_van_dinh_mui_2027,
+)
 
 _app = FastAPI()
 _app.include_router(router)
@@ -43,6 +49,33 @@ _PROFILES_CA388B = {
     "Ca388B-3": {"birth_datetime_local": "1979-07-12T14:20:00", "gender": "nu"},
     "Ca388B-4": {"birth_datetime_local": "1968-03-21T00:05:00", "gender": "nam"},
 }
+
+_PROFILES_WAVE48 = {
+    "P1": {"birth_datetime_local": "1984-11-15T06:30:00", "gender": "nam"},
+    "P2": {"birth_datetime_local": "1990-07-08T12:10:00", "gender": "nu"},
+    "P3": {"birth_datetime_local": "1979-07-12T14:20:00", "gender": "nam"},
+    "P4": {"birth_datetime_local": "1968-03-21T00:05:00", "gender": "nu"},
+}
+_PROFILE_REF = {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"}
+
+_WAVE48_FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("hỉ thần", re.compile(r"hỉ\s*thần", re.IGNORECASE)),
+    ("hỷ thần", re.compile(r"hỷ\s*thần", re.IGNORECASE)),
+    ("kỵ thần", re.compile(r"kỵ\s*thần", re.IGNORECASE)),
+    ("dụng thần", re.compile(r"dụng\s*thần", re.IGNORECASE)),
+    ("Nhật chủ", re.compile(r"nhật\s*chủ", re.IGNORECASE)),
+    ("nội lực <số>", re.compile(r"nội\s*lực\s*\d", re.IGNORECASE)),
+    ("%", re.compile(r"%")),
+    ("đại vận", re.compile(r"đại\s*vận", re.IGNORECASE)),
+    ("hào <số> động", re.compile(r"hào\s*\d+\s*động", re.IGNORECASE)),
+    ("Thể và Dụng", re.compile(r"thể\s+và\s+dụng", re.IGNORECASE)),
+    ("Ngô Tất Tố", re.compile(r"ngô\s+tất\s+tố", re.IGNORECASE)),
+    ("Kinh Dịch trọn bộ", re.compile(r"kinh\s+dịch\s+trọn\s+bộ", re.IGNORECASE)),
+    ("tr. ", re.compile(r"tr\.\s", re.IGNORECASE)),
+    ("(Thanh)", re.compile(r"\(thanh\)", re.IGNORECASE)),
+    ("(Hỗn)", re.compile(r"\(hỗn\)", re.IGNORECASE)),
+    ("(Trọc)", re.compile(r"\(trọc\)", re.IGNORECASE)),
+)
 
 _FORBIDDEN_SOURCES = ("ngô tất tố", "kinh dịch trọn bộ", "tr. ")
 _FORBIDDEN_THANH_TROC = ("(hỗn)", "(thanh)", "(trọc)")
@@ -196,6 +229,17 @@ def test_387_tv27_60_dates_no_grammar_glitches_and_edge_age() -> None:
         assert not _FORBIDDEN_THAN_RE.search(
             unicodedata.normalize("NFC", summary)
         ), (dt, summary)
+        for label, pat in _WAVE48_FORBIDDEN_PATTERNS:
+            for val in (
+                summary,
+                out["bat_tu"].get("verdict_label_vi") or "",
+                out["bat_tu"].get("thanh_troc_label_vi") or "",
+                out["bat_tu"].get("combo_summary_vi") or "",
+                (out["ha_lac"].get("active_stage") or {}).get("loi_hao_source") or "",
+                out["mai_hoa_tet"].get("the_dung_summary_vi") or "",
+                out["synthesis"].get("framing_note_vi") or "",
+            ):
+                assert not pat.search(unicodedata.normalize("NFC", val)), (dt, label, val)
     assert saw_that_sat, "Danh sách 60 ngày mẫu phải có ít nhất 1 hồ sơ Thất Sát"
 
     # Biên tuổi ngoài dải chặng mẫu
@@ -220,3 +264,88 @@ def test_387_tv27_thanh_troc_fallback_and_redos_guard() -> None:
     assert _clean_thanh_troc_label("", evil) == evil
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     assert elapsed_ms < 50.0, f"ReDoS chậm: {elapsed_ms:.2f} ms"
+
+
+def test_387_tv27_wave48_tier1_plain_vietnamese_and_jaccard() -> None:
+    all_profiles = {**_PROFILES_WAVE48, "ref": _PROFILE_REF}
+    summaries: dict[str, str] = {}
+    for key, payload in all_profiles.items():
+        res = _client.post("/api/cross-paradigm/tong-van-2027", json=payload)
+        assert res.status_code == 200, (key, res.status_code, res.text)
+        body = res.json()
+        summary = body["synthesis"]["plain_summary_vi"]
+        summaries[key] = summary
+
+        # Vẫn giữ trường số kỹ thuật phe_minh_pct cho Tầng 2/3
+        assert isinstance(body["bat_tu"].get("phe_minh_pct"), (int, float))
+        assert not isinstance(body["bat_tu"].get("phe_minh_pct"), bool)
+
+        # Kiểm định dạng đã Việt hóa rõ ràng trên câu tóm tắt
+        assert "Bản chất gốc " in summary, (key, summary)
+        assert "chu kỳ 10 năm " in summary, (key, summary)
+        assert "điểm chuyển ở bước thứ năm" in summary, (key, summary)
+        assert body["mai_hoa_tet"]["the_dung_code"] == "bi_hoa"
+        assert (
+            "phần gốc và hoàn cảnh bên ngoài thuận nhau, cùng nhịp"
+            in body["mai_hoa_tet"]["the_dung_summary_vi"].lower()
+        )
+
+        fields = {
+            "plain_summary_vi": summary,
+            "verdict_label_vi": body["bat_tu"].get("verdict_label_vi") or "",
+            "thanh_troc_label_vi": body["bat_tu"].get("thanh_troc_label_vi") or "",
+            "combo_summary_vi": body["bat_tu"].get("combo_summary_vi") or "",
+            "loi_hao_source": (body["ha_lac"].get("active_stage") or {}).get("loi_hao_source") or "",
+            "the_dung_summary_vi": body["mai_hoa_tet"].get("the_dung_summary_vi") or "",
+            "framing_note_vi": body["synthesis"].get("framing_note_vi") or "",
+        }
+        for fname, val in fields.items():
+            nval = unicodedata.normalize("NFC", val)
+            for label, pat in _WAVE48_FORBIDDEN_PATTERNS:
+                assert not pat.search(nval), (key, fname, label, val)
+
+    for a, b in itertools.combinations(_PROFILES_WAVE48.keys(), 2):
+        score = _jaccard_4gram(summaries[a], summaries[b])
+        assert score < 0.35, f"Wave48 {a}-{b}: Jaccard 4-gram = {score:.4f} >= 0.35"
+
+    for a, b in itertools.combinations(all_profiles.keys(), 2):
+        score = _jaccard_4gram(summaries[a], summaries[b])
+        assert score < 0.35, f"Wave48+ref {a}-{b}: Jaccard 4-gram = {score:.4f} >= 0.35"
+
+
+def test_387_tv27_wave48_helpers_all_variants() -> None:
+    assert _phe_minh_tier_vi(0.0) == "nền mềm, hợp dưỡng sức"
+    assert _phe_minh_tier_vi(19.9) == "nền mềm, hợp dưỡng sức"
+    assert _phe_minh_tier_vi(20.0) == "nền vừa nhẹ"
+    assert _phe_minh_tier_vi(44.9) == "nền vừa nhẹ"
+    assert _phe_minh_tier_vi(45.0) == "nền vững vừa"
+    assert _phe_minh_tier_vi(69.9) == "nền vững vừa"
+    assert _phe_minh_tier_vi(70.0) == "nền rất vững"
+    assert _phe_minh_tier_vi(100.0) == "nền rất vững"
+    for bad in (None, True, False, "50", float("nan"), float("inf")):
+        assert _phe_minh_tier_vi(bad) is None
+
+    expected_lines = {
+        1: "điểm chuyển ở bước thứ nhất",
+        2: "điểm chuyển ở bước thứ hai",
+        3: "điểm chuyển ở bước thứ ba",
+        4: "điểm chuyển ở bước thứ tư",
+        5: "điểm chuyển ở bước thứ năm",
+        6: "điểm chuyển ở bước thứ sáu",
+    }
+    for line, label in expected_lines.items():
+        assert _moving_line_plain_vi(line) == label
+    for bad in (0, 7, -1, None, True, "5"):
+        assert _moving_line_plain_vi(bad) == ""
+
+    for code in ("bi_hoa", "dung_sinh_the", "the_sinh_dung", "the_khac_dung", "dung_khac_the"):
+        txt = _plain_the_dung_summary_vi(code, "")
+        assert txt and "phần gốc" in txt.lower() and "hoàn cảnh bên ngoài" in txt.lower()
+        assert not re.search(r"\b(thể|dụng|sinh|khắc)\b", txt, re.IGNORECASE), (code, txt)
+
+    # Nhánh dự phòng khi mã quan hệ mới/lạ
+    fb = _plain_the_dung_summary_vi("unknown_code", "Thể và Dụng đồng hành — nhịp tương đồng.")
+    assert fb and "thể và dụng" not in fb.lower()
+    assert "phần gốc và hoàn cảnh bên ngoài thuận nhau, cùng nhịp" in fb.lower()
+    assert _plain_the_dung_summary_vi("unknown_code", "   ") is None
+    assert _plain_the_dung_summary_vi(None, None) is None
