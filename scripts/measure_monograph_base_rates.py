@@ -378,6 +378,11 @@ def _build_tu_vi_space(births: list[dict[str, Any]]) -> tuple[dict[str, dict[str
         "tu-vi-sinh-phung-bai-dia-tuyet-xu-phung-sinh": (sp600, cnt_f("bai_dia_hu_hoa"), n, "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh"),
         "tu-vi-tam-phuong-tu-chinh-tong-luc": (sp600, cnt_f("vo_chinh_dieu"), n, "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính)"),
         "tu-vi-that-sat-hoi-cat-chuyen-hoa": (sp600, cnt_f("that_sat_hien_dien"), n, "Sao Thất Sát hiện diện trong Tam phương tứ chính Mệnh"),
+        "tu-vi-lht-khoi-viet-va-hoa-ky": (sp600, cnt_f("hoi_phu_tuong_xuong_khuc_khoi_viet"), n, "Tam phương tứ chính Mệnh hội >= 2 sao Phủ/Tướng/Xương/Khúc/Khôi/Việt"),
+        "tu-vi-lht-loc-ton-kinh-da-diet-tinh": (sp600, cnt_f("co_loc_ton_giu_nen"), n, "Lộc Tồn (luôn kẹp Kình–Đà hai bên) hiện diện trong Tam phương tứ chính Mệnh"),
+        "tu-vi-lht-tu-tinh-bien-hoa-khong-phi-tinh": (sp600, cnt_f("bat_dong_mau_canh_nham"), n, "Năm sinh thuộc ba can Mậu/Canh/Nhâm có dị bản bốn sao biến hóa"),
+        "tu-vi-lht-tuan-trung-va-triet-lo": (sp600, cnt_f("khong_vong_hien_dien"), n, "Cung Mệnh chạm Tuần Trung, Triệt Lộ hoặc Địa Không/Địa Kiếp"),
+        "tu-vi-lht-tu-phu-doi-cuc-sat-pha-tham": (sp600, cnt_f("that_sat_hien_dien"), n, "Thất Sát (tam hợp Sát–Phá–Tham) hiện diện trong Tam phương tứ chính Mệnh"),
     }
     _ = (m_cuc_keys, no_sat_no_ky)
     meta = {
