@@ -313,9 +313,22 @@ def test_than_so_tu_vi_bat_tu_school_index_under_300ms(monkeypatch) -> None:
         ("school", "tu_vi_dau_so", None, "Tử Vi Viên"),
         ("subject_id", "tu_vi", None, "Tử Vi Viên"),
         ("subject_id", "bat_tu", None, "Bích Uyên Phú"),
+        ("school", "Tứ Trụ — Bát Tự", None, "Bích Uyên Phú"),
         ("school", "tu_binh", None, "Bích Uyên Phú"),
         ("school", "bat_tu", "tinh-duyen-lien-mon-thuc-chung-tong-hop", "Số đo thực chứng tiêu biểu"),
     ]
+    # Kiểm nhánh fallback _entries_from_metadata khi mock thiếu school_tags
+    fallback_entries = bsi._entries_from_metadata(
+        restored_books._resolve_library_root(),
+        [
+            {
+                "book_id": "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+                "subject_id": "bat_tu",
+                "public_domain": True,
+            }
+        ],
+    )
+    assert len(fallback_entries) == 1 and "tu_binh" in fallback_entries[0].school_tags
     # Kiểm thêm trích đoạn băng qua đánh dấu **...** với /locate
     r_md_cross = client.get(
         "/api/library/restored-books/locate",

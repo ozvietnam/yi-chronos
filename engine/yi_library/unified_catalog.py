@@ -248,6 +248,10 @@ _FILTER_TOKEN_CANON: dict[str, str] = {
     "tu_vi_dau_so": "tu_vi",
     "numerology": "than_so",
     "tu_tru": "bat_tu",
+    "tu_tru_bat_tu": "bat_tu",
+    "kinh_dich_triet_hoc": "kinh_dich",
+    "ky_mon_don_toan": "ky_mon_thai_at",
+    "lich_phap_phong_thuy": "lich_phong_thuy",
 }
 
 _SEARCH_TAG_ALIASES: dict[str, tuple[str, ...]] = {

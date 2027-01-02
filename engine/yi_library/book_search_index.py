@@ -31,6 +31,7 @@ from typing import Any, Callable
 from urllib.parse import quote
 
 from engine.yi_library.unified_catalog import (
+    SUBJECT_SCHOOL_TAGS,
     normalize_book_filter_token,
     resolve_book_search_tags,
 )
@@ -652,12 +653,13 @@ def _entries_from_metadata(root: Path, books_meta: list[dict[str, Any]]) -> tupl
         if isinstance(raw_tags, (list, tuple)) and raw_tags:
             tags = tuple(dict.fromkeys(str(t) for t in raw_tags if isinstance(t, str) and t))
         else:
+            sid = str(book.get("subject_id") or "")
             tags = resolve_book_search_tags(
                 bid,
                 school_hint=book.get("school") if isinstance(book.get("school"), str) else None,
                 subject_info={
-                    "subject_id": str(book.get("subject_id") or ""),
-                    "school_tags": (),
+                    "subject_id": sid,
+                    "school_tags": SUBJECT_SCHOOL_TAGS.get(sid, ()),
                 },
             )
         entries.append(
