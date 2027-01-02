@@ -137,7 +137,7 @@ watch(gioSinhCho, async (c) => {
 
 const chuyen = computed(() => renderMarkdown(String(ketQua.value?.lop_1_chuyen_ve_anh || "").replace(/^\s*##? [^\n]*\n+/, "")));
 
-async function docCung(cung) {
+async function docCung(cung, { cuon = true } = {}) {
   ghiBuoc("doc_cung");
   if (hopLaSoCo.value) hopLaSoCo.value.open = true;
   await nextTick();
@@ -145,7 +145,7 @@ async function docCung(cung) {
   if (!muc) return;
   muc.open = true;
   await nextTick();
-  muc.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (cuon) muc.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc("doc_cung"); };
 </script>
@@ -275,7 +275,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :ten="personLabel(activePerson)"
           :sinh="sinhHien"
           :muoi-hai="ketQua.muoi_hai_cung"
-          @xem-cung="docCung"
+          @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
         />
 

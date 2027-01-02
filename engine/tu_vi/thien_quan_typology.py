@@ -38,6 +38,31 @@ _KHAC_PHU_MAU_VI: dict[str | None, str] = {
 }
 
 
+_PUBLIC_PHRASE_SOFTEN: tuple[tuple[str, str], ...] = (
+    ("Cha mất sớm,", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của cha;"),
+    ("Cha mất sớm", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của cha"),
+    ("Mẹ mất sớm,", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của mẹ;"),
+    ("Mẹ mất sớm", "Theo nếp diễn đạt cổ, thiên hướng sớm tự lập và xa sự chở che sớm của mẹ"),
+    ("y lộc vất vả, sự nghiệp thoái đa", "giai đoạn đầu cần tự xoay xở nhiều, đường nghề dễ đổi hướng trước khi ổn định"),
+    ("lao lực cả đời", "dễ dồn nhiều sức lực nên cần giữ nhịp nghỉ ngơi cân bằng"),
+    ("con đầu hư sau", "chuyện con cái cần thêm kiên nhẫn uốn nắn giai đoạn đầu"),
+    ("con đầu hư", "chuyện con cái cần thêm kiên nhẫn uốn nắn giai đoạn đầu"),
+    ("vợ thay đổi liên tục", "đường gắn bó đòi hỏi sự bền bỉ và lắng nghe"),
+    ("sớm khắc cha", "sớm tự lập xa cha"),
+    ("sớm khắc mẹ", "sớm tự lập xa mẹ"),
+)
+
+
+def _soften_public_text(val: object) -> object:
+    if not isinstance(val, str):
+        return val
+    import re
+    out = val
+    for old, new in _PUBLIC_PHRASE_SOFTEN:
+        out = re.sub(re.escape(old), new, out, flags=re.IGNORECASE)
+    return out
+
+
 def _format_public_archetype(raw: dict) -> dict:
     """Chuẩn hóa nhãn hiển thị từ bản số hóa thô (giữ nguyên JSON gốc để đối chiếu)."""
     cung = str(raw.get("cung_name") or "").strip()
@@ -45,11 +70,12 @@ def _format_public_archetype(raw: dict) -> dict:
         cung = "Chưa định danh rõ trong bản in cổ"
     kpm_raw = raw.get("khac_phu_mau")
     kpm = _KHAC_PHU_MAU_VI.get(kpm_raw, str(kpm_raw) if kpm_raw is not None else "Chưa ghi rõ trong bản in cổ")
+    formatted = {k: (_soften_public_text(v) if k not in ("hour", "khac", "source_ref") else v) for k, v in raw.items()}
     return {
-        **raw,
+        **formatted,
         "cung_name": cung,
         "khac_phu_mau": kpm,
-        "iron_rule_note": "Đây là hình mẫu tham chiếu chung theo giờ-khắc, không thay thế lá số Tử Vi đầy đủ. Bạn đọc có thể không trùng khớp hoàn toàn.",
+        "iron_rule_note": "Đây là hình mẫu tham chiếu chung theo giờ-khắc cổ kinh, không dự đoán sinh tử hay thay thế lá số Tử Vi đầy đủ.",
         "paradigm_note": "Nguyên tắc đọc đồng dạng (Quyển 4): 'Bất khả chấp nhất' — 18 sao vận chuyển tùy người biến thông.",
     }
 

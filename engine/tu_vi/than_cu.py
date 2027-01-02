@@ -27,14 +27,20 @@ _PALACE_KEY = {
 }
 # corpus → nhãn nguồn thân thiện (attribution minh bạch cho người xem).
 _CORPUS_LABEL = {
-    "tuvi-bon-ba-tiktok": "Tử Vi Bôn Ba",
-    "nguyet-do-so-menh-tiktok": "Nguyệt Đồ Số Mệnh",
-    "tu-vi-huy-tuan-tiktok": "Huy Tuấn Tử Vi",
+    "tuvi-bon-ba-tiktok": "Tổng hợp thực hành hiện đại",
+    "nguyet-do-so-menh-tiktok": "Tổng hợp thực hành hiện đại",
+    "tu-vi-huy-tuan-tiktok": "Tổng hợp thực hành hiện đại",
     "tu-vi-nghiem-ly-toan-thu-thien-luong": "Nghiệm Lý Toàn Thư (Thiên Lương)",
     "tu-vi-dau-so-toan-thu-zh": "Tử Vi Đẩu Số Toàn Thư (cổ văn)",
     "tu-vi-dau-so-toan-thu-vu-tai-luc": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)",
     "trung-chau-tu-vi-dau-so-2": "Trung Châu Tử Vi Đẩu Số",
 }
+
+_TIKTOK_CORPORA = frozenset({
+    "tuvi-bon-ba-tiktok",
+    "nguyet-do-so-menh-tiktok",
+    "tu-vi-huy-tuan-tiktok",
+})
 
 
 @lru_cache(maxsize=1)
@@ -73,13 +79,20 @@ def _retrieve(palace: str, limit: int) -> list[dict]:
         ).fetchall()
     except Exception:
         return []
-    # Ưu tiên bản SẠCH: câu hoàn chỉnh (viết hoa đầu) > mảnh giữa-câu (thường) > bản ASR thô.
-    rows = sorted(rows, key=lambda r: (_is_raw(r[0] or ""), (r[0] or "").strip()[:1].islower()))
+    # Ưu tiên sách cổ/kiểm chứng trước nguồn khẩu ngữ; loại hẳn câu ASR thô / lỗi bóc băng.
+    rows = sorted(
+        rows,
+        key=lambda r: (
+            (r[1] or "") in _TIKTOK_CORPORA,
+            _is_raw(r[0] or ""),
+            (r[0] or "").strip()[:1].islower(),
+        ),
+    )
     out: list[dict] = []
     wordsets: list[set] = []
     for quote, corpus in rows:
         q = (quote or "").strip()
-        if not q or _is_meta(q):     # bỏ atom dạy-sage-tránh-nói (Mẫu SAI…) — không hiện cho user
+        if not q or _is_meta(q) or _is_raw(q):
             continue
         w = _words(q)
         # bỏ nghĩa TRÙNG nội dung (cùng ý, khác cách chép) — overlap-coefficient > 0.6.
@@ -93,9 +106,31 @@ def _retrieve(palace: str, limit: int) -> list[dict]:
 
 
 def _is_raw(text: str) -> bool:
-    """Bản chép giọng nói thô (ASR) — bắt đầu 'số N …' hoặc nhiều tiếng đệm ' à '."""
+    """Bản chép giọng nói thô (ASR) — loại hẳn khỏi giao diện người dùng (quote-or-silence)."""
+    import re
     t = (text or "").strip().lower()
-    return t[:4].startswith("số ") or t.count(" à ") >= 3
+    if re.match(r"^(?:số\s*\d+|đó là\s|ok\s|rồi\s|thế thì\s)", t):
+        return True
+    if t.count(" à ") >= 2:
+        return True
+    return any(
+        bad in t
+        for bad in (
+            "tề bạch",
+            "tiền tiền tiền",
+            "các bạn đừng hiểu",
+            "các bạn ơi",
+            "các bạn nhé",
+            "tiền nhá",
+            " nhá",
+            "ở video",
+            "trong video",
+            "clip này",
+            "hôm nay mình",
+            "nói chung là",
+            "tử vi bôn ba",
+        )
+    )
 
 
 def _is_meta(text: str) -> bool:
