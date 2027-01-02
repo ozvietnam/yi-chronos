@@ -1080,10 +1080,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 132 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Bộ câu hỏi tự kiểm 132 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 132 câu về Nhân Tướng Học (21 phút)</strong>
+        <strong class="mq-title">Bộ câu hỏi tự kiểm 132 câu · ~21 phút</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
