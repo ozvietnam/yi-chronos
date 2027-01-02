@@ -177,6 +177,25 @@ function markSessionBeatDone(beatId) {
   sessionCompletedBeats.value = [...sessionCompletedBeats.value, beatId];
 }
 
+async function onBonTheUpdateCareer(payload) {
+  const role = typeof payload?.role === "string" ? payload.role.trim() : "";
+  const industry = typeof payload?.industry === "string" ? payload.industry.trim() : "";
+  try {
+    await soulmateProfile.saveLayer(
+      "career",
+      { role, industry },
+      {
+        userId: soulmateUserId.value,
+        personId: numericPersonId.value,
+        isLoggedIn: isAuthenticated.value,
+        sessionToken: sessionToken.value || "",
+      },
+    );
+  } catch {
+    // Giữ nhịp đọc 0-LLM tức thì trên Thẻ 2 khi lưu nền lỗi mạng.
+  }
+}
+
 function bridgeInitialData(beatId) {
   const layers = soulmateProfile.layers.value || {};
   if (beatId === "beat_1_name") {
@@ -782,6 +801,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :initial-career="triKyCareer"
           @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
+          @update-career="onBonTheUpdateCareer"
         />
         <p v-if="cungVuaMo" class="tc-cung-cue" role="status">
           Đã mở sẵn cung <b>{{ cungVuaMo.ten }}</b> ở phần chi tiết bên dưới (không tự cuộn mất chỗ đang đọc).
