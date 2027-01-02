@@ -191,6 +191,65 @@ def test_muon_sao_doi_cung_tra_dung_do_sang_va_tuoi_tre_em_56_cong():
     assert "nô bộc" not in str(tt_56).lower()
 
 
+def test_khong_mau_thuan_tam_phuong_va_loi_tre_em_quan_loc():
+    # Hồi quy NU_2001: thẻ tinh_cam (phu_the + dien_trach) & nam_nay (phu_the không cung_phu) không được đá nhau
+    ls_2001 = {
+        "can": "canh",
+        "chi": "thin",
+        "cuc": "hoa_luc_cuc",
+        "gender": "F",
+        "menh_palace": "suu",
+        "fn_to_chi": {
+            "phu_the": "hoi",
+            "dien_trach": "thin",
+            "quan_loc": "ti",
+            "tai_bach": "dau",
+            "thien_di": "mui",
+            "phuc_duc": "mao",
+        },
+        "chinh_tinh_per_palace": {
+            "hoi": ["vu_khuc", "pha_quan"],
+            "thin": ["cu_mon"],
+            "ti": ["thien_tuong"],
+            "mao": ["thai_am"],
+        },
+        "dai_van_hien_tai": {"start_age": 26, "end_age": 35, "age_mu": 27, "fn": "phu_the"},
+    }
+    dv = {"khoang_tuoi": "26–35 tuổi", "cung_ten": "Phu Thê"}
+    tc = dung_luan_sau_0069(ls_2001, "phu_the", "dien_trach", None, dv, gender="F", tuoi_mu=27)
+    nn = dung_luan_sau_0069(ls_2001, "phu_the", None, None, dv, gender="F", tuoi_mu=27)
+    assert "Lưu Hóa Kỵ (Cự Môn)" in tc["diem_roi_2027"]
+    assert "chiếu lực qua" in nn["diem_roi_2027"]
+    assert "Lưu Hóa Lộc (Thái Âm)" in nn["diem_roi_2027"]
+    assert "không kích nổ trực tiếp" not in nn["diem_roi_2027"]
+
+    # Hồi quy TRE_2018: quan_loc trẻ em không nói "công việc và vai trò đang gánh"
+    ls_tre = _la_so_mau(tuoi_mu=9, gioi="M")
+    ql = dung_luan_sau_0069(ls_tre, "quan_loc", "tai_bach", None, {"khoang_tuoi": "2–11 tuổi", "cung_ten": "Mệnh"}, gender="M", tuoi_mu=9, la_tre_em=True)
+    assert "công việc và vai trò đang gánh" not in str(ql).lower()
+    assert "việc học, khám phá và nếp tự lập" in ql["mach_nhan_qua"]["phan_xa"]
+    assert "việc học, khám phá và nếp tự lập" in ql["diem_roi_2027"]
+    pt = dung_luan_sau_0069(ls_tre, "phu_the", None, None, {"khoang_tuoi": "2–11 tuổi", "cung_ten": "Mệnh"}, gender="M", tuoi_mu=9, la_tre_em=True)
+    assert "gắn bó lứa đôi" not in str(pt).lower()
+    assert "tình bạn và cách hòa hợp với người xung quanh" in pt["mach_nhan_qua"]["phan_xa"]
+
+    # Khi tam phương không chứa Hóa năm, nêu đích danh cung có Lưu Hóa Lộc / Kỵ trên lá số thật
+    ls_diem_nong = {
+        "can": "binh",
+        "chi": "ty",
+        "cuc": "thuy_nhi_cuc",
+        "gender": "F",
+        "menh_palace": "mao",
+        "fn_to_chi": {"menh": "mao", "tai_bach": "dan", "phuc_duc": "than", "phu_the": "suu"},
+        "chinh_tinh_per_palace": {"mao": ["thien_tuong"], "dan": ["thai_am"], "than": ["cu_mon"]},
+        "dai_van_hien_tai": {"start_age": 23, "end_age": 32, "age_mu": 31, "fn": "phu_the"},
+    }
+    dn = dung_luan_sau_0069(ls_diem_nong, "menh", None, None, {"khoang_tuoi": "23–32 tuổi", "cung_ten": "Phu Thê"}, gender="F", tuoi_mu=31)
+    assert "Tài Bạch (Lưu Hóa Lộc — Thái Âm)" in dn["diem_roi_2027"]
+    assert "Phúc Đức (Lưu Hóa Kỵ — Cự Môn)" in dn["diem_roi_2027"]
+    assert "Thái Âm, Thiên Đồng, Thiên Cơ, Cự Môn" not in dn["diem_roi_2027"]
+
+
 def test_ca409_khu_dau_ba_cham_sua_tinh_nh_va_cam_lap_tom_tat_nhan_gia():
     from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import lam_sach_dau_ba_cham
     from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
