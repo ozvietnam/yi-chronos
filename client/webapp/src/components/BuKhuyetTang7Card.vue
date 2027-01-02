@@ -340,6 +340,7 @@ watch(
       fetchedSummary.value = null;
       return;
     }
+    fetchedSummary.value = null;
     fetchSummary();
   },
   { immediate: true },
@@ -485,13 +486,13 @@ async function recordCircleCompletion(count) {
     sessionToken: sessionToken.value || "",
     requireServer: Boolean(effectiveLoggedIn && effectivePersonId),
   });
-  if (res?.ok) {
+  if (res?.ok && res.persisted !== "memory") {
     flashSavedBadge();
   }
 }
 
 watch(
-  [() => normalizedItems.value.length, shouldPersistCircle],
+  [() => normalizedItems.value.length, shouldPersistCircle, numericPersonId],
   ([len, canPersist]) => {
     if (len >= 1 && canPersist) {
       recordCircleCompletion(len);
