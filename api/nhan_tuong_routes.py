@@ -446,7 +446,7 @@ _CURATED_240_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-wagner-1901-pd", "tay", "Charles Wagner · Giản Dị (1901)"),
     ("nhan-tuong-palmer-1897-pd", "tay", "George H. Palmer · Ngôn Từ (1897)"),
     ("nhan-tuong-descartes-1903-pd", "tay", "René Descartes · Phương Pháp (1903)"),
-    ("nhan-tuong-bacon-novum-organum-1901-pd", "tay", "Francis Bacon · Novum Organum (1901)"),
+    ("nhan-tuong-bacon-novum-organum-1901-pd", "tay", "Francis Bacon · Tân Công Cụ (Novum Organum, 1901)"),
     ("nhan-tuong-plato-1900-pd", "tay", "Plato · Tự Vấn & Sống Tử Tế (1900)"),
     ("nhan-tuong-lucretius-1880-pd", "tay", "Lucretius · Bản Chất Tự Nhiên (1880)"),
     ("nhan-tuong-faraday-1908-pd", "tay", "Michael Faraday · Ngọn Nến (1908)"),

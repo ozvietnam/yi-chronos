@@ -1340,7 +1340,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-other-row :deep(.pp) { flex: 1 1 220px; min-width: 0; max-width: 100%; }
 .gd-other-row :deep(.pp-sel) { flex: 1 1 0%; width: auto; min-width: 0; max-width: 100%; margin-top: 0; min-height: 38px; box-sizing: border-box; }
 .gd-other-row :deep(.pp-add) { flex: none; }
-.gd-other-row .gd-other-gender { flex: 0 0 92px; width: auto; min-width: 84px; margin-top: 0; box-sizing: border-box; }
+.gd-other-row .gd-other-gender { flex: 0 0 128px; width: auto; min-width: 128px; min-height: 44px; margin-top: 0; box-sizing: border-box; }
 .gd-x { flex: none; min-width: 38px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--gd-border); border-radius: 8px; background: var(--gd-card-bg); color: var(--gd-err); cursor: pointer; }
 @media (max-width: 640px) {
   .gd-other-row {
