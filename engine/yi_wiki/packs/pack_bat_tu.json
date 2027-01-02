@@ -5301,6 +5301,1536 @@
           "expect_reversed": true
         }
       ]
+    },
+    {
+      "card_id": "card-bt-ttt-benh-duoc-tuong-te",
+      "monograph_slug": "bat-tu-tam-menh-trung-hoa-vi-quy",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-01",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c66:3-17",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "壬辰药病相济，由部属出为郡守",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tmth_balance_check",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "is_extreme_imbalance",
+        "value": true
+      },
+      "primary_statement_vi": "Kinh nghiệm cổ nhân đọc theo cặp bệnh và thuốc: chỗ lệch nhịp trong lá số lại mở ra hướng điều tiết thực tế, miễn là các lực cân bằng được gọi đúng vai trò (tham chiếu xác suất, không phải lời định sẵn).",
+      "reversed_statement_vi": "Khi độ lệch nội lực đã đi sát biên cực vượng hoặc cực nhược thì không nên gò ép thêm một hướng chữa duy nhất mà cần trình bày song song hai góc nhìn; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Mọi hệ năm pha đều ưu tiên giải tỏa nút nghẽn thay vì chỉ cộng dồn điểm mạnh vốn đã dư.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-01-chuan",
+          "label_vi": "Cấu trúc có điểm nghẽn nhẹ để điều tiết",
+          "facts": {
+            "tmth_balance_check": true,
+            "is_extreme_imbalance": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-01-dao-chieu",
+          "label_vi": "Cấu trúc lệch sát hai biên cực đoan",
+          "facts": {
+            "tmth_balance_check": true,
+            "is_extreme_imbalance": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-han-phung-duong-dieu-hau",
+      "monograph_slug": "bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-02",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c42:6-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "寒逢阳，运登科甲",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "low_phase_literal_warning",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "LTE",
+        "field": "self_party_pct",
+        "value": 20
+      },
+      "primary_statement_vi": "Trong tiết khí lạnh hoặc giai đoạn lực sinh trưởng chùng xuống, chỉ cần một nguồn hơi ấm đúng nhịp cũng đủ khơi thông sức bật mà không cần tích góp quá nhiều thứ cùng lúc.",
+      "reversed_statement_vi": "Nếu nội lực bản thân xuống vùng rất mỏng, cần đọc thận trọng cả hai hướng nâng đỡ và thuận thế thay vì chỉ trông vào một yếu tố sưởi ấm; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Thời tiết theo mùa chi phối độ ẩm và nhiệt nền của toàn hệ khí, nên đổi pha đúng lúc hiệu quả hơn tăng cường lực thô.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-02-chuan",
+          "label_vi": "Pha trầm được nguồn ấm khơi thông",
+          "facts": {
+            "low_phase_literal_warning": true,
+            "self_party_pct": 50
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-02-dao-chieu",
+          "label_vi": "Pha trầm đi kèm nội lực rất mỏng",
+          "facts": {
+            "low_phase_literal_warning": true,
+            "self_party_pct": 18
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-thap-tho-hoi-hoa",
+      "monograph_slug": "bat-tu-tam-menh-trung-hoa-vi-quy",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-03",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c39:3-15",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "辛丑运湿土晦火，秀气流行",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_tai_or_an_bridge",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "self_party_pct",
+        "value": 80
+      },
+      "primary_statement_vi": "Khi nhịp nóng nảy dâng cao, yếu tố đất ẩm đóng vai trò hạ nhiệt êm dịu, giúp sức sáng tạo thoát ra mạch lạc và giữ được sự tỉnh táo khi ra quyết định.",
+      "reversed_statement_vi": "Khi lực bản thân chạm ngưỡng quá vượng, việc hạ nhiệt nhẹ có thể không đủ và cần rà thêm kênh tiết thoát cùng lúc; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Giảm nhiệt bằng khâu trung gian mềm giữ được mạch sinh xuất liên tục thay vì dập tắt đột ngột.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-03-chuan",
+          "label_vi": "Hạ nhiệt êm để mạch sáng tạo thông suốt",
+          "facts": {
+            "has_tai_or_an_bridge": true,
+            "self_party_pct": 58
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-03-dao-chieu",
+          "label_vi": "Nội lực vượt biên cao cần xét cả hai góc",
+          "facts": {
+            "has_tai_or_an_bridge": true,
+            "self_party_pct": 84
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-nhuan-tho-duong-kim",
+      "monograph_slug": "bat-tu-vong-12-cung-sinh-truong",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-04",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c71:8-16",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "北方水地润土养金",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_truong_sinh_cycle",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "is_extreme_imbalance",
+        "value": true
+      },
+      "primary_statement_vi": "Tài nguyên khô cứng chỉ phát huy giá trị khi có môi trường mềm mại nuôi dưỡng đều tay: học hỏi bền bỉ và nghỉ ngơi hợp lý giúp năng lực chín dần theo từng chặng.",
+      "reversed_statement_vi": "Nếu toàn cục nghiêng hẳn về một phía mất cân bằng nhiệt ẩm, không nên suy máy móc rằng cứ thêm yếu tố làm mát là tốt lên; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Độ ẩm cân bằng nối liền khâu nâng đỡ và khâu thành hình, tránh hiện tượng giòn gãy do khô quá mức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-04-chuan",
+          "label_vi": "Chu kỳ nuôi dưỡng nền tảng êm ái",
+          "facts": {
+            "has_truong_sinh_cycle": true,
+            "is_extreme_imbalance": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-04-dao-chieu",
+          "label_vi": "Cục diện lệch biên cần kiểm lại toàn bộ",
+          "facts": {
+            "has_truong_sinh_cycle": true,
+            "is_extreme_imbalance": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-thuy-bat-thong-can-nghich-the",
+      "monograph_slug": "bat-tu-mau-thin-mau-tuat-nguyen-hoi",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-05",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c2:5-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "水不通根，逆其气势",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_branch_clash_pair",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "clash_same_pillar_root",
+        "value": true
+      },
+      "primary_statement_vi": "Ý tưởng hay lộ ra trên bề mặt nhưng thiếu gốc nâng đỡ thực tế thì dễ va vào dòng chảy chung; kiểm tra độ bám nền giúp giảm ma sát trước khi mở rộng việc lớn.",
+      "reversed_statement_vi": "Riêng cặp Thổ đồng can giữ chính vị không tự động bị xem là bật gốc dù có đối xung bề mặt; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Một lực có rễ ở tầng nền mới đủ sức trụ vững trước biến động; thiếu gốc thì dễ hao tán khi ngược nhịp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-05-chuan",
+          "label_vi": "Lực lộ trên bề mặt đối xung cần kiểm gốc",
+          "facts": {
+            "has_branch_clash_pair": true,
+            "clash_same_pillar_root": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-05-dao-chieu",
+          "label_vi": "Hai trụ Thổ đồng can giữ vững chính vị",
+          "facts": {
+            "has_branch_clash_pair": true,
+            "clash_same_pillar_root": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-am-xung-khu-benh",
+      "monograph_slug": "bat-tu-mau-thin-mau-tuat-nguyen-hoi",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-06",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c10:5-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "会金局冲去卯木之病",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_branch_clash_pair",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "khong_vong_hits_key_pillar_clash",
+        "value": true
+      },
+      "primary_statement_vi": "Không phải cú va chạm nào cũng đáng ngại: khi xung đúng vào chỗ đang thừa thãi hay bế tắc, sự xáo trộn lại giúp tháo gỡ điểm nghẽn và mở lối đi mới gọn gàng hơn.",
+      "reversed_statement_vi": "Nếu vùng xung chạm thẳng trụ chính đang gặp khoảng trống thì hiệu lực tháo gỡ bị giảm, dễ hụt nhịp nếu hành động vội; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Trong đối xứng địa chi, tác động đối nghịch chỉ có ích khi nhắm trúng nút dư thừa cần dọn bớt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-06-chuan",
+          "label_vi": "Va chạm giúp dọn bớt chỗ đang tắc nghẽn",
+          "facts": {
+            "has_branch_clash_pair": true,
+            "khong_vong_hits_key_pillar_clash": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-06-dao-chieu",
+          "label_vi": "Trụ chính bị xung lại rơi vào khoảng trống",
+          "facts": {
+            "has_branch_clash_pair": true,
+            "khong_vong_hits_key_pillar_clash": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-che-sat-hoa-quyen",
+      "monograph_slug": "bat-tu-that-sat-che-vua-do-quan-sat-hon-tap",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-07",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c43:10-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "制杀化权",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_that_sat_rule",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "over_suppressed_or_mixed",
+        "value": true
+      },
+      "primary_statement_vi": "Áp lực cạnh tranh lớn khi được đưa vào khuôn khổ rành mạch sẽ chuyển hóa thành bản lĩnh cầm trịch, tạo độ tin cậy rõ rệt trong công việc đòi hỏi quyết đoán.",
+      "reversed_statement_vi": "Khi chuẩn mực bị chồng chéo hoặc kiềm chế quá tay, áp lực chuyển thành mỏi mệt và lúng túng thay vì quyền lực hữu ích; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Mức điều tiết vừa đủ giữ lại năng lượng tiến thủ của áp lực mà không để nó tràn bờ gây rối.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-07-chuan",
+          "label_vi": "Điều tiết áp lực vừa tầm thành bản lĩnh",
+          "facts": {
+            "has_that_sat_rule": true,
+            "over_suppressed_or_mixed": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-07-dao-chieu",
+          "label_vi": "Kiềm chế quá tay hoặc tiêu chuẩn chồng chéo",
+          "facts": {
+            "has_that_sat_rule": true,
+            "over_suppressed_or_mixed": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-thuong-chi-huu-cong",
+      "monograph_slug": "bat-tu-thuong-quan-kien-quan-thong-quan",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-08",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c50:10-17",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "所谓伤之有功也",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_thuong_quan_kien_quan",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "has_tai_or_an_bridge",
+        "value": false
+      },
+      "primary_statement_vi": "Góc nhìn phản biện và sự bứt phá khỏi lối mòn vẫn lập công lớn nếu đặt đúng việc cần cải tiến quy trình, thay vì vội gán nhãn xung đột là bất lợi.",
+      "reversed_statement_vi": "Khi thiếu hẳn cầu nối thực tiễn hoặc nền chuyên môn đỡ lời, năng lượng phản biện dễ rơi vào tranh cãi suông mất sức; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Sức sáng tạo mang tính sửa lỗi chỉ sinh lợi ích rõ rệt khi dẫn về đầu ra cụ thể có người đón nhận.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-08-chuan",
+          "label_vi": "Phản biện có cầu nối tạo thành quả cải tiến",
+          "facts": {
+            "has_thuong_quan_kien_quan": true,
+            "has_tai_or_an_bridge": true
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-08-dao-chieu",
+          "label_vi": "Thiếu cầu nối dễ hao sức vào cọ xát",
+          "facts": {
+            "has_thuong_quan_kien_quan": true,
+            "has_tai_or_an_bridge": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-hoa-sat-sinh-than",
+      "monograph_slug": "bat-tu-quan-an-tuong-sinh-tai-pha-an",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-09",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c53:7-11",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "化杀生身",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_quan_an_tuong_sinh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tai_pha_an_active",
+        "value": true
+      },
+      "primary_statement_vi": "Áp lực từ trách nhiệm cao nếu đi qua học hỏi, cố vấn và quy trình chuẩn sẽ quay lại bồi đắp sức bền cho chính người gánh vác.",
+      "reversed_statement_vi": "Nếu chạy theo lợi ích ngắn hạn làm đứt mạch học hỏi và hậu thuẫn thì vòng chuyển hóa bị hở, người làm dễ thấm mệt; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Đường dẫn vòng biến lực ép trực tiếp thành nguồn nuôi dưỡng dài hạn miễn là mắt xích tiếp thu không bị cắt ngang.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-09-chuan",
+          "label_vi": "Áp lực được chuyên môn hóa thành nội lực",
+          "facts": {
+            "has_quan_an_tuong_sinh": true,
+            "tai_pha_an_active": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-09-dao-chieu",
+          "label_vi": "Lợi ích ngắn hạn cắt ngang mạch nuôi dưỡng",
+          "facts": {
+            "has_quan_an_tuong_sinh": true,
+            "tai_pha_an_active": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-khu-quan-chi-hon",
+      "monograph_slug": "bat-tu-that-sat-che-vua-do-quan-sat-hon-tap",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-10",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c142:15-19",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "去官之混",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "over_suppressed_or_mixed",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "control_overload_active",
+        "value": true
+      },
+      "primary_statement_vi": "Gặp lúc mục tiêu và yêu cầu đặt ra song song gây phân tán, việc gạn bớt một nhánh trùng lặp giúp đầu óc sáng rõ và hành động gọn ghẽ hơn nhiều.",
+      "reversed_statement_vi": "Khi sức gánh đang mỏng mà chồng quá nhiều tầng kiểm duyệt thì dọn bớt áp lực là ưu tiên hàng đầu trước khi tối ưu thêm; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Sự thanh thuần của một trục điều phối giảm mạnh tổn hao do phải đáp ứng hai bộ tiêu chí ngược nhau.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-10-chuan",
+          "label_vi": "Gạn bớt mục tiêu trùng giúp trục làm việc rõ",
+          "facts": {
+            "over_suppressed_or_mixed": true,
+            "control_overload_active": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-10-dao-chieu",
+          "label_vi": "Nhiều tầng kiểm duyệt vượt quá sức gánh",
+          "facts": {
+            "over_suppressed_or_mixed": true,
+            "control_overload_active": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-bo-bat-tuc-khu-huu-du",
+      "monograph_slug": "bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-11",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c148:6-17",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "补土之不足，去金之有余",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tmth_balance_check",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "LTE",
+        "field": "self_party_pct",
+        "value": 20
+      },
+      "primary_statement_vi": "Cốt lõi của điều chỉnh lá số nằm ở hai nhịp gọn: bù nhẹ chỗ đang thiếu và xả bớt chỗ đang dư để dòng năng lượng đi đều qua từng khâu.",
+      "reversed_statement_vi": "Nếu một phía đã suy cực mỏng thì không lấy công thức bù trừ trung bình để gò ép máy móc mà cần rà thêm thế thuận dòng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Trạng thái bền vững đòi hỏi nhịp bù–xả cân xứng thay vì tăng tốc một mắt xích duy nhất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-11-chuan",
+          "label_vi": "Bù thiếu xả dư giữ nhịp lưu thông đều",
+          "facts": {
+            "tmth_balance_check": true,
+            "self_party_pct": 54
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-11-dao-chieu",
+          "label_vi": "Một phía suy rất mỏng cần xem xét lại thế cục",
+          "facts": {
+            "tmth_balance_check": true,
+            "self_party_pct": 17
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-sinh-hoa-bat-boi",
+      "monograph_slug": "bat-tu-vong-12-cung-sinh-truong",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-12",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c164:12-16",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "生化不悖",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_truong_sinh_cycle",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "macro_micro_friction",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đầu vào học hỏi, năng lực thực thi và kết quả đầu ra nối đuôi nhịp nhàng không chặn nhau, tiến độ đi chậm mà vững qua nhiều năm.",
+      "reversed_statement_vi": "Nếu tầng bối cảnh lớn và cách làm cá nhân đang va nhau, cần điều tiết lại nhịp chuyển tiếp trước khi đẩy mạnh kế hoạch; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Một chuỗi tương sinh không tự triệt tiêu giảm ma sát nội bộ và giữ sức bền lâu dài qua nhiều chặng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-12-chuan",
+          "label_vi": "Các khâu nối tiếp thuận chiều bền vững",
+          "facts": {
+            "has_truong_sinh_cycle": true,
+            "macro_micro_friction": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-12-dao-chieu",
+          "label_vi": "Bối cảnh chung và bước đi cá nhân đang cọ xát",
+          "facts": {
+            "has_truong_sinh_cycle": true,
+            "macro_micro_friction": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-tiet-hoa-than-tho-tu",
+      "monograph_slug": "bat-tu-thuc-than-che-sat-va-kieu-doat-thuc",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-13",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c310:14-20",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "泄化神而吐秀",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_thuc_than_che_sat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "kieu_doat_thuc_active",
+        "value": true
+      },
+      "primary_statement_vi": "Năng lượng dồi dào muốn hóa thành thành quả sáng giá cần có cửa thoát rõ ràng qua sản phẩm, bài viết hoặc kỹ năng phục vụ người khác.",
+      "reversed_statement_vi": "Nếu thói suy nghĩ vòng vo chặn mất đầu ra thực tế, sự tích tụ sẽ quay ngược gây bí bách thay vì nở rộ; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Tiết xuất đúng mực giúp khí dư chuyển thành giá trị hữu hình thay vì tích tụ thành sức ép bên trong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-13-chuan",
+          "label_vi": "Cửa thoát rõ ràng biến nội lực thành sản phẩm",
+          "facts": {
+            "has_thuc_than_che_sat": true,
+            "kieu_doat_thuc_active": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-13-dao-chieu",
+          "label_vi": "Đầu ra bị ngắt mạch bởi phân tích vòng vo",
+          "facts": {
+            "has_thuc_than_che_sat": true,
+            "kieu_doat_thuc_active": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-thuan-ky-luu-nap-ky-khi",
+      "monograph_slug": "bat-tu-dai-van-tram-dung-chan",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-14",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c203:7-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "顺其流，纳其气",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "reading_dai_van_context",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dai_van_used_as_fatalism",
+        "value": true
+      },
+      "primary_statement_vi": "Đọc chu kỳ mười năm nên hiểu như dòng chảy thời tiết: nương theo hướng thuận để gom nguồn lực và điều chỉnh kỳ vọng, thay vì chống ngược tốn sức.",
+      "reversed_statement_vi": "Nếu xem chu kỳ như số phận khóa cứng rồi buông xuôi hoặc chủ quan bỏ khâu dự phòng thì sẽ mất ý nghĩa của việc đọc tham chiếu; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Thích ứng theo pha biến thiên của thời gian giúp sử dụng ít sức hơn mà giữ nhịp tiến ổn định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-14-chuan",
+          "label_vi": "Thuận dòng thời gian để gom lực từng chặng",
+          "facts": {
+            "reading_dai_van_context": true,
+            "dai_van_used_as_fatalism": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-14-dao-chieu",
+          "label_vi": "Có xu hướng phó mặc hoặc chủ quan theo chu kỳ",
+          "facts": {
+            "reading_dai_van_context": true,
+            "dai_van_used_as_fatalism": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-che-tho-ve-thuy",
+      "monograph_slug": "bat-tu-tai-da-than-nhuoc",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-15",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c211:7-11",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "制土卫水",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_an_ty_or_tong_tai",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "has_tai_da_than_nhuoc",
+        "value": true
+      },
+      "primary_statement_vi": "Khi có người đồng hành hoặc nguồn tri thức nâng đỡ, chủ thể giữ được nguồn lực cốt lõi trước áp lực công việc và trách nhiệm vây quanh.",
+      "reversed_statement_vi": "Nếu gánh quá nhiều mục tiêu tài chính khi sức bền cá nhân còn mỏng, cần thu gọn phạm vi trước khi mở rộng thêm; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Bảo vệ mạch sống chính quan trọng hơn việc chạy theo thêm nhiều đầu việc vượt sức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-15-chuan",
+          "label_vi": "Có hậu thuẫn giữ được nguồn lực cốt lõi",
+          "facts": {
+            "has_an_ty_or_tong_tai": true,
+            "has_tai_da_than_nhuoc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-15-dao-chieu",
+          "label_vi": "Trách nhiệm dày hơn sức chịu đựng hiện tại",
+          "facts": {
+            "has_an_ty_or_tong_tai": true,
+            "has_tai_da_than_nhuoc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-bang-than-ve-an",
+      "monograph_slug": "bat-tu-quan-an-tuong-sinh-tai-pha-an",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-16",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c268:6-10",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "帮身卫印",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tai_pha_an_active",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lacks_tai_quan_sat_outlet",
+        "value": true
+      },
+      "primary_statement_vi": "Khi lợi ích ngắn hạn có nguy cơ làm loãng uy tín hay nền tảng chuyên môn, sự hỗ trợ từ cộng sự đáng tin giúp che chở phần gốc bền vững.",
+      "reversed_statement_vi": "Nếu chỉ giữ phần nền mà thiếu hẳn mục tiêu thực tế hoặc chuẩn đánh giá bên ngoài thì hệ thống dễ đứng yên tại chỗ; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Lớp che chở giúp bảo toàn uy tín lâu dài trong giai đoạn thị trường hoặc công việc dễ cuốn theo cái lợi trước mắt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-16-chuan",
+          "label_vi": "Cộng sự đỡ phần gốc khi lợi ngắn hạn lấn át",
+          "facts": {
+            "tai_pha_an_active": true,
+            "lacks_tai_quan_sat_outlet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-16-dao-chieu",
+          "label_vi": "Chỉ thủ nền tảng mà thiếu đầu ra thực tiễn",
+          "facts": {
+            "tai_pha_an_active": true,
+            "lacks_tai_quan_sat_outlet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-han-moc-phung-hoa",
+      "monograph_slug": "bat-tu-kim-du-he-thong-nang-do",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-17",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c277:7-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "寒木得火以发荣",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_growth_milestone",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "missing_support_infrastructure",
+        "value": true
+      },
+      "primary_statement_vi": "Tài năng ủ lâu trong môi trường thiếu nhiệt chỉ cần đúng dịp trình diễn và sự khích lệ kịp thời là vươn lên rõ rệt như cây non đón nắng xuân.",
+      "reversed_statement_vi": "Khi đà tăng trưởng bật lên mà thiếu công cụ, nhân lực và hậu cần đỡ phía sau thì thành quả dễ hụt hơi nửa chừng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Giai đoạn nở rộ luôn đòi hỏi hạ tầng tương ứng để đón giữ tốc độ mới mà không bị quá tải.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-17-chuan",
+          "label_vi": "Đà phát triển có hạ tầng và bệ đỡ đi kèm",
+          "facts": {
+            "has_growth_milestone": true,
+            "missing_support_infrastructure": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-17-dao-chieu",
+          "label_vi": "Có cơ hội bật lên nhưng thiếu bệ đỡ hậu cần",
+          "facts": {
+            "has_growth_milestone": true,
+            "missing_support_infrastructure": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-che-hoa-giai-nghi",
+      "monograph_slug": "bat-tu-kien-loc-duong-nhan-dinh-huong",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-18",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui-xien-vi:c155:10-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "制化皆宜",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_kien_loc_or_duong_nhan",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lacks_tai_quan_sat_outlet",
+        "value": true
+      },
+      "primary_statement_vi": "Nội lực mạnh cần phối hợp hài hòa giữa kỷ luật và đường ra tạo giá trị: làm vừa vặn trong cả hai chiều giữ và mở thì sức ảnh hưởng mới lâu bền.",
+      "reversed_statement_vi": "Nếu khí lực dày mà thiếu hẳn mục tiêu rõ ràng hay thước đo trách nhiệm bên ngoài thì dễ phát sinh ma sát không cần thiết; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Nội lực cao chỉ chuyển thành thành tựu khi đi cùng cơ chế phân bổ năng lượng cân đối.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-18-chuan",
+          "label_vi": "Nội lực vững có kỷ luật và hướng phát rõ ràng",
+          "facts": {
+            "has_kien_loc_or_duong_nhan": true,
+            "lacks_tai_quan_sat_outlet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-18-dao-chieu",
+          "label_vi": "Nội lực dày nhưng thiếu mục tiêu và thước đo",
+          "facts": {
+            "has_kien_loc_or_duong_nhan": true,
+            "lacks_tai_quan_sat_outlet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ttt-dao-huu-the-dung",
+      "monograph_slug": "bat-tu-thuc-chung-tn1-tn11",
+      "school": "bat_tu",
+      "source_rule_id": "ttt-19",
+      "source_wave": "TTT_PD",
+      "cts_urn": "urn:yi:wikisource:ditiansui:c10:12450-12462",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+      "source_quote_zh": "道有體用，不可以一端論也",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "audit_tn1_tn11_context",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "birth_tz_1943_1975_south_or_shift_2h",
+        "value": true
+      },
+      "primary_statement_vi": "Đọc lá số cần phân tách rõ phần nền tảng bên trong và phần ứng dụng bên ngoài, tránh bám một khuôn duy nhất rồi gán cứng cho mọi hoàn cảnh đời sống.",
+      "reversed_statement_vi": "Hồ sơ thuộc giai đoạn từng đổi múi giờ lịch sử hoặc nghi lệch giờ sinh cần gắn cảnh báo độ bất định cao trước khi luận chi tiết; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Phép đọc có ích khi giữ đúng ranh giới giữa dữ liệu nền đã kiểm chứng và cách suy luận linh hoạt theo bối cảnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ttt-19-chuan",
+          "label_vi": "Giờ sinh rõ ràng, phân tách rành mạch nền và dụng",
+          "facts": {
+            "audit_tn1_tn11_context": true,
+            "birth_tz_1943_1975_south_or_shift_2h": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ttt-19-dao-chieu",
+          "label_vi": "Giai đoạn từng đổi múi giờ hoặc nghi lệch giờ sinh",
+          "facts": {
+            "audit_tn1_tn11_context": true,
+            "birth_tz_1943_1975_south_or_shift_2h": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-vuong-tuong-huu-tu",
+      "monograph_slug": "bat-tu-vong-12-cung-sinh-truong",
+      "school": "bat_tu",
+      "source_rule_id": "ct-01",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:8270-8342",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+      "source_quote_zh": "盛德乘时曰旺。如春木旺，旺则生火，火乃木之子，子乘父业，故火相；木用水生，生我者父母，今子嗣得时，登高明显赫之地，而生我者当知退矣，故水休。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "at_peak_loc_stage",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "pushed_past_peak_threshold",
+        "value": true
+      },
+      "primary_statement_vi": "Theo nhịp bốn mùa, phần đang nắm thời thì tiến lên, còn phần đã hoàn thành vai trò nâng đỡ nên biết lùi lại nghỉ ngơi để giữ bền cho cả chu kỳ sau.",
+      "reversed_statement_vi": "Khi đà cực thịnh đã quá ngưỡng mà vẫn cố dồn thêm sức thì rủi ro hao tổn tăng nhanh thay vì tăng thành quả; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Biết tiến khi gặp mùa và biết hạ nhịp sau đỉnh giúp bảo toàn năng lượng qua nhiều vòng chuyển tiết.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-01-chuan",
+          "label_vi": "Biết thuận nhịp tiến lui theo mùa sinh trưởng",
+          "facts": {
+            "at_peak_loc_stage": true,
+            "pushed_past_peak_threshold": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-01-dao-chieu",
+          "label_vi": "Qua đỉnh cao vẫn tiếp tục đẩy quá ngưỡng",
+          "facts": {
+            "at_peak_loc_stage": true,
+            "pushed_past_peak_threshold": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-thuc-than-sinh-tai",
+      "monograph_slug": "bat-tu-thuc-than-che-sat-va-kieu-doat-thuc",
+      "school": "bat_tu",
+      "source_rule_id": "ct-02",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:8792-8803",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "食神者，生我财神之谓也",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_dao_thuc_loop",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "mvp_deadline_enforced",
+        "value": true
+      },
+      "primary_statement_vi": "Kỹ năng thực hành và sản phẩm hữu ích chính là nguồn nuôi dưỡng thu nhập bền vững nhất, giúp công sức bỏ ra kết tụ dần thành giá trị lâu dài.",
+      "reversed_statement_vi": "Khi đã chốt mốc ra mắt bản thử gọn để kiểm chứng thực tế thì vòng lặp nghĩ quá kỹ giảm bớt tác động nghẽn; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Đường sinh xuất đều đặn biến năng lực cá nhân thành nguồn lực trao đổi thật thay vì chỉ kỳ vọng suông.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-02-chuan",
+          "label_vi": "Năng lực thực thi dễ bị do dự làm chậm đầu ra",
+          "facts": {
+            "has_dao_thuc_loop": true,
+            "mvp_deadline_enforced": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-02-dao-chieu",
+          "label_vi": "Có mốc ra mắt gọn giúp ngắt vòng nghĩ thừa",
+          "facts": {
+            "has_dao_thuc_loop": true,
+            "mvp_deadline_enforced": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-thuong-quan-dao-khi",
+      "monograph_slug": "bat-tu-thuong-quan-kien-quan-thong-quan",
+      "school": "bat_tu",
+      "source_rule_id": "ct-03",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:7453-7481",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "又云，伤官者，我生彼之谓也；以阳见阴，阴见阳，亦名盗气。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_thuong_quan_kien_quan",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "self_party_pct",
+        "value": 80
+      },
+      "primary_statement_vi": "Khả năng diễn đạt sắc bén và đổi mới sáng tạo cũng tiêu hao rất nhiều sinh lực; nghỉ ngơi điều độ giúp tránh cảm giác cạn sức sau giai đoạn chạy nước rút.",
+      "reversed_statement_vi": "Nếu nội lực bản thân đang rất dày, việc tiết xuất mạnh lại trở thành lối xả hữu ích giúp cả hệ bớt căng cứng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Cùng một cơ chế phát tiết nhưng với nền sức vừa sẽ gây hao, còn với nền sức dư lại giúp lưu thông.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-03-chuan",
+          "label_vi": "Sáng tạo liên tục cần nhịp hồi sức phù hợp",
+          "facts": {
+            "has_thuong_quan_kien_quan": true,
+            "self_party_pct": 52
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-03-dao-chieu",
+          "label_vi": "Nội lực rất dày nên cần kênh xả năng lượng",
+          "facts": {
+            "has_thuong_quan_kien_quan": true,
+            "self_party_pct": 83
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-chinh-quan-am-duong-phoi",
+      "monograph_slug": "bat-tu-quan-an-tuong-sinh-tai-pha-an",
+      "school": "bat_tu",
+      "source_rule_id": "ct-04",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:10862-10895",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "夫正官者，甲见辛之类；乃阴见阳为官，阳见阴为鬼，阴阳配合成其道也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "control_dosage_check",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "direct_rule_breaking_conflict",
+        "value": true
+      },
+      "primary_statement_vi": "Khuôn phép và quy định nếu tương thích hài hòa với tính cách chủ thể sẽ tạo cảm giác an tâm, giúp phối hợp đội nhóm trơn tru và rõ trách nhiệm.",
+      "reversed_statement_vi": "Khi cái tôi đối đầu trực diện với chuẩn mực chung hoặc cấp trên thì cần đối thoại làm rõ nguyên tắc thay vì phản ứng nóng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Tương tác trái dấu có tính nâng đỡ mềm mại hơn so với lực ép đồng dấu trực diện.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-04-chuan",
+          "label_vi": "Quy chuẩn hài hòa giúp công việc trật tự",
+          "facts": {
+            "control_dosage_check": true,
+            "direct_rule_breaking_conflict": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-04-dao-chieu",
+          "label_vi": "Chủ thể và quy chuẩn chung đang cọ xát thẳng",
+          "facts": {
+            "control_dosage_check": true,
+            "direct_rule_breaking_conflict": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-that-sat-thich-che-hoa",
+      "monograph_slug": "bat-tu-that-sat-che-vua-do-quan-sat-hon-tap",
+      "school": "bat_tu",
+      "source_rule_id": "ct-05",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:12767-12798",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "夫七杀者，亦名偏官，喜身旺合杀、喜制伏、喜阳刃；忌身弱、忌见财",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_that_sat_rule",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "control_overload_active",
+        "value": true
+      },
+      "primary_statement_vi": "Áp lực mạnh chỉ hữu ích khi chủ thể có đủ nội lực hoặc có van điều tiết rõ ràng; gặp thử thách đúng sức thường giúp trưởng thành rất nhanh.",
+      "reversed_statement_vi": "Nếu nội lực còn yếu mà áp lực lại dồn thêm nhiều tầng, nên ưu tiên nghỉ ngơi, học hỏi và nhờ người cố vấn đỡ vai; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Tương quan giữa cường độ thử thách và sức chịu đựng quyết định áp lực thành động lực hay gánh nặng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-05-chuan",
+          "label_vi": "Thử thách lớn đi kèm đủ sức gánh hoặc van xả",
+          "facts": {
+            "has_that_sat_rule": true,
+            "control_overload_active": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-05-dao-chieu",
+          "label_vi": "Áp lực dồn dày trong khi sức bền đang mỏng",
+          "facts": {
+            "has_that_sat_rule": true,
+            "control_overload_active": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-chinh-an-thien-an-phan-biet",
+      "monograph_slug": "bat-tu-dao-thuc-phan-tich-qua-muc",
+      "school": "bat_tu",
+      "source_rule_id": "ct-06",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:13981-14009",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "以阳见阴，以阴见阳，谓之正印；阳见阳，阴见阴，谓之偏印。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_quan_an_tuong_sinh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "kieu_doat_thuc_active",
+        "value": true
+      },
+      "primary_statement_vi": "Việc học hỏi bài bản giúp tích lũy nền kiến thức vững vàng, trong khi góc nhìn độc đáo lại khơi gợi cách giải quyết khác biệt cho bài toán mới.",
+      "reversed_statement_vi": "Nếu đào sâu lý thuyết quá lâu mà cắt mất nhịp thực hành tạo sản phẩm thì cần quay lại thử nghiệm nhỏ ngay; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Hai kiểu tiếp thu tri thức khác nhau cần phối hợp nhịp nhàng giữa nền tảng ổn định và tư duy đột phá.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-06-chuan",
+          "label_vi": "Học hỏi vững nền bổ trợ cho công việc",
+          "facts": {
+            "has_quan_an_tuong_sinh": true,
+            "kieu_doat_thuc_active": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-06-dao-chieu",
+          "label_vi": "Nghĩ sâu quá mức làm chậm khâu thực hành",
+          "facts": {
+            "has_quan_an_tuong_sinh": true,
+            "kieu_doat_thuc_active": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-thien-tai-chung-tai",
+      "monograph_slug": "bat-tu-tai-da-than-nhuoc",
+      "school": "bat_tu",
+      "source_rule_id": "ct-07",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:10489-10519",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "何谓之偏财？盖阳见阳财，阴见阴财也。然而偏财者，乃众人之财也",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_tai_da_than_nhuoc",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "has_an_ty_or_tong_tai",
+        "value": true
+      },
+      "primary_statement_vi": "Nguồn lực lưu động và cơ hội thị trường thường mở ra cho nhiều người cùng chia sẻ; giữ thái độ sòng phẳng và phân vai rõ giúp hợp tác bền chặt.",
+      "reversed_statement_vi": "Khi có đồng đội chung tay hoặc nền tảng chuyên môn hỗ trợ, áp lực xoay vòng nguồn lực sẽ dễ thở hơn rõ rệt; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Cơ hội mở rộng theo diện rộng đòi hỏi khả năng chia sẻ lợi ích và quản trị ranh giới minh bạch.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-07-chuan",
+          "label_vi": "Nhiều cơ hội mở rộng nhưng nội lực gánh mỏng",
+          "facts": {
+            "has_tai_da_than_nhuoc": true,
+            "has_an_ty_or_tong_tai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-07-dao-chieu",
+          "label_vi": "Có đồng đội hoặc nền tảng đỡ bớt tải công việc",
+          "facts": {
+            "has_tai_da_than_nhuoc": true,
+            "has_an_ty_or_tong_tai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-duong-nhan-dieu-tiet",
+      "monograph_slug": "bat-tu-loc-qua-tac-nhan-dinh-cao",
+      "school": "bat_tu",
+      "source_rule_id": "ct-08",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:15982-16007",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "甲丙戊庚壬五阳有刃，乙丁己辛癸五阴无刃，故名阳刃。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "at_peak_loc_stage",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lacks_tai_quan_sat_outlet",
+        "value": true
+      },
+      "primary_statement_vi": "Khí thế cương quyết giúp dám đi trước ở việc khó, song vẫn cần luật chơi minh bạch để biến quyết tâm thành thành tựu thay vì tranh chấp không đáng.",
+      "reversed_statement_vi": "Khi ý chí quá mạnh nhưng thiếu mục tiêu ràng buộc rõ ràng, năng lượng dễ bị dồn vào va chạm nhỏ lẻ; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Tính cương của nhóm dương càng cao càng cần khuôn khổ thực tiễn để định hướng tích cực.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-08-chuan",
+          "label_vi": "Quyết đoán cao được dẫn vào mục tiêu rõ",
+          "facts": {
+            "at_peak_loc_stage": true,
+            "lacks_tai_quan_sat_outlet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-08-dao-chieu",
+          "label_vi": "Ý chí mạnh nhưng thiếu mục tiêu và ranh giới",
+          "facts": {
+            "at_peak_loc_stage": true,
+            "lacks_tai_quan_sat_outlet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-tai-tinh-nhap-mo",
+      "monograph_slug": "bat-tu-tap-khi-kho-hon-hop",
+      "school": "bat_tu",
+      "source_rule_id": "ct-09",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:42581-42593",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+      "source_quote_zh": "财星入墓，少许刑冲必发。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_tap_khi_vault",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "vault_overwhelmed_unfiltered",
+        "value": true
+      },
+      "primary_statement_vi": "Nguồn lực hoặc tiềm năng cất trong kho kín thường chưa lộ ngay; khi gặp dịp thay đổi vừa tầm để khơi mở thì giá trị tích lũy mới dần bộc lộ.",
+      "reversed_statement_vi": "Nếu kho dữ liệu hay nguồn lực bị đóng kín lâu ngày mà thiếu bước phân loại, người cầm dễ bị quá tải thông tin; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Tích lũy trong kho cần có kênh rà soát và thời điểm mở hợp lý để chuyển từ trạng thái chờ sang sử dụng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-09-chuan",
+          "label_vi": "Kho tiềm năng được khơi mở và phân loại rõ",
+          "facts": {
+            "has_tap_khi_vault": true,
+            "vault_overwhelmed_unfiltered": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-09-dao-chieu",
+          "label_vi": "Kho tạp khí đóng kín chưa được lọc tách",
+          "facts": {
+            "has_tap_khi_vault": true,
+            "vault_overwhelmed_unfiltered": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-luc-hop-am-duong-hoa",
+      "monograph_slug": "bat-tu-tam-hop-du-ba-mat-xich",
+      "school": "bat_tu",
+      "source_rule_id": "ct-10",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:17735-17788",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+      "source_quote_zh": "夫合者，和也，乃阴阳相和，其气自合。子寅辰午申戌六者为阳，丑卯已未酉亥六者为阴，是以一阴一阳和而谓之合。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "has_tam_hop_candidate",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tam_hop_missing_branch",
+        "value": true
+      },
+      "primary_statement_vi": "Sự gắn kết thuận lợi bắt nguồn từ bù trừ âm dương tự nhiên giữa các vai trò khác nhau, giúp liên minh bền chặt hơn khi cùng hướng tới một đích chung.",
+      "reversed_statement_vi": "Nếu mới chỉ có dấu hiệu hợp từng phần mà thiếu mắt xích chốt lại, không nên vội tính thành thế trọn vẹn; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Hội tụ phải đủ thành phần cốt lõi mới tạo ra sức cộng hưởng thực chất thay vì cảm giác hợp nhất tạm thời.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-10-chuan",
+          "label_vi": "Các vai trò bù trừ gắn kết tương đối trọn vẹn",
+          "facts": {
+            "has_tam_hop_candidate": true,
+            "tam_hop_missing_branch": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-10-dao-chieu",
+          "label_vi": "Mới đủ một phần, thiếu mắt xích khép cục",
+          "facts": {
+            "has_tam_hop_candidate": true,
+            "tam_hop_missing_branch": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-bt-ct-tap-khi-phan-loai",
+      "monograph_slug": "bat-tu-thai-nguyet-can-miao",
+      "school": "bat_tu",
+      "source_rule_id": "ct-11",
+      "source_wave": "YH_TMTH_PD",
+      "cts_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p5:24133-24154",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E5%85%AD",
+      "source_quote_zh": "四库各藏三件，乃天地不正之气，故以杂言也。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "evaluating_early_foundation",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "foundation_neglected",
+        "value": true
+      },
+      "primary_statement_vi": "Giai đoạn giao mùa vốn pha trộn nhiều luồng ảnh hưởng cùng lúc; nhìn rõ đâu là gốc nền giữ ổn định sẽ giúp bớt rối khi đưa ra lựa chọn dài hạn.",
+      "reversed_statement_vi": "Nếu mải nhìn kết quả ngắn hạn mà để phần nền ban đầu bị xao động hoặc bỏ bê thì cấu trúc lâu dài dễ kém vững; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "why_root_vi": "Giữ vững điểm gốc giữa nhiều lớp ảnh hưởng pha tạp giúp quá trình chuyển pha diễn ra êm ái hơn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ct-11-chuan",
+          "label_vi": "Giữ vững nền gốc trước các ảnh hưởng pha tạp",
+          "facts": {
+            "evaluating_early_foundation": true,
+            "foundation_neglected": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "ct-11-dao-chieu",
+          "label_vi": "Phần nền ban đầu chịu xao động hoặc bị bỏ quên",
+          "facts": {
+            "evaluating_early_foundation": true,
+            "foundation_neglected": true
+          },
+          "expect_reversed": true
+        }
+      ]
     }
   ]
 }
