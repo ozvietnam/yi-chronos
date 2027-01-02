@@ -260,6 +260,7 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     expect(guong).not.toBeNull();
     expect(luoi).not.toBeNull();
     expect(guong.querySelectorAll(".tc-guong-list li")).toHaveLength(3);
+    expect(guong.textContent).toContain("không thay thế quyết định thực tế của bạn");
     expect(guong.textContent).not.toMatch(/nữ mệnh|khắc chồng/i);
     expect(guong.textContent).toContain("Tự lập, quyết đoán và rõ ràng.");
     // Gương Bản Ngã bắt buộc đứng TRƯỚC LaSoLuoi trong thứ tự tài liệu
@@ -306,5 +307,89 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     expect(root.classList.contains("tc-large-font")).toBe(true);
     expect(root.style.getPropertyValue("--reading-scale")).toBe("1.15");
     expect(host.querySelector('[data-test="kmc-large-font-hint"]')).not.toBeNull();
+  });
+
+  it("P1: cô lập localStorage KhayMotCham theo user_id, không rò chéo giữa User A & User B cùng person_key='self'", async () => {
+    const auth = await import("../stores/authStore.js");
+    const userStore = await import("../stores/userDataStore.js");
+    auth.currentUser.value = { user_id: 101, display_name: "User A", role: "user" };
+    auth.sessionToken.value = "tok-a";
+    userStore.apiPersons.value = [
+      { person_key: "self", name: "User A", relationship: "self", gender: "nam", birth_datetime_local: "1990-01-01T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    userStore.apiActivePersonKey.value = "self";
+    await mountWithMock({
+      tomTat: {
+        nam_am: "Kỷ Tỵ",
+        cuc: "Mộc Tam Cục",
+        bon_the: [{ ma: "cot_cach", tieu_de: "Tính cách", cung_goc: "menh", tom_tat: ["Ổn định."], tu_soi: "?", nguon: [] }],
+      },
+    });
+    await flush();
+
+    // User A chọn tỉnh Hồ Chí Minh -> lưu vào u_101_self, KHÔNG ghi vào key trần :self
+    const selA = host.querySelector('[data-test="kmc-province-select"]');
+    expect(selA).not.toBeNull();
+    selA.value = "Hồ Chí Minh";
+    selA.dispatchEvent(new Event("change"));
+    await flush();
+    expect(window.localStorage.getItem("yi.mot-cham.v1:self")).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem("yi.mot-cham.v1:u_101_self") || "{}").birthProvince).toBe("Hồ Chí Minh");
+
+    // Đổi sang User B cũng có person_key="self" -> không đọc phải tỉnh của User A
+    auth.currentUser.value = { user_id: 202, display_name: "User B", role: "user" };
+    auth.sessionToken.value = "tok-b";
+    userStore.apiPersons.value = [
+      { person_key: "self", name: "User B", relationship: "self", gender: "nữ", birth_datetime_local: "1992-02-02T09:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    userStore.apiActivePersonKey.value = "self";
+    await flush();
+    const selB = host.querySelector('[data-test="kmc-province-select"]');
+    expect(selB.value).toBe("");
+
+    // Không có user_id dù isAuthenticated=true -> dùng anon_self và không ghi localStorage
+    auth.currentUser.value = { display_name: "User Khong ID", role: "user" };
+    await flush();
+    const selAnon = host.querySelector('[data-test="kmc-province-select"]');
+    selAnon.value = "Hà Nội";
+    selAnon.dispatchEvent(new Event("change"));
+    await flush();
+    expect(window.localStorage.getItem("yi.mot-cham.v1:anon_self")).toBeNull();
+
+    // Quay lại User A -> khôi phục lại Hồ Chí Minh từ yi.mot-cham.v1:u_101_self (đồng bộ cả TrangChu)
+    auth.currentUser.value = { user_id: 101, display_name: "User A", role: "user" };
+    auth.sessionToken.value = "tok-a";
+    userStore.apiPersons.value = [
+      { person_key: "self", name: "User A", relationship: "self", gender: "nam", birth_datetime_local: "1990-01-01T08:00:00", timezone: "Asia/Ho_Chi_Minh" },
+    ];
+    userStore.apiActivePersonKey.value = "self";
+    await flush();
+    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("Hồ Chí Minh");
+
+    // Dọn store sau ca test
+    auth.currentUser.value = null;
+    auth.sessionToken.value = null;
+    userStore.apiPersons.value = [];
+    userStore.apiActivePersonKey.value = null;
+  });
+
+  it("P2: sự kiện yi:open-soulmate-profile cuộn và focus an toàn tới #khay-mot-cham", async () => {
+    await mountWithMock({
+      tomTat: {
+        nam_am: "Canh Ngọ",
+        cuc: "Thổ Ngũ Cục",
+        bon_the: [{ ma: "cot_cach", tieu_de: "Tính cách", cung_goc: "menh", tom_tat: ["Tự chủ."], tu_soi: "?", nguon: [] }],
+      },
+    });
+    await submitBirth({ gioi: "nam", y: "1990" });
+
+    Element.prototype.scrollIntoView.mockClear();
+    window.dispatchEvent(new CustomEvent("yi:open-soulmate-profile"));
+    await flush();
+
+    const wrap = host.querySelector("#khay-mot-cham");
+    expect(wrap).not.toBeNull();
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(wrap.contains(document.activeElement)).toBe(true);
   });
 });

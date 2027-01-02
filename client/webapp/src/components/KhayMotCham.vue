@@ -134,7 +134,7 @@ let alive = true;
 let feedbackSeq = 0;
 
 function readStorage(key) {
-  if (typeof window === "undefined") return {};
+  if (typeof window === "undefined" || String(key || "").includes(":anon_")) return {};
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return {};
@@ -146,7 +146,7 @@ function readStorage(key) {
 }
 
 function writeStorage(key, payload) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || String(key || "").includes(":anon_")) return;
   try {
     window.localStorage.setItem(key, JSON.stringify(payload));
   } catch {

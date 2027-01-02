@@ -1266,9 +1266,7 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   .app-shell:has(.ht-shell) .main-tabs,
   .app-shell:has(.ht-shell) .lbnm,
   .app-shell:has(.ht-shell) .url-birth-banner,
-  .app-shell:has(.ht-shell) .rc-root,
-  .app-shell:has(.ht-shell) .hermes-fab,
-  .app-shell:has(.ht-shell) .hermes-overlay {
+  .app-shell:has(.ht-shell) .rc-root {
     display: none !important;
   }
 }

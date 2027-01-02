@@ -4,8 +4,8 @@
  * bấm một nút là có lá số bằng lời thường, không cần tài khoản. Người đã có hồ sơ thì thấy luôn
  * lá số của mình. Phần đọc lấy từ /3-layer/from-birth (mở cho khách, không gọi máy viết).
  */
-import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
-import { isAuthenticated, setupProfile } from "../stores/authStore.js";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { currentUser, isAuthenticated, setupProfile } from "../stores/authStore.js";
 import { activePerson, loadMyPersons, personLabel, persons, setActivePerson } from "../stores/userDataStore.js";
 import { addPerson, updatePerson } from "../stores/profileStore.js";
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
@@ -47,6 +47,7 @@ const ngayDangGo = ref("");   // ngày đã gõ dù chưa chọn giờ, đưa sa
 const vuaDien = ref("");      // giờ vừa nhận về từ "Tìm lại giờ sinh"
 const oKetQua = ref(null);
 const hopLaSoCo = ref(null);
+const khayWrap = ref(null);
 const tranhDangXem = ref(null);
 const van2027Tab = ref("tong-van");
 const tabTongVan = ref(null);
@@ -72,6 +73,40 @@ const { scale: readingScale } = useReadingPrefs();
 const effectiveLargeFont = computed(() => autoLargeFont.value && readingScale.value < 1.15);
 const largeFontStyle = computed(() => (effectiveLargeFont.value ? { "--reading-scale": "1.15" } : undefined));
 
+function sanitizeScopePart(raw, fallback, maxLen = 28) {
+  const cleaned = String(raw ?? "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
+  return (cleaned || fallback).slice(0, maxLen);
+}
+
+const khayScopeKey = computed(() => {
+  const safePersonKey = sanitizeScopePart(
+    activePerson.value?.person_key || activePerson.value?.id,
+    "self",
+    36,
+  );
+  if (isAuthenticated.value) {
+    const rawUserId = currentUser.value?.user_id ?? currentUser.value?.id;
+    const hasUserId = rawUserId !== null && rawUserId !== undefined && String(rawUserId).trim() !== "";
+    if (hasUserId) {
+      return `u_${sanitizeScopePart(rawUserId, "0", 24)}_${safePersonKey}`;
+    }
+    return `anon_${safePersonKey}`;
+  }
+  return `guest_${safePersonKey}`;
+});
+
+function readKhayStorage(scopeKey) {
+  if (typeof window === "undefined" || !scopeKey || scopeKey.startsWith("anon_")) return {};
+  try {
+    const raw = window.localStorage.getItem(`yi.mot-cham.v1:${scopeKey}`);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 const concernChon = ref("");
 const tinhChon = ref("");
 const tinhDaChon = ref(false);
@@ -82,14 +117,19 @@ const tinhHienTai = computed(() => (
 ));
 const khayDomain = computed(() => concernToDomain(concernChon.value, "tong_quan"));
 
-watch(
-  () => activePerson.value?.person_key || activePerson.value?.id || "",
-  () => {
-    concernChon.value = "";
+function hydrateKhayFromScope(scopeKey) {
+  const stored = readKhayStorage(scopeKey);
+  concernChon.value = typeof stored.concern === "string" ? stored.concern.trim() : "";
+  if (typeof stored.birthProvince === "string") {
+    tinhChon.value = stored.birthProvince.trim();
+    tinhDaChon.value = true;
+  } else {
     tinhChon.value = "";
     tinhDaChon.value = false;
-  },
-);
+  }
+}
+
+watch(khayScopeKey, hydrateKhayFromScope, { immediate: true });
 
 function onKhayConcern(val) {
   concernChon.value = String(val || "");
@@ -102,6 +142,15 @@ function onKhayProvince(val) {
   if (!isAuthenticated.value && activePerson.value?.id) {
     updatePerson(activePerson.value.id, { birth_province: next });
   }
+}
+
+async function onOpenSoulmateProfile() {
+  await nextTick();
+  const el = khayWrap.value || document.getElementById("khay-mot-cham");
+  if (!el) return;
+  el.scrollIntoView?.({ behavior: "smooth", block: "center" });
+  const target = el.querySelector("button:not([disabled]), select:not([disabled]), [tabindex]") || el;
+  target?.focus?.({ preventScroll: true });
 }
 
 function lamSachVanBan(s) {
@@ -237,6 +286,10 @@ async function tai() {
 }
 onMounted(() => {
   moO();
+  window.addEventListener("yi:open-soulmate-profile", onOpenSoulmateProfile);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("yi:open-soulmate-profile", onOpenSoulmateProfile);
 });
 watch(
   [
@@ -430,6 +483,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
               <span>{{ item.text }}</span>
             </li>
           </ol>
+          <p class="tc-guong-note">Mỗi góc nhìn là lời gợi mở để tự soi, không thay thế quyết định thực tế của bạn.</p>
         </section>
 
         <BonTheKetQua
@@ -446,15 +500,23 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           <button type="button" class="tc-cung-jump" @click="toiCungVuaMo">Đi tới cung {{ cungVuaMo.ten }} ↓</button>
         </p>
 
-        <KhayMotCham
-          :active-person="activePerson"
-          :person-key="activePerson?.person_key || activePerson?.id || ''"
-          :concern="concernChon"
-          :birth-province="tinhHienTai"
-          :domain="khayDomain"
-          @update:concern="onKhayConcern"
-          @update:birth-province="onKhayProvince"
-        />
+        <section
+          id="khay-mot-cham"
+          ref="khayWrap"
+          class="tc-khay-wrap"
+          tabindex="-1"
+          aria-label="Hồ sơ & tùy chỉnh một chạm"
+        >
+          <KhayMotCham
+            :active-person="activePerson"
+            :person-key="khayScopeKey"
+            :concern="concernChon"
+            :birth-province="tinhHienTai"
+            :domain="khayDomain"
+            @update:concern="onKhayConcern"
+            @update:birth-province="onKhayProvince"
+          />
+        </section>
 
         <PheuMoKhoa
           :tom-tat="ketQua.tom_tat_doi_thuong"
@@ -1177,14 +1239,26 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
     padding: 0 16px;
   }
 }
-.tc-large-font .tc-lead {
-  font-size: calc(0.96rem * var(--reading-scale, 1.15));
+.tc-lead {
+  font-size: calc(0.96rem * var(--reading-scale, 1));
 }
-.tc-large-font .tc-star-line {
-  font-size: calc(0.94rem * var(--reading-scale, 1.15));
+.tc-star-line {
+  font-size: calc(0.94rem * var(--reading-scale, 1));
 }
-.tc-large-font .tc-tet-copy p {
-  font-size: calc(0.92rem * var(--reading-scale, 1.15));
+.tc-tet-copy p {
+  font-size: calc(0.92rem * var(--reading-scale, 1));
+}
+.tc-khay-wrap {
+  scroll-margin-top: 72px;
+}
+.tc-khay-wrap:focus {
+  outline: none;
+}
+.tc-guong-note {
+  margin: 4px 0 0;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-text-dim);
 }
 .tc-guong {
   display: flex;
