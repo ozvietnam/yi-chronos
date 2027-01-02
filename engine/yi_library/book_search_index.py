@@ -38,7 +38,7 @@ from engine.yi_library.unified_catalog import (
 
 logger = logging.getLogger(__name__)
 
-_CACHE_SCHEMA_VERSION = "5"
+_CACHE_SCHEMA_VERSION = "6"
 _MAX_SECTION_CHARS = 24_000
 _VIRTUAL_PAGE_CHARS = 2_500
 _MIN_PERSIST_BOOKS = 50
@@ -52,6 +52,7 @@ _PAGE_TAG_RE = re.compile(r"<!--\s*page\s+(\d{1,6})\s*-->", re.IGNORECASE)
 _SOL_HASH_RE = re.compile(r"^[ \t]*#+[ \t]+", re.MULTILINE)
 _INLINE_MD_DROP_RE = re.compile(r"\*\*|__|[*`]")
 _WORD_PREFILTER_RE = re.compile(r"[^\W_]{2,}", re.UNICODE)
+_SEARCH_TOKEN_CHAR_RE = re.compile(r"[^\W_]", re.UNICODE)
 _PLAIN_SPACE_RE = re.compile(r"[ \t\r\n]+")
 
 
@@ -86,8 +87,12 @@ class _IndexedBook:
     raw_text: str | None = None
     clean_text: str | None = None
     clean_lower: str | None = None
+    clean_folded: str | None = None
+    clean_folded_map: list[int] | None = None
     plain_norm: str | None = None
     plain_map: list[int] | None = None
+    plain_folded: str | None = None
+    plain_folded_map: list[int] | None = None
     loc_map: _BookLocationMap | None = None
 
 
@@ -203,6 +208,42 @@ def _fast_clean_nfc(raw: str) -> str:
     if not unicodedata.is_normalized("NFC", clean):
         clean = unicodedata.normalize("NFC", clean)
     return clean
+
+
+def _fold_vi(text: str) -> str:
+    """Bỏ dấu tiếng Việt (NFD + `đ/Đ` -> `d`) và hạ chữ thường để tra không dấu đối xứng."""
+    if not text:
+        return ""
+    s = text.replace("đ", "d").replace("Đ", "d")
+    if not s.isascii():
+        s = unicodedata.normalize("NFD", s)
+        s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return s.lower()
+
+
+def _fold_vi_with_map(text: str) -> tuple[str, list[int] | None]:
+    """Bỏ dấu tiếng Việt kèm bảng ánh xạ chỉ số ký tự gốc nếu độ dài sau fold bị thay đổi."""
+    folded = _fold_vi(text)
+    if len(folded) == len(text):
+        return folded, None
+    out_chars: list[str] = []
+    out_map: list[int] = []
+    for idx_ch, ch in enumerate(text):
+        for sub in _fold_vi(ch):
+            out_chars.append(sub)
+            out_map.append(idx_ch)
+    return "".join(out_chars), out_map
+
+
+def _get_clean_folded_and_map(idx: _CorpusSearchIndex, entry: _IndexedBook) -> tuple[str, list[int] | None]:
+    """Tính lười bản bỏ dấu tiếng Việt của `clean_text` (giữ nguyên `clean_offset` gốc)."""
+    if entry.clean_folded is not None:
+        return entry.clean_folded, entry.clean_folded_map
+    _, clean_text, _ = _ensure_book_texts(idx, entry)
+    with idx.loc_lock:
+        if entry.clean_folded is None:
+            entry.clean_folded, entry.clean_folded_map = _fold_vi_with_map(clean_text)
+        return entry.clean_folded, entry.clean_folded_map
 
 
 def _collapse_for_plain_index(clean_text: str) -> str:
@@ -442,6 +483,17 @@ def _get_plain_norm_and_map(idx: _CorpusSearchIndex, entry: _IndexedBook) -> tup
         return entry.plain_norm, entry.plain_map
 
 
+def _get_plain_folded_and_map(idx: _CorpusSearchIndex, entry: _IndexedBook) -> tuple[str, list[int], list[int] | None]:
+    """Tính lười văn bản phẳng đã bỏ dấu tiếng Việt kèm ánh xạ về `plain_norm` / `clean_offset`."""
+    p_text, p_map = _get_plain_norm_and_map(idx, entry)
+    if entry.plain_folded is not None:
+        return entry.plain_folded, p_map, entry.plain_folded_map
+    with idx.loc_lock:
+        if entry.plain_folded is None:
+            entry.plain_folded, entry.plain_folded_map = _fold_vi_with_map(p_text)
+        return entry.plain_folded, p_map, entry.plain_folded_map
+
+
 def _sig_digest(sig: tuple[Any, ...], root: Path, public_only: bool) -> str:
     payload = json.dumps(
         {
@@ -535,13 +587,14 @@ def _build_fts_connection_and_persist(
     *,
     db_path: Path | None,
 ) -> sqlite3.Connection | None:
-    """Dựng bảng SQLite FTS5 `tokenize='trigram'` trong RAM (và ghi nguyên tử xuống `db_path`)."""
+    """Dựng bảng SQLite FTS5 `content=''` 2 cột (`content`, `content_folded`, `tokenize='trigram'`)."""
     entries = idx_obj.entries
-    fts_rows: list[tuple[int, str]] = []
+    fts_rows: list[tuple[int, str, str]] = []
     meta_rows: list[tuple[Any, ...]] = []
     for e in entries:
         _, clean_text, _ = _ensure_book_texts(idx_obj, e)
-        fts_rows.append((e.doc_idx, _collapse_for_plain_index(clean_text)))
+        plain_lower = _collapse_for_plain_index(clean_text).lower()
+        fts_rows.append((e.doc_idx, plain_lower, _fold_vi(plain_lower)))
         meta_rows.append(
             (
                 e.doc_idx,
@@ -597,7 +650,7 @@ def _build_fts_connection_and_persist(
                     """
                 )
                 wconn.execute(
-                    "CREATE VIRTUAL TABLE books_fts USING fts5(doc_idx UNINDEXED, content, tokenize='trigram')"
+                    "CREATE VIRTUAL TABLE books_fts USING fts5(content, content_folded, content='', tokenize='trigram')"
                 )
                 with wconn:
                     wconn.executemany(
@@ -613,7 +666,10 @@ def _build_fts_connection_and_persist(
                         "INSERT INTO books_meta VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         meta_rows,
                     )
-                    wconn.executemany("INSERT INTO books_fts (doc_idx, content) VALUES (?, ?)", fts_rows)
+                    wconn.executemany(
+                        "INSERT INTO books_fts (rowid, content, content_folded) VALUES (?, ?, ?)",
+                        fts_rows,
+                    )
             finally:
                 wconn.close()
             os.replace(tmp_path, db_path)
@@ -637,9 +693,12 @@ def _build_fts_connection_and_persist(
                     pass
 
     mconn = sqlite3.connect(":memory:", check_same_thread=False)
-    mconn.execute("CREATE VIRTUAL TABLE books_fts USING fts5(doc_idx UNINDEXED, content, tokenize='trigram')")
+    mconn.execute("CREATE VIRTUAL TABLE books_fts USING fts5(content, content_folded, content='', tokenize='trigram')")
     with mconn:
-        mconn.executemany("INSERT INTO books_fts (doc_idx, content) VALUES (?, ?)", fts_rows)
+        mconn.executemany(
+            "INSERT INTO books_fts (rowid, content, content_folded) VALUES (?, ?, ?)",
+            fts_rows,
+        )
     return mconn
 
 
@@ -819,22 +878,48 @@ def _entry_matches_filters(
     return True
 
 
+def _query_fts_doc_idxs(
+    idx: _CorpusSearchIndex,
+    column: str,
+    query_for_trigram: str,
+) -> set[int] | None:
+    """Truy vấn FTS5 trên cột `content` hoặc `content_folded`; trả `None` nếu không khả dụng."""
+    q_tri = _collapse_for_plain_index(query_for_trigram).lower()
+    if len(q_tri) < 3:
+        return None
+    with idx.fts_lock:
+        conn = idx.fts_conn
+        if conn is None:
+            return None
+        escaped_phrase = f'{column}:"' + q_tri.replace('"', '""') + '"'
+        try:
+            rows = conn.execute(
+                "SELECT rowid FROM books_fts WHERE books_fts MATCH ? ORDER BY rowid",
+                (escaped_phrase,),
+            ).fetchall()
+            return {int(r[0]) for r in rows}
+        except sqlite3.Error:
+            return None
+
+
 def _query_candidate_entries(
     idx: _CorpusSearchIndex,
     query_for_trigram: str,
     *,
+    query_folded_for_trigram: str | None = None,
     book_id: str | None = None,
     subject_id: str | None = None,
     school: str | None = None,
-) -> tuple[_IndexedBook, ...]:
-    """Lọc danh sách sách ứng viên bằng FTS5 `trigram` (O(1) khi >= 3 ký tự) hoặc bộ nhớ RAM."""
+) -> tuple[tuple[_IndexedBook, ...], tuple[_IndexedBook, ...]]:
+    """Lọc sách ứng viên `(exact_candidates, folded_candidates)` bằng FTS5 `trigram` 2 cột."""
     if book_id is not None:
         entry = idx.by_id.get(book_id)
         if entry is None:
-            return ()
+            return (), ()
         if not _entry_matches_filters(entry, subject_filter=subject_id, school_filter=school):
-            return ()
-        return (entry,)
+            return (), ()
+        single = (entry,)
+        return single, (single if query_folded_for_trigram is not None else ())
 
     base = idx.entries
     if subject_id is not None or school is not None:
@@ -844,24 +929,15 @@ def _query_candidate_entries(
             if _entry_matches_filters(e, subject_filter=subject_id, school_filter=school)
         )
     if not base:
-        return ()
+        return (), ()
 
-    q_tri = _collapse_for_plain_index(query_for_trigram)
-    if len(q_tri) >= 3:
-        with idx.fts_lock:
-            conn = idx.fts_conn
-            if conn is not None:
-                escaped_phrase = '"' + q_tri.replace('"', '""') + '"'
-                try:
-                    rows = conn.execute(
-                        "SELECT doc_idx FROM books_fts WHERE books_fts MATCH ? ORDER BY doc_idx",
-                        (escaped_phrase,),
-                    ).fetchall()
-                    matched_ids = {int(r[0]) for r in rows}
-                    return tuple(e for e in base if e.doc_idx in matched_ids)
-                except sqlite3.Error:
-                    pass
-    return base
+    exact_ids = _query_fts_doc_idxs(idx, "content", query_for_trigram)
+    exact_candidates = base if exact_ids is None else tuple(e for e in base if e.doc_idx in exact_ids)
+    if query_folded_for_trigram is None:
+        return exact_candidates, ()
+    folded_ids = _query_fts_doc_idxs(idx, "content_folded", query_folded_for_trigram)
+    folded_candidates = base if folded_ids is None else tuple(e for e in base if e.doc_idx in folded_ids)
+    return exact_candidates, folded_candidates
 
 
 def _format_hit(
@@ -920,6 +996,29 @@ def _find_exact_positions(
     return positions
 
 
+def _find_folded_positions(
+    idx: _CorpusSearchIndex,
+    entry: _IndexedBook,
+    q_folded: str,
+    *,
+    per_book_cap: int,
+    exclude_positions: set[int] | None = None,
+) -> list[int]:
+    positions: list[int] = []
+    text_folded, f_map = _get_clean_folded_and_map(idx, entry)
+    cur = 0
+    q_len = len(q_folded)
+    while len(positions) < per_book_cap:
+        pos = text_folded.find(q_folded, cur)
+        if pos < 0:
+            break
+        clean_pos = f_map[pos] if f_map is not None else pos
+        if exclude_positions is None or clean_pos not in exclude_positions:
+            positions.append(clean_pos)
+        cur = pos + q_len
+    return positions
+
+
 def _prepare_search_context(
     raw_query: str,
     *,
@@ -934,16 +1033,16 @@ def _prepare_search_context(
     validate_book_id_fn: Callable[[Path, str], Path | None],
     load_markdown_fn: Callable[[str, bool], str | None] | None,
     use_plain_for_trigram: bool,
-) -> tuple[str, str, int, _CorpusSearchIndex, tuple[_IndexedBook, ...]] | None:
-    """Chuẩn hóa truy vấn, kiểm tra quyền/đường dẫn sách và lọc danh sách ứng viên."""
+) -> tuple[str, str, str, str, int, _CorpusSearchIndex, tuple[_IndexedBook, ...], tuple[_IndexedBook, ...]] | None:
+    """Chuẩn hóa truy vấn, chặn chuỗi rỗng/chỉ dấu câu, kiểm quyền sách và lọc ứng viên."""
     if not raw_query:
         return None
     q_norm = unicodedata.normalize("NFC", raw_query.replace("\x00", "").strip())[:_MAX_QUERY_CHARS]
     if len(q_norm) < 2:
         return None
-    q_lower = q_norm.lower()
-    q_plain = _collapse_for_plain_index(q_lower)
-    safe_max = max(1, min(int(max_results), _MAX_RESULTS_CAP))
+    first_tok = _SEARCH_TOKEN_CHAR_RE.search(q_norm)
+    if first_tok is None:
+        return None
 
     clean_book_id: str | None = None
     if book_id is not None and str(book_id).strip():
@@ -951,6 +1050,15 @@ def _prepare_search_context(
         if validate_book_id_fn(root, clean_cand) is None:
             return None
         clean_book_id = clean_cand
+    if clean_book_id is None and _SEARCH_TOKEN_CHAR_RE.search(q_norm, first_tok.end()) is None:
+        return None
+
+    q_lower = q_norm.lower()
+    q_plain = _collapse_for_plain_index(q_lower)
+    q_folded = _fold_vi(q_lower)
+    q_plain_folded = _fold_vi(q_plain)
+    use_folded = q_lower == q_folded
+    safe_max = max(1, min(int(max_results), _MAX_RESULTS_CAP))
     clean_subj = normalize_book_filter_token(subject_id) if (subject_id and str(subject_id).strip()) else None
     clean_school = normalize_book_filter_token(school) if (school and str(school).strip()) else None
 
@@ -962,15 +1070,17 @@ def _prepare_search_context(
         load_markdown_fn=load_markdown_fn,
         sync_fts=False,
     )
-    tri_query = (q_plain or q_lower) if use_plain_for_trigram else q_lower
-    candidates = _query_candidate_entries(
+    tri_exact = (q_plain or q_lower) if use_plain_for_trigram else q_lower
+    tri_folded = ((q_plain_folded or q_folded) if use_plain_for_trigram else q_folded) if use_folded else None
+    exact_candidates, folded_candidates = _query_candidate_entries(
         idx,
-        tri_query,
+        tri_exact,
+        query_folded_for_trigram=tri_folded,
         book_id=clean_book_id,
         subject_id=clean_subj,
         school=clean_school,
     )
-    return q_lower, q_plain, safe_max, idx, candidates
+    return q_lower, q_plain, q_folded, q_plain_folded, safe_max, idx, exact_candidates, folded_candidates
 
 
 def search_books_indexed(
@@ -988,7 +1098,7 @@ def search_books_indexed(
     validate_book_id_fn: Callable[[Path, str], Path | None],
     load_markdown_fn: Callable[[str, bool], str | None] | None = None,
 ) -> list[dict[str, Any]]:
-    """Tra cứu toàn văn tốc độ cao, giữ nguyên hợp đồng `offset` & lọc bản quyền fail-closed."""
+    """Tra cứu toàn văn tốc độ cao, hỗ trợ không dấu (NFD + `đ->d`) và lọc bản quyền fail-closed."""
     ctx = _prepare_search_context(
         query,
         max_results=max_results,
@@ -1005,14 +1115,20 @@ def search_books_indexed(
     )
     if ctx is None:
         return []
-    q_lower, _, safe_max, idx, candidates = ctx
+    q_lower, _, q_folded, _, safe_max, idx, exact_candidates, folded_candidates = ctx
 
     results: list[dict[str, Any]] = []
+    seen_pos: dict[str, set[int]] = {}
     q_len = len(q_lower)
-    for entry in candidates:
+    for entry in exact_candidates:
         if public_only and not entry.public_domain:
             continue
-        for pos in _find_exact_positions(idx, entry, q_lower, per_book_cap=3):
+        positions = _find_exact_positions(idx, entry, q_lower, per_book_cap=3)
+        if not positions:
+            continue
+        seen = seen_pos.setdefault(entry.book_id, set())
+        for pos in positions:
+            seen.add(pos)
             results.append(
                 _format_hit(
                     idx,
@@ -1025,6 +1141,36 @@ def search_books_indexed(
             )
             if len(results) >= safe_max:
                 return results
+
+    if folded_candidates and len(results) < safe_max:
+        qf_len = len(q_folded)
+        for entry in folded_candidates:
+            if public_only and not entry.public_domain:
+                continue
+            seen = seen_pos.get(entry.book_id)
+            remain = 3 - (len(seen) if seen else 0)
+            if remain <= 0:
+                continue
+            for pos in _find_folded_positions(
+                idx,
+                entry,
+                q_folded,
+                per_book_cap=remain,
+                exclude_positions=seen,
+            ):
+                seen_pos.setdefault(entry.book_id, set()).add(pos)
+                results.append(
+                    _format_hit(
+                        idx,
+                        entry,
+                        pos=pos,
+                        q_len=qf_len,
+                        clean_snippet_fn=clean_snippet_fn,
+                        match_kind="folded",
+                    )
+                )
+                if len(results) >= safe_max:
+                    return results
     return results
 
 
@@ -1045,8 +1191,8 @@ def locate_quote_indexed(
 ) -> list[dict[str, Any]]:
     """Tra trực tiếp đoạn trích -> `(book_id, chapter, chapter_index, page, line)`.
 
-    Ưu tiên khớp nguyên văn trước; nếu trích đoạn băng qua đánh dấu Markdown (`**`, `*`, `` ` ``,
-    xuống dòng) thì tự động dò tiếp trên văn bản phẳng đã chuẩn hóa để modal nhảy đúng trang.
+    Ưu tiên khớp nguyên văn trước; hỗ trợ băng qua đánh dấu Markdown (`**`, `*`, `` ` ``,
+    xuống dòng) và khớp bỏ dấu tiếng Việt (NFD + `đ->d`) khi truy vấn không có dấu.
     """
     ctx = _prepare_search_context(
         quote_text,
@@ -1064,20 +1210,23 @@ def locate_quote_indexed(
     )
     if ctx is None:
         return []
-    q_lower, q_plain, safe_max, idx, candidates = ctx
-    need_cold_word_prefilter = len(candidates) > 20 and idx.fts_conn is None
-    prefilter_words = _WORD_PREFILTER_RE.findall(q_plain) if need_cold_word_prefilter else []
+    q_lower, q_plain, q_folded, q_plain_folded, safe_max, idx, exact_candidates, folded_candidates = ctx
+    need_exact_prefilter = len(exact_candidates) > 20 and (idx.fts_conn is None or len(q_plain) < 3)
+    prefilter_exact = _WORD_PREFILTER_RE.findall(q_plain) if need_exact_prefilter else []
 
     exact_hits: list[dict[str, Any]] = []
     norm_hits: list[dict[str, Any]] = []
+    seen_pos: dict[str, set[int]] = {}
     q_len = len(q_lower)
 
-    for entry in candidates:
+    for entry in exact_candidates:
         if public_only and not entry.public_domain:
             continue
         exact_positions = _find_exact_positions(idx, entry, q_lower, per_book_cap=2)
         if exact_positions:
+            seen = seen_pos.setdefault(entry.book_id, set())
             for pos in exact_positions:
+                seen.add(pos)
                 exact_hits.append(
                     _format_hit(
                         idx,
@@ -1093,14 +1242,15 @@ def locate_quote_indexed(
             continue
 
         if len(q_plain) >= 2 and len(norm_hits) < safe_max:
-            if prefilter_words:
+            if prefilter_exact:
                 _, _, text_lower = _ensure_book_texts(idx, entry)
-                if not all(w in text_lower for w in prefilter_words):
+                if not all(w in text_lower for w in prefilter_exact):
                     continue
             p_text, p_map = _get_plain_norm_and_map(idx, entry)
             p_pos = p_text.find(q_plain)
             if p_pos >= 0 and p_pos < len(p_map):
                 clean_pos = p_map[p_pos]
+                seen_pos.setdefault(entry.book_id, set()).add(clean_pos)
                 norm_hits.append(
                     _format_hit(
                         idx,
@@ -1112,8 +1262,76 @@ def locate_quote_indexed(
                     )
                 )
 
-    combined = exact_hits + norm_hits
-    return combined[:safe_max]
+    combined_exact = exact_hits + norm_hits
+    if not folded_candidates or len(combined_exact) >= safe_max:
+        return combined_exact[:safe_max]
+
+    need_folded_prefilter = len(folded_candidates) > 20 and (idx.fts_conn is None or len(q_plain_folded) < 3)
+    prefilter_folded = _WORD_PREFILTER_RE.findall(q_plain_folded) if need_folded_prefilter else []
+    folded_hits: list[dict[str, Any]] = []
+    norm_folded_hits: list[dict[str, Any]] = []
+    qf_len = len(q_folded)
+
+    for entry in folded_candidates:
+        if public_only and not entry.public_domain:
+            continue
+        seen = seen_pos.get(entry.book_id)
+        remain = 2 - (len(seen) if seen else 0)
+        if remain <= 0:
+            continue
+        f_positions = _find_folded_positions(
+            idx,
+            entry,
+            q_folded,
+            per_book_cap=remain,
+            exclude_positions=seen,
+        )
+        if f_positions:
+            seen_b = seen_pos.setdefault(entry.book_id, set())
+            for pos in f_positions:
+                seen_b.add(pos)
+                folded_hits.append(
+                    _format_hit(
+                        idx,
+                        entry,
+                        pos=pos,
+                        q_len=qf_len,
+                        clean_snippet_fn=clean_snippet_fn,
+                        match_kind="folded",
+                    )
+                )
+            if len(combined_exact) + len(folded_hits) >= safe_max:
+                break
+            continue
+
+        if (
+            not seen
+            and len(q_plain_folded) >= 2
+            and len(combined_exact) + len(folded_hits) + len(norm_folded_hits) < safe_max
+        ):
+            if prefilter_folded:
+                text_folded, _ = _get_clean_folded_and_map(idx, entry)
+                if not all(w in text_folded for w in prefilter_folded):
+                    continue
+            pf_text, p_map, pf_map = _get_plain_folded_and_map(idx, entry)
+            pf_pos = pf_text.find(q_plain_folded)
+            if pf_pos >= 0:
+                orig_p_pos = pf_map[pf_pos] if pf_map is not None else pf_pos
+                if orig_p_pos < len(p_map):
+                    clean_pos = p_map[orig_p_pos]
+                    seen_pos.setdefault(entry.book_id, set()).add(clean_pos)
+                    norm_folded_hits.append(
+                        _format_hit(
+                            idx,
+                            entry,
+                            pos=clean_pos,
+                            q_len=len(q_plain_folded),
+                            clean_snippet_fn=clean_snippet_fn,
+                            match_kind="normalized_folded",
+                        )
+                    )
+
+    return (combined_exact + folded_hits + norm_folded_hits)[:safe_max]
 
 
 def warm_search_index_corpus(

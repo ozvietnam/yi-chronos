@@ -406,3 +406,157 @@ def test_than_so_tu_vi_bat_tu_school_index_under_300ms(monkeypatch) -> None:
     assert not any(t.name.startswith("yi-fts-build-") and t.is_alive() for t in threading.enumerate())
 
 
+def test_non_token_queries_short_circuit_and_never_scan_corpus(tmp_path: Path, monkeypatch) -> None:
+    """Hồi quy [P1-LOCATE-NEW]: `q=%'`, dấu câu thuần, 1 ký tự chữ + dấu câu trả rỗng < 50ms."""
+    root = tmp_path / "restored_books"
+    root.mkdir()
+    _write_fixture_book(
+        root,
+        "sach-khong-duoc-quet-pd",
+        "# Chương 1\n\n<!-- page 1 -->\nNội dung có ký tự % và dấu nháy ' để kiểm thử.\n",
+    )
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: root)
+    restored_books.clear_list_books_cache()
+    monkeypatch.setattr(
+        bsi,
+        "_ensure_book_texts",
+        lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError("Không được đọc sách cho truy vấn rác")),
+    )
+    client = TestClient(app)
+
+    for junk_q in ("%'", "%%'", "'%", "''", "...", "!!!", "** __", "---", "a'", "%a", "1%", "   "):
+        for endpoint in ("/api/library/restored-books/locate", "/api/library/restored-books/search"):
+            t0 = time.perf_counter()
+            r = client.get(endpoint, params={"q": junk_q})
+            dt_ms = (time.perf_counter() - t0) * 1000.0
+            assert r.status_code == 200, (endpoint, junk_q)
+            d = r.json()
+            assert d["status"] == "ok" and d["total_hits"] == 0 and d["hits"] == [], (endpoint, junk_q, d)
+            assert dt_ms < 50.0, (endpoint, junk_q, dt_ms)
+
+    # Kể cả khi truyền book_id, chuỗi 0 token chữ/số vẫn phải thoát sớm
+    r_bid = client.get(
+        "/api/library/restored-books/locate",
+        params={"q": "%'", "book_id": "sach-khong-duoc-quet-pd"},
+    )
+    assert r_bid.status_code == 200 and r_bid.json()["total_hits"] == 0
+
+
+def test_vietnamese_nfd_d_fold_ranking_and_v5_cache_coexistence(tmp_path: Path, monkeypatch) -> None:
+    """Hồi quy [P1-LOCATE-NEW]: fold NFD + `đ/Đ -> d`, ưu tiên exact, giữ nghiêm truy vấn có dấu & v5 cũ."""
+    root = tmp_path / "restored_books"
+    root.mkdir()
+    _write_fixture_book(
+        root,
+        "sach-khong-dau-pd",
+        "# Muc Dau\n\n<!-- page 1 -->\nTu Vi co ban cho nguoi moi.\n",
+        school="tu_vi",
+    )
+    _write_fixture_book(
+        root,
+        "sach-co-dau-pd",
+        (
+            "# Khai Yếu\n\n<!-- page 1 -->\n"
+            "Khoa **Tử** Vi **Đẩu** Số bàn về đường công chức và tham mưu.\n\n"
+            "<!-- page 2 -->\n"
+            "Chuyên khảo TỬ VI và ĐƯỜNG học hỏi, kèm nghĩa tự vị và vãn niên.\n"
+        ),
+        school="tu_vi",
+    )
+    _write_fixture_book(
+        root,
+        "sach-mat-tu-vi",
+        "# Nội bộ\n\n<!-- page 1 -->\nTử Vi Đẩu Số mật không công khai.\n",
+        public_domain=False,
+        spdx="UNKNOWN",
+        school="tu_vi",
+    )
+    # 55 sách đệm để ép ghi đĩa cache SQLite FTS5 v6 `content=''`
+    for i in range(55):
+        _write_fixture_book(root, f"sach-dem-fold-{i:02d}-pd", f"# Mục {i}\n\n<!-- page 1 -->\nĐoạn văn đệm.\n")
+
+    fts_tmp = tmp_path / "fts_v6"
+    fts_tmp.mkdir()
+    stale_v5 = fts_tmp / "yi_restored_search_v5_oldfakehash.sqlite3"
+    stale_v5.write_bytes(b"legacy-v5-cache-untouched")
+
+    monkeypatch.setattr(bsi.tempfile, "gettempdir", lambda: str(fts_tmp))
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: root)
+    restored_books.clear_list_books_cache()
+    assert restored_books.warm_search_index(public_only=True) == 57
+
+    # Kiểm cache v5 cũ không bị chạm/xóa, còn v6 mới được tạo riêng
+    assert stale_v5.read_bytes() == b"legacy-v5-cache-untouched"
+    v6_files = list(fts_tmp.glob("yi_restored_search_v6_*.sqlite3"))
+    assert len(v6_files) == 1
+
+    # Mô phỏng cold worker attach lại v6 RO
+    restored_books.clear_list_books_cache()
+    client = TestClient(app)
+
+    # 1. `Tu Vi` (không dấu): trả cả literal lẫn `Tử Vi` / `TỬ VI`, exact đứng trước, không lộ sách mật
+    r_unacc = client.get("/api/library/restored-books/search", params={"q": "Tu Vi", "max_results": 10}).json()
+    assert r_unacc["total_hits"] >= 3
+    assert r_unacc["hits"][0]["book_id"] == "sach-khong-dau-pd"
+    assert r_unacc["hits"][0]["match_kind"] == "exact"
+    assert any(h["book_id"] == "sach-co-dau-pd" and h["match_kind"] == "folded" for h in r_unacc["hits"])
+    assert not any(h["book_id"] == "sach-mat-tu-vi" for h in r_unacc["hits"])
+
+    # 2. `Dau So` xuyên `**Đẩu** Số` qua /locate (test cả `đ/Đ -> d` lẫn markdown inline)
+    r_loc_ds = client.get("/api/library/restored-books/locate", params={"q": "Dau So"}).json()
+    assert r_loc_ds["total_hits"] == 1
+    assert r_loc_ds["hits"][0]["book_id"] == "sach-co-dau-pd"
+    assert r_loc_ds["hits"][0]["page"] == 1
+    assert r_loc_ds["hits"][0]["match_kind"] == "normalized_folded"
+
+    # 3. `Duong` (không dấu) khớp cả `đường` lẫn `ĐƯỜNG`
+    r_duong = client.get("/api/library/restored-books/search", params={"q": "Duong", "max_results": 10}).json()
+    assert r_duong["total_hits"] >= 2
+    assert all(h["book_id"] == "sach-co-dau-pd" for h in r_duong["hits"])
+
+    # 4. Truy vấn CÓ dấu giữ khớp chặt (không rò sang `tự vị` hay `vãn niên`)
+    r_acc_tv = client.get("/api/library/restored-books/search", params={"q": "Tử Vi", "max_results": 10}).json()
+    assert r_acc_tv["total_hits"] >= 1
+    assert all(h["match_kind"] == "exact" and h["book_id"] == "sach-co-dau-pd" for h in r_acc_tv["hits"])
+    r_acc_vn = client.get("/api/library/restored-books/search", params={"q": "Vân Niên", "max_results": 10}).json()
+    assert r_acc_vn["total_hits"] == 0
+
+    # 5. Kiểm ánh xạ offset an toàn khi văn bản có dấu tổ hợp không gộp sẵn NFC
+    weird_txt = "a x\u0301 Tu\u0309 Vi"
+    folded_w, fmap = bsi._fold_vi_with_map(weird_txt)
+    assert fmap is not None
+    idx_tv = folded_w.find("tu vi")
+    assert idx_tv >= 0 and weird_txt[fmap[idx_tv]] == "T"
+
+
+def test_real_pd_corpus_locate_pct_and_unaccented_tu_vi() -> None:
+    """Đo thật trên kho PD 700+ sách: `locate?q=%'` < 50ms & `search?q=Tu Vi` == 30 hits < 300ms."""
+    restored_books.clear_list_books_cache()
+    assert restored_books.warm_search_index(public_only=True) >= 700
+    client = TestClient(app)
+
+    t_pct = time.perf_counter()
+    r_pct = client.get("/api/library/restored-books/locate", params={"q": "%'"})
+    ms_pct = (time.perf_counter() - t_pct) * 1000.0
+    assert r_pct.status_code == 200 and r_pct.json()["total_hits"] == 0
+    assert ms_pct < 50.0, f"locate?q=%' chậm: {ms_pct:.2f}ms"
+
+    for q, min_hits in (("Tu Vi", 30), ("Tử Vi", 30), ("Duong", 30), ("Dau So", 30)):
+        t0 = time.perf_counter()
+        resp = client.get("/api/library/restored-books/search", params={"q": q, "max_results": 30})
+        dt_ms = (time.perf_counter() - t0) * 1000.0
+        assert resp.status_code == 200
+        assert dt_ms < 300.0, (q, dt_ms)
+        d = resp.json()
+        assert d["total_hits"] >= min_hits, (q, d["total_hits"])
+        assert all(h["public_domain"] is True for h in d["hits"])
+        if q == "Tử Vi":
+            assert all(h["match_kind"] == "exact" for h in d["hits"])
+        if q == "Tu Vi":
+            assert d["hits"][0]["match_kind"] == "exact"
+            assert any(h["match_kind"] == "folded" for h in d["hits"])
+
+    r_loc_ds = client.get("/api/library/restored-books/locate", params={"q": "Dau So", "max_results": 10})
+    assert r_loc_ds.status_code == 200 and r_loc_ds.json()["total_hits"] >= 1
+
+
