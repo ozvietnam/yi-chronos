@@ -375,7 +375,7 @@
       <HolisticTuViPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" :comfort="tuDongPhongChu" @province-change="selectedProvince = $event" />
 
       <!-- 6 quy luật gốc (5 tầng đời thường, mặc định đóng — decisions/0052) -->
-      <DinhLyGocPanel />
+      <DinhLyGocPanel :comfort="tuDongPhongChu" />
 
       <!-- Metadata footer -->
       <footer class="metadata">
