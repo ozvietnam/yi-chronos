@@ -58,17 +58,22 @@ describe("NtTrace3LayerDrawer (Truy xuất 3 lớp tại chỗ · decisions/0059
     expect(host.querySelectorAll(".ntt-source-item").length).toBe(3);
 
     const openBtn = host.querySelector(".ntt-open-book-btn");
+    openBtn.focus();
     openBtn.click();
     await nextTick();
-    const dialog = host.querySelector('[role="dialog"]');
+    await nextTick();
+    const dialog = document.body.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
+    expect(document.activeElement).toBe(dialog.querySelector(".ntt-close-btn"));
     const pdfLink = dialog.querySelector("a.ntt-pdf-cta");
     expect(pdfLink.getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf");
     expect(pdfLink.getAttribute("target")).toBe("_blank");
 
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     await nextTick();
-    expect(host.querySelector('[role="dialog"]')).toBeNull();
+    await nextTick();
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(openBtn);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
