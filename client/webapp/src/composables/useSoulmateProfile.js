@@ -11,6 +11,7 @@
  *   xử lý êm lỗi `429` và mất mạng.
  */
 import { computed, reactive, toValue, watch } from "vue";
+import { sanitizeAwakeningMark } from "../utils/tietKhiAwakening0063.js";
 
 export const STORAGE_PREFIX = "yi_soulmate_layers_v1:";
 export const POSTPONED_PREFIX = "yi_soulmate_postponed_v1:";
@@ -203,7 +204,7 @@ const LAYER_WHITELIST = Object.freeze({
   calibration: new Set(["outcome", "note"]),
   circle: new Set(["label", "relation", "count"]),
   body_mirror: new Set(LAYER8_ALLOWED_KEYS),
-  journal: new Set(["note", "living_space_note", "updated_at"]),
+  journal: new Set(["note", "living_space_note", "awakening", "updated_at"]),
 });
 
 // Bộ nhớ reactive dùng chung theo phạm vi hồ sơ (personId hoặc "guest")
@@ -319,7 +320,7 @@ function hasEnoughContent(ringId, clean) {
         Boolean(clean.sleep_band || clean.energy_level || clean.mirror_present)
       );
     case "journal":
-      return Boolean(clean.note || clean.living_space_note);
+      return Boolean(clean.note || clean.living_space_note || clean.awakening);
     default:
       return false;
   }
@@ -458,6 +459,9 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       } else if (key === "living_space_note") {
         const space = sanitizeText(val, 200);
         if (space) clean.living_space_note = space;
+      } else if (key === "awakening") {
+        const mark = sanitizeAwakeningMark(val);
+        if (mark) clean.awakening = mark;
       } else if (key === "updated_at") {
         const ts = sanitizeTimestamp(val);
         if (ts) clean.updated_at = ts;
@@ -963,6 +967,20 @@ export function useSoulmateProfile(options = {}) {
     };
   }
 
+  function clearLayer(ringId) {
+    if (!RING_MAP.has(ringId)) return false;
+    const info = scopeInfoRef.value;
+    hydrateScope(info);
+    if (!layersByScope[info.scope] || !Object.prototype.hasOwnProperty.call(layersByScope[info.scope], ringId)) {
+      return false;
+    }
+    const nextMap = { ...layersByScope[info.scope] };
+    delete nextMap[ringId];
+    layersByScope[info.scope] = nextMap;
+    if (info.persistLocal) writeLocalLayers(info.scope, nextMap);
+    return true;
+  }
+
   return {
     rings: SOULMATE_RINGS,
     careerRoles: CAREER_ROLES,
@@ -976,6 +994,7 @@ export function useSoulmateProfile(options = {}) {
     nextMissingRing,
     effectiveBirthDate,
     saveLayer,
+    clearLayer,
     postponeRing,
     unpostponeRing,
     clearPostponed,

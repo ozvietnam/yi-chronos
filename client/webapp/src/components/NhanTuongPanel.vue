@@ -38,6 +38,12 @@ import { consumeOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 import LocalSelfMirrorStudio from "./nhanTuong/LocalSelfMirrorStudio.vue";
 import TietKhiGreetingCard from "./nhanTuong/TietKhiGreetingCard.vue";
 import Tang8BatteryAlertCard from "./nhanTuong/Tang8BatteryAlertCard.vue";
+import KheTinhThucAwakeningCard from "./nhanTuong/KheTinhThucAwakeningCard.vue";
+import {
+  KHE_TINH_THUC_MARKS,
+  buildJournalWithAwakening,
+  sanitizeAwakeningMark,
+} from "../utils/tietKhiAwakening0063.js";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 import { foldVi } from "./nhanTuong/foldVi.js";
 
@@ -166,6 +172,41 @@ async function onTietKhiPrefsUpdate(prefs) {
   if (existingCareer.industry) nextCareer.industry = existingCareer.industry;
   if (!nextCareer.role && !nextCareer.industry) return;
   await soulmateProfile.saveLayer("career", nextCareer, {
+    sessionToken: sessionToken.value || "",
+  });
+}
+const awakeningMark = computed(() =>
+  sanitizeAwakeningMark(soulmateProfile.layers.value.journal?.awakening || null),
+);
+const awakeningSummaryLabel = computed(() => {
+  const termLabel = activeTietKhiTermVi.value || "hiện hành";
+  const m = awakeningMark.value;
+  if (m && (!activeTietKhiTermVi.value || m.term_vi === activeTietKhiTermVi.value)) {
+    const hit = KHE_TINH_THUC_MARKS.find((x) => x.id === m.khe_id);
+    if (hit) return `Dưỡng sinh tiết ${m.term_vi} · Đã chạm: ${hit.short_label}`;
+  }
+  return `Dưỡng sinh tiết ${termLabel} & dấu ấn Khe Tỉnh Thức (1 chạm · không lưu ảnh)`;
+});
+async function onAwakeningMark(mark) {
+  const existingJournal = soulmateProfile.layers.value.journal || {};
+  if (!mark) {
+    // Giữ nguyên note & living_space_note nếu người dùng đã viết nhật ký trước đó.
+    const next = {};
+    if (existingJournal.note) next.note = existingJournal.note;
+    if (existingJournal.living_space_note) next.living_space_note = existingJournal.living_space_note;
+    if (next.note || next.living_space_note) {
+      next.updated_at = new Date().toISOString();
+      await soulmateProfile.saveLayer("journal", next, {
+        sessionToken: sessionToken.value || "",
+      });
+    } else {
+      soulmateProfile.clearLayer("journal");
+    }
+    return;
+  }
+  const merged = buildJournalWithAwakening({ existingJournal, mark });
+  if (!merged.ok) return;
+  await soulmateProfile.saveLayer("journal", merged.data, {
     sessionToken: sessionToken.value || "",
   });
 }
@@ -805,6 +846,18 @@ onBeforeUnmount(() => {
             :initial-energy-level="tang8State.energy_level"
             @update-layer8="onTang8Update"
             @open-mirror="openLocalMirrorFromFront"
+          />
+        </div>
+      </details>
+      <details class="nt-tang8-drawer nt-awakening-drawer">
+        <summary>{{ awakeningSummaryLabel }}</summary>
+        <div class="nt-tang8-body">
+          <KheTinhThucAwakeningCard
+            :term-vi="activeTietKhiTermVi"
+            :battery-status="tang8State.battery_status"
+            :initial-mark="awakeningMark"
+            :storage-scope="tietKhiStorageScope"
+            @mark-awakening="onAwakeningMark"
           />
         </div>
       </details>

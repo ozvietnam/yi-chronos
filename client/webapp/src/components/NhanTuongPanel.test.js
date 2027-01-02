@@ -1060,4 +1060,64 @@ describe("NhanTuongPanel", () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it("gắn Dưỡng sinh 24 Tiết khí & Dấu ấn Khe Tỉnh Thức Tầng 9 vào layers.journal.awakening và giữ nguyên note/living_space_note (0063)", async () => {
+    const { resetSoulmateStateForTest, useSoulmateProfile } = await import("../composables/useSoulmateProfile.js");
+    resetSoulmateStateForTest();
+    window.localStorage.clear();
+    const sharedProfile = useSoulmateProfile({ userId: "", personId: "", isLoggedIn: false });
+    await sharedProfile.saveLayer("journal", {
+      note: "Giữ bình tĩnh trước buổi họp.",
+      living_space_note: "Bàn hướng cửa sổ sáng.",
+    });
+
+    const origFetch = globalThis.fetch;
+    const fetchUrls = [];
+    globalThis.fetch = vi.fn(async (url) => {
+      fetchUrls.push(String(url));
+      return { ok: true, json: async () => ({ active_tiet_khi: { term_vi: "Đông Chí" }, tiet_khi_24: [] }) };
+    });
+
+    try {
+      const { createApp, nextTick } = await import("vue");
+      const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(NhanTuongPanel);
+      app.mount(host);
+      await nextTick();
+
+      const drawer = host.querySelector("details.nt-awakening-drawer");
+      expect(drawer).not.toBeNull();
+      expect(drawer.hasAttribute("open")).toBe(false);
+      const chips = [...drawer.querySelectorAll("button.ktt-chip")];
+      expect(chips).toHaveLength(3);
+      chips[0].click(); // Bình tâm
+      await nextTick();
+      await Promise.resolve();
+
+      expect(sharedProfile.layers.value.journal.note).toBe("Giữ bình tĩnh trước buổi họp.");
+      expect(sharedProfile.layers.value.journal.living_space_note).toBe("Bàn hướng cửa sổ sáng.");
+      expect(sharedProfile.layers.value.journal.awakening.schema).toBe("nt-awakening-v1");
+      expect(sharedProfile.layers.value.journal.awakening.khe_id).toBe("mung_1_binh_tam");
+      expect(drawer.querySelector("summary").textContent).toContain("Bình tâm");
+
+      // Bấm lại -> gỡ dấu ấn nhưng vẫn giữ nguyên note/living_space_note
+      chips[0].click();
+      await nextTick();
+      await Promise.resolve();
+      expect(sharedProfile.layers.value.journal.awakening).toBeUndefined();
+      expect(sharedProfile.layers.value.journal.note).toBe("Giữ bình tĩnh trước buổi họp.");
+
+      // 0 gọi PATCH khi là khách vãng lai
+      expect(fetchUrls.filter((u) => u.includes("/layer"))).toEqual([]);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      resetSoulmateStateForTest();
+      window.localStorage.clear();
+      globalThis.fetch = origFetch;
+    }
+  });
 });
