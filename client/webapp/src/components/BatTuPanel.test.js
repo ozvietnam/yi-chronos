@@ -201,7 +201,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
   });
 
   it("bài luận: có cách đọc thứ hai của dụng thần và mục Tính cách với lời tác giả dặn", async () => {
-    await bam(".lg-trigger-btn");
+    expect(host.querySelector(".lg-h")).not.toBeNull();
+    expect(host.querySelector(".lg-trigger-btn")).toBeNull();
     const chu = host.textContent.replace(/\s+/g, " ");
     const tc = MAU.luan_giai.tinh_cach;
     expect(tc.loi_sach.length + tc.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu tính cách").toBeGreaterThan(0);
@@ -3384,6 +3385,292 @@ describe("BatTuPanel: năm mục đời sống", () => {
       h.remove();
       resetMod();
       localStorage.clear();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("tự nạp nền luan_sau_0069 và đưa đúng 1 BatTuDeepCausalCard lên mặt tiền trước TamSuSauTheCard & 2 ngăn học thuật (decisions/0069)", async () => {
+    const caiToi = host.querySelector('[data-test="battu-cai-toi-2027"]');
+    const slot = caiToi?.querySelector('[data-test="battu-deep-causal-slot"]');
+    const tsCard = caiToi?.querySelector('[data-test="tam-su-6-the"]');
+    const drawer1 = host.querySelector('[data-test="battu-academic-drawer-1"]');
+    const drawer2 = host.querySelector('[data-test="battu-academic-drawer-2"]');
+    const allCards = host.querySelectorAll('[data-test="btdc-card"]');
+
+    expect(slot).not.toBeNull();
+    expect(allCards).toHaveLength(1);
+    const card = slot.querySelector('[data-test="btdc-card"]');
+    expect(card).toBe(allCards[0]);
+    expect(slot.compareDocumentPosition(tsCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot.compareDocumentPosition(drawer1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot.compareDocumentPosition(drawer2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const luanSau = MAU.luan_giai.luan_sau_0069;
+    expect(card.textContent).toContain(luanSau.hinh_tuong_doi_song);
+    expect(card.querySelectorAll("li[data-step]")).toHaveLength(luanSau.mach_nhan_qua.length);
+    for (const step of luanSau.mach_nhan_qua) {
+      expect(card.textContent).toContain(step.noi_dung);
+    }
+    expect(card.textContent).toContain(String(luanSau.diem_roi_2027.reference_year));
+    expect(card.textContent).toContain(luanSau.diem_roi_2027.can_chi_nam);
+    expect(card.textContent).toContain(luanSau.diem_roi_2027.dai_van_label);
+    expect(card.textContent).not.toContain("Đại vận: Chưa");
+    expect(card.querySelector('[data-test="btdc-sources"]')?.hasAttribute("open")).toBe(false);
+    expect(card.textContent).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
+    expect(card.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+    expect(card.textContent).not.toMatch(/undefined|NaN|\[object Object\]|0069-v1/);
+    expect(card.textContent).not.toMatch(/(?<![\p{L}\p{N}])(?:xu|chat)(?![\p{L}\p{N}])|bảng giá|thanh toán/iu);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/bat-tu/luan-giai")) {
+        const body = { luan_giai: { ...MAU.luan_giai, luan_sau_0069: null } };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      expect(h.querySelector(".lg-h")).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("ẩn slot rỗng khi luan_sau_0069 chỉ có chuỗi trống/chữ Hán hoặc mảng bước rỗng (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const emptyVariants = [
+      { hinh_tuong_doi_song: "   ", mach_nhan_qua: [{ buoc: 1, nhan: "Gốc khí", noi_dung: "   " }] },
+      { hinh_tuong_doi_song: "漢 ** ()", mach_nhan_qua: [] },
+      [],
+      "chuỗi không hợp lệ",
+    ];
+    try {
+      for (const bad of emptyVariants) {
+        vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+          if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+            const body = { luan_giai: { ...MAU.luan_giai, luan_sau_0069: bad } };
+            return {
+              ok: true,
+              status: 200,
+              headers: new Headers({ "content-type": "application/json" }),
+              json: async () => body,
+              text: async () => JSON.stringify(body),
+            };
+          }
+          return prevFetch(url, opt);
+        }));
+        const h = document.createElement("div");
+        document.body.appendChild(h);
+        const a = createApp(BatTuPanelFresh);
+        a.config.warnHandler = (msg) => canhBao.push(msg);
+        a.config.errorHandler = (err) => canhBao.push(String(err));
+        try {
+          a.mount(h);
+          await cho();
+          expect(h.querySelector(".lg-h")).not.toBeNull();
+          expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+          expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+          expect(canhBao, canhBao.join("\n")).toEqual([]);
+        } finally {
+          a.unmount();
+          h.remove();
+        }
+      }
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("tự nạp nền lỗi 500 ở chế độ silent không báo đỏ, không dựng khung rỗng và giữ nút .lg-trigger-btn để thử lại (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    let shouldFail = true;
+    let lgCalls = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+        lgCalls += 1;
+        if (shouldFail) {
+          const errBody = { detail: "Tạm bận máy chủ" };
+          return {
+            ok: false,
+            status: 500,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => errBody,
+            text: async () => JSON.stringify(errBody),
+          };
+        }
+        const okBody = { luan_giai: MAU.luan_giai };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => okBody,
+          text: async () => JSON.stringify(okBody),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      expect(lgCalls).toBe(1);
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(h.querySelector(".luan-giai-trigger .status-message.error")).toBeNull();
+      const btn = h.querySelector(".lg-trigger-btn");
+      expect(btn).not.toBeNull();
+      expect(btn.disabled).toBe(false);
+
+      // Thử lại thủ công khi máy chủ hồi phục
+      shouldFail = false;
+      btn.click();
+      await cho();
+      expect(lgCalls).toBe(2);
+      expect(h.querySelectorAll('[data-test="btdc-card"]')).toHaveLength(1);
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).not.toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("luanGiaiSeq chặn ghi đè khi đổi activePerson hoặc bấm Luận lại trong lúc request đang bay (decisions/0069)", async () => {
+    app?.unmount();
+    host?.remove();
+    app = null;
+    host = null;
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const prevFetch = globalThis.fetch;
+    const pendingResolvers = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+        return await new Promise((resolve) => {
+          pendingResolvers.push({
+            body: JSON.parse(opt.body || "{}"),
+            resolve: (payload, ok = true, status = 200) => {
+              resolve({
+                ok,
+                status,
+                headers: new Headers({ "content-type": "application/json" }),
+                json: async () => payload,
+                text: async () => JSON.stringify(payload),
+              });
+            },
+          });
+        });
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      expect(pendingResolvers).toHaveLength(1);
+      expect(pendingResolvers[0].body.birth_datetime_local).toBe("1990-03-15T08:20");
+
+      // 1. Đổi activePerson khi request #1 đang bay -> response cũ không được ghi đè người mới
+      activePerson.value = {
+        ...origPerson,
+        person_key: "other-0069",
+        birth_datetime_local: "1992-07-10T09:15",
+        gender: "nam",
+      };
+      await cho();
+      expect(pendingResolvers).toHaveLength(2);
+      expect(pendingResolvers[1].body.birth_datetime_local).toBe("1992-07-10T09:15");
+
+      // Resolve request mới trước với luan_sau khác
+      const newMetaphor = "Dòng suối mùa thu của hồ sơ mới giữ nhịp ổn định.";
+      pendingResolvers[1].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: { ...MAU.luan_giai.luan_sau_0069, hinh_tuong_doi_song: newMetaphor },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="btdc-metaphor"]')?.textContent).toContain(newMetaphor);
+
+      // Resolve request cũ (người 1) sau -> bị chặn bởi luanGiaiSeq!
+      pendingResolvers[0].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: {
+            ...MAU.luan_giai.luan_sau_0069,
+            hinh_tuong_doi_song: "DỮ LIỆU CŨ KHÔNG ĐƯỢC GHI ĐÈ",
+          },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="btdc-metaphor"]')?.textContent).toContain(newMetaphor);
+      expect(h.textContent).not.toContain("DỮ LIỆU CŨ KHÔNG ĐƯỢC GHI ĐÈ");
+
+      // 2. Bấm Luận lại (reset()) trong lúc request #3 đang bay -> response cũ không được tái dựng thẻ
+      const resetBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await cho();
+      const castBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận Bát Tự + Hà Lạc"));
+      expect(castBtn).toBeTruthy();
+      castBtn.click();
+      await cho();
+      expect(pendingResolvers).toHaveLength(3);
+
+      const resetBtn2 = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn2?.click();
+      await cho();
+      pendingResolvers[2].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: {
+            ...MAU.luan_giai.luan_sau_0069,
+            hinh_tuong_doi_song: "SAU RESET KHÔNG ĐƯỢC HIỆN LẠI",
+          },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(h.textContent).not.toContain("SAU RESET KHÔNG ĐƯỢC HIỆN LẠI");
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
       globalThis.fetch = prevFetch;
     }
   });

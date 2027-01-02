@@ -26,6 +26,7 @@ const HANH_CLASS = { 'Thủy': 'hanh-thuy', 'Mộc': 'hanh-moc', 'Hỏa': 'hanh-
 const HOA_CLASS = { 'Lộc': 'hoa-loc', 'Quyền': 'hoa-quyen', 'Khoa': 'hoa-khoa', 'Kỵ': 'hoa-ky' };
 const hanhClass = (h) => HANH_CLASS[h] || '';
 const hoaClass = (h) => HOA_CLASS[h] || '';
+const hienTenCung = (ten) => String(ten ?? '').normalize('NFC').replace(/nô\s+bộc/gi, 'Cộng sự');
 
 // Đại Vận lookup: branch_index → cycle info {start_age, end_age, cycle_index}
 const dvByBranch = computed(() => {
@@ -194,7 +195,7 @@ const grid = computed(() => {
             <span class="cell-palace"
               :class="{ 'is-menh-label': cell.palace?.name === 'Mệnh',
                          'is-than-label': cell.branchIndex === laSo.than_index && cell.palace?.name !== 'Mệnh' }">
-              {{ cell.palace?.name }}
+              {{ hienTenCung(cell.palace?.name) }}
               <span v-if="cell.palace?.name === 'Mệnh' && cell.branchIndex === laSo.than_index"> ·身</span>
             </span>
             <span v-if="dvByBranch[cell.branchIndex]" class="dv-age-badge">

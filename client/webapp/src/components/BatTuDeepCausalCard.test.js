@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createApp, nextTick } from "vue";
+import { createApp, h, nextTick, ref } from "vue";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -330,5 +330,195 @@ describe("BatTuDeepCausalCard (decisions/0069)", () => {
 
     expect(vueSrc).toMatch(/\.btdc-sources-toggle\s*\{[\s\S]*min-height:\s*44px/);
     expect(vueSrc).toMatch(/\.btdc-source-btn\s*\{[\s\S]*min-height:\s*44px/);
+    expect(vueSrc).toMatch(
+      /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*\.btdc-sources-toggle[\s\S]*\.btdc-source-btn[\s\S]*transition:\s*none/,
+    );
+  });
+
+  it("đóng modal và xóa activeSource khi đổi props.luanSau (A → B và A → null → B)", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      makeResponse({
+        jsonImpl: async () => ({
+          status: "ok",
+          title: "Trích Thiên Tủy",
+          public_domain: true,
+          source_license_spdx: "PUBLIC_DOMAIN",
+          content_md: "Khí thanh thì mạch thuận.",
+        }),
+      }),
+    );
+
+    const payloadRef = ref(samplePayload());
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({
+      render: () => h(BatTuDeepCausalCard, { luanSau: payloadRef.value }),
+    });
+    app.mount(host);
+    mountedApps.push({ app, host });
+    await flush(2);
+
+    const openModal = async () => {
+      const drawer = host.querySelector('[data-test="btdc-sources"]');
+      drawer.setAttribute("open", "");
+      await flush(2);
+      drawer.querySelector(".btdc-source-btn").click();
+      await flush();
+      expect(document.body.querySelector('[role="dialog"][aria-modal="true"]')).not.toBeNull();
+    };
+
+    // Trường hợp A → B
+    await openModal();
+    payloadRef.value = samplePayload({
+      hinh_tuong_doi_song: "Cây trúc bên bờ suối giữ dáng thẳng giữa gió mùa.",
+    });
+    await flush();
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+    expect(host.querySelector('[data-test="btdc-metaphor"]').textContent).toContain(
+      "Cây trúc bên bờ suối",
+    );
+
+    // Trường hợp A → null → B: modal không tự mở lại khi gắn lá B
+    await openModal();
+    payloadRef.value = null;
+    await flush();
+    expect(host.querySelector('[data-test="btdc-card"]')).toBeNull();
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+
+    payloadRef.value = samplePayload({
+      hinh_tuong_doi_song: "Mặt hồ lặng sau cơn mưa thu.",
+    });
+    await flush();
+    expect(host.querySelector('[data-test="btdc-card"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="btdc-metaphor"]').textContent).toContain(
+      "Mặt hồ lặng sau cơn mưa thu.",
+    );
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("ẩn con số năm khi reference_year thiếu hoặc ngoài 1..9999 (không gán cứng 2027)", async () => {
+    const invalidYears = [undefined, null, "", 0, -5, 10000, 2027.5, true, false, "abc"];
+    for (const badYear of invalidYears) {
+      const { host } = mountCard({
+        luanSau: samplePayload({
+          diem_roi_2027: {
+            reference_year: badYear,
+            can_chi_nam: "Đinh Mùi",
+            dai_van_label: "Quý Tỵ (2023–2032)",
+            tuong_tac: "Xét trực tiếp theo can chi lưu niên.",
+            huong_chuyen_hoa: "Giữ nhịp gọn và bền.",
+          },
+        }),
+      });
+      await flush(2);
+      const yearDrop = host.querySelector('[data-test="btdc-year-drop"]');
+      expect(yearDrop).not.toBeNull();
+      expect(yearDrop.textContent).not.toContain("2027");
+      expect(yearDrop.textContent).toContain("Điểm rơi theo năm");
+      expect(yearDrop.textContent).toContain("Lưu niên: Đinh Mùi");
+    }
+
+    for (const validYear of [1, 2026, 9999]) {
+      const { host } = mountCard({
+        luanSau: samplePayload({
+          diem_roi_2027: {
+            reference_year: validYear,
+            can_chi_nam: "Bính Ngọ",
+            dai_van_label: "Quý Tỵ (2023–2032)",
+            tuong_tac: "Tương tác hợp lệ.",
+          },
+        }),
+      });
+      await flush(2);
+      const yearDrop = host.querySelector('[data-test="btdc-year-drop"]');
+      expect(yearDrop.textContent).toContain(`Điểm rơi ${validYear}`);
+      expect(yearDrop.textContent).toContain(`Lưu niên: Bính Ngọ · ${validYear}`);
+    }
+  });
+
+  it("sanitizeText loại bỏ object/boolean/NaN và không bao giờ in [object Object]", async () => {
+    const { host } = mountCard({
+      heading: {},
+      luanSau: {
+        hinh_tuong_doi_song: {},
+        mach_nhan_qua: [
+          { buoc: 1, nhan: {}, noi_dung: "Mạch nước ngầm giữ nhịp ổn định." },
+          { buoc: 2, nhan: "Phản xạ", noi_dung: {} },
+          { buoc: 3, nhan: true, noi_dung: Number.NaN },
+        ],
+        diem_roi_2027: {
+          reference_year: 2027,
+          can_chi_nam: {},
+          dai_van_label: [],
+          tuong_tac: {},
+          huong_chuyen_hoa: true,
+        },
+        trich_dan_goc: [
+          {
+            book_id: "tu-binh-hop-le-01",
+            title_vi: {},
+            ly_do_lien_ket: {},
+          },
+        ],
+      },
+    });
+    await flush(2);
+    const card = host.querySelector('[data-test="btdc-card"]');
+    expect(card).not.toBeNull();
+    expect(card.textContent).not.toContain("[object Object]");
+    expect(card.textContent).not.toContain("NaN");
+    expect(card.textContent).not.toContain("true");
+    expect(card.textContent).toContain("Mạch nhân quả ba mắt xích");
+    expect(card.textContent).toContain("Gốc khí");
+    expect(host.querySelectorAll("li[data-step]")).toHaveLength(1);
+    expect(host.querySelector('[data-test="btdc-year-drop"]')).toBeNull();
+    expect(host.querySelector('[data-test="btdc-sources"]').textContent).toContain(
+      "Cổ thư tham chiếu",
+    );
+  });
+
+  it("không lặp tiền tố 'Đại vận:' khi dai_van_label đã bắt đầu bằng 'Chưa' hoặc 'Đã qua'", async () => {
+    const cases = [
+      {
+        label: "Chưa vào đại vận chính (khởi vận tuổi 3)",
+        expected: "Chưa vào đại vận chính (khởi vận tuổi 3)",
+        forbidden: "Đại vận: Chưa",
+      },
+      {
+        label: "Chưa xác định đại vận (chưa truyền tuổi, khởi vận tuổi 3)",
+        expected: "Chưa xác định đại vận (chưa truyền tuổi, khởi vận tuổi 3)",
+        forbidden: "Đại vận: Chưa",
+      },
+      {
+        label: "Đã qua 8 đại vận lập sẵn (sau tuổi 82)",
+        expected: "Đã qua 8 đại vận lập sẵn (sau tuổi 82)",
+        forbidden: "Đại vận: Đã qua",
+      },
+      {
+        label: "Quý Tỵ (2023–2032)",
+        expected: "Đại vận: Quý Tỵ (2023–2032)",
+        forbidden: null,
+      },
+    ];
+
+    for (const c of cases) {
+      const { host } = mountCard({
+        luanSau: samplePayload({
+          diem_roi_2027: {
+            reference_year: 2027,
+            can_chi_nam: "Đinh Mùi",
+            dai_van_label: c.label,
+            tuong_tac: "Đối chiếu chặng hiện tại.",
+          },
+        }),
+      });
+      await flush(2);
+      const pill = host.querySelector(".btdc-pill-soft");
+      expect(pill).not.toBeNull();
+      expect(pill.textContent.trim()).toBe(c.expected);
+      if (c.forbidden) {
+        expect(pill.textContent).not.toContain(c.forbidden);
+      }
+    }
   });
 });

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
+import * as anthropometry from "../../utils/nhanTuong3dAnthropometry.js";
+import * as eyeShenAnalyzer from "../../utils/nhanTuongEyeShenAnalyzer.js";
 import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
 
 describe("FaceIdGuidedScanner (decisions/0064)", () => {
@@ -201,6 +203,235 @@ describe("FaceIdGuidedScanner (decisions/0064)", () => {
       app.unmount();
       host.remove();
     } finally {
+      globalThis.Image = origImage;
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+    }
+  });
+
+  it("Ca 407: bỏ qua đủ các góc 3D khi 0 khung mặt không kẹt face-id-done, hiện cảnh báo và cho quét lại", async () => {
+    vi.useFakeTimers();
+    const stopSpy = vi.fn();
+    const closeSpy = vi.fn();
+    const mockStream = { getTracks: () => [{ stop: stopSpy }] };
+    const getUserMedia = vi.fn(async () => mockStream);
+    Object.defineProperty(globalThis.navigator, "mediaDevices", {
+      value: { getUserMedia },
+      configurable: true,
+    });
+    const adapterFactory = vi.fn(async () => ({
+      ok: true,
+      adapter: {
+        detectFrame: () => ({ ok: false }),
+        close: closeSpy,
+      },
+    }));
+
+    const completedEvents = [];
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(FaceIdGuidedScanner, {
+      adapterFactory,
+      onScanComplete: (p) => completedEvents.push(p),
+    });
+    app.mount(host);
+    await nextTick();
+
+    host.querySelector('[data-test="face-id-start-btn"]').click();
+    for (let i = 0; i < 5; i += 1) {
+      await Promise.resolve();
+      await nextTick();
+    }
+
+    for (let i = 0; i < 5; i += 1) {
+      vi.advanceTimersByTime(5200);
+      await nextTick();
+      const skipBtn = host.querySelector('[data-test="face-id-skip-btn"]');
+      if (!skipBtn) break;
+      skipBtn.click();
+      await nextTick();
+    }
+
+    expect(completedEvents).toHaveLength(0);
+    expect(host.querySelector('[data-test="face-id-done"]')).toBeNull();
+    const notice = host.querySelector('[data-test="face-id-mode-note"]');
+    expect(notice).not.toBeNull();
+    expect(notice.getAttribute("role")).toBe("alert");
+    expect(notice.textContent).toContain("Chưa thu được");
+    expect(stopSpy).toHaveBeenCalledTimes(1);
+    expect(closeSpy).toHaveBeenCalledTimes(1);
+
+    // Nút quét lại và chọn 1 ảnh vẫn hiện, bấm được ngay và xóa thông báo lỗi cũ
+    const restartBtn = host.querySelector('[data-test="face-id-start-btn"]');
+    expect(restartBtn).not.toBeNull();
+    expect(restartBtn.disabled).toBe(false);
+    expect(host.querySelector('[data-test="face-id-single-img-btn"]')).not.toBeNull();
+
+    restartBtn.click();
+    for (let i = 0; i < 5; i += 1) {
+      await Promise.resolve();
+      await nextTick();
+    }
+    expect(getUserMedia).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('[data-test="face-id-mode-note"]')).toBeNull();
+
+    app.unmount();
+    host.remove();
+  });
+
+  it("Ca 407: buildMedianMesh trả null hoặc ném lỗi khi đã có khung vẫn không kẹt face-id-done", async () => {
+    for (const mode of ["null", "throw"]) {
+      vi.useFakeTimers();
+      const stopSpy = vi.fn();
+      const closeSpy = vi.fn();
+      const zeroizeSpy = vi.fn();
+      const getUserMedia = vi.fn(async () => ({ getTracks: () => [{ stop: stopSpy }] }));
+      Object.defineProperty(globalThis.navigator, "mediaDevices", {
+        value: { getUserMedia },
+        configurable: true,
+      });
+
+      const collectorSpy = vi.spyOn(anthropometry, "createMultiAngle3dCollector").mockReturnValue({
+        addFrame: vi.fn(() => ({ accepted: true })),
+        getStatus: vi.fn(() => ({ totalFrames: 2, bucketCounts: {} })),
+        buildMedianMesh: vi.fn(() => {
+          if (mode === "throw") throw new Error("median_fail");
+          return null;
+        }),
+        zeroize: zeroizeSpy,
+      });
+
+      const adapterFactory = vi.fn(async () => ({
+        ok: true,
+        adapter: {
+          detectFrame: () => ({ ok: false }),
+          close: closeSpy,
+        },
+      }));
+
+      const completedEvents = [];
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(FaceIdGuidedScanner, {
+        adapterFactory,
+        onScanComplete: (p) => completedEvents.push(p),
+      });
+      app.mount(host);
+      await nextTick();
+
+      host.querySelector('[data-test="face-id-start-btn"]').click();
+      for (let i = 0; i < 5; i += 1) {
+        await Promise.resolve();
+        await nextTick();
+      }
+
+      for (let i = 0; i < 5; i += 1) {
+        vi.advanceTimersByTime(5200);
+        await nextTick();
+        const skipBtn = host.querySelector('[data-test="face-id-skip-btn"]');
+        if (!skipBtn) break;
+        skipBtn.click();
+        await nextTick();
+      }
+
+      expect(completedEvents).toHaveLength(0);
+      expect(host.querySelector('[data-test="face-id-done"]')).toBeNull();
+      const notice = host.querySelector('[data-test="face-id-mode-note"]');
+      expect(notice).not.toBeNull();
+      expect(notice.textContent).toContain("Chưa thu được");
+      expect(zeroizeSpy).toHaveBeenCalledTimes(1);
+      expect(stopSpy).toHaveBeenCalledTimes(1);
+      expect(closeSpy).toHaveBeenCalledTimes(1);
+
+      app.unmount();
+      host.remove();
+      collectorSpy.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it("P2-2: chế độ 1 ảnh tĩnh giữ null/NaN ở khe mắt và tensionScore là null thay vì ép thành 0", async () => {
+    const landmarksBuffer = new Float32Array(478 * 3);
+    for (let i = 0; i < 478; i += 1) {
+      landmarksBuffer[i * 3] = 0.5 + ((i % 17) - 8) * 0.015;
+      landmarksBuffer[i * 3 + 1] = 0.5 + (Math.floor(i / 17) - 14) * 0.015;
+      landmarksBuffer[i * 3 + 2] = 0.01 * (i % 5);
+    }
+    const matrixBuffer = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    const metricsSpy = vi.spyOn(anthropometry, "compute18Metrics3d").mockReturnValue({
+      can_xung_3d: { score: 85 },
+      khe_mat: { leftOpenRatio: null, rightOpenRatio: Number.NaN },
+      co_bieu_cam_52: { available: true, tensionScore: null, balanceScore: 90 },
+      khi_sac_dong: { available: false, evennessScore: 0, stabilityScore: 0 },
+    });
+    const eyeShenSpy = vi.spyOn(eyeShenAnalyzer, "analyzeEyeShen");
+    const singleImageAdapterFactory = vi.fn(async () => ({
+      ok: true,
+      adapter: {
+        detectImage: () => ({
+          ok: true,
+          mode: "3d_478_image",
+          frame: {
+            landmarksBuffer,
+            matrixBuffer,
+            euler: { valid: true, yawDeg: 0, pitchDeg: 0, rollDeg: 0 },
+          },
+        }),
+        close: vi.fn(),
+      },
+    }));
+
+    const origImage = globalThis.Image;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => "blob:mock-null-metrics");
+    URL.revokeObjectURL = vi.fn();
+    globalThis.Image = class FakeImage {
+      set src(_v) {
+        queueMicrotask(() => this.onload?.());
+      }
+    };
+
+    try {
+      const events = [];
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(FaceIdGuidedScanner, {
+        singleImageAdapterFactory,
+        onScanComplete: (p) => events.push(p),
+      });
+      app.mount(host);
+      await nextTick();
+
+      const input = host.querySelector('input[type="file"].fid-sr-file');
+      Object.defineProperty(input, "files", {
+        value: [{ type: "image/png", name: "null-metrics.png" }],
+        configurable: true,
+      });
+      input.dispatchEvent(new Event("change"));
+      for (let i = 0; i < 6; i += 1) {
+        await Promise.resolve();
+        await nextTick();
+      }
+
+      expect(events).toHaveLength(1);
+      expect(eyeShenSpy).toHaveBeenCalledWith({
+        mode: "single_image_static",
+        leftEyeOpenness: null,
+        rightEyeOpenness: null,
+        lidTension: null,
+      });
+      const tangThan = events[0].eyeShen.pillars.find((p) => p.key === "tang_than");
+      expect(tangThan).toBeDefined();
+      expect(tangThan.measured).toBe(false);
+      expect(tangThan.score).toBeNull();
+      expect(metricsSpy).toHaveBeenCalledTimes(1);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      eyeShenSpy.mockRestore();
+      metricsSpy.mockRestore();
       globalThis.Image = origImage;
       URL.createObjectURL = origCreateObjectURL;
       URL.revokeObjectURL = origRevokeObjectURL;

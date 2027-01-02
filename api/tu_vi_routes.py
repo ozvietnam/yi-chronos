@@ -1057,7 +1057,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         except Exception:
             pass
 
-    return response
+    return _replace_no_boc_cast_public(response)
 
 # ─── Generic Tử Vi Analyzer endpoints ────────────────────────────────────────
 # (Person-based: works for any person_key in founder's user_persons namespace
@@ -1334,6 +1334,25 @@ def _replace_no_boc_analyze_public(obj: Any) -> Any:
     if isinstance(obj, dict):
         return {k: _replace_no_boc_analyze_public(v) for k, v in obj.items()}
     return obj
+
+
+def _replace_no_boc_cast_public(obj: Any) -> Any:
+    """Đổi nhãn 'Nô Bộc' sang 'Cộng sự' trên /api/tu-vi/cast (giữ khóa dict và câu giải thích từ cổ #2284)."""
+    import unicodedata
+    from engine.tu_vi.public_sanitize import _NO_BOC_LABEL_RE, _replace_no_boc_label
+
+    def _walk(node: Any) -> Any:
+        if isinstance(node, str):
+            return _NO_BOC_LABEL_RE.sub(_replace_no_boc_label, unicodedata.normalize("NFC", node))
+        if isinstance(node, list):
+            return [_walk(x) for x in node]
+        if isinstance(node, tuple):
+            return tuple(_walk(x) for x in node)
+        if isinstance(node, dict):
+            return {k: _walk(v) for k, v in node.items()}
+        return node
+
+    return _walk(obj)
 
 
 def _clean_cung_reading_str(s: str) -> str:

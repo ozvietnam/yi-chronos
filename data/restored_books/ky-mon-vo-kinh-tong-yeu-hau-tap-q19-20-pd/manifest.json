@@ -1,0 +1,29 @@
+{
+  "book_id": "ky-mon-vo-kinh-tong-yeu-hau-tap-q19-20-pd",
+  "title_vi": "Võ Kinh Tổng Yếu · Hậu Tập Quyển 19–20 (Thái Ất · Lục Nhâm · Độn Giáp)",
+  "title_orig": "Kham Dinh Tu Kho Toan Thu · Vo Kinh Tong Yeu Hau Tap Quyen 19 Thuong Ha va Quyen 20",
+  "author": "Tăng Công Lượng · Đinh Độ phụng sắc soạn (Bắc Tống 1044 · Tứ Khố Toàn Thư)",
+  "author_vi": "Tăng Công Lượng và Đinh Độ",
+  "year": 1044,
+  "era_vi": "Bắc Tống Khánh Lịch (1044) · Văn Uyên Các Tứ Khố Toàn Thư",
+  "subject": "Kỳ Môn Độn Giáp · Thái Ất & Lục Nhâm",
+  "subject_id": "ky_mon_thai_at",
+  "school": "ky_mon",
+  "source_edition": "Văn bản phạm vi công cộng từ Văn Uyên Các Khâm Định Tứ Khố Toàn Thư Tập 0726 (1782)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AD%A6%E7%B6%93%E7%B8%BD%E8%A6%81_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BE%8C%E9%9B%86%E5%8D%B719%E4%B8%8A",
+  "bytes_utf8": 42905,
+  "language": "vi",
+  "lang": "vi",
+  "notes_vi": "Phục dựng trọn bộ mười trang thuần Việt có kiểm toán từ văn bản phạm vi công cộng Võ Kinh Tổng Yếu Hậu Tập Quyển 19 Thượng – Hạ và Quyển 20 do Tăng Công Lượng và Đinh Độ biên soạn năm Khánh Lịch thứ 4 (1044), thuộc Văn Uyên Các Khâm Định Tứ Khố Toàn Thư Tập 0726: toàn tệp nguồn gồm 1.985 dòng trên 3 phần (Phần 1 Thái Ất Dương Cục 584 dòng, Phần 2 Thái Ất Âm Cục 578 dòng, Phần 3 Lục Nhâm và Độn Giáp 823 dòng), đạt 36.270 ký tự thô và bỏ thẻ, 32.753 ký tự không trắng, cùng 32.619 chữ Hán gốc (trong đó 32.413 chữ thông dụng, 180 lượt chữ mở rộng khối A và 26 lượt chữ mở rộng khối B trở lên). Trình bày đầy đủ trọn 72 Thái Ất Dương Cục và 72 Thái Ất Âm Cục, phép hiệu đính 12 Nguyệt Tướng theo Tuế Sai của Sùng Thiên Lịch, 9 khóa tông thủ, 12 Thần Tướng, hệ trạch nhật và phép xuất quân Lục Nhâm, 24 tiết khí Tam Nguyên Độn Giáp, Cửu Tinh Bát Môn, Lục Giáp Âm Phù, Đình Đình Bạch Gian và Ngọc Nữ Phản Bế Cục, kèm kiểm toán định lượng và khảo đính kỵ húy Tứ Khố – chuẩn Lục Thập Hoa Giáp."
+}
