@@ -1,0 +1,762 @@
+{
+  "schema_version": "1.0.0",
+  "hand_landmarks_count": 21,
+  "tilt_max_deg": 25,
+  "self_measure_repeatability_pct": 46,
+  "pillars": [
+    {
+      "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
+      "title_vi": "Tam Phong Bát Quái & Tỉ Lệ Lòng Bàn Tay Không Gian Ba Chiều",
+      "classic_axis_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "mode_requirement": "hand_3d_calibrated",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Tỉ lệ dài–rộng lòng bàn tay và độ đầy các gò chịu ảnh hưởng bởi tư thế khum tay, độ mở ngón và ánh sáng xiên; chỉ phản ánh thói quen vận động, không định sẵn giàu nghèo.",
+      "weight_note_vi": "Thuộc tầng Hình (10%) · luôn xếp sau Khí sắc (20%), Thần thái (30%) và Tâm & Ngôn hành (40%)."
+    },
+    {
+      "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+      "title_vi": "Hai Mươi Mốt Khớp Ngón Tay & Độ Mở Bất Biến Góc Xoay",
+      "classic_axis_vi": "Ma Y Thần Tướng · Tương Chưởng Quyết",
+      "mode_requirement": "hand_3d_calibrated",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Khớp đốt tay nổi gồ hay gân lộ thường gắn với lao động tay chân nặng, thời tiết lạnh hoặc thiếu nghỉ ngơi, không phải nhãn tính cách cố định.",
+      "weight_note_vi": "Đo trên hai mươi mốt khớp không gian ba chiều tại trình duyệt để khử góc xoay cổ tay."
+    },
+    {
+      "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
+      "title_vi": "Độ Ấm Mềm Ôn Hòa & Phối Hợp Trước–Sau Toàn Cục",
+      "classic_axis_vi": "Băng Giám · Dung Mạo & Ma Y Phối Quán",
+      "mode_requirement": "hand_3d_calibrated",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Bàn tay ấm mềm hay căng cứng đổi nhanh theo nhiệt độ phòng, tuần hoàn và nhịp căng thẳng; không tách một nét tay khỏi toàn thân.",
+      "weight_note_vi": "Cầu nối tầng Hình (10%) sang Khí (20%) · luôn phối hợp toàn thân (Hình < Khí < Thần < Tâm)."
+    },
+    {
+      "pillar_id": "ranh_gioi_do_3d_va_ty_le_ngon",
+      "title_vi": "Ranh Giới Tự Đo & Khóa Ảnh Nghiêng Bị Co Ngắn Phối Cảnh",
+      "classic_axis_vi": "Băng Giám · Thần Cốt & Galton (1892) · Hönekopp & Watson (2010)",
+      "mode_requirement": "hand_3d_calibrated",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Ảnh phẳng nghiêng góc lớn hơn hai mươi lăm độ hoặc tự đo thủ công bằng thước thường chỉ đạt độ tin cậy lặp lại khoảng 46%; hệ thống tự khóa suy đoán khi thiếu mốc không gian ba chiều.",
+      "weight_note_vi": "Rào chắn chống suy diễn sai lệch · toàn bộ bộ đệm tọa độ được xóa trắng ngay khi tính xong."
+    }
+  ],
+  "cam_nang_ban_tay_3d_chong_doan_kien": {
+    "title_vi": "Cẩm Nang Quán Bàn Tay 21 Khớp — Đọc Đúng Không Đoạn Kiến",
+    "summary_vi": "Đối chiếu cấu trúc lòng bàn tay và khớp ngón theo cổ thư trong thứ bậc Hình < Khí < Thần < Tâm, luôn loại trừ lao động nặng, ánh sáng xiên và góc nghiêng trước khi nhận xét.",
+    "contrast_pairs": [
+      {
+        "pair_id": "bat_quai_day_da_vs_nhau_mon",
+        "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
+        "title_vi": "Lòng bàn tay cân nở đều đặn ↔ Bàn tay mỏi gầy do lao lực",
+        "positive_signal_vi": "Tỉ lệ dài–rộng lòng bàn tay cân đối, các gò xung quanh nổi êm và lòng tay thả lỏng.",
+        "caution_signal_vi": "Lòng bàn tay căng mỏng hoặc hằn bóng sâu do thiếu sáng đều hay làm việc tay liên tục.",
+        "confounders_vi": [
+          "Đèn rọi một bên tạo bóng lõm giả",
+          "Tư thế khum lòng tay quá sâu",
+          "Vừa khuân vác hoặc gõ phím nhiều giờ"
+        ],
+        "classical_anchor_zh": "八卦丰隆，须是多招财禄。",
+        "source_book_vi": "Ma Y Thần Tướng · Luận Bát Quái"
+      },
+      {
+        "pair_id": "can_mac_am_mem_vs_cung_te",
+        "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
+        "title_vi": "Gân khớp linh hoạt ấm mềm ↔ Cứng mỏi do căng thẳng dài ngày",
+        "positive_signal_vi": "Các khớp ngón co duỗi êm, độ uốn tự nhiên nhẹ nhàng và da tay ấm ẩm.",
+        "caution_signal_vi": "Cơ bàn tay co cứng, lạnh đầu ngón hoặc gân mu bàn tay nổi rõ vì rét và mệt.",
+        "confounders_vi": [
+          "Phòng điều hòa lạnh hoặc vừa rửa nước lạnh",
+          "Thiếu ngủ, mất nước",
+          "Căng thẳng tâm lý kéo dài"
+        ],
+        "classical_anchor_zh": "天三生木，在人为肝，肝之窍为眼，又主筋膜爪甲。",
+        "source_book_vi": "Ma Y Thần Tướng · Ngũ Hành Luận"
+      },
+      {
+        "pair_id": "nep_manh_tu_nhien_vs_tho_nhap",
+        "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+        "title_vi": "Nếp tay thanh gọn hài hòa ↔ Chai sạn do cầm nắm lao động",
+        "positive_signal_vi": "Đường nét gọn rõ, khoảng mở các ngón tự nhiên không gượng ép.",
+        "caution_signal_vi": "Da bàn tay thô dày, nếp phụ chằng chịt do đặc thù công việc tay chân lâu năm.",
+        "confounders_vi": [
+          "Nghề nghiệp rèn, mộc, thể thao xà đơn hoặc làm vườn",
+          "Da tay khô nứt mùa hanh lạnh",
+          "Chụp quá sát làm gắt tương phản nếp nhỏ"
+        ],
+        "classical_anchor_zh": "纹露粗率，晚年衣禄平常",
+        "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc"
+      },
+      {
+        "pair_id": "moc_3d_chuan_goc_vs_do_tay_lech",
+        "pillar_id": "ranh_gioi_do_3d_va_ty_le_ngon",
+        "title_vi": "Mốc không gian chuẩn góc ↔ Đo thủ công lặp lại thấp (~46%)",
+        "positive_signal_vi": "Hai mươi mốt khớp không gian ba chiều mở phẳng giúp giữ ổn định tỉ lệ ngón bất biến góc xoay.",
+        "caution_signal_vi": "Nghiêng bàn tay hay tự đo tay bằng thước làm biến dạng chiều dài chiếu ngón trỏ và áp út.",
+        "confounders_vi": [
+          "Góc nghiêng lòng bàn tay lớn hơn hai mươi lăm độ",
+          "Tự đo thủ công bằng thước thường (sai số lặp lại cao)",
+          "Chụp một khung ảnh phẳng thiếu tọa độ chiều sâu"
+        ],
+        "classical_anchor_zh": "Some of those who have written on finger marks affirm that they are transmissible by descent, others assert the direct contrary, but no inquiry hitherto appears to justify a definite conclusion.",
+        "source_book_vi": "Francis Galton (1892) · Ranh Giới Thống Kê"
+      }
+    ]
+  },
+  "rule_cards": [
+    {
+      "card_id": "card-nt-tay3d-01",
+      "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
+      "source_book_vi": "Ma Y Thần Tướng · Tương Thuyết Bí Quyết",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-01",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "秘诀云：身面三停俱匀调、掌面八卦悉丰盈。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.palm_aspect_ratio",
+            "value": 1.02
+          },
+          {
+            "op": "LTE",
+            "field": "ban_tay_3d.palm_aspect_ratio",
+            "value": 1.38
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.lighting_even",
+            "value": false
+          },
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Tỉ lệ chiều dài trên chiều ngang lòng bàn tay đang nằm trong khoảng cân đối (từ 1,02 đến 1,38), gợi nhịp sinh hoạt hài hòa giữa sự ổn định và linh hoạt. Nét cân này chỉ đóng vai trò điểm nhắc giữ nếp nghỉ ngơi điều độ, luôn xếp dưới khí sắc, ánh mắt và tâm hành (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi bàn tay bị nghiêng quá hai mươi lăm độ, ánh sáng chưa đều hoặc cơ thể đang thiếu ngủ và căng thẳng, tỉ lệ lòng bàn tay tạm thời mất độ chuẩn phối cảnh; hãy thả lỏng tay ngang ống kính dưới ánh sáng ban ngày rồi quan sát lại.",
+      "why_root_vi": "Ma Y Thần Tướng ví sự hài hòa ba phần thân–mặt với độ cân xứng các gò quanh lòng bàn tay như phép tự quán tổng thể, không gán định mệnh cố định từ một dáng tay.",
+      "bai_duong_ban_tay_60s_vi": "Mở nhẹ hai lòng bàn tay ngang ngực, hít sâu bốn nhịp và xòe gập các đốt ngón chậm rãi trong sáu mươi giây để giải phóng lực căng cổ tay."
+    },
+    {
+      "card_id": "card-nt-tay3d-02",
+      "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
+      "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-02",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "宜细嫩隆厚，掌有八卦，纹路鲜明，或如撰血尖起三峰",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.palm_fullness_score",
+            "value": 62
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.palm_warm_tint",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.lighting_even",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.cold_hands_env",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Gò lòng bàn tay êm dày và sắc hồng ấm tự nhiên gợi trạng thái tuần hoàn ngoại vi thông thoáng cùng nền tảng thể lực vững vàng. Đây là tín hiệu tích cực cho sinh lực hiện tại, không thay thế đánh giá y tế và không cố định thành tài vận trọn đời.",
+      "reversed_statement_vi": "Ánh sáng xiên lệch, tay lạnh vì điều hòa hoặc giấc ngủ ngắn dễ làm sắc da bàn tay kém tươi nhuận tạm thời; hãy làm ấm hai bàn tay và kiểm tra lại dưới ánh sáng đều.",
+      "why_root_vi": "Cổ thư gọi vùng gò đệm nâng lòng tay là Tam Phong và Bát Quái, nhấn mạnh sự đầy đặn linh hoạt của cơ tay khỏe mạnh hơn là phô trương hình thức bên ngoài.",
+      "bai_duong_ban_tay_60s_vi": "Xoa ấm hai lòng bàn tay vào nhau ba mươi giây rồi vuốt nhẹ từng đốt ngón từ gốc ra đầu ngón."
+    },
+    {
+      "card_id": "card-nt-tay3d-03",
+      "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
+      "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-03",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "节如鸡弹，指尖相称，指大相停，掌平如镜，或软如绵，龙虎相吞，掌厚背厚，腕扁肘圆。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.thumb_to_index_ratio",
+            "value": 0.58
+          },
+          {
+            "op": "LTE",
+            "field": "ban_tay_3d.thumb_to_index_ratio",
+            "value": 0.88
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.has_world_landmarks",
+            "value": false
+          },
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Tỉ lệ chiều dài ngón cái so với ngón trỏ (Long–Hổ tương xứng trong khoảng 0,58 đến 0,88) cùng cổ tay cân nối thể hiện nhịp nâng đỡ hài hòa giữa chủ động quyết định và khả năng phối hợp.",
+      "reversed_statement_vi": "Khi thiếu tọa độ chiều sâu ba chiều, ngón cái khép sát vào lòng bàn tay hoặc mệt mỏi do thiếu ngủ, số đo tương quan ngón cái–ngón trỏ dễ bị rút ngắn giả tạo.",
+      "why_root_vi": "Ma Y Thần Tướng lấy hình tượng Long (ngón trỏ–cạnh trong) và Hổ (ngón cái–gò ngoài) tương ứng nâng nhau, đề cao tính cân bằng thay vì phô dài một đốt đơn lẻ.",
+      "bai_duong_ban_tay_60s_vi": "Xoay tròn cổ tay chậm năm vòng mỗi chiều, sau đó mở căng ngón cái tạo góc tự nhiên với ngón trỏ trong mười nhịp thở."
+    },
+    {
+      "card_id": "card-nt-tay3d-04",
+      "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+      "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-04",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "手背不宜粗露，筋骨指节不宜漏缝。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.finger_spread_ratio",
+            "value": 0.9
+          },
+          {
+            "op": "LTE",
+            "field": "ban_tay_3d.finger_spread_ratio",
+            "value": 1.85
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.joint_gap_wide",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.heavy_manual_strain",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ mở năm đầu ngón chuẩn hóa theo bề ngang lòng bàn tay đang giữ nhịp khép mở tự nhiên, khớp đốt kín gọn. Cổ thư xem sự kín khít này là ẩn dụ của thói quen giữ nhịp tiêu dùng và công việc có chừng mực.",
+      "reversed_statement_vi": "Khi vừa mang vác nặng, khớp ngón đang giãn thưa do căng cơ bàn tay hoặc giấc ngủ thiếu giờ, việc đốt tay hở khe chỉ phản ánh đặc thù lao động và mệt mỏi sinh lý chứ không phải định kiến hao tài.",
+      "why_root_vi": "Cảnh báo 'không nên lộ gân thô hay hở đốt ngón' trong cổ văn vốn nhằm nhắc cân bằng giữa làm việc chăm chỉ và tích lũy bền sức.",
+      "bai_duong_ban_tay_60s_vi": "Đặt ngửa bàn tay lên bàn phẳng, khép nhẹ năm ngón vào nhau rồi hít chậm ba nhịp để thả lỏng các khe khớp."
+    },
+    {
+      "card_id": "card-nt-tay3d-05",
+      "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+      "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-05",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "肿节漏缝神昏神懒",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.joint_prominence_index",
+            "value": 0.45
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.heavy_manual_strain",
+            "value": true
+          },
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Chỉ số gồ khớp và khe ngón đang ở mức rõ nét (từ 0,45 trở lên). Thay vì suy diễn sang tinh thần trì trệ như văn cổ, hãy xem đây là lời nhắc chăm chút tư thế làm việc tay và giữ tinh thần tỉnh táo, tập trung cao hơn hình dáng khớp.",
+      "reversed_statement_vi": "Độ gồ đốt ngón bị khuếch đại khi bàn tay đang mỏi do việc chân tay nặng, nghiêng góc chụp lớn hơn hai mươi lăm độ hoặc thiếu ngủ; không lấy nét này để đánh giá năng lực hay ý chí.",
+      "why_root_vi": "Nhắc lại quy tắc bất biến Hình < Khí < Thần < Tâm: người làm việc kỹ thuật hay nghề thủ công thường có đốt ngón nổi rõ nhưng tinh thần vẫn rất minh mẫn.",
+      "bai_duong_ban_tay_60s_vi": "Ngâm tay nước ấm hoặc xoa nhẹ các khớp ngón, duỗi thẳng cánh tay ra trước rồi gập mở nhịp nhàng hai mươi lần."
+    },
+    {
+      "card_id": "card-nt-tay3d-06",
+      "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+      "source_book_vi": "Ma Y Thần Tướng · Bát Thủ Túc",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan:tay3d-06",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "浮筋露骨，身乐心忧",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.vein_prominent",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.cold_hands_env",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.lighting_even",
+            "value": false
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường gân trên tay hiện rõ gợi lời nhắc nhẹ của cổ nhân: dù bên ngoài giữ vẻ ung dung, hãy tự lắng nghe nhịp nghĩ bên trong xem mình có đang ôm quá nhiều việc thầm lặng hay không.",
+      "reversed_statement_vi": "Trong phòng lạnh, ánh sáng rọi gắt từ trên xuống hoặc khi thiếu ngủ và căng thẳng cao, gân bàn tay dễ nổi rõ hơn bình thường; hãy giữ ấm và tạm rời màn hình năm phút.",
+      "why_root_vi": "Câu 'thân nhàn mà tâm hay lo' trong Ma Y hướng trực tiếp về việc tự chăm sóc sức khỏe tinh thần và buông bớt áp lực nội tâm.",
+      "bai_duong_ban_tay_60s_vi": "Đặt hai tay buông lỏng lên đùi, hạ thấp vai và thở chậm đều sáu nhịp dài để giảm nhịp căng hệ thần kinh."
+    },
+    {
+      "card_id": "card-nt-tay3d-07",
+      "pillar_id": "ngon_tay_va_khop_21_diem_3d",
+      "source_book_vi": "Ma Y Thần Tướng · Tướng Chưởng Ngũ Hành",
+      "monograph_slug": "nhan-tuong-mayi-tinh-than-vung",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than:tay3d-07",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "手纹如丝，必为贤士；手纹横生，不聚资金。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.crease_clarity_score",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.lighting_even",
+            "value": false
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ rõ nếp chỉ lòng bàn tay đạt mức sắc nét (từ 8 trở lên). Nếp da gập là kết quả cơ học từ thói quen co nắm bàn tay: nét gọn nhắc sự điềm tĩnh, còn nhiều vệt ngang gợi lời nhắc quản lý chi tiêu cẩn trọng hơn — tuyệt đối không dự báo tài vận cố định.",
+      "reversed_statement_vi": "Khi ánh sáng tạo bóng rãnh lệch hoặc cơ thể đang mệt mỏi thiếu ngủ, các nếp nhỏ trên da tay trông rối hơn thực tế; cần soi dưới ánh sáng tán đều tự nhiên.",
+      "why_root_vi": "Kết hợp góc nhìn Ma Y về độ tinh mịn của nếp tay với giải phẫu nếp co duỗi cơ học hiện đại để tránh mê tín khi xem chỉ tay.",
+      "bai_duong_ban_tay_60s_vi": "Thoa nhẹ kem dưỡng ẩm hoặc xoa ấm lòng bàn tay để làm dịu độ khô bề mặt da trước khi quan sát lại."
+    },
+    {
+      "card_id": "card-nt-tay3d-08",
+      "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
+      "source_book_vi": "Ma Y Thần Tướng · Tướng Chưởng Ngũ Hành",
+      "monograph_slug": "nhan-tuong-mayi-tinh-than-vung",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than:tay3d-08",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "手如噀血，衣食不缺；手软如绵，衣食自然。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.palm_warm_soft",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.cold_hands_env",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Lòng bàn tay mềm dẻo và hồng ấm là biểu hiện của trạng thái thả lỏng thần kinh – cơ tốt và lưu thông ngoại vi đều. Trong cổ thư, hình ảnh 'mềm như gấm bông' tượng trưng cho lối ứng xử uyển chuyển, biết giữ nhịp ổn định cuộc sống.",
+      "reversed_statement_vi": "Khi tay đang nhiễm lạnh hoặc cơ thể thiếu ngủ, độ đàn hồi cơ tay và sắc ấm lòng bàn tay giảm sút nhất thời; hãy sưởi ấm tay và nghỉ ngơi trước khi tự đánh giá.",
+      "why_root_vi": "Cổ văn đặt trạng thái ấm mềm làm chuẩn điều hòa âm dương ở bàn tay, nhắc rằng sự mềm mại điềm tĩnh giúp ứng biến bền hơn căng cứng.",
+      "bai_duong_ban_tay_60s_vi": "Nắm hờ rồi xòe rộng bàn tay mười lần kết hợp thở ra dài bằng miệng giúp tăng lưu thông ấm đầu ngón."
+    },
+    {
+      "card_id": "card-nt-tay3d-09",
+      "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
+      "source_book_vi": "Băng Giám · Dung Mạo Chương 3",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:tay3d-09",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "手宜溫軟，曲若彎弓",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.finger_curl_grace_deg",
+            "value": 6
+          },
+          {
+            "op": "LTE",
+            "field": "ban_tay_3d.finger_curl_grace_deg",
+            "value": 28
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ cong thả lỏng tự nhiên của các đốt ngón (từ 6 đến 28 độ khi không gồng) tạo dáng uốn nhẹ như cánh cung, phản ánh phong thái thong dong, tự tin không gượng gạo.",
+      "reversed_statement_vi": "Nếu bàn tay đang nghiêng lệch góc quá hai mươi lăm độ hoặc trạng thái tinh thần căng thẳng, độ cong các đốt ngón sẽ bị gồng cứng hoặc mất chuẩn chiếu trên ống kính.",
+      "why_root_vi": "Băng Giám xem dáng tay hơi cong tự nhiên, ấm mềm là một nét trong chỉnh thể dung mạo hài hòa của toàn thân.",
+      "bai_duong_ban_tay_60s_vi": "Vẩy nhẹ hai cổ tay mười giây như rũ bỏ bụi, sau đó để các ngón thả tự nhiên ở tư thế nghỉ thư giãn."
+    },
+    {
+      "card_id": "card-nt-tay3d-10",
+      "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
+      "source_book_vi": "Ma Y Thần Tướng · Phối Quán Trước Sau",
+      "monograph_slug": "nhan-tuong-mayi-tinh-than-vung",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than:tay3d-10",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "但相掌诀法有载于后，宜与前后兼观。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.combine_whole_reading",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.single_trait_only",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Quán sát bàn tay phải luôn đặt chung với sắc diện, ánh mắt, giọng nói và cách ứng xử trước–sau; giữ vững kỷ luật Hình < Khí < Thần < Tâm giúp ta không bao giờ phiến diện.",
+      "reversed_statement_vi": "Tuyệt đối tránh tách rời một khớp ngón hay một nếp tay đơn lẻ để vội quy kết tính cách; khi thiếu bối cảnh toàn cục hoặc lúc đang mệt mỏi, hãy dừng lại ở ghi nhận tổng quan nhẹ nhàng.",
+      "why_root_vi": "Chính Ma Y Thần Tướng kết thúc mục Bát Thủ Túc bằng lời dặn '宜与前后兼观' — phải phối hợp trước sau mới không rơi vào thầy bói mù xem voi.",
+      "bai_duong_ban_tay_60s_vi": "Ngồi thẳng lưng, kết hợp kiểm tra ánh mắt, nhịp thở và dáng bàn tay cùng một lúc trong một phút tĩnh tâm."
+    },
+    {
+      "card_id": "card-nt-tay3d-11",
+      "pillar_id": "ranh_gioi_do_3d_va_ty_le_ngon",
+      "source_book_vi": "Băng Giám · Dung Mạo Chương 3 & Thực Chứng Tỉ Lệ Ngón (Hönekopp & Watson 2010)",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao:tay3d-11",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "他如手長其身，身長過於體，配以佳骨，定主封侯。",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "ban_tay_3d.ratio_2d_4d",
+            "value": 0.88
+          },
+          {
+            "op": "LTE",
+            "field": "ban_tay_3d.ratio_2d_4d",
+            "value": 1.08
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.has_world_landmarks",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.manual_ruler_used",
+            "value": true
+          },
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          },
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          }
+        ]
+      },
+      "primary_statement_vi": "Tỉ lệ chiều dài ngón trỏ trên ngón áp út đo từ khớp ba chiều (từ 0,88 đến 1,08) chỉ ghi nhận như một chỉ số hình thái nhân trắc tham khảo trung tính, giống như Băng Giám nhấn mạnh tay–thân phải hợp cốt cách và tâm chí chứ không định sẵn địa vị.",
+      "reversed_statement_vi": "Khi người dùng tự đo bằng thước tay không có chuẩn hoặc nghiêng tay quá hai mươi lăm độ, độ tin cậy lặp lại của tỉ lệ ngón trỏ trên ngón áp út chỉ đạt khoảng 46% (theo Hönekopp & Watson 2010), hoàn toàn không đủ cơ sở để suy đoán tính cách hay năng lực.",
+      "why_root_vi": "Ghép sự thận trọng của Băng Giám ('phải phối với xương tốt và thần thái chung') với thực chứng thống kê hiện đại để ngăn việc lạm dụng tỉ lệ hai ngón tay.",
+      "bai_duong_ban_tay_60s_vi": "Đặt ngón tay mở thẳng thoải mái trước máy quay, giữ khoảng cách ổn định bốn mươi xen-ti-mét và thả lỏng lòng bàn tay."
+    },
+    {
+      "card_id": "card-nt-tay3d-12",
+      "pillar_id": "ranh_gioi_do_3d_va_ty_le_ngon",
+      "source_book_vi": "Francis Galton (1892) · Giải Phẫu Bàn Tay & Ranh Giới Thực Chứng",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits:tay3d-12",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_quote_zh": "The palmar surface of the hands and the soles of the feet, both in men and monkeys, are covered with minute ridges that bear a superficial resemblance to those made on sand by wind or flowing water.",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.available",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "field": "ban_tay_3d.capture_mode",
+            "values": [
+              "hand_3d_world",
+              "single_image_2d_flat"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.capture_mode",
+            "value": "single_image_2d_flat"
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.has_world_landmarks",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_3d.manual_ruler_used",
+            "value": true
+          },
+          {
+            "op": "GT",
+            "field": "ban_tay_3d.finger_tilt_deg",
+            "value": 25
+          }
+        ]
+      },
+      "primary_statement_vi": "Hai mươi mốt khớp bàn tay ba chiều được tính toán 100% cục bộ trên trình duyệt bằng tọa độ không gian bất biến góc xoay, tự xóa trắng bộ đệm ngay khi xong và không gửi ảnh hay dữ liệu sinh trắc ra ngoài.",
+      "reversed_statement_vi": "Khi thiếu tọa độ không gian ba chiều (chế độ ảnh phẳng một khung, đo thước thủ công hoặc tay nghiêng quá hai mươi lăm độ), hiệu ứng phối cảnh làm co ngắn độ dài ngón nên hệ thống tự khóa suy đoán hình học và chỉ giữ hướng dẫn quan sát nhẹ nhàng.",
+      "why_root_vi": "Như Francis Galton (1892) khẳng định, vân da và nếp tay là cấu trúc sinh học tự nhiên, chỉ hợp lý để nhận diện hình thái khách quan chứ không phán năng lực hay số phận.",
+      "bai_duong_ban_tay_60s_vi": "Giơ bàn tay phẳng song song với mặt ống kính trong ba giây để thu đủ hai mươi mốt khớp không gian ba chiều rồi thả tay nghỉ thoải mái."
+    }
+  ]
+}
