@@ -1193,22 +1193,22 @@ const caiToiSources = computed(() => {
     });
   }
 
-  if (haLacData.value?.tien_thien_quai?.name_vi || haLacData.value?.hau_thien_quai?.name_vi) {
-    const tt = haLacData.value.tien_thien_quai;
-    const ht = haLacData.value.hau_thien_quai;
-    const hlQuote = sanitizeReaderQuote(
-      `Tiên thiên ${tt?.name_vi || "—"} (hào ${tt?.nguyen_duong_line || "—"}) → Hậu thiên ${ht?.name_vi || "—"} (hào ${ht?.nguyen_duong_line || "—"}). ${haLacData.value.interpretation_hint || ""}`,
-    );
-    if (hlQuote && filterGenderOk(hlQuote)) {
-      list.push({
-        kind: "book",
-        id: "ha-lac-hoang-cuc-kinh-the-quan-vat-pd",
-        title: "Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên Tinh Hoa",
-        era: "Bắc Tống",
-        license: "Phạm vi công cộng",
-        quote: hlQuote,
-      });
-    }
+  const ctbgQuote = sanitizeReaderQuote(
+    dt?.dieu_hau?.loi_o_la ||
+      dt?.dieu_hau?.loi_sach ||
+      seasonalPair.value?.title_vi ||
+      dt?.dung_than_reason ||
+      "",
+  );
+  if (ctbgQuote && filterGenderOk(ctbgQuote)) {
+    list.push({
+      kind: "book",
+      id: "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+      title: "Cùng Thông Bảo Giám (Lan Giang Võng)",
+      era: "Minh–Thanh",
+      license: "Phạm vi công cộng",
+      quote: ctbgQuote,
+    });
   }
   return list;
 });

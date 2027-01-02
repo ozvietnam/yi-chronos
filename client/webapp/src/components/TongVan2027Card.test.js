@@ -314,7 +314,7 @@ describe("TongVan2027Card", () => {
     expect(tier3.textContent).toContain("Trích Thiên Tủy");
     expect(tier3.textContent).toContain("Uyên Hải Tử Bình");
     expect(tier3.textContent).toContain("Tam Mệnh Thông Hội");
-    expect(tier3.textContent).toContain("Hoàng Cực Kinh Thế");
+    expect(tier3.textContent).toContain("Cùng Thông Bảo Giám");
 
     const openBtn = tier3.querySelector(".tx3l-open-btn");
     expect(openBtn).not.toBeNull();

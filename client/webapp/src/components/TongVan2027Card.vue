@@ -234,20 +234,14 @@ const drawerSources = computed(() => {
         `Khung đối chiếu lưu niên ${batTu.value.year_can_chi || "Đinh Mùi"}: ${tomTat.value.framing_note_vi || "tham chiếu đồng dạng đa môn"}.`,
       ),
     });
-  }
-  if (haLac.value) {
-    const quaiPair = [haLac.value.tien_thien_quai, haLac.value.hau_thien_quai].filter(Boolean).join(" → ");
-    const stageDesc = haLac.value.active_stage?.quai_name_vi
-      ? `chặng ${haLac.value.active_stage.quai_name_vi} hào ${haLac.value.active_stage.line_position}`
-      : `tuổi âm ${haLac.value.age_2027}`;
     sources.push({
       kind: "book",
-      id: "ha-lac-hoang-cuc-kinh-the-quan-vat-pd",
-      title: "Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên Tinh Hoa",
-      era: "Bắc Tống",
+      id: "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+      title: "Cùng Thông Bảo Giám (Lan Giang Võng)",
+      era: "Minh–Thanh",
       license: "Phạm vi công cộng",
       quote: sanitizeLabel(
-        `Đối chiếu Dịch số năm 2027: ${stageDesc}${quaiPair ? ` · ${quaiPair}` : ""}.`,
+        `Điều hầu & nhịp mùa năm ${batTu.value.year_can_chi || "Đinh Mùi"}: ${batTu.value.verdict_label_vi || tomTat.value.plain_summary_vi || "cân bằng theo tiết lệnh"}.`,
       ),
     });
   }

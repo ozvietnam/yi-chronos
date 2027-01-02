@@ -2256,7 +2256,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(tier3.textContent).toContain("Trích Thiên Tủy");
       expect(tier3.textContent).toContain("Uyên Hải Tử Bình");
       expect(tier3.textContent).toContain("Tam Mệnh Thông Hội");
-      expect(tier3.textContent).toContain("Hoàng Cực Kinh Thế");
+      expect(tier3.textContent).toContain("Cùng Thông Bảo Giám");
       expect(tier3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
 
       tier3.querySelector(".tx3l-open-btn").click();
