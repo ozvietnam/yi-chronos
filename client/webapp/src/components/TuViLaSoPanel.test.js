@@ -242,4 +242,64 @@ describe("TuViLaSoPanel — liên kết tải nhanh PDF phạm vi công cộng (
       activePersonId.value = prevActive;
     }
   });
+
+  it("hiển thị 'Cộng sự' và 0 'Nô Bộc' trên địa bàn kể cả khi dữ liệu cũ còn 'Nô Bộc' (Ca 407)", async () => {
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [{
+        id: "tv-noboc-id",
+        name: "Mẫu",
+        gender: "nữ",
+        birth_datetime_local: "1992-08-15T09:00",
+        timezone: "Asia/Ho_Chi_Minh",
+      }];
+      activePersonId.value = "tv-noboc-id";
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        if (String(url).includes("/api/tu-vi/cast")) {
+          return new Response(JSON.stringify({
+            la_so: {
+              lunar_day: 17,
+              lunar_month: 7,
+              year_stem: "Nhâm",
+              year_branch: "Thân",
+              hour_branch: "Tỵ",
+              gender: "nữ",
+              cuc_name: "Kim Tứ Cục",
+              menh_branch: "Mão",
+              than_branch: "Sửu",
+              menh_chu: "Văn Khúc",
+              than_chu: "Thiên Lương",
+              than_index: 1,
+              palaces: [
+                { name: "Mệnh", branch: "Mão", branch_index: 3, can: "Quý" },
+                { name: "Nô Bộc", branch: "Thân", branch_index: 8, can: "Mậu" },
+              ],
+              chinh_tinh: {},
+              phu_tinh: {},
+              sat_tinh: {},
+              tu_hoa: {},
+              dai_van: [],
+            },
+          }), { status: 200 });
+        }
+        return new Response(JSON.stringify({}), { status: 200 });
+      }));
+
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp({ render: () => h(TuViLaSoPanel) });
+      app.mount(host);
+      mounted.push({ app, host });
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+
+      const normalized = host.textContent.normalize("NFC");
+      expect(normalized).toContain("Cộng sự");
+      expect(normalized.toLowerCase()).not.toContain("nô bộc");
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

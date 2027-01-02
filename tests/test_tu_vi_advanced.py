@@ -232,3 +232,103 @@ def test_api_tu_vi_cast_with_target_year_returns_luu_tru():
     assert "luu_tru_year" in payload
     assert payload["luu_tru_year"]["target_year"] == 2026
     assert payload["luu_tru_year"]["age_at_year"] == 42
+
+
+def test_replace_no_boc_cast_public_rules_and_idempotence():
+    """Khử 'Nô Bộc' ở biên /cast nhưng giữ khóa dict, giữ ranh giới từ và câu từ cổ (#2284)."""
+    import unicodedata
+    from api.tu_vi_routes import _replace_no_boc_cast_public
+
+    sample = {
+        "no_boc": "giữ nguyên khóa",
+        "Nô Bộc": "giữ nguyên khóa dict",
+        "la_so": {
+            "palaces": [{"name": "Nô Bộc"}, {"name": unicodedata.normalize("NFD", "nô bộc")}],
+            "note": "CUNG NÔ BỘC và xnô bộc",
+            "glossary": "Nô bộc trong từ ngữ phong kiến là đầy tớ, người làm, người hầu.",
+            "pair": ("Nô Bộc", 7),
+        },
+    }
+    clean = _replace_no_boc_cast_public(sample)
+    assert sample["la_so"]["palaces"][0]["name"] == "Nô Bộc"  # không mutate input
+    assert clean["no_boc"] == "giữ nguyên khóa"
+    assert "Nô Bộc" in clean  # khóa dict không đổi
+    assert clean["la_so"]["palaces"][0]["name"] == "Cộng sự"
+    assert clean["la_so"]["palaces"][1]["name"] == "Cộng sự"
+    assert clean["la_so"]["note"] == "CUNG CỘNG SỰ và xnô bộc"
+    assert clean["la_so"]["glossary"] == "Nô bộc trong từ ngữ phong kiến là đầy tớ, người làm, người hầu."
+    assert clean["la_so"]["pair"] == ("Cộng sự", 7)
+    assert _replace_no_boc_cast_public(clean) == clean
+
+
+def test_api_tu_vi_cast_replaces_no_boc_with_cong_su():
+    """POST /api/tu-vi/cast sạch 'Nô Bộc' ở cả chart thường, Dạ Tý, dang_son_truc và interpretation."""
+    import re
+    import unicodedata
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    glossary_tail = re.compile(r"^\s+trong\s+từ\s+(?:ngữ|cổ)\s+phong\s+kiến\b", re.IGNORECASE)
+    ci_pat = re.compile(r"(?<!\w)nô\s+bộc(?!\w)", re.IGNORECASE)
+
+    def _collect_leaks(obj, path="$"):
+        exact_leaks = []
+        non_glossary_ci = []
+        if isinstance(obj, str):
+            nfc = unicodedata.normalize("NFC", obj)
+            for m in ci_pat.finditer(nfc):
+                tail = nfc[m.end() : m.end() + 40]
+                if glossary_tail.match(tail):
+                    continue
+                non_glossary_ci.append((path, m.group(0)))
+                if m.group(0) == "Nô Bộc":
+                    exact_leaks.append((path, m.group(0)))
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                e, c = _collect_leaks(v, f"{path}[{i}]")
+                exact_leaks.extend(e)
+                non_glossary_ci.extend(c)
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                e, c = _collect_leaks(v, f"{path}.{k}")
+                exact_leaks.extend(e)
+                non_glossary_ci.extend(c)
+        return exact_leaks, non_glossary_ci
+
+    client = TestClient(app)
+    for body in (
+        {"birth_datetime_local": "1992-08-15T09:00:00", "gender": "nữ", "include_interpretation": True, "target_year": 2027},
+        {"birth_datetime_local": "1985-07-01T23:30:00", "gender": "nam", "include_interpretation": True, "target_year": 2027},
+    ):
+        resp = client.post("/api/tu-vi/cast", json=body)
+        assert resp.status_code == 200
+        payload = resp.json()
+        exact_leaks, non_glossary_ci = _collect_leaks(payload)
+        assert exact_leaks == []
+        assert non_glossary_ci == []
+        assert payload["la_so"]["palaces"][7]["name"] == "Cộng sự"
+        assert payload["interpretation"]["palace_readings"][7]["palace_name"] == "Cộng sự"
+
+
+def test_tu_vi_3layer_accepts_cong_su_from_cast(monkeypatch):
+    """api/tu_vi_3layer.py vẫn ánh xạ đúng cung 'Cộng sự' từ tu_vi_cast về khóa nội bộ 'no_boc'."""
+    import asyncio
+    import api.tu_vi_3layer as l3
+    import api.tu_vi_routes as tv_routes
+
+    captured = {}
+
+    def _fake_render(la_so_input):
+        captured.update(la_so_input)
+        return {"status": "ok"}
+
+    monkeypatch.setattr(l3, "render_3_layer", _fake_render)
+    real_cast = tv_routes.tu_vi_cast
+    monkeypatch.setattr(tv_routes, "tu_vi_cast", lambda req: real_cast(req, caller={"user_id": "test"}))
+
+    asyncio.run(
+        l3.render_from_birth(
+            l3.BirthInput(birth_datetime_local="1992-08-15T09:00:00", gender="nữ", timezone="Asia/Ho_Chi_Minh")
+        )
+    )
+    assert "no_boc" in captured["fn_to_chi"]

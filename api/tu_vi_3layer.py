@@ -211,7 +211,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
     PALACE_NAME_TO_CANON = {
         "Mệnh": "menh", "Huynh Đệ": "huynh_de", "Phu Thê": "phu_the",
         "Tử Tức": "tu_tuc", "Tài Bạch": "tai_bach", "Tật Ách": "tat_ach",
-        "Thiên Di": "thien_di", "Nô Bộc": "no_boc", "Quan Lộc": "quan_loc",
+        "Thiên Di": "thien_di", "Nô Bộc": "no_boc", "Cộng sự": "no_boc", "Cộng Sự": "no_boc", "Quan Lộc": "quan_loc",
         "Điền Trạch": "dien_trach", "Phúc Đức": "phuc_duc", "Phụ Mẫu": "phu_mau",
     }
     idx_to_function: dict[int, str] = {}
