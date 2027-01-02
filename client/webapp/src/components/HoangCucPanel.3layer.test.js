@@ -149,15 +149,17 @@ describe("HoangCucPanel — TruyXuat3LopDrawer (decisions/0059)", () => {
     expect(l3?.hasAttribute("open")).toBe(false);
     l3.open = true;
     await flush(2);
-    expect(l3.textContent).toContain("Bát Tự Hà Lạc");
+    expect(l3.textContent).toContain("Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên");
     expect(l3.textContent).toContain("Dịch Học Tượng Số Luận");
+    expect(l3.textContent).toContain("cổ thư phạm vi công cộng");
+    expect(l3.textContent).not.toContain("tài liệu kho tham chiếu");
     expect(l3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
 
     const btns = l3.querySelectorAll(".tx3l-open-btn");
     expect(btns).toHaveLength(2);
     btns[0].click();
     await flush();
-    expect(fetchedUrls.some((u) => u.includes("/api/library/restored-books/bat-tu-ha-lac-va-quy-dao-doi-nguoi/content"))).toBe(true);
+    expect(fetchedUrls.some((u) => u.includes("/api/library/restored-books/ha-lac-hoang-cuc-kinh-the-quan-vat-pd/content"))).toBe(true);
     document.body.querySelector(".bsm-close")?.click();
     await flush();
 

@@ -146,15 +146,17 @@ describe("LienHoaPanel — TruyXuat3LopDrawer (decisions/0059)", () => {
     expect(l3?.hasAttribute("open")).toBe(false);
     l3.open = true;
     await flush(2);
-    expect(l3.textContent).toContain("Liên Hoa Độn Pháp");
+    expect(l3.textContent).toContain("Mai Hoa Dịch Số — Nguyên Bản Thể Dụng Quái Khí");
     expect(l3.textContent).toContain("Tổng Tập Thực Chứng");
+    expect(l3.textContent).toContain("cổ thư phạm vi công cộng");
+    expect(l3.textContent).not.toContain("tài liệu kho tham chiếu");
     expect(l3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
 
     const buttons = l3.querySelectorAll(".tx3l-open-btn");
     expect(buttons).toHaveLength(2);
     buttons[0].click();
     await flush();
-    expect(fetchedUrls.some((u) => u.includes("/api/library/restored-books/lien-hoa-don/content"))).toBe(true);
+    expect(fetchedUrls.some((u) => u.includes("/api/library/restored-books/mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd/content"))).toBe(true);
     document.body.querySelector(".bsm-close")?.click();
     await flush();
 

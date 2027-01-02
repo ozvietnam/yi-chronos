@@ -135,11 +135,11 @@ const copyStatus = ref("");
 const HOANG_CUC_NGUON_LIST = [
   {
     kind: "book",
-    id: "bat-tu-ha-lac-va-quy-dao-doi-nguoi",
-    title: "Tám Chữ Hà Lạc và Quỹ Đạo Đời Người (Bát Tự Hà Lạc)",
-    era: "2000",
-    license: "tài liệu kho tham chiếu",
-    quote: "Tổng hợp phương pháp Bát Tự Hà Lạc quy đổi bát tự sinh thành quẻ Tiên Thiên, Hậu Thiên và đại vận.",
+    id: "ha-lac-hoang-cuc-kinh-the-quan-vat-pd",
+    title: "Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên (Thiệu Ung)",
+    era: "Bắc Tống",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Trình bày phép quan vật theo Âm Dương, Cương Nhu và sự giao thoa động tĩnh trong chu kỳ trời đất.",
   },
   {
     kind: "book",

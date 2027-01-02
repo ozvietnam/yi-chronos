@@ -245,11 +245,11 @@ const summaryByLucThan = computed(() => {
 const LIEN_HOA_NGUON_LIST = [
   {
     kind: "book",
-    id: "lien-hoa-don",
-    title: "Liên Hoa Độn Pháp",
-    era: "Bản phục chế kho",
-    license: "tài liệu kho tham chiếu",
-    quote: "Phép chiêm dùng Tiên Thiên Bát Quái lập Bản Quái Kiện gồm chuỗi Không thời sự Chánh — Hổ — Biến liên hoàn.",
+    id: "mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd",
+    title: "Mai Hoa Dịch Số — Nguyên Bản Thể Dụng Quái Khí (Thiệu Khang Tiết)",
+    era: "Bắc Tống",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Định số Tiên Thiên Bát Quái (Càn 1 tới Khôn 8) và quy luật sinh khắc ngũ hành làm nền tảng lập quẻ.",
   },
   {
     kind: "book",
