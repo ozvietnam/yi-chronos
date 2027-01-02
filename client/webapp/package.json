@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "fetch:mediapipe": "node ../../scripts/fetch-mediapipe-models.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "lucide-vue-next": "^0.468.0",
     "three": "^0.180.0",

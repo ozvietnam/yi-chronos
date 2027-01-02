@@ -11,8 +11,10 @@ WORKDIR /build
 COPY client/webapp/package.json client/webapp/package-lock.json* ./
 RUN npm install --no-audit --no-fund
 
-# Build Vue dist
+# Build Vue dist (tự host MediaPipe WASM + face_landmarker.task — decisions/0065)
 COPY client/webapp/ ./
+COPY scripts/fetch-mediapipe-models.mjs /fetch-mediapipe-models.mjs
+RUN node /fetch-mediapipe-models.mjs --pkg-dir /build/node_modules/@mediapipe/tasks-vision --out /build/public/models/mediapipe
 RUN npm run build
 
 # ════════════════════════════════════════════════════════════
