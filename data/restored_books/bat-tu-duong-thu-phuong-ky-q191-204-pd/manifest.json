@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-duong-thu-phuong-ky-q191-204-pd",
+  "title_vi": "Cựu Đường Thư & Tân Đường Thư · Phương Kỹ Liệt Truyện (Quyển 191 & 204)",
+  "title_orig": "Cuu Duong Thu Q.191 va Tan Duong Thu Q.204 · Phuong Ky Liet Truyen",
+  "author": "Luu Hu - Au Duong Tu",
+  "author_vi": "Lưu Hú · Âu Dương Tu · Tống Kỳ",
+  "year": 1060,
+  "era_vi": "Hậu Tấn (945) & Bắc Tống (1060)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản phạm vi công cộng từ Wikisource (Cựu Đường Thư Q.191 & Tân Đường Thư Q.204)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B7191",
+  "bytes_utf8": 41536,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng mười trang thuần Việt phạm vi công cộng từ hai thiên Phương Kỹ Liệt Truyện trong Cựu Đường Thư Quyển 191 và Tân Đường Thư Quyển 204 trên trọn 325 dòng nguồn sạch với 20.458 ký tự thô, 20.426 ký tự không tính khoảng trắng và 16.543 chữ Hán thông dụng (thuộc 1.843 chữ Hán riêng biệt), ghi nhận đầy đủ các danh gia thuật số, thiên văn lịch pháp, tướng mệnh, cổ y học và tăng đạo thời Đường như Lý Thuần Phong, Viên Thiên Cương, Thôi Thiện Vi, Tôn Tư Mạo, Nghiêm Thiện Tư, Nhất Hành và Tang Đạo Mậu."
+}
