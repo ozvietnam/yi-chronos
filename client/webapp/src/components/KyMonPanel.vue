@@ -378,7 +378,9 @@ const THAN_ICON = {
   "Thái Âm": "03-thai-am",
   "Lục Hợp": "04-luc-hop",
   "Câu Trần": "05-cau-tran",
+  "Bạch Hổ": "05-cau-tran",
   "Chu Tước": "06-chu-tuoc",
+  "Huyền Vũ": "06-chu-tuoc",
   "Cửu Địa": "07-cuu-dia",
   "Cửu Thiên": "08-cuu-thien",
 };
@@ -779,7 +781,7 @@ const catHungClass = (label) => {
 
           <blockquote class="km-insight-quote">
             <strong>📜 Cổ thư Kỳ Môn:</strong>
-            <p>{{ ins.trich_dan_co_thu || ins.dam_lien_quote }}</p>
+            <p>{{ ins.trich_dan_co_thu }}</p>
           </blockquote>
 
           <div v-if="ins.goc_nhin || ins.paradigm" class="km-insight-paradigm">
