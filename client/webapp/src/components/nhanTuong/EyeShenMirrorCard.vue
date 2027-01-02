@@ -11,7 +11,9 @@ const props = defineProps({
 });
 
 const showGuide = ref(false);
+const showContrast = ref(false);
 const guidePanelId = `esm-guide-${useId()}`;
+const contrastPanelId = `esm-contrast-${useId()}`;
 
 const isDynamic = computed(() => props.analysis?.mode === "multi_frame_dynamic");
 const confidenceCap = computed(() => (isDynamic.value ? 100 : 65));
@@ -27,6 +29,10 @@ const modeBadgeText = computed(() =>
 
 const pillars = computed(() =>
   Array.isArray(props.analysis?.pillars) ? props.analysis.pillars : [],
+);
+
+const contrastPairs = computed(() =>
+  Array.isArray(props.analysis?.contrastPairs) ? props.analysis.contrastPairs : [],
 );
 
 const overallScore = computed(() => {
@@ -54,6 +60,10 @@ function progressWidth(pillar) {
 
 function toggleGuide() {
   showGuide.value = !showGuide.value;
+}
+
+function toggleContrast() {
+  showContrast.value = !showContrast.value;
 }
 </script>
 
@@ -151,13 +161,33 @@ function toggleGuide() {
         <p v-if="pillar.observationVi" class="esm-obs">
           {{ pillar.observationVi }}
         </p>
+        <p v-if="pillar.causalDetailVi" class="esm-causal">
+          <strong>Nhân quả đời sống:</strong> {{ pillar.causalDetailVi }}
+        </p>
         <p v-if="pillar.careTipVi" class="esm-tip">
           <strong>Gợi ý dưỡng thần:</strong> {{ pillar.careTipVi }}
+        </p>
+        <p v-if="pillar.breathTip60sVi" class="esm-breath">
+          {{ pillar.breathTip60sVi }}
+        </p>
+        <p v-if="pillar.sourceQuoteZh || pillar.sourceBookVi" class="esm-classic">
+          <span v-if="pillar.sourceQuoteZh" class="esm-classic-zh">“{{ pillar.sourceQuoteZh }}”</span>
+          <span v-if="pillar.sourceBookVi"> — {{ pillar.sourceBookVi }}</span>
         </p>
       </li>
     </ol>
 
     <div class="esm-actions">
+      <button
+        v-if="contrastPairs.length > 0"
+        type="button"
+        class="esm-contrast-btn"
+        :aria-expanded="showContrast ? 'true' : 'false'"
+        :aria-controls="contrastPanelId"
+        @click="toggleContrast"
+      >
+        {{ showContrast ? "Ẩn cẩm nang Băng Giám" : "Cẩm nang Băng Giám · Lọc nhiễu" }}
+      </button>
       <button
         type="button"
         class="esm-guide-btn"
@@ -167,6 +197,27 @@ function toggleGuide() {
       >
         {{ showGuide ? "Ẩn lưu ý tự soi" : "Xem lưu ý tự soi & nghỉ ngơi" }}
       </button>
+    </div>
+
+    <div v-if="showContrast && contrastPairs.length > 0" :id="contrastPanelId" class="esm-guide-panel" role="region" aria-label="Cẩm nang Băng Giám Quán Nhãn">
+      <p v-if="analysis?.handbookSummaryVi" class="esm-panel-intro">
+        {{ analysis.handbookSummaryVi }}
+      </p>
+      <ul class="esm-contrast-list">
+        <li v-for="cp in contrastPairs" :key="cp.pair_id" class="esm-contrast-item">
+          <strong class="esm-contrast-title">{{ cp.title_vi }}</strong>
+          <p class="esm-contrast-line"><strong>Tín hiệu thuận:</strong> {{ cp.positive_signal_vi }}</p>
+          <p class="esm-contrast-line"><strong>Cần thận trọng:</strong> {{ cp.caution_signal_vi }}</p>
+          <p v-if="Array.isArray(cp.confounders_vi) && cp.confounders_vi.length > 0" class="esm-contrast-line">
+            <strong>Yếu tố gây nhiễu:</strong> {{ cp.confounders_vi.join(" · ") }}
+          </p>
+          <p v-if="cp.classical_anchor_zh || cp.source_book_vi" class="esm-classic">
+            <span v-if="cp.classical_anchor_zh">“{{ cp.classical_anchor_zh }}”</span>
+            <span v-if="cp.classical_anchor_zh && cp.source_book_vi"> — </span>
+            <span v-if="cp.source_book_vi">{{ cp.source_book_vi }}</span>
+          </p>
+        </li>
+      </ul>
     </div>
 
     <div v-if="showGuide" :id="guidePanelId" class="esm-guide-panel" role="note">
@@ -415,15 +466,25 @@ function toggleGuide() {
 }
 
 .esm-obs,
-.esm-tip {
+.esm-tip,
+.esm-causal,
+.esm-breath {
   margin: 0;
   font-size: calc(0.82rem * var(--reading-scale, 1));
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--read-text-soft, #e0d2bc);
 }
 
-.esm-tip {
+.esm-tip,
+.esm-causal strong {
   color: var(--read-text, #f0e6d5);
+}
+
+.esm-classic {
+  margin: 2px 0 0;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-han, #e8be5a);
 }
 
 .esm-actions {
@@ -432,26 +493,72 @@ function toggleGuide() {
   gap: 8px;
 }
 
-.esm-guide-btn {
+.esm-guide-btn,
+.esm-contrast-btn {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 9px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
-  background: var(--read-btn-bg, #e5b74c);
-  color: var(--read-btn-fg, #140f0a);
   font-size: calc(0.84rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
   transition: opacity 160ms ease;
 }
 
-.esm-guide-btn:hover {
+.esm-guide-btn {
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+}
+
+.esm-contrast-btn {
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
+}
+
+.esm-guide-btn:hover,
+.esm-contrast-btn:hover {
   opacity: 0.92;
 }
 
-.esm-guide-btn:focus-visible {
+.esm-guide-btn:focus-visible,
+.esm-contrast-btn:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
   outline-offset: 2px;
+}
+
+.esm-panel-intro {
+  margin: 0 0 8px;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-text, #f0e6d5);
+}
+
+.esm-contrast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.esm-contrast-item {
+  border-left: 2px solid var(--read-han, #e8be5a);
+  padding-left: 10px;
+}
+
+.esm-contrast-title {
+  display: block;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+  color: var(--read-text, #f0e6d5);
+  margin-bottom: 2px;
+}
+
+.esm-contrast-line {
+  margin: 2px 0 0;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-text-soft, #e0d2bc);
 }
 
 .esm-guide-panel {
@@ -486,7 +593,8 @@ function toggleGuide() {
 
 @media (prefers-reduced-motion: reduce) {
   .esm-fill,
-  .esm-guide-btn {
+  .esm-guide-btn,
+  .esm-contrast-btn {
     transition: none;
   }
 }

@@ -158,6 +158,16 @@ function toggleContrast() {
           </span>
         </div>
         <p v-if="pillar.observationVi" class="bt3d-obs">{{ pillar.observationVi }}</p>
+        <p v-if="pillar.whyRootVi" class="bt3d-causal">
+          <strong>Nhân quả đời sống:</strong> {{ pillar.whyRootVi }}
+        </p>
+        <p v-if="pillar.breathTip60sVi" class="bt3d-breath">
+          <strong>Dưỡng tay 60 giây:</strong> {{ pillar.breathTip60sVi }}
+        </p>
+        <p v-if="pillar.sourceQuoteZh || pillar.sourceBookVi" class="bt3d-classic">
+          <span v-if="pillar.sourceQuoteZh">“{{ pillar.sourceQuoteZh }}”</span>
+          <span v-if="pillar.sourceBookVi"> — {{ pillar.sourceBookVi }}</span>
+        </p>
       </li>
     </ol>
 
@@ -184,11 +194,22 @@ function toggleContrast() {
     </div>
 
     <div v-if="showContrast && contrastPairs.length > 0" id="bt3d-contrast-panel" class="bt3d-panel">
+      <p v-if="analysis?.handbookSummaryVi" class="bt3d-panel-intro">
+        {{ analysis.handbookSummaryVi }}
+      </p>
       <ul class="bt3d-contrast-list">
         <li v-for="cp in contrastPairs" :key="cp.pair_id" class="bt3d-contrast-item">
           <strong class="bt3d-contrast-title">{{ cp.title_vi }}</strong>
           <p class="bt3d-contrast-line">{{ cp.positive_signal_vi }}</p>
           <p class="bt3d-contrast-line">{{ cp.caution_signal_vi }}</p>
+          <p v-if="Array.isArray(cp.confounders_vi) && cp.confounders_vi.length > 0" class="bt3d-contrast-line">
+            <strong>Yếu tố gây nhiễu:</strong> {{ cp.confounders_vi.join(" · ") }}
+          </p>
+          <p v-if="cp.classical_anchor_zh || cp.source_book_vi" class="bt3d-classic">
+            <span v-if="cp.classical_anchor_zh">“{{ cp.classical_anchor_zh }}”</span>
+            <span v-if="cp.classical_anchor_zh && cp.source_book_vi"> — </span>
+            <span v-if="cp.source_book_vi">{{ cp.source_book_vi }}</span>
+          </p>
         </li>
       </ul>
     </div>
@@ -484,11 +505,32 @@ function toggleContrast() {
   color: var(--read-jade-soft, #9ecbb3);
 }
 
-.bt3d-obs {
+.bt3d-obs,
+.bt3d-causal,
+.bt3d-breath {
   margin: 0;
   font-size: calc(0.82rem * var(--reading-scale, 1));
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--read-text-soft, #e0d2bc);
+}
+
+.bt3d-causal strong,
+.bt3d-breath strong {
+  color: var(--read-text, #f0e6d5);
+}
+
+.bt3d-classic {
+  margin: 2px 0 0;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-han, #e8be5a);
+}
+
+.bt3d-panel-intro {
+  margin: 0 0 8px;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-text, #f0e6d5);
 }
 
 .bt3d-actions {

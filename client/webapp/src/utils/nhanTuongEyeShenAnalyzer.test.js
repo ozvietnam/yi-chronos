@@ -82,6 +82,14 @@ describe("nhanTuongEyeShenAnalyzer — tách cứng ảnh tĩnh và đa khung đ
     expect(res.measuredCount).toBe(4);
     expect(res.pillars[0].measured).toBe(true);
     expect(res.pillars[0].score).toBeGreaterThanOrEqual(85);
+    expect(res.contrastPairs).toHaveLength(4);
+    for (const p of res.pillars) {
+      expect(p.causalDetailVi.length).toBeGreaterThanOrEqual(180);
+      expect(p.breathTip60sVi.length).toBeGreaterThan(20);
+      expect(p.sourceBookVi.length).toBeGreaterThan(0);
+      expect(p.sourceQuoteZh.length).toBeGreaterThan(0);
+    }
+    expect(JSON.stringify(res)).not.toMatch(/card-nt-|https?:\/\//i);
   });
 
   it("mặc định an toàn về single_image_static nếu thiếu mode hoặc truyền mode lạ", () => {
@@ -111,6 +119,44 @@ describe("nhanTuongEyeShenAnalyzer — tách cứng ảnh tĩnh và đa khung đ
     expect(genuineHoaKhi.statusLabelVi).toBe("Hòa khí đồng bộ");
     expect(forcedHoaKhi.statusLabelVi).toBe("Cười hơi gượng tạm");
     expect(forcedHoaKhi.observationVi).toContain("mỏi");
+  });
+
+  it("chọn đúng thẻ thận trọng khi status === 'rest' trên cả 4 trụ & để rỗng statementDetailVi khi thiếu dữ kiện", () => {
+    const emptyStatic = analyzeEyeShen({ mode: EYE_SHEN_MODES.SINGLE_IMAGE });
+    expect(emptyStatic.pillars[0].statementDetailVi.length).toBeGreaterThan(50);
+    for (const key of ["tang_than", "thanh_minh", "hoa_khi"]) {
+      const p = emptyStatic.pillars.find((x) => x.key === key);
+      expect(p.status).toBe("needs_data");
+      expect(p.statementDetailVi).toBe("");
+    }
+
+    const tiredDynamic = analyzeEyeShen({
+      mode: EYE_SHEN_MODES.MULTI_FRAME,
+      leftEyeOpenness: 0.25,
+      rightEyeOpenness: 0.62,
+      lidTension: 0.85,
+      scleraContrast: 0.2,
+      eyeHighlightClarity: 0.22,
+      leftEyeBrightness: 0.2,
+      rightEyeBrightness: 0.82,
+      mouthSmileLeft: 0.72,
+      mouthSmileRight: 0.7,
+      cheekSquintLeft: 0.08,
+      cheekSquintRight: 0.06,
+      gazeOffsets: new Float32Array(12).fill(0.32),
+      blinkTimestampsMs: [500, 1200, 1900, 2600, 3300, 4000, 4700, 5400],
+      durationMs: 10000,
+      frameCount: 12,
+    });
+    const byKey = Object.fromEntries(tiredDynamic.pillars.map((p) => [p.key, p]));
+    expect(byKey.dinh_quang.status).toBe("rest");
+    expect(byKey.dinh_quang.sourceBookVi).toBe("Tâm Tướng Thiên");
+    expect(byKey.tang_than.status).toBe("rest");
+    expect(byKey.tang_than.sourceBookVi).toMatch(/Ngũ Pháp Quan Mục|Luận Thần Lộ/);
+    expect(byKey.thanh_minh.status).toBe("rest");
+    expect(byKey.thanh_minh.sourceBookVi).toMatch(/Thần Tướng Toàn Biên|Luận Khí Sắc/);
+    expect(byKey.hoa_khi.status).toBe("rest");
+    expect(byKey.hoa_khi.sourceBookVi).toBe("Băng Giám · Tình Thái");
   });
 
   it("chuyển đổi được mảng 52 điểm cơ mặt và xóa sạch bộ đệm qua zeroizeEyeShenInput", () => {

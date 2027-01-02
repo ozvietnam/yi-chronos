@@ -50,6 +50,14 @@ describe("nhanTuongBanTay3dAnalyzer (21 khớp 3D · Khóa sai số ~46%)", () =
     expect(res.wireframe.bones).toHaveLength(23);
     expect(res.metricsSummary).toHaveLength(4);
     expect(res.metricsSummary[3].valueText).not.toBe("Đã khóa sai số");
+    expect(res.contrastPairs).toHaveLength(4);
+    expect(res.matchedCards.length).toBeGreaterThan(0);
+    expect(res.matchedCards[0].whyRootVi.length).toBeGreaterThanOrEqual(180);
+    for (const p of res.pillars) {
+      expect(p.whyRootVi.length).toBeGreaterThanOrEqual(180);
+      expect(p.breathTip60sVi.length).toBeGreaterThan(20);
+      expect(p.sourceBookVi.length).toBeGreaterThan(0);
+    }
   });
 
   it("khóa cứng tỉ lệ ngón trỏ/áp út và hạ trần 65% khi nghiêng > 25° hoặc tự đo thước (~46%)", () => {
