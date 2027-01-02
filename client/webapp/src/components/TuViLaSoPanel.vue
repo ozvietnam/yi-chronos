@@ -26,6 +26,8 @@ import NetGiongLichSu from "./laso/NetGiongLichSu.vue";
 import PheMenhNgan from "./laso/PheMenhNgan.vue";
 import VanTheoNam from "./laso/VanTheoNam.vue";
 import { kemTuHoaPhai, nhanLuaChon, phaiTuHoa } from "../composables/useTuHoaPhai.js";
+import { useLifeStageGenderLens } from "../composables/useLifeStageGenderLens.js";
+import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
 import { muiCua } from "../lib/dongHo.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
@@ -63,6 +65,9 @@ const loading = ref(false);
 const errorMsg = ref("");
 const copyStatus = ref("");
 const showPhuThaiVi = ref(false);  // Phú Thái Vi modal
+const { autoLargeFont } = useLifeStageGenderLens(activePerson);
+const { scale: readingScale } = useReadingPrefs();
+const effectiveLargeFont = computed(() => autoLargeFont.value && readingScale.value < 1.15);
 const showCachCuc = ref(false);    // Cách cục đọc sâu modal
 const showDaiVan = ref(false);     // 12 Đại Vận modal
 const showCompare = ref(false);    // So sánh TVĐS vs CDK modal
@@ -369,7 +374,7 @@ function formatSolarDateTime(iso) {
       <div v-if="showDaiVan" class="cc-modal-backdrop" @click.self="showDaiVan = false">
         <div class="cc-modal">
           <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showDaiVan = false">✕</button>
-          <DaiVanPanel />
+          <DaiVanPanel :comfort="effectiveLargeFont" />
         </div>
       </div>
     </Teleport>

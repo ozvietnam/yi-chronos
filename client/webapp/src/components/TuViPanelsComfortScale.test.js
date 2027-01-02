@@ -115,5 +115,7 @@ describe('decisions/0060 comfort scale (56+) trên CapTrucPanel, HolisticTuViPan
       }
     }
     expect(readSfc('DaiVanPanel.vue')).toContain('"Cộng Sự": "🤝"')
+    expect(readSfc('DaiVanPanel.vue')).toContain('font: inherit;')
+    expect(readSfc('TuViLaSoPanel.vue')).toContain('<DaiVanPanel :comfort="effectiveLargeFont" />')
   })
 })
