@@ -36,7 +36,7 @@ from core.hexagram import HEXAGRAMS
 class Mansion:
     index: int                  # 0..27, position in canonical order
     name_vi: str
-    name_cn: str                # simplified — single char
+    name_cn: str                # Hán tự Phồn thể — một chữ
     quadrant: str               # Đông / Bắc / Tây / Nam
     spirit: str                 # Thanh Long / Huyền Vũ / Bạch Hổ / Chu Tước
     element_7yao: str           # Mộc / Kim / Thổ / Nhật / Nguyệt / Hỏa / Thủy

@@ -122,13 +122,34 @@ HARMONY_BRANCH = {
     "Thân": "Tỵ", "Dậu": "Thìn", "Tuất": "Mão", "Hợi": "Dần",
 }
 
+# Fixed cyclic order of Six Beasts (Lục Thú) from hào 1 (Sơ hào) to hào 6 (Thượng hào)
+# per classical Lục Hào sources (Tăng San Bốc Dịch, Bốc Phệ Chính Tông, Hỏa Châu Lâm).
+SIX_BEASTS: tuple[str, ...] = (
+    "Thanh Long",
+    "Chu Tước",
+    "Câu Trần",
+    "Đằng Xà",
+    "Bạch Hổ",
+    "Huyền Vũ",
+)
+
+# Starting index in SIX_BEASTS for hào 1 by day Heavenly Stem (Nhật Thần Thiên Can).
+SIX_BEAST_START_BY_STEM: dict[str, int] = {
+    "Giáp": 0, "Ất": 0,    # Thanh Long
+    "Bính": 1, "Đinh": 1,  # Chu Tước
+    "Mậu": 2,              # Câu Trần
+    "Kỷ": 3,               # Đằng Xà
+    "Canh": 4, "Tân": 4,   # Bạch Hổ
+    "Nhâm": 5, "Quý": 5,   # Huyền Vũ
+}
+
 TIMING_FUNNEL_MATRIX_V2 = (
-    {"trigger_type": "moving_to_harmony", "condition": "dung_than_moving", "priority": 1},
-    {"trigger_type": "static_to_clash", "condition": "dung_than_static", "priority": 1},
-    {"trigger_type": "void_release", "condition": "dung_than_void", "priority": 1},
-    {"trigger_type": "void_clash_activation", "condition": "dung_than_void", "priority": 2},
-    {"trigger_type": "break_recovery_by_harmony", "condition": "month_or_day_break", "priority": 2},
-    {"trigger_type": "mai_hoa_formula", "condition": "fallback_formula", "priority": 3},
+    {"trigger_type": "moving_to_harmony", "label_vi": "Hào động gặp Hợp", "condition": "dung_than_moving", "priority": 1},
+    {"trigger_type": "static_to_clash", "label_vi": "Hào tĩnh gặp Xung", "condition": "dung_than_static", "priority": 1},
+    {"trigger_type": "void_release", "label_vi": "Xuất Không (điền thực)", "condition": "dung_than_void", "priority": 1},
+    {"trigger_type": "void_clash_activation", "label_vi": "Xung thực khi Tuần Không", "condition": "dung_than_void", "priority": 2},
+    {"trigger_type": "break_recovery_by_harmony", "label_vi": "Gỡ phá bằng Hợp", "condition": "month_or_day_break", "priority": 2},
+    {"trigger_type": "mai_hoa_formula", "label_vi": "Số thành quẻ Mai Hoa", "condition": "fallback_formula", "priority": 3},
 )
 
 VOID_BRANCHES_BY_DAY_STEM = {
@@ -186,3 +207,16 @@ def void_branches_for_day_pillar(day_stem: str, day_branch: str) -> tuple[str, s
         EARTHLY_BRANCHES[(xun_head_branch + 10) % 12],
         EARTHLY_BRANCHES[(xun_head_branch + 11) % 12],
     )
+
+
+def six_beasts_for_day_stem(day_stem: str | None) -> list[str]:
+    """Khởi Lục Thú từ hào 1 (Sơ hào) lên hào 6 (Thượng hào) theo Nhật Thần Thiên Can.
+
+    Trả về `[]` an toàn nếu không có hoặc không nhận diện được Thiên Can ngày.
+    """
+    if not day_stem:
+        return []
+    start_idx = SIX_BEAST_START_BY_STEM.get(_norm_stem(day_stem))
+    if start_idx is None:
+        return []
+    return [SIX_BEASTS[(start_idx + offset) % 6] for offset in range(6)]

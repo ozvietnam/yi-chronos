@@ -3,9 +3,12 @@
  * 4 thẻ kết quả đời thường tức thì (Đợt 2) — nâng cấp biên tập theo gemini-frontend-design
  * và biểu đồ trục 8 chặng đại vận SVG trừ giản theo research-visuals (0đ LLM).
  */
-import { computed } from "vue";
-import { ChevronDown } from "lucide-vue-next";
+import { computed, reactive, ref, watch } from "vue";
+import { BookOpen, ChevronDown, Compass } from "lucide-vue-next";
 import { bonTranhBinhPhong } from "../lib/tranhChuTinh.js";
+import { giaiMaNguonSach } from "../lib/nguonSachTuVi.js";
+import DinhLyInlineDrawer from "./DinhLyInlineDrawer.vue";
+import TuViBookSourceModal from "./TuViBookSourceModal.vue";
 
 const props = defineProps({
   tomTat: { type: Object, required: true },
@@ -66,6 +69,43 @@ function tachY(text) {
     return { dau: "", sau: s };
   }
   return { dau: (m[1] + m[2]).replace(/\*\*([^\n]+?)\*\*/g, "$1"), sau: m[3] };
+}
+
+const moNguyenLy = reactive({});
+const modalSach = ref({
+  open: false,
+  title: "",
+  citation: "",
+  quoteText: "",
+  bookId: "",
+  pageHint: null,
+  sourceNote: "",
+  isPd: true,
+});
+
+watch(() => props.tomTat, () => {
+  Object.keys(moNguyenLy).forEach((k) => delete moNguyenLy[k]);
+  modalSach.value.open = false;
+});
+
+function batTatNguyenLy(ma) {
+  moNguyenLy[ma] = !moNguyenLy[ma];
+}
+
+function moNguonThe(the) {
+  const nguonArr = Array.isArray(the?.nguon) ? the.nguon.filter(Boolean) : [];
+  const dau = nguonArr[0] || "Tử Vi Đẩu Số Toàn Thư";
+  const info = giaiMaNguonSach(dau);
+  modalSach.value = {
+    open: true,
+    title: info.title,
+    citation: nguonArr.join(" · ") || "Đối chiếu từ khung lá số và sách gốc",
+    quoteText: Array.isArray(the?.tom_tat) ? the.tom_tat.map((y) => hienTenCung(y).replace(/\*\*([^\n]+?)\*\*/g, "$1")).join(" ") : "",
+    bookId: info.bookId,
+    pageHint: info.pageHint,
+    sourceNote: `Mảng đang xem: ${hienTenCung(the?.tieu_de || "")}.`,
+    isPd: info.isPd,
+  };
 }
 </script>
 
@@ -130,6 +170,28 @@ function tachY(text) {
 
         <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
+        <div class="btk-actions" role="group" aria-label="Truy xuất tại chỗ">
+          <button
+            type="button"
+            class="btk-pill"
+            :aria-expanded="Boolean(moNguyenLy[the.ma])"
+            @click="batTatNguyenLy(the.ma)"
+          >
+            <Compass :size="15" aria-hidden="true" />
+            Nguyên lý vận hành
+          </button>
+          <button
+            type="button"
+            class="btk-pill btk-pill-src"
+            @click="moNguonThe(the)"
+          >
+            <BookOpen :size="15" aria-hidden="true" />
+            Nguồn sách &amp; Trích dẫn gốc
+          </button>
+        </div>
+
+        <DinhLyInlineDrawer :open="Boolean(moNguyenLy[the.ma])" :context-key="the.ma" :toi-da="2" />
+
         <footer class="btk-foot">
           <span class="btk-src">{{ the.nguon?.length ? `${the.nguon.length} căn cứ sách` : "Khung lá số" }}</span>
           <button type="button" class="btk-link" @click="emit('xem-cung', the.cung_goc)">
@@ -141,6 +203,19 @@ function tachY(text) {
     </div>
 
     <p v-if="tomTat.loi_nhac" class="btk-note">{{ tomTat.loi_nhac }}</p>
+
+    <TuViBookSourceModal
+      :open="modalSach.open"
+      :title="modalSach.title"
+      :citation="modalSach.citation"
+      quote-label="Tóm tắt đang xem (không phải nguyên văn cổ thư)"
+      :quote-text="modalSach.quoteText"
+      :book-id="modalSach.bookId"
+      :page-hint="modalSach.pageHint"
+      :source-note="modalSach.sourceNote"
+      :is-pd="modalSach.isPd"
+      @close="modalSach.open = false"
+    />
   </section>
 </template>
 
@@ -366,6 +441,36 @@ g.active .btk-svg-label {
 }
 .btk-soi b {
   color: var(--read-han);
+}
+.btk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft, #f7f1e5);
+  color: var(--read-heading);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btk-pill-src {
+  background: var(--read-cite-bg);
+  color: var(--read-han);
+}
+.btk-pill:hover,
+.btk-pill:focus-visible {
+  border-color: var(--read-rule);
+  outline: 2px solid var(--read-rule);
+  outline-offset: 1px;
 }
 .btk-foot {
   display: flex;

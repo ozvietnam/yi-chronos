@@ -3,8 +3,8 @@
  * - La Bàn Người Mới có đúng 4 nhu cầu đời thường, phát event chuyển tab đúng,
  *   phát yi:open-book-source cho mục sách gốc, thu gọn có aria-expanded & localStorage.
  * - Nút tương tác >= 44px, dùng bảng màu --read-*, 0 tím AI, 0 thuật ngữ Tầng 1.
- * - Toàn bộ 26 mục trong NAV_USER_GROUPS của App.vue có phụ đề desc bình dân (6–8 chữ, sạch từ cấm)
- *   và render đầy đủ trong NavDropdown khi mở menu.
+ * - Toàn bộ 25 mục trong NAV_USER_GROUPS của App.vue có phụ đề desc bình dân (6–8 chữ, sạch từ cấm)
+ *   và render đầy đủ trong NavDropdown khi mở menu (0062 đã gỡ hoi-hermes).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -210,9 +210,9 @@ describe("NAV_USER_GROUPS & App.vue — phụ đề bình dân 6–8 chữ và l
     vi.unstubAllGlobals();
   });
 
-  it("toàn bộ 26 mục NAV_USER_GROUPS đều có phụ đề desc thuần Việt 6–8 chữ và không dính từ cấm", () => {
+  it("toàn bộ 25 mục NAV_USER_GROUPS đều có phụ đề desc thuần Việt 6–8 chữ và không dính từ cấm", () => {
     const items = extractNavUserGroupsFromApp();
-    expect(items).toHaveLength(26);
+    expect(items).toHaveLength(25);
 
     for (const item of items) {
       const wc = countWords(item.desc);
@@ -241,7 +241,7 @@ describe("NAV_USER_GROUPS & App.vue — phụ đề bình dân 6–8 chữ và l
     // La Bàn hiện ngay trên trang đầu khi đã đăng nhập
     expect(host.querySelector(".lbnm")).not.toBeNull();
 
-    // Mở lần lượt 4 nhóm menu để kiểm phụ đề thực sự render cho đủ 26 mục
+    // Mở lần lượt 4 nhóm menu để kiểm phụ đề thực sự render cho đủ 25 mục
     const triggers = [...host.querySelectorAll(".main-tabs .nav-dd-trigger")];
     expect(triggers).toHaveLength(4);
     let renderedDescCount = 0;
@@ -259,7 +259,7 @@ describe("NAV_USER_GROUPS & App.vue — phụ đề bình dân 6–8 chữ và l
         renderedDescCount += 1;
       }
     }
-    expect(renderedDescCount).toBe(26);
+    expect(renderedDescCount).toBe(25);
 
     // Phát sự kiện yi:open-book-source có preventDefault (khi modal đã nhận) → ở lại trang đầu
     const intercept = (e) => { e.preventDefault(); };

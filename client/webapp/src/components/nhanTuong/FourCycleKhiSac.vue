@@ -80,7 +80,7 @@ const QUAD_ARCS = [
 <template>
   <section class="fc-wrap" role="region" aria-label="Bốn chu kỳ động của Khí Sắc theo Băng Giám chương 7">
     <div class="fc-head">
-      <strong class="fc-title">Bốn chu kỳ động của Khí Sắc (Băng Giám ch.7)</strong>
+      <strong class="fc-title">Bốn chu kỳ động của Khí Sắc (<a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer" class="fc-src-link">Băng Giám ch.7</a>)</strong>
       <span class="fc-zh">{{ activeCycle.titleZh }}</span>
     </div>
 
@@ -338,5 +338,10 @@ const QUAD_ARCS = [
   font-size: 0.75rem;
   line-height: 1.45;
   color: var(--read-text-soft, #e0d2bc);
+}
+.fc-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

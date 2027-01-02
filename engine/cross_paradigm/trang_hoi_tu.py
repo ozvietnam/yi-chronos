@@ -283,14 +283,30 @@ def _pull_citations(
             hashlib.sha256(f"{facts_sig}|{c.get('card_id')}".encode("utf-8")).hexdigest()[:8],
         ),
     )
+    from engine.yi_wiki.urn_labels import is_internal_urn, parse_urn_to_book
+
     out: list[dict[str, Any]] = []
     for c in ranked[:limit]:
         raw_urn = c.get("cts_urn")
-        public_urn = None if (isinstance(raw_urn, str) and raw_urn.startswith("urn:yi:repo:")) else raw_urn
+        book_title_vi: Optional[str] = None
+        book_slug: Optional[str] = None
+        public_urn: Optional[str] = None
+        if isinstance(raw_urn, str) and raw_urn.strip():
+            if is_internal_urn(raw_urn):
+                public_urn = None
+            elif raw_urn.strip().lower().startswith("urn:yi:"):
+                label, slug = parse_urn_to_book(raw_urn)
+                book_title_vi = label or None
+                book_slug = slug
+                public_urn = None
+            else:
+                public_urn = raw_urn
         out.append({
             "card_id": c.get("card_id"),
             "school": school,
             "cts_urn": public_urn,
+            "book_title_vi": book_title_vi,
+            "book_slug": book_slug,
             "epistemic_tier": c.get("epistemic_tier"),
             "statement_vi": c.get("active_statement_vi"),
             "is_reversed": bool(c.get("is_reversed")),
@@ -652,13 +668,33 @@ def build_trang_hoi_tu(
         school_details["ha_lac"] = hl_sum
 
     def _run_thiet_ban() -> dict[str, Any]:
-        from engine.thiet_ban.van_nien import luu_nien_thu_so
+        from engine.thiet_ban.van_nien import loc_va_chuyen_khung_dieu_van, luu_nien_thu_so
 
-        tb = luu_nien_thu_so(chuan_birth, from_age=tuoi_mu, to_age=tuoi_mu, timezone=tz_birth)
+        tb = luu_nien_thu_so(
+            chuan_birth,
+            from_age=tuoi_mu,
+            to_age=tuoi_mu,
+            timezone=tz_birth,
+            gender=gender_norm,
+        )
         row = (tb.get("luu_nien") or [{}])[0]
         clauses = row.get("dieu_van") or []
-        vi_texts = [c["vi"] for c in clauses if c.get("vi")]
-        clause_ids = [c.get("so") for c in clauses if c.get("so") is not None]
+        vi_texts: list[str] = []
+        clause_ids: list[Any] = []
+        for c in clauses:
+            if not isinstance(c, dict):
+                continue
+            vi_clean, lech_gioi = loc_va_chuyen_khung_dieu_van(
+                c.get("vi"),
+                gender=gender_norm,
+                zh=c.get("dieu_van"),
+            )
+            if lech_gioi:
+                continue
+            if c.get("so") is not None:
+                clause_ids.append(c.get("so"))
+            if vi_clean:
+                vi_texts.append(vi_clean)
         citations_by_school["thiet_ban"] = _pull_citations("thiet_ban", {"thieu_ban_in_goc": len(vi_texts) == 0}, limit=1)
         return {
             "tuoi_mu": tuoi_mu,

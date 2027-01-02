@@ -3,6 +3,7 @@ import { createApp, nextTick } from "vue";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
   it("chuyển đúng 120 cặp phủ kín 240 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
@@ -770,7 +771,36 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
     expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(120);
 
+    // Kiểm tra liên kết PDF A5 thật cho cặp cuối (#120 đang chọn) và cặp đầu (index 0)
+    const lastLinks = host.querySelectorAll("a.ewb-pdf-link");
+    expect(lastLinks.length).toBe(2);
+    expect(lastLinks[0].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-hoai-nam-tu-thai-toc-pd/export-pdf");
+    expect(lastLinks[1].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-dewey-1909-pd/export-pdf");
+    for (const a of lastLinks) {
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+
+    host.querySelectorAll("button.ewb-tab")[0].click();
+    await nextTick();
+    const firstLinks = host.querySelectorAll("a.ewb-pdf-link");
+    expect(firstLinks[0].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf");
+    expect(firstLinks[1].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf");
+
     app.unmount();
     host.remove();
+  });
+
+  it("bảo vệ quy ước ghép chỉ số PDF_CATALOG[2*i / 2*i+1] cho toàn bộ cặp #8..#120", () => {
+    expect(PDF_CATALOG).toHaveLength(240);
+    const ids = new Set(PDF_CATALOG.map((b) => b.id));
+    expect(ids.size).toBe(240);
+    for (const book of PDF_CATALOG) {
+      expect(book.id).toMatch(/^[a-z0-9-]+$/i);
+    }
+    for (let i = 7; i < 120; i += 1) {
+      expect(PDF_CATALOG[i * 2].tradition).toBe("dong");
+      expect(PDF_CATALOG[i * 2 + 1].tradition).toBe("tay");
+    }
   });
 });

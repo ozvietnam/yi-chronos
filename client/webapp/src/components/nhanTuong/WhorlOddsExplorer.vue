@@ -104,7 +104,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
 
     <p class="woe-note" aria-live="polite">{{ activeNote }}</p>
     <p class="woe-foot">
-      Tính từ tỷ lệ vân xoáy 26,0% trong khảo sát 5.000 ngón tay của Francis Galton (<em>Finger Prints</em>, 1892) — giả định 10 ngón độc lập làm mốc tham chiếu (thực tế các ngón cùng một người có tương quan di truyền nên tỷ lệ 9–10 hoa tay ngoài đời cao hơn). Galton kết luận: <em>“Không tìm thấy dấu hiệu tính khí, nhân cách hay năng lực trong hoa tay.”</em>
+      Tính từ tỷ lệ vân xoáy 26,0% trong khảo sát 5.000 ngón tay của <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer" class="woe-src-link">Francis Galton (<em>Finger Prints</em>, 1892)</a> — giả định 10 ngón độc lập làm mốc tham chiếu (thực tế các ngón cùng một người có tương quan di truyền nên tỷ lệ 9–10 hoa tay ngoài đời cao hơn). Galton kết luận: <em>“Không tìm thấy dấu hiệu tính khí, nhân cách hay năng lực trong hoa tay.”</em>
     </p>
   </section>
 </template>
@@ -261,5 +261,10 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   .woe-bar {
     transition: none;
   }
+}
+.woe-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

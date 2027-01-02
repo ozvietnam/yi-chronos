@@ -21,7 +21,8 @@
       "khe_tinh_thuc": "Trước khi nhận lời nhờ hay lời giúp lớn, dừng một nhịp thở và tự hỏi: điều này giúp hai bên cùng rõ hơn hay tạo thêm gánh nặng im lặng?",
       "tuong_thien_nhien": "Sườn núi đón nhiều nắng nhất cũng là nơi gió lùa mạnh nhất",
       "tuong_hien_dai_thuan": "Nhận đường dây kết nối tốt kèm chuẩn bị kỹ để đứng vững khi được gọi tên",
-      "tuong_hien_dai_qua_tai": "Vừa có người nâng đỡ lại ôm thêm nỗi ngại bị đánh giá nên tự đóng cửa cơ hội"
+      "tuong_hien_dai_qua_tai": "Vừa có người nâng đỡ lại ôm thêm nỗi ngại bị đánh giá nên tự đóng cửa cơ hội",
+      "mon": "Tử Vi"
     },
     {
       "id": "loc_kinh_da",
@@ -34,7 +35,8 @@
       "khe_tinh_thuc": "Mỗi khi thấy một cơ hội quá hấp dẫn hoặc bỗng bực vì chậm tiến độ, đếm chậm ba hơi thở rồi kiểm tra lại kế hoạch dự phòng.",
       "tuong_thien_nhien": "Con nước lớn luôn kéo theo sóng đầu dốc và xoáy nước phía sau",
       "tuong_hien_dai_thuan": "Vừa mở nguồn thu mới đã đặt sẵn nhịp kiểm soát trước và bước rà soát sau",
-      "tuong_hien_dai_qua_tai": "Chạy theo cơ hội bằng tâm lý gấp gáp rồi dây dưa trì hoãn lúc cần chốt việc"
+      "tuong_hien_dai_qua_tai": "Chạy theo cơ hội bằng tâm lý gấp gáp rồi dây dưa trì hoãn lúc cần chốt việc",
+      "mon": "Tử Vi"
     },
     {
       "id": "tu_hoa_tong_khong",
@@ -47,7 +49,8 @@
       "khe_tinh_thuc": "Khi vừa có tin vui lớn, tự hỏi nhẹ một câu: mình đang rút sức hoặc thời gian từ mảng nào để nuôi niềm vui này?",
       "tuong_thien_nhien": "Dòng nước dồn đầy một nhánh sông thì nhánh bên cạnh tự hạ mực",
       "tuong_hien_dai_thuan": "Cân bằng ngân sách thời gian rõ ràng: tăng phần này thì chủ động giảm phần kia",
-      "tuong_hien_dai_qua_tai": "Cố đẩy cả bốn mảng lên tối đa cùng lúc rồi kiệt pin mà không hay nguồn hao"
+      "tuong_hien_dai_qua_tai": "Cố đẩy cả bốn mảng lên tối đa cùng lúc rồi kiệt pin mà không hay nguồn hao",
+      "mon": "Tử Vi"
     },
     {
       "id": "tuan_triet",
@@ -60,7 +63,8 @@
       "khe_tinh_thuc": "Khi gặp việc bị dừng lại giữa chừng, tạm hoãn quyết định lớn 1 ngày và tự hỏi: khoảng dừng này đang ngăn mình khỏi sai lầm nào?",
       "tuong_thien_nhien": "Đoạn eo sông hẹp buộc dòng chảy chậm lại để lắng bớt phù sa thô",
       "tuong_hien_dai_thuan": "Dừng một nhịp bảo trì định kỳ để lọc bỏ đầu việc lan man trước khi tăng tốc",
-      "tuong_hien_dai_qua_tai": "Coi khoảng nghỉ kiểm tra là mất nhịp rồi cố bấm chạy đè lên cảnh báo lỗi"
+      "tuong_hien_dai_qua_tai": "Coi khoảng nghỉ kiểm tra là mất nhịp rồi cố bấm chạy đè lên cảnh báo lỗi",
+      "mon": "Tử Vi"
     },
     {
       "id": "tu_phu_sat_pha",
@@ -73,7 +77,8 @@
       "khe_tinh_thuc": "Trước khi gạt bỏ ý kiến trái nhịp, dừng một hơi và hỏi: mình đang cần họ giữ phần ổn định hay mở phần đổi mới thay mình?",
       "tuong_thien_nhien": "Gốc cây bám sâu vào đất để cành lá bên trên đủ sức đón gió mới",
       "tuong_hien_dai_thuan": "Vừa giữ hệ thống nền vận hành ổn định vừa thử nghiệm đổi mới ở nhóm nhỏ an toàn",
-      "tuong_hien_dai_qua_tai": "Người thích giữ nếp khóa chặt mọi thay đổi hoặc người mê phá cũ tháo luôn móng nhà"
+      "tuong_hien_dai_qua_tai": "Người thích giữ nếp khóa chặt mọi thay đổi hoặc người mê phá cũ tháo luôn móng nhà",
+      "mon": "Tử Vi"
     },
     {
       "id": "thuy_hoa_ky_te",
@@ -86,7 +91,8 @@
       "khe_tinh_thuc": "Khi thấy cả người nóng lên vì tức hay vì quá hưng phấn, uống một ngụm nước mát và đợi năm phút trước khi chốt lời.",
       "tuong_thien_nhien": "Nồi nước sôi đều khi ngọn lửa ấm ở dưới và mặt nước mát điều tiết bên trên",
       "tuong_hien_dai_thuan": "Giữ tinh thần hăng hái làm động lực nhưng để danh sách ưu tiên dẫn đường từng bước",
-      "tuong_hien_dai_qua_tai": "Để cơn phấn khích đốt nóng quyết định lớn mà thiếu bước kiểm chứng số liệu nguội"
+      "tuong_hien_dai_qua_tai": "Để cơn phấn khích đốt nóng quyết định lớn mà thiếu bước kiểm chứng số liệu nguội",
+      "mon": "Tử Vi"
     },
     {
       "id": "xuong_khuc",
@@ -99,7 +105,8 @@
       "khe_tinh_thuc": "Trước khi sửa tiếp một bản nháp lần thứ ba, dừng lại hỏi: bản này đã đủ rõ để người kia làm việc ngay chưa?",
       "tuong_thien_nhien": "Tiếng đàn vang rõ khi thân gỗ vững chắc đi cùng dây rung mềm mại",
       "tuong_hien_dai_thuan": "Trình bày văn bản mạch lạc đồng thời giữ giọng trao đổi ấm áp để hai bên hiểu nhau",
-      "tuong_hien_dai_qua_tai": "Viết đúng từng dấu câu nhưng lạnh lùng xa cách hoặc nói mượt mà nhưng thiếu ý chốt rõ"
+      "tuong_hien_dai_qua_tai": "Viết đúng từng dấu câu nhưng lạnh lùng xa cách hoặc nói mượt mà nhưng thiếu ý chốt rõ",
+      "mon": "Tử Vi"
     },
     {
       "id": "ta_huu",
@@ -112,7 +119,8 @@
       "khe_tinh_thuc": "Nhìn danh sách việc hôm nay, chọn đúng một việc nhỏ có thể chuyển giao rõ ràng thay vì tự gánh trọn.",
       "tuong_thien_nhien": "Mái chèo hai bên cùng nhịp giúp con thuyền đi thẳng và đỡ tốn sức",
       "tuong_hien_dai_thuan": "Phân vai rõ ràng và tin tưởng giao việc cho cộng sự thay vì tự gánh mọi khâu",
-      "tuong_hien_dai_qua_tai": "Ôm hết đầu việc về một bàn vì ngại giải thích rồi mệt lử trước khi tới đích"
+      "tuong_hien_dai_qua_tai": "Ôm hết đầu việc về một bàn vì ngại giải thích rồi mệt lử trước khi tới đích",
+      "mon": "Tử Vi"
     },
     {
       "id": "am_duong",
@@ -125,7 +133,8 @@
       "khe_tinh_thuc": "Tối nay đặt điện thoại sang phòng khác trước giờ ngủ ba mươi phút để trả lại ca nghỉ cho cơ thể.",
       "tuong_thien_nhien": "Ngày sáng mở rộng hoạt động, đêm tối trả lại độ lắng để đất trời hồi sức",
       "tuong_hien_dai_thuan": "Đóng máy đúng giờ tối để não kịp sạc lại cho buổi sáng làm việc tỉnh táo",
-      "tuong_hien_dai_qua_tai": "Kéo dài nhịp sáng suốt cả đêm bằng màn hình và cà phê tới lúc mất luôn độ sâu"
+      "tuong_hien_dai_qua_tai": "Kéo dài nhịp sáng suốt cả đêm bằng màn hình và cà phê tới lúc mất luôn độ sâu",
+      "mon": "Tử Vi"
     },
     {
       "id": "tam_hop",
@@ -138,7 +147,8 @@
       "khe_tinh_thuc": "Mỗi cuối tuần tự chấm nhẹ ba góc: sức mình, việc mình, ví mình — góc nào đang tụt thì bù một bước nhỏ ở góc đó.",
       "tuong_thien_nhien": "Kiềng ba chân đứng vững trên mặt đất nhờ chia đều sức nặng qua ba điểm",
       "tuong_hien_dai_thuan": "Giữ ba khâu nghĩ, làm và tài chính cùng hướng nên không khâu nào kéo ngược khâu kia",
-      "tuong_hien_dai_qua_tai": "Nói một đường, làm một nẻo và chi tiêu theo cảm hứng khiến ba góc tự ghì nhau"
+      "tuong_hien_dai_qua_tai": "Nói một đường, làm một nẻo và chi tiêu theo cảm hứng khiến ba góc tự ghì nhau",
+      "mon": "Tử Vi"
     },
     {
       "id": "vo_chinh_dieu",
@@ -151,7 +161,8 @@
       "khe_tinh_thuc": "Khi bị nhiều lời khuyên kéo đi nhiều hướng, viết ra giấy đúng một tiêu chí quan trọng nhất của riêng bạn lúc này.",
       "tuong_thien_nhien": "Khoảng sân trống giữa vườn đón trọn ánh nắng của từng mùa thay đổi",
       "tuong_hien_dai_thuan": "Thiết kế không gian làm việc gọn mở để linh hoạt đổi bố cục theo từng giai đoạn",
-      "tuong_hien_dai_qua_tai": "Vì không có khung cố định nên bị cuốn theo mọi lời rủ rê quanh mình không điểm neo"
+      "tuong_hien_dai_qua_tai": "Vì không có khung cố định nên bị cuốn theo mọi lời rủ rê quanh mình không điểm neo",
+      "mon": "Tử Vi"
     },
     {
       "id": "dai_van_10_nam",
@@ -164,7 +175,8 @@
       "khe_tinh_thuc": "Thử gọi tên chặng hiện tại bằng một câu giản dị: năm nay là lúc mình xây móng, tăng tốc hay lọc gọn?",
       "tuong_thien_nhien": "Một khu rừng đi tuần tự qua mùa gieo hạt, mùa nảy mầm rồi mới tới mùa thu trái",
       "tuong_hien_dai_thuan": "Chọn đúng chiến lược cho chặng hiện tại: chặng học sâu thì kiên nhẫn bồi nền trước",
-      "tuong_hien_dai_qua_tai": "Đem thước đo mùa thu hoạch đi ép kết quả ngay giữa tháng đầu mới bắt tay xây nền"
+      "tuong_hien_dai_qua_tai": "Đem thước đo mùa thu hoạch đi ép kết quả ngay giữa tháng đầu mới bắt tay xây nền",
+      "mon": "Tử Vi"
     },
     {
       "id": "hoa_linh",
@@ -177,7 +189,8 @@
       "khe_tinh_thuc": "Khi thấy người nóng bừng, đi bộ mười phút hoặc rửa mặt nước mát trước khi mở lời trao đổi.",
       "tuong_thien_nhien": "Bếp lửa cần ống thoát gió để cháy ấm đều mà không om khói đặc trong phòng",
       "tuong_hien_dai_thuan": "Mở khung xả căng sớm bằng vận động nhẹ và nói thẳng cảm xúc trước khi quá nóng",
-      "tuong_hien_dai_qua_tai": "Nén cục bực âm ỉ nhiều tuần rồi bùng một lần làm cháy cả việc lẫn tình cảm tốt"
+      "tuong_hien_dai_qua_tai": "Nén cục bực âm ỉ nhiều tuần rồi bùng một lần làm cháy cả việc lẫn tình cảm tốt",
+      "mon": "Tử Vi"
     },
     {
       "id": "khong_kiep",
@@ -190,7 +203,8 @@
       "khe_tinh_thuc": "Sau một tin không như ý, tạm hoãn mọi quyết định tiền bạc lớn ít nhất hai mươi bốn giờ để cái đầu chạm đất lại.",
       "tuong_thien_nhien": "Cơn gió lật đi cành khô giúp tán cây lộ rõ phần thân nào còn khỏe thật",
       "tuong_hien_dai_thuan": "Dùng cú lệch kế hoạch làm bài kiểm thử miễn phí để gia cố lại đúng điểm mỏng nhất",
-      "tuong_hien_dai_qua_tai": "Hoảng loạn chạy theo gỡ gạc tức thì bằng quyết định liều khi móng cũ còn đang nứt"
+      "tuong_hien_dai_qua_tai": "Hoảng loạn chạy theo gỡ gạc tức thì bằng quyết định liều khi móng cũ còn đang nứt",
+      "mon": "Tử Vi"
     },
     {
       "id": "luu_nien_tieu_han",
@@ -203,7 +217,8 @@
       "khe_tinh_thuc": "Đầu mỗi tháng, nhìn xem mặt biển hiện tại cần mình tăng tốc, giữ đều hay bảo dưỡng lại chiếc thuyền?",
       "tuong_thien_nhien": "Con thuyền vững gặp biển lặng hay sóng cao đều dựa vào tay lái điềm tĩnh",
       "tuong_hien_dai_thuan": "Theo dõi dự báo nhịp từng năm để điều chỉnh tốc độ nhưng vẫn giữ vững bản sắc riêng",
-      "tuong_hien_dai_qua_tai": "Hôm biển lặng tưởng mình bất bại, hôm sóng lớn lại vội nghi ngờ toàn bộ năng lực"
+      "tuong_hien_dai_qua_tai": "Hôm biển lặng tưởng mình bất bại, hôm sóng lớn lại vội nghi ngờ toàn bộ năng lực",
+      "mon": "Tử Vi"
     },
     {
       "id": "thien_ma",
@@ -216,7 +231,8 @@
       "khe_tinh_thuc": "Trước khi đổi hướng lớn, tự hỏi một câu thẳng: mình đang đi về phía điều mình muốn, hay đang chạy khỏi điều chưa muốn đối diện?",
       "tuong_thien_nhien": "Con sông chảy mạnh mở ra đồng bằng mới khi giữ rõ hướng ra cửa biển",
       "tuong_hien_dai_thuan": "Chuyển chỗ làm hay đi xa kèm mục tiêu học hỏi rõ ràng giúp năng lượng bật rất nhanh",
-      "tuong_hien_dai_qua_tai": "Liên tục đổi môi trường để né việc cũ còn dở nên đi đâu cũng vấp đúng nút thắt đó"
+      "tuong_hien_dai_qua_tai": "Liên tục đổi môi trường để né việc cũ còn dở nên đi đâu cũng vấp đúng nút thắt đó",
+      "mon": "Tử Vi"
     },
     {
       "id": "phu_mau_dien_trach",
@@ -229,7 +245,8 @@
       "khe_tinh_thuc": "Tối nay dọn gọn đúng một góc nhỏ mình ngồi nhiều nhất và tự chọn một điều ấm áp riêng cho mái nhà của mình.",
       "tuong_thien_nhien": "Bộ rễ lớn lên ở lớp đất đầu tiên vẫn gửi dưỡng chất cho tán lá suốt nhiều năm",
       "tuong_hien_dai_thuan": "Nhặt lấy nếp lành từ gia đình và chủ động sửa góc phòng gọn ấm cho riêng mình",
-      "tuong_hien_dai_qua_tai": "Vô thức lặp lại thói quen căng thẳng cũ trong chính ngôi nhà mới mà không nhận ra"
+      "tuong_hien_dai_qua_tai": "Vô thức lặp lại thói quen căng thẳng cũ trong chính ngôi nhà mới mà không nhận ra",
+      "mon": "Tử Vi"
     },
     {
       "id": "dong_am_tu_thien",
@@ -242,7 +259,8 @@
       "khe_tinh_thuc": "Ngay khi thấy cơ thể báo mệt nhẹ lần đầu trong ngày, đứng dậy uống một cốc nước và vươn vai năm nhịp thở chậm.",
       "tuong_thien_nhien": "Mảnh đất cần nghỉ xen vụ để giữ lại độ tơi xốp cho mùa trồng tiếp theo",
       "tuong_hien_dai_thuan": "Ngắt nhịp sớm ngay khi vai mỏi hoặc đầu nặng để chi phí hồi phục luôn rất thấp",
-      "tuong_hien_dai_qua_tai": "Lờ đi đèn báo pin yếu suốt nhiều tháng cho tới lúc hệ thống buộc phải tắt ngang"
+      "tuong_hien_dai_qua_tai": "Lờ đi đèn báo pin yếu suốt nhiều tháng cho tới lúc hệ thống buộc phải tắt ngang",
+      "mon": "Tử Vi"
     },
     {
       "id": "dao_hong_duyen_canh",
@@ -255,7 +273,8 @@
       "khe_tinh_thuc": "Trước một tin nhắn dễ gây hiểu nhầm, đọc lại một lượt xem mình có sẵn sàng nói đúng câu đó trước mặt người thương hay không.",
       "tuong_thien_nhien": "Bông hoa tỏa hương dịu thu hút ong bướm lành nhưng vẫn giữ cánh gọn sạch",
       "tuong_hien_dai_thuan": "Giữ giao tiếp thân thiện kèm ranh giới minh bạch để mối quan hệ bền và nhẹ lòng",
-      "tuong_hien_dai_qua_tai": "Giữ nhiều tín hiệu mập mờ vì thích được chú ý rồi vướng vào hiểu lầm khó gỡ"
+      "tuong_hien_dai_qua_tai": "Giữ nhiều tín hiệu mập mờ vì thích được chú ý rồi vướng vào hiểu lầm khó gỡ",
+      "mon": "Tử Vi"
     },
     {
       "id": "co_nguyet_dong_luong",
@@ -268,7 +287,8 @@
       "khe_tinh_thuc": "Khi thấy chạnh lòng vì nhịp người khác, ghi lại ba tiến bộ nhỏ mình làm vững hơn tháng trước rồi hoàn tất nốt việc hôm nay.",
       "tuong_thien_nhien": "Dòng suối chảy chậm nhưng liên tục mài nhẵn đá cuội bền bỉ hơn cơn lũ chóng qua",
       "tuong_hien_dai_thuan": "Xây quy trình gọn chắc và bàn giao đều đặn để uy tín tự lớn lên qua từng tháng",
-      "tuong_hien_dai_qua_tai": "Chỉnh mãi từng chi tiết nhỏ vì sợ chưa hoàn hảo nên trì hoãn luôn bản gửi đầu tiên"
+      "tuong_hien_dai_qua_tai": "Chỉnh mãi từng chi tiết nhỏ vì sợ chưa hoàn hảo nên trì hoãn luôn bản gửi đầu tiên",
+      "mon": "Tử Vi"
     },
     {
       "id": "cu_nhat_ngon_tu",
@@ -281,7 +301,8 @@
       "khe_tinh_thuc": "Trước khi gửi phản hồi góp ý, gọt bỏ mọi từ phán xét con người và chỉ giữ lại một điểm cần sửa kèm một gợi ý cụ thể.",
       "tuong_thien_nhien": "Nắng sớm soi rõ đường đi nhưng không làm bỏng rát người đang bước qua",
       "tuong_hien_dai_thuan": "Góp ý thẳng đúng lỗi kèm thiện ý xây dựng giúp người nghe tiếp nhận và sửa ngay",
-      "tuong_hien_dai_qua_tai": "Nói đúng sự thật bằng giọng gay gắt khiến đối phương tự vệ và khép chặt tai nghe"
+      "tuong_hien_dai_qua_tai": "Nói đúng sự thật bằng giọng gay gắt khiến đối phương tự vệ và khép chặt tai nghe",
+      "mon": "Tử Vi"
     },
     {
       "id": "tham_liem_kiem_soat",
@@ -294,7 +315,8 @@
       "khe_tinh_thuc": "Trước khi nhận thêm lời hẹn mới tối nay, tự chấm nhanh mức năng lượng của mình và hỏi mình thật sự đang thích hay chỉ đang sợ bỏ lỡ.",
       "tuong_thien_nhien": "Lò sưởi ấm cả gian nhà khi nằm gọn trong khuôn gạch bảo vệ quanh nó",
       "tuong_hien_dai_thuan": "Đặt giới hạn rõ cho thời gian và trải nghiệm để niềm vui luôn gọn gàng, sâu sắc",
-      "tuong_hien_dai_qua_tai": "Càng mở rộng nhiều mục tiêu và mối quan hệ càng thiếu chỗ dừng rồi thấy trống rỗng"
+      "tuong_hien_dai_qua_tai": "Càng mở rộng nhiều mục tiêu và mối quan hệ càng thiếu chỗ dừng rồi thấy trống rỗng",
+      "mon": "Tử Vi"
     },
     {
       "id": "phuc_duc_quan_loc",
@@ -307,7 +329,8 @@
       "khe_tinh_thuc": "Mỗi sáng trước khi mở hộp thư công việc, ngồi yên năm phút không cầm điện thoại để chọn rõ một việc đáng làm nhất trong ngày.",
       "tuong_thien_nhien": "Hồ nước trong tĩnh trên núi nuôi đều nguồn mát chảy xuống vùng ruộng phía dưới",
       "tuong_hien_dai_thuan": "Chăm nếp sống tĩnh lặng đầu ngày để mọi quyết định giữa đám đông đều sáng và chắc",
-      "tuong_hien_dai_qua_tai": "Đốt sạch sức lực cho công việc ngoài mặt rồi mang nguyên nỗi căng về gắt với người thân"
+      "tuong_hien_dai_qua_tai": "Đốt sạch sức lực cho công việc ngoài mặt rồi mang nguyên nỗi căng về gắt với người thân",
+      "mon": "Tử Vi"
     },
     {
       "id": "giai_than_thao_nut",
@@ -320,7 +343,8 @@
       "khe_tinh_thuc": "Khi việc hỏng lệch kế hoạch, viết đúng hai cột trên giấy: phần vẫn giữ lại dùng được, và đúng một điểm nghẽn cần sửa trước tiên.",
       "tuong_thien_nhien": "Người đi rừng gỡ nhẹ sợi dây vướng thay vì chặt ngang cả bụi cây đang lành",
       "tuong_hien_dai_thuan": "Khoanh đúng một nút nghẽn cần sửa để giữ lại toàn bộ phần nền tốt đã dày công xây",
-      "tuong_hien_dai_qua_tai": "Thấy một khâu trễ nhịp liền nản chí xóa sạch dự án cũ rồi phải xây lại từ đầu"
+      "tuong_hien_dai_qua_tai": "Thấy một khâu trễ nhịp liền nản chí xóa sạch dự án cũ rồi phải xây lại từ đầu",
+      "mon": "Tử Vi"
     },
     {
       "id": "bat_tu_dieu_hau",

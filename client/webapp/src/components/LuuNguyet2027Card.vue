@@ -38,7 +38,7 @@ const NHAN_CUNG = {
   "Nô Bộc": "Cộng sự",
   "Cộng sự": "Cộng sự",
   "Cộng Sự": "Cộng sự",
-  "Thiên Di": "Mở mang",
+  "Thiên Di": "Đi xa · mở mang",
   "Tật Ách": "Sức khỏe",
   "Tài Bạch": "Tiền bạc",
   "Tử Tức": "Con cái",
@@ -98,6 +98,42 @@ const ghiChuNhuan = computed(() => {
 function tenCung(raw) {
   const s = String(raw || "").trim();
   return NHAN_CUNG[s] || s || "Chung";
+}
+
+function dongCuaThang(m) {
+  const hoa = m?.hoa;
+  if (!hoa || typeof hoa !== "object") return [];
+  const grouped = new Map();
+  for (const b of NHAN_BIEN) {
+    const entry = hoa[b.key];
+    if (!entry) continue;
+    const cung = tenCung(entry.palace);
+    const star = typeof entry.star === "string" ? entry.star.trim() : "";
+    const existing = grouped.get(cung);
+    if (existing) {
+      existing.keys.push(b.key);
+      existing.labels.push(b.nhan);
+      if (star && !existing.stars.includes(star)) existing.stars.push(star);
+      if (b.key === "Kỵ") existing.cls = "ln27-ky";
+    } else {
+      grouped.set(cung, {
+        key: `${cung}-${b.key}`,
+        keys: [b.key],
+        labels: [b.nhan],
+        cung,
+        stars: star ? [star] : [],
+        cls: b.cls,
+      });
+    }
+  }
+  return Array.from(grouped.values()).map((g) => ({
+    key: g.key,
+    label: g.labels.join(" · "),
+    cung: g.cung,
+    title: g.stars.length ? g.stars.join(" · ") : "",
+    cls: g.cls,
+    converged: g.keys.length > 1,
+  }));
 }
 
 async function tai() {
@@ -232,12 +268,16 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
             <span class="ln27-cc">{{ m.month_can_chi }}</span>
           </header>
           <dl class="ln27-dl">
-            <template v-for="b in NHAN_BIEN" :key="b.key">
-              <div v-if="m.hoa && m.hoa[b.key]" class="ln27-row" :class="b.cls">
-                <dt>{{ b.nhan }}</dt>
-                <dd>{{ tenCung(m.hoa[b.key].palace) }}</dd>
-              </div>
-            </template>
+            <div
+              v-for="row in dongCuaThang(m)"
+              :key="row.key"
+              class="ln27-row"
+              :class="[row.cls, { 'ln27-converged': row.converged }]"
+              :title="row.title || undefined"
+            >
+              <dt>{{ row.label }}</dt>
+              <dd>{{ row.cung }}</dd>
+            </div>
           </dl>
         </article>
       </div>

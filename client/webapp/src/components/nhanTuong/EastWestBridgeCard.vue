@@ -1,6 +1,24 @@
 <script setup>
 import { computed, ref } from "vue";
 import { foldVi } from "./foldVi.js";
+import { PDF_CATALOG } from "./pdfCatalog.js";
+
+const VALID_PDF_IDS = new Set(PDF_CATALOG.map((b) => b.id));
+const BASE_PDF_PAIRS = Object.freeze({
+  fold: ["nhan-tuong-bang-giam-tam-tuong-tuan-tu", "nhan-tuong-darwin-bieu-cam-1872-pd"],
+  gaze: ["nhan-tuong-bang-giam-tam-tuong-tuan-tu", "nhan-tuong-darwin-bieu-cam-1872-pd"],
+  voice: ["nhan-tuong-nguyet-ba-dong-trung-ky-pd", "nhan-tuong-darwin-bieu-cam-1872-pd"],
+  hand: ["nhan-tuong-nhan-luan-dai-thong-phu-pd", "nhan-tuong-tay-phuong-cheiro-galton"],
+  smile: ["nhan-tuong-ma-y-toan-bien-thai-thanh", "nhan-tuong-duchenne-1862-pd"],
+  body: ["nhan-tuong-linh-khu-ngu-sac-pd", "nhan-tuong-william-james-1890-pd"],
+  context: ["nhan-tuong-ngoc-quan-chieu-than-cuc-pd", "nhan-tuong-mantegazza-1890-pd"],
+});
+
+function safePdfUrl(id) {
+  const raw = String(id || "").trim();
+  if (!raw || !/^[a-z0-9-]+$/i.test(raw) || !VALID_PDF_IDS.has(raw)) return "";
+  return `/api/library/restored-books/${raw}/export-pdf`;
+}
 
 // Bảng đối chiếu tương tác Đông – Tây giữa cổ thư Nhân Tướng (phạm vi công cộng)
 // và các công trình khoa học biểu cảm – sinh trắc nền tảng trước năm 1912.
@@ -1349,9 +1367,28 @@ const activeIndex = computed(() => {
   return idx >= 0 ? idx : 0;
 });
 
+const BRIDGE_INDEX_MAP = new Map(BRIDGES.map((b, i) => [b.id, i]));
+
 const active = computed(() =>
   activeIndex.value >= 0 ? filteredBridges.value[activeIndex.value] : null,
 );
+
+const activeLinks = computed(() => {
+  const cur = active.value;
+  if (!cur) return { eastUrl: "", westUrl: "" };
+  const basePair = BASE_PDF_PAIRS[cur.id];
+  if (basePair) {
+    return { eastUrl: safePdfUrl(basePair[0]), westUrl: safePdfUrl(basePair[1]) };
+  }
+  const origIdx = BRIDGE_INDEX_MAP.get(cur.id);
+  if (typeof origIdx === "number" && origIdx >= 7 && origIdx * 2 + 1 < PDF_CATALOG.length) {
+    return {
+      eastUrl: safePdfUrl(PDF_CATALOG[origIdx * 2]?.id),
+      westUrl: safePdfUrl(PDF_CATALOG[origIdx * 2 + 1]?.id),
+    };
+  }
+  return { eastUrl: "", westUrl: "" };
+});
 
 function stepBridge(delta) {
   const list = filteredBridges.value;
@@ -1437,11 +1474,25 @@ function clearQuery() {
           <span class="ewb-badge">Á Đông · {{ active.eastSource }}</span>
           <p class="ewb-quote">{{ active.eastQuote }}</p>
           <p class="ewb-body">{{ active.eastView }}</p>
+          <a
+            v-if="activeLinks.eastUrl"
+            :href="activeLinks.eastUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ewb-pdf-link"
+          >Mở sách gốc PDF (Á Đông)</a>
         </article>
         <article class="ewb-col ewb-west">
           <span class="ewb-badge ewb-badge-west">Thực chứng · {{ active.westSource }}</span>
           <p class="ewb-quote">{{ active.westQuote }}</p>
           <p class="ewb-body">{{ active.westView }}</p>
+          <a
+            v-if="activeLinks.westUrl"
+            :href="activeLinks.westUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ewb-pdf-link ewb-pdf-link-west"
+          >Mở sách gốc PDF (Thực chứng)</a>
         </article>
       </div>
 
@@ -1643,5 +1694,17 @@ function clearQuery() {
 }
 .ewb-action strong {
   color: var(--read-heading, #f3e6c8);
+}
+.ewb-pdf-link {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ewb-pdf-link-west {
+  color: var(--read-jade-soft, #9ecbb3);
 }
 </style>

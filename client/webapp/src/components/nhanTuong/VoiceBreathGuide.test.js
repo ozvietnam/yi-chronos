@@ -76,5 +76,8 @@ describe("VoiceBreathGuide — luyện nhịp thở 3 bước 4–4–6", () => 
     expect(src).toContain("prefers-reduced-motion: reduce");
     expect(src).toMatch(/\.vb-btn\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toContain(":focus-visible");
+    expect(src).toContain('href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf"');
+    expect(src).toContain('target="_blank"');
+    expect(src).toContain('rel="noopener noreferrer"');
   });
 });

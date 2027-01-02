@@ -37,6 +37,54 @@ import LocalSelfMirrorStudio from "./nhanTuong/LocalSelfMirrorStudio.vue";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 import { foldVi } from "./nhanTuong/foldVi.js";
 
+const VALID_REPORT_PDF_IDS = new Set(PDF_CATALOG.map((b) => b.id));
+function resolveReportPdfUrl(cardId, titleVi) {
+  const cid = String(cardId || "");
+  const t = foldVi(String(titleVi || ""));
+  let id = "";
+  if (cid.startsWith("card-nt-nldt-") || t.includes("nhan luan")) {
+    id = "nhan-tuong-nhan-luan-dai-thong-phu-pd";
+  } else if (cid.startsWith("card-nt-cheiro-") || cid.startsWith("card-nt-galton-") || t.includes("cheiro") || t.includes("galton")) {
+    id = "nhan-tuong-tay-phuong-cheiro-galton";
+  } else if (
+    cid.startsWith("card-nt-mayi-") ||
+    cid.startsWith("card-nt-sxqb-") ||
+    cid.startsWith("card-nt-tqsj-") ||
+    t.includes("ma y") ||
+    t.includes("toan bien") ||
+    t.includes("thai thanh") ||
+    t.includes("thuy kinh")
+  ) {
+    id = "nhan-tuong-ma-y-toan-bien-thai-thanh";
+  } else if (
+    cid === "card-nhan-tuong-hinh-khi-than-tam-01" ||
+    cid.startsWith("card-nt-bg-") ||
+    cid.startsWith("card-nt-tt-") ||
+    cid.startsWith("card-nt-xunzi-") ||
+    t.includes("bang giam") ||
+    t.includes("tam tuong") ||
+    t.includes("tuan tu") ||
+    t.includes("tu tang")
+  ) {
+    id = "nhan-tuong-bang-giam-tam-tuong-tuan-tu";
+  }
+  if (!id || !/^[a-z0-9-]+$/i.test(id) || !VALID_REPORT_PDF_IDS.has(id)) return "";
+  return `/api/library/restored-books/${id}/export-pdf`;
+}
+
+const featuredClassicsWithPdf = computed(() =>
+  (report.value?.portrait_synthesis?.featured_classics || []).map((fc) => ({
+    ...fc,
+    pdfUrl: resolveReportPdfUrl("", fc.title_vi),
+  })),
+);
+const strata12CardsWithPdf = computed(() =>
+  (report.value?.strata12_cards_matched || []).map((c) => ({
+    ...c,
+    pdfUrl: resolveReportPdfUrl(c.card_id, c.title_vi),
+  })),
+);
+
 const emit = defineEmits(["open-page"]);
 
 const props = defineProps({
@@ -1201,9 +1249,16 @@ onBeforeUnmount(() => {
       <section v-if="report.portrait_synthesis?.featured_classics?.length" class="nt-card">
         <h3>Điển tịch cổ học soi chiếu</h3>
         <div class="nt-classics-grid">
-          <div v-for="(fc, i) in report.portrait_synthesis.featured_classics" :key="i" class="nt-classic-item">
+          <div v-for="(fc, i) in featuredClassicsWithPdf" :key="i" class="nt-classic-item">
             <strong>{{ fc.title_vi }}</strong>
             <p>{{ fc.insight_vi }}</p>
+            <a
+              v-if="fc.pdfUrl"
+              :href="fc.pdfUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nt-report-pdf-link"
+            >Mở sách gốc PDF</a>
           </div>
         </div>
       </section>
@@ -1260,7 +1315,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <details class="nt-mini-details nt-quiz-drawer">
-          <summary>Tự kiểm nhanh: 132 câu về Nhân Tướng Học (21 phút)</summary>
+          <summary>Bộ câu hỏi tự kiểm 132 câu về Nhân Tướng Học (~21 phút)</summary>
           <MythCheckQuiz />
         </details>
       </section>
@@ -1279,8 +1334,15 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <ul class="nt-card-list">
-            <li v-for="c in report.strata12_cards_matched" :key="c.card_id">
+            <li v-for="c in strata12CardsWithPdf" :key="c.card_id">
               <strong>{{ c.title_vi || "Nguồn cổ tịch đối chiếu" }}</strong> — {{ c.active_statement_vi }}
+              <a
+                v-if="c.pdfUrl"
+                :href="c.pdfUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nt-report-pdf-link"
+              >Mở sách gốc PDF</a>
             </li>
           </ul>
           <ul v-if="report.ethics_and_limits?.length" class="nt-card-list nt-muted">
@@ -1651,6 +1713,18 @@ onBeforeUnmount(() => {
 .nt-classic-item { padding: 10px; border-radius: 8px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.16)); }
 .nt-classic-item strong { font-size: 0.85rem; color: var(--read-han, #e8be5a); }
 .nt-classic-item p { margin: 4px 0 0; font-size: 0.84rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
+.nt-report-pdf-link {
+  display: inline-block;
+  margin-top: 5px;
+  margin-left: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.nt-classic-item .nt-report-pdf-link { margin-left: 0; }
+.nt-report-pdf-link:focus-visible { outline: 2px solid var(--read-han, #e8be5a); outline-offset: 2px; }
 .nt-plan-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .nt-plan-progress-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); }
 .nt-plan-bar { height: 4px; border-radius: 999px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.2)); overflow: hidden; }
