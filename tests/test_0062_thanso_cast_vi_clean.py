@@ -38,10 +38,24 @@ _LEAKED_ENGLISH_KEYWORDS_RE = re.compile(
 )
 
 
+_LEAKED_ENGLISH_ARCHETYPE_RE = re.compile(
+    r"\b(?:"
+    r"Unity|flame|self-hood|Spirit|Matter|gold|middle ground|sacred|"
+    r"blue|green|orange|steel|purple|brick|white|black|yellow|"
+    r"commerce|illumination|earth|pink|flesh|Christ|"
+    r"heliotrope|parenthood|melody|seek to free|free|number|body|"
+    r"cosmic|consciousness|unselfish|soul|plane|red|light|stillness|love|"
+    r"master|spiritual|per|route|scarlet|magenta|canary|violet|cream|"
+    r"silver|grey|gray|brown|mauve|crimson|rose|bronze|indigo|turquoise"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
 def _walk_display_values(obj: object, path: str = ""):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("name_vi", "keywords_vi"):
+            if k in ("name_vi", "keywords_vi", "archetype_vi"):
                 yield f"{path}.{k}", v
             else:
                 yield from _walk_display_values(v, f"{path}.{k}")
@@ -113,6 +127,35 @@ def test_0062_thanso_cast_balliett_keywords_vi_clean() -> None:
         for kw in kws:
             m = _LEAKED_ENGLISH_KEYWORDS_RE.search(kw)
             assert not m, f"balliett_tone_color[{num}].keywords_vi rò {m.group(0)!r} trong {kw!r}"
+        arch = entry.get("archetype_vi") or ""
+        assert arch, f"Thiếu archetype_vi cho số {num}"
+        m_arch = _LEAKED_ENGLISH_ARCHETYPE_RE.search(arch)
+        assert not m_arch, f"balliett_tone_color[{num}].archetype_vi rò {m_arch.group(0)!r} trong {arch!r}"
+        for col in entry.get("colors_vi") or []:
+            m_col = _LEAKED_ENGLISH_ARCHETYPE_RE.search(col)
+            assert not m_col, f"balliett_tone_color[{num}].colors_vi rò {m_col.group(0)!r} trong {col!r}"
+    # Kiểm riêng phản hồi /cast không rò tiếng Anh trong mọi nút Balliett (archetype_vi & colors_vi)
+    balliett = d.get("balliett") or {}
+    deep_bt = ((d.get("deep_reading") or {}).get("layers") or {}).get("balliett_tone") or {}
+    balliett_nodes = [
+        ("balliett.soul_urge_tone", balliett.get("soul_urge_tone")),
+        ("balliett.expression_tone", balliett.get("expression_tone")),
+        ("balliett.life_path_tone", balliett.get("life_path_tone")),
+        ("balliett.birthday_tone", balliett.get("birthday_tone")),
+        ("balliett.life_song", balliett.get("life_song")),
+        ("balliett.birth_digit.tone", (balliett.get("birth_digit") or {}).get("tone")),
+        ("deep_reading.balliett_tone.birth_digit.tone", (deep_bt.get("birth_digit") or {}).get("tone")),
+        ("deep_reading.balliett_tone.expression_tone", deep_bt.get("expression_tone")),
+    ]
+    for label_path, node in balliett_nodes:
+        if not isinstance(node, dict):
+            continue
+        if node.get("archetype_vi"):
+            m_cast = _LEAKED_ENGLISH_ARCHETYPE_RE.search(node["archetype_vi"])
+            assert not m_cast, f"{label_path}.archetype_vi rò {m_cast.group(0)!r} trong {node['archetype_vi']!r}"
+        for col in node.get("colors_vi") or []:
+            m_col = _LEAKED_ENGLISH_ARCHETYPE_RE.search(col)
+            assert not m_col, f"{label_path}.colors_vi rò {m_col.group(0)!r} trong {col!r}"
 
 
 def test_0062_public_clean_minor_labels() -> None:

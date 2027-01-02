@@ -134,7 +134,7 @@
         "người mang ánh sáng",
         "nền tảng"
       ],
-      "archetype_vi": "Nguyên lý Unity — nền móng cho người khác dựa vào; flame tiêu self-hood để trở thành ánh sáng",
+      "archetype_vi": "Nguyên lý hiệp nhất — nền móng cho người khác dựa vào; ngọn lửa hóa giải cái tôi để trở thành ánh sáng",
       "ocr_confidence": "high",
       "notes": "1 là principle thuộc mọi người khi có ý thức Divine Oneness. Christ digit example = 5 pink, không 1. Ch.XXIII: phòng flame shades.",
       "cheiro_color_conflict": "Cheiro 1 = vàng kim — trình bày song song hai hệ, không ghi đè",
@@ -145,7 +145,7 @@
         "gold"
       ],
       "colors_vi": [
-        "vàng gold"
+        "vàng kim"
       ],
       "tones": [
         "D"
@@ -157,7 +157,7 @@
         "đường nét",
         "đàn đại phong cầm"
       ],
-      "archetype_vi": "Hai đường Spirit–Matter; gold khi sống đúng khí — không middle ground",
+      "archetype_vi": "Hai đường tinh thần và vật chất — sắc vàng khi sống đúng khí, không đứng lưng chừng",
       "ocr_confidence": "high",
       "notes": "Mineral gold trong cơ thể khi sống highest (~L4390-4391). Không fruit riêng.",
       "cheiro_color_conflict": "Khác biệt: Cheiro 2 (xanh lá / kem / trắng)"
@@ -170,7 +170,7 @@
         "gold"
       ],
       "colors_vi": [
-        "không màu riêng — biểu đạt gold flame từ 1+2"
+        "không màu riêng — biểu đạt ánh lửa vàng từ 1+2"
       ],
       "tones": [
         "E",
@@ -184,7 +184,7 @@
         "tình thương bác ái",
         "phương tiện truyền tải"
       ],
-      "archetype_vi": "Xe biểu đạt — phải hòa 1 và 2; sacred, gắn 7 và 11",
+      "archetype_vi": "Phương tiện biểu đạt — hòa hợp 1 và 2; thiêng liêng, gắn kết 7 và 11",
       "ocr_confidence": "high",
       "notes": "Has no colors of its own (~L4456-4457). Medical OCR mentions liver — KHÔNG đưa vào user output.",
       "cheiro_color_conflict": "Khác biệt: Cheiro 3 (tím nhạt / tím sẫm, sao Mộc)"
@@ -208,7 +208,7 @@
         "đất đai",
         "gắn bó quê hương"
       ],
-      "archetype_vi": "Trí tuệ + đất trời — blue illumination, green commerce/earth",
+      "archetype_vi": "Trí tuệ và đất trời — sắc xanh dương soi sáng, xanh lá gắn đời sống và đất đai",
       "ocr_confidence": "high",
       "notes": "Ch.V example GREEN=4 from word; Ch.XI green and blue surround from first breath (~L4617-4632). Metallic colors also (~L6388).",
       "cheiro_color_conflict": "Partial: Cheiro 4 = electric blues/greys"
@@ -218,7 +218,7 @@
         "pink"
       ],
       "colors_vi": [
-        "hồng pink"
+        "hồng"
       ],
       "tones": [
         "G"
@@ -230,7 +230,7 @@
         "nguyên lý bác ái",
         "thoáng thấy tự do"
       ],
-      "archetype_vi": "Ngưỡng tinh thần — pink = white light chạm flesh; Christ = 5",
+      "archetype_vi": "Ngưỡng tinh thần — sắc hồng là ánh sáng trắng chạm vào thân xác; nguyên lý bác ái là 5",
       "ocr_confidence": "high",
       "notes": "Black magic warning if force entry (~L4730-4733). OCR body parts — forbid clinical use.",
       "cheiro_color_conflict": "Khác biệt: Cheiro 5 (xám / trắng / bạc)"
@@ -243,8 +243,8 @@
       ],
       "colors_vi": [
         "cam",
-        "đỏ scarlet",
-        "heliotrope"
+        "đỏ thắm",
+        "tím nhạt"
       ],
       "tones": [
         "A"
@@ -256,7 +256,7 @@
         "vui tươi",
         "quy luật đối lập"
       ],
-      "archetype_vi": "Nghỉ trong chuyển động — heliotrope = parenthood thuần khiết",
+      "archetype_vi": "Tĩnh trong chuyển động — sắc tím nhạt biểu trưng tình phụ mẫu thuần khiết",
       "ocr_confidence": "high",
       "notes": "Saturday of world (~L4827-4828). Dress with care in these tones (~L4840-4848).",
       "cheiro_color_conflict": "Khác biệt: Cheiro 6 (xanh dương / hồng, sao Kim)"
@@ -272,7 +272,7 @@
         "thép",
         "tím",
         "gạch",
-        "magenta"
+        "đỏ tím"
       ],
       "tones": [
         "B"
@@ -284,7 +284,7 @@
         "người hoàn tất",
         "ngày tĩnh lặng"
       ],
-      "archetype_vi": "Ngày nghỉ / nhạc cụ vũ trụ — giữ melody, seek to free it",
+      "archetype_vi": "Ngày tĩnh lặng / nhạc cụ vũ trụ — giữ giai điệu và học cách giải phóng nó",
       "ocr_confidence": "medium",
       "notes": "Ch.XVII summary chỉ brick+steel (~L5963) thiếu purple/magenta; Ch.V và name reading (~L5019) đủ 4. OCR exercise 'J' for 7 (~L4051)."
     },
@@ -293,7 +293,7 @@
         "canary"
       ],
       "colors_vi": [
-        "vàng canary"
+        "vàng tươi"
       ],
       "tones": [
         "C"
@@ -305,7 +305,7 @@
         "trách nhiệm với cộng đồng",
         "người đầu tư"
       ],
-      "archetype_vi": "Free number — thân/body; mở Cosmic Consciousness khi unselfish",
+      "archetype_vi": "Số tự do — gắn thân thể; mở rộng ý thức khi sống vị tha",
       "ocr_confidence": "high",
       "notes": "Gem opal (~L5156-5160). Poverty = wrong thinking per Balliett — YI forbid financial prescription.",
       "cheiro_color_conflict": "Khác biệt: Cheiro 8 (xám đậm / đen / tím)"
@@ -327,7 +327,7 @@
         "tình yêu thương",
         "nhân loại"
       ],
-      "archetype_vi": "Free number — soul plane; red = light, stillness, love",
+      "archetype_vi": "Số tự do — tầng tâm hồn; sắc đỏ biểu trưng ánh sáng, sự tĩnh tại và tình yêu thương",
       "ocr_confidence": "high",
       "notes": "Money vibrates 9 (~L6233) — symbolic only. Also brown in furnishing (~L6417-6418).",
       "cheiro_color_conflict": "Partial: cùng red family; Cheiro 9 = Mars energy/conflict vs Balliett stillness/love"
@@ -343,7 +343,7 @@
         "trắng",
         "đen",
         "vàng",
-        "tím violet"
+        "tím"
       ],
       "tones": [
         "full_octave_C"
@@ -355,7 +355,7 @@
         "người lãnh đạo",
         "ý thức rộng mở"
       ],
-      "archetype_vi": "Free master — spirit; cao hơn 22 về mặt spiritual per Balliett (~L5372)",
+      "archetype_vi": "Số chủ tự do — tầng tinh thần; theo Balliett mang sắc thái tâm linh sâu hơn 22",
       "ocr_confidence": "high",
       "notes": "More spiritual than 22 (~L5372). Can use any vibration colors in furnishing (~L6424-6427).",
       "is_master": true,
@@ -366,7 +366,7 @@
         "cream"
       ],
       "colors_vi": [
-        "kem cream"
+        "màu kem"
       ],
       "tones": [
         "full_octave_D"
@@ -377,7 +377,7 @@
         "củng cố",
         "lối đi vững chãi"
       ],
-      "archetype_vi": "Free master — kết tinh bài hát nhân loại; route số chẵn 4-6-2-8-9",
+      "archetype_vi": "Số chủ tự do — kết tinh khúc hát nhân loại; đi theo mạch số chẵn 4-6-2-8-9",
       "ocr_confidence": "high",
       "notes": "Can take any 11 colors in rooms (~L6421-6422). Stooped shoulders OCR trope — dùng như metaphor, không chẩn đoán.",
       "is_master": true,
