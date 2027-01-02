@@ -2501,7 +2501,7 @@
       ],
       "source_quote_zh": "夫運者，人生之傳舍。",
       "summary_vi": "Bối cảnh bên ngoài giống như trạm dừng chân chuyển đổi theo từng chặng nên cần điều chỉnh chiến thuật tương ứng thay vì định danh bản thân cố định. (Kế thừa nguyên văn W03 `rule-bt-09`; tham chiếu như kinh nghiệm cổ nhân có xác suất theo ADR-0002).",
-      "source_note_vi": "Chép nguyên văn từ 三命通會・人生傳舍 (PUBLIC-DOMAIN, gói W03 `rule-bt-09`, giữ nguyên mã offset và CTS URN gốc).",
+      "source_note_vi": "Tam Mệnh Thông Hội — Vận như quán trọ của đời người (cổ thư phạm vi công cộng).",
       "author_context": {
         "era_vi": "Nhà Minh (Gia Tĩnh – Vạn Lịch)",
         "authors_vi": "Vạn Dân Anh (Tam Mệnh Thông Hội, quyển 2)",
@@ -2562,7 +2562,7 @@
           "claim_id": "clm-bt-bt-09-e1",
           "claim_type": "EVIDENCE",
           "school": "bat_tu",
-          "statement_vi": "Nguyên văn 三命通會・人生傳舍 (`rule-bt-09`, W03) ghi nhận trực tiếp quy luật này.",
+          "statement_vi": "Tam Mệnh Thông Hội — Vận như quán trọ của đời người ghi nhận trực tiếp quy luật này.",
           "source_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
           "source_quote_zh": "夫運者，人生之傳舍。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"

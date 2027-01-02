@@ -43,7 +43,95 @@ const LICENSE_LABEL = {
   "PUBLIC-DOMAIN": "Tư liệu công cộng",
 };
 
-const INTERNAL_TOKEN_RE = /(?:urn:yi:repo:|\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
+const SAMPLE_SPACE_LABEL = {
+  SP_BAT_TU_STRATIFIED_720: "720 lá số mẫu phân tầng",
+};
+
+const QUOTE_TRANSLATION_VI = {
+  "夫運者，人生之傳舍。": "Vận hạn giống như trạm dừng chân trên hành trình đời người.",
+};
+
+const CLASSICAL_TITLE_VI = {
+  "三命通會・人生傳舍": "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)",
+};
+
+const INTERNAL_TOKEN_RE = /(?:urn:yi:[a-z0-9:_/.-]+|\b(?:SP_[A-Z0-9_]+|ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
+
+function formatSampleSpace(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (SAMPLE_SPACE_LABEL[s]) return SAMPLE_SPACE_LABEL[s];
+  return s.replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng");
+}
+
+function formatSourceUrn(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (s.includes("tam-menh-thong-hoi:p2:11365-11375")) {
+    return "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)";
+  }
+  if (/tam-menh-thong-hoi/i.test(s)) return "Tam Mệnh Thông Hội (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:tang-san-boc-dich/i.test(s)) return "Tăng San Bốc Dịch (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:ditiansui/i.test(s)) return "Trích Thiên Tủy (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:yuanhai/i.test(s)) return "Uyên Hải Tử Bình (cổ thư phạm vi công cộng)";
+  if (/urn:yi:[a-z0-9:_/.-]+/i.test(s)) return "Cổ thư phạm vi công cộng";
+  return s;
+}
+
+function formatClassicalSourceLabel(titleZh, urn) {
+  const t = String(titleZh || "").trim();
+  const u = String(urn || "").trim();
+  if (CLASSICAL_TITLE_VI[t]) return CLASSICAL_TITLE_VI[t];
+  if (u.includes("tam-menh-thong-hoi:p2:11365-11375")) {
+    return "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)";
+  }
+  if (t) return formatReaderText(t);
+  return formatSourceUrn(u);
+}
+
+function quoteTranslationVi(quote) {
+  const q = String(quote || "").trim();
+  return QUOTE_TRANSLATION_VI[q] || "";
+}
+
+function sanitizeAdrContext(ctx) {
+  if (!ctx || typeof ctx !== "object") return null;
+  if (props.showWorkPackages) return ctx;
+  const nextBase = ctx.base_rate && typeof ctx.base_rate === "object"
+    ? {
+        ...ctx.base_rate,
+        sample_space_id: ctx.base_rate.sample_space_id
+          ? formatSampleSpace(ctx.base_rate.sample_space_id)
+          : ctx.base_rate.sample_space_id,
+        guidance_vi: ctx.base_rate.guidance_vi
+          ? formatReaderText(ctx.base_rate.guidance_vi)
+          : ctx.base_rate.guidance_vi,
+      }
+    : ctx.base_rate;
+  const nextVoices = Array.isArray(ctx.da_thanh_truong_phai)
+    ? ctx.da_thanh_truong_phai.map((v) => {
+        if (!v || typeof v !== "object") return v;
+        const translated = quoteTranslationVi(v.source_quote_zh);
+        const rawStmt = formatReaderText(v.statement_vi || "");
+        const stmt = translated && !rawStmt.includes(translated)
+          ? (rawStmt ? `${rawStmt} (Nghĩa: ${translated})` : translated)
+          : rawStmt;
+        return {
+          ...v,
+          statement_vi: stmt,
+          source_urn: v.source_urn ? formatSourceUrn(v.source_urn) : v.source_urn,
+        };
+      })
+    : ctx.da_thanh_truong_phai;
+  return {
+    ...ctx,
+    base_rate: nextBase,
+    da_thanh_truong_phai: nextVoices,
+    author_respect_note_vi: ctx.author_respect_note_vi
+      ? formatReaderText(ctx.author_respect_note_vi)
+      : ctx.author_respect_note_vi,
+  };
+}
 
 function formatRole(raw) {
   const s = String(raw || "").trim();
@@ -62,6 +150,10 @@ function formatLicense(raw) {
 function cleanClauseTokens(text) {
   return text
     .replace(/ {2,}/g, " ")
+    .replace(/\bSP_BAT_TU_STRATIFIED_720\b/g, "720 lá số mẫu phân tầng")
+    .replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng")
+    .replace(/三命通會・人生傳舍/g, "Tam Mệnh Thông Hội — chương Luận Vận")
+    .replace(/夫運者，人生之傳舍。/g, "Vận hạn giống như trạm dừng chân trên hành trình đời người.")
     .replace(/\bPUBLIC-DOMAIN\b/gi, "tư liệu công cộng")
     .replace(/ ?& ?Khung ADR-\d+/gi, "")
     .replace(/ ?& ?ADR-\d+\b/gi, "")
@@ -74,7 +166,7 @@ function cleanClauseTokens(text) {
     .replace(/\bW\d{2}\.\.W\d{2}\b/gi, "kho tư liệu")
     .replace(/\bW\d{2}\b/gi, "")
     .replace(/(?:urn:yi:repo:|(?<![/a-z0-9_.-]))(?:engine|data|docs|scripts)\/[a-z0-9_/.-]+(?::L\d+(?:-L\d+)?)?/gi, "")
-    .replace(/urn:yi:repo:[a-z0-9_/.-]*(?::L\d+(?:-L\d+)?)?/gi, "")
+    .replace(/urn:yi:[a-z0-9:_/.-]+/gi, "")
     .replace(/(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b/gi, "")
     .replace(/\b_CAP_[A-Z0-9_]+\b/g, "ngưỡng cấu hình")
     .replace(/\btrả None\b/g, "để trống")
@@ -89,7 +181,12 @@ function formatReaderText(raw) {
   if (!s || props.showWorkPackages) return s;
 
   // Quét tuyến tính O(n) — không dùng lượng từ \s* chồng lấn (tránh ReDoS) và KHÔNG đụng dấu `..`
-  let out = s.replace(/^W\d{2} · rule-[a-z0-9-]+ · /i, "");
+  let out = s
+    .replace(/\bSP_BAT_TU_STRATIFIED_720\b/g, "720 lá số mẫu phân tầng")
+    .replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng")
+    .replace(/三命通會・人生傳舍/g, "Tam Mệnh Thông Hội — chương Luận Vận")
+    .replace(/夫運者，人生之傳舍。/g, "Vận hạn giống như trạm dừng chân trên hành trình đời người.")
+    .replace(/^W\d{2} · rule-[a-z0-9-]+ · /i, "");
   out = out.replace(/\([^()]*\)/g, (group) => {
     const inner = group.slice(1, -1);
     if (!INTERNAL_TOKEN_RE.test(inner)) return group;
@@ -170,6 +267,7 @@ const allSchools = computed(() => axes.value.flatMap((a) => (a.schools || []).ma
 const allMonographs = computed(() => overview.value?.monographs || []);
 const workPackages = computed(() => overview.value?.work_packages || []);
 const metrics = computed(() => overview.value?.metrics || null);
+const readerAdrContext = computed(() => sanitizeAdrContext(detail.value?.adr0002_context));
 const lexiconTabLabel = computed(() => `Tra cứu từ điển (${lexiconTotal.value !== null ? lexiconTotal.value : 560} mục)`);
 
 const visibleSchools = computed(() => {
@@ -583,9 +681,16 @@ onMounted(loadOverview);
           <p class="ck12-summary">{{ formatReaderText(detail.summary_vi) }}</p>
           <blockquote v-if="detail.source_quote_zh" class="ck12-quote">
             <span lang="zh-Hant" class="ck12-han">{{ detail.source_quote_zh }}</span>
-            <cite>{{ detail.title_zh }}<template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template></cite>
+            <p v-if="quoteTranslationVi(detail.source_quote_zh)" class="ck12-quote-vi" data-test="ck12-quote-vi">
+              {{ quoteTranslationVi(detail.source_quote_zh) }}
+            </p>
+            <cite data-test="ck12-quote-cite">
+              {{ formatClassicalSourceLabel(detail.title_zh, detail.cts_urn) }}
+              <a class="ck12-source-link" href="/thu-vien">Xem tại thư viện</a>
+              <template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template>
+            </cite>
           </blockquote>
-          <Adr0002PolyphonicCard v-if="detail.adr0002_context" :context="detail.adr0002_context" compact />
+          <Adr0002PolyphonicCard v-if="readerAdrContext" :context="readerAdrContext" compact />
         </div>
 
         <!-- Phần 2: Bối cảnh, Giải nén chữ cổ & Từ điển 4 cột -->
@@ -938,6 +1043,8 @@ onMounted(loadOverview);
 .ck12-summary { margin: 0 0 10px; line-height: 1.6; color: var(--read-text, #efe5d4); }
 .ck12-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--read-accent, #f3c95b); background: var(--read-cite-bg, rgba(243, 201, 91, 0.11)); }
 .ck12-quote cite { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--read-text-dim, #baa78b); font-style: normal; }
+.ck12-quote-vi { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--read-text, #efe5d4); }
+.ck12-source-link { margin-left: 8px; color: var(--read-accent, #f3c95b); text-decoration: underline; font-weight: 600; }
 .ck12-han { color: var(--read-han, #f3c95b); font-size: 1.06em; }
 .ck12-card h4 { margin: 0 0 8px; color: var(--read-accent, #f3c95b); font-size: 1rem; }
 .ck12-card p { margin: 6px 0; line-height: 1.55; color: var(--read-text, #efe5d4); }
