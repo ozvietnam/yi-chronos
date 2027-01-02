@@ -7,8 +7,12 @@ toán học Lạc Thư, góc 24 sơn) và `TIER_C_HERITAGE_CONSENSUS` (Bát Tr�
 """
 from __future__ import annotations
 
+import json
+import logging
 import re
 from datetime import date, datetime
+from functools import lru_cache
+from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -20,6 +24,89 @@ from api.service_auth import optional_caller, rate_limit_caller
 router = APIRouter(prefix="/api/phong-thuy", tags=["phong-thuy"])
 
 _VALID_GENDERS: frozenset[str] = frozenset({"nam", "nữ", "nu", "male", "female", "m", "f"})
+_logger = logging.getLogger(__name__)
+_HIEP_KY_PACK_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "engine"
+    / "yi_wiki"
+    / "packs"
+    / "pack_trach_nhat_hiep_ky_mo_rong.json"
+)
+_HIEP_KY_LICENSE_LABEL = "cổ thư phạm vi công cộng"
+
+
+@lru_cache(maxsize=2)
+def _load_hiep_ky_cards_cached(pack_path: Path) -> tuple[tuple[dict[str, object], ...], dict[str, str]]:
+    raw = json.loads(pack_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("Gói thẻ Hiệp Kỷ không phải đối tượng JSON hợp lệ.")
+    raw_cards = raw.get("rule_cards")
+    if not isinstance(raw_cards, list):
+        raise ValueError("Trường rule_cards trong gói thẻ Hiệp Kỷ không phải danh sách.")
+    cards = tuple(
+        c
+        for c in raw_cards
+        if isinstance(c, dict)
+        and c.get("school") == "phong_thuy"
+        and c.get("sub_school") == "trach_nhat"
+    )
+    slug_by_id = {
+        str(c["card_id"]): str(c.get("monograph_slug") or "")
+        for c in cards
+        if c.get("card_id") is not None
+    }
+    return cards, slug_by_id
+
+
+def _get_hiep_ky_cards() -> tuple[tuple[dict[str, object], ...], dict[str, str]]:
+    try:
+        return _load_hiep_ky_cards_cached(_HIEP_KY_PACK_PATH)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        _logger.warning("Không nạp được gói thẻ Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
+        return (), {}
+
+
+def _enrich_trach_nhat_items(items: list[dict[str, object]]) -> list[dict[str, object]]:
+    from engine.yi_wiki.chart_facts_trach_nhat import extract_trach_nhat_facts, hiep_ky_signals
+    from engine.yi_wiki.strata12 import route_progressive_reading
+
+    cards, slug_by_id = _get_hiep_ky_cards()
+    enriched: list[dict[str, object]] = []
+    for day_payload in items:
+        try:
+            signals = hiep_ky_signals(day_payload)
+        except (ValueError, TypeError, KeyError) as exc:
+            _logger.warning("Lỗi tính tín hiệu Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
+            signals = {}
+        hiep_ky_cards: list[dict[str, object]] = []
+        if cards and signals:
+            try:
+                facts = extract_trach_nhat_facts(day_payload, include_school_active=True)
+                if facts:
+                    routed = route_progressive_reading("phong_thuy", facts, cards, is_paid_reading=True)
+                    for card in routed.get("tier1_cards", ()):
+                        card_id = str(card.get("card_id") or "")
+                        hiep_ky_cards.append(
+                            {
+                                "card_id": card_id,
+                                "monograph_slug": slug_by_id.get(card_id, ""),
+                                "statement_vi": str(card.get("active_statement_vi") or ""),
+                                "why_root_vi": str(card.get("why_root_vi") or ""),
+                                "is_reversed": bool(card.get("is_reversed")),
+                                "source_license_label": _HIEP_KY_LICENSE_LABEL,
+                            }
+                        )
+            except (ValueError, TypeError, KeyError) as exc:
+                _logger.warning("Lỗi định tuyến thẻ Hiệp Kỷ Trạch Nhật (%s).", type(exc).__name__)
+                hiep_ky_cards = []
+        enriched.append(
+            {
+                **day_payload,
+                "hiep_ky_signals": signals,
+                "hiep_ky_cards": hiep_ky_cards,
+            }
+        )
+    return enriched
 
 
 def _validate_tz(timezone: str) -> ZoneInfo:
@@ -193,7 +280,8 @@ def phong_thuy_trach_nhat(
         res = scan_trach_nhat_range(eff_start, days, timezone=timezone, birth_year=birth_year)
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
-    return {"status": "ok", **res}
+    enriched_res = {**res, "items": _enrich_trach_nhat_items(res["items"])}
+    return {"status": "ok", **enriched_res}
 
 
 @router.get("/tet-xuat-hanh")
