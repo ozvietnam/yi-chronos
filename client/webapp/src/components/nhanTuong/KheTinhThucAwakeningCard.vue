@@ -65,8 +65,12 @@ watch(safeScope, hydrate, { immediate: true });
 watch(
   () => props.initialMark,
   (val) => {
+    if (val === null) {
+      activeMark.value = null;
+      return;
+    }
     const clean = sanitizeAwakeningMark(val);
-    if (clean) activeMark.value = clean;
+    activeMark.value = clean || (canPersist.value ? readStoredMark(safeScope.value) : null);
   },
 );
 

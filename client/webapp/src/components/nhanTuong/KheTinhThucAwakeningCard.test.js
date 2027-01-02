@@ -74,6 +74,30 @@ describe("KheTinhThucAwakeningCard (decisions/0063)", () => {
     expect(window.localStorage.length).toBe(keysBefore);
     anon.unmount();
 
+    // P3-2 regression: prop initialMark chủ động chuyển về null sẽ xóa hiển thị activeMark cũ
+    const { ref } = await import("vue");
+    const markRef = ref({
+      schema: "nt-awakening-v1",
+      term_vi: "Đông Chí",
+      khe_id: "mung_1_binh_tam",
+      marked_at: "2027-01-02T07:00:00.000Z",
+    });
+    const hostP = document.createElement("div");
+    document.body.appendChild(hostP);
+    const appP = createApp({
+      setup: () => ({ markRef }),
+      template: `<KheTinhThucAwakeningCard term-vi="Đông Chí" :initial-mark="markRef" />`,
+      components: { KheTinhThucAwakeningCard },
+    });
+    appP.mount(hostP);
+    await nextTick();
+    expect(hostP.querySelector('[data-test="khe-tinh-thuc-selected"]')).not.toBeNull();
+    markRef.value = null;
+    await nextTick();
+    expect(hostP.querySelector('[data-test="khe-tinh-thuc-selected"]')).toBeNull();
+    appP.unmount();
+    hostP.remove();
+
     const src = readFileSync(resolve(__dirname, "KheTinhThucAwakeningCard.vue"), "utf8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(src).toMatch(/\.ktt-chip\s*\{[^}]*min-height:\s*44px/);
