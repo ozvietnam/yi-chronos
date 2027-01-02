@@ -106,6 +106,18 @@ describe("TrangChu", () => {
     expect(document.getElementById("cung-tai_bach").open).toBe(true);
   });
 
+  it("bấm Xem căn cứ cung này không tự cuộn nhảy mất chỗ, hiện chỉ báo & nút đi tới khi cần", async () => {
+    await dien();
+    Element.prototype.scrollIntoView.mockClear();
+    host.querySelector(".btk-link").click(); await cho();
+    expect(document.getElementById("cung-menh").open).toBe(true);
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    const cue = host.querySelector(".tc-cung-cue");
+    expect(cue?.textContent).toContain("Đã mở sẵn cung Mệnh");
+    host.querySelector(".tc-cung-jump").click();
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
   it("máy chủ hỏng → câu dễ hiểu và nút thử lại, không hiện mã lỗi", async () => {
     trangThai = 500;
     await dien();

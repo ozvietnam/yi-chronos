@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-tong-su-thien-van-chi-q48-52-pd",
+  "title_vi": "Tống Sử Thiên Văn Chí · Nghi Tượng, Tam Viên Nhị Thập Bát Tú & Ngũ Tinh Chiêm (Quyển 48–52)",
+  "title_orig": "Tong Su Thien Van Chi Quyen Tu Thap Bat Chi Ngu Thap Nhi (Thoat Thoat tong tai bien soan)",
+  "author": "Thoát Thoát tổng tài biên soạn (triều Nguyên, 1345)",
+  "author_vi": "Thoát Thoát tổng tài biên soạn (triều Nguyên · Chí Chính năm thứ 5 · 1345)",
+  "era_vi": "Triều Nguyên · Chí Chính 5 (1345) · tổng kết tư liệu Bắc – Nam Tống (960–1279)",
+  "year": "Chí Chính 5 (1345)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_edition": "Tống Sử · Thiên Văn Chí Quyển 48 đến Quyển 52 (5 Tệp Nguồn Sạch)",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7048",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 33311,
+  "notes_vi": "Phục dựng trọn bộ 10 trang Việt hóa có kiểm toán từ năm quyển Tống Sử Thiên Văn Chí (Quyển 48 đến 52): 646 dòng văn bản sạch, 74.624 ký tự thô và bỏ thẻ, 73.945 ký tự không khoảng trắng, 58.246 chữ Hán gốc (58.244 thông dụng cùng 2 chữ cổ mở rộng A tại Quyển 52 dòng 42 mã thập lục phân 0x4367 và dòng 45 mã thập lục phân 0x3a2c, 0 ký tự vùng riêng). Bao quát toàn bộ Nghi tượng Hồn Thiên của Trương Tư Huấn, Hàn Hiển Phù, Thẩm Quát, Tô Tụng, Thiệu Ngạc; Tam Viên 71 tọa 330 sao; Nhị Thập Bát Tú bốn phương cùng đối chiếu Cảnh Hựu; Thất Diệu, Ngũ Tinh hợp tụ, Yêu Tinh và biên niên 316 năm nhật thực, vết đen Mặt Trời, nguyệt thực và hào quang."
+}

@@ -53,7 +53,7 @@ HOANG_HAC_12: tuple[tuple[str, bool], ...] = (
     ("Thiên Lao", False),
     ("Huyền Vũ", False),
     ("Tư Mệnh", True),
-    ("Câu Trận", False),
+    ("Câu Trần", False),
 )
 # Chi khởi Thanh Long theo tháng tiết khí (tháng Dần=2 → Tý=0; cặp tháng lục hợp đồng khởi)
 _THANH_LONG_START_BY_MONTH_BRANCH: dict[int, int] = {

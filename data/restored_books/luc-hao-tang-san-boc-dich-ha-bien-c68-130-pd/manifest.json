@@ -1,0 +1,26 @@
+{
+  "book_id": "luc-hao-tang-san-boc-dich-ha-bien-c68-130-pd",
+  "title_vi": "Tăng San Bốc Dịch · Chiêm Nghiệm Hạ Biên Từ Chương 68 Đến 130 (Dã Hạc Lão Nhân)",
+  "title_orig": "Tang San Boc Dich Ha Bien Chuong 68 den 130 (Thanh Khang Hy 1690)",
+  "author": "Dã Hạc Lão Nhân · Lý Ngã Bình hiệu đính (Thanh, 1690)",
+  "year": "Khang Hy 29 (1690)",
+  "subject": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32729,
+  "notes_vi": "Phục dựng trọn bộ 10 trang phần Hạ biên Tăng San Bốc Dịch (từ chương 68 Cầu Tài đến chương 130 Tân Vong Phụ Táng Tổ Huỳnh, gồm 64 mục chương và 53 quẻ lệ): 695 dòng sạch, 32.386 ký tự thô và bỏ thẻ, 31.341 ký tự không khoảng trắng, 26.878 chữ Hán (26.820 chữ thông dụng, 58 chữ dị thể mở rộng B tại mã thập lục phân 28ffd trên 47 dòng, 0 ký tự vùng sử dụng riêng)."
+}

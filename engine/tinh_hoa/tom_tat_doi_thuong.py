@@ -43,6 +43,7 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("cung nô bộc", "mảng bạn bè và cộng sự"),
     ("nô bộc", "cộng sự"),
     ("hoạnh phát hoạnh phá", "tăng nhanh nhưng cũng dễ giảm mạnh nếu không giữ nhịp"),
+    ("văn niên", "vãn niên"),
     ("cẩn phải", "cần phải"),
     (
         "dễ dang dở, chia tay hoặc cưới hơn một lần",
@@ -126,10 +127,18 @@ def lam_sach_cau(cau: str) -> str:
     if not s:
         return ""
     s = s[0].upper() + s[1:]
-    if len(s) > 175:
-        cat = s[:172]
-        dau = max(cat.rfind("."), cat.rfind(";"), cat.rfind(","), cat.rfind(" "))
-        s = (cat[:dau] if dau > 60 else cat).rstrip(" ,;") + "…"
+    if len(s) > 260:
+        cat = s[:257]
+        dau = max(cat.rfind("."), cat.rfind(";"), cat.rfind("!"), cat.rfind("?"))
+        if dau < 80:
+            dau = max(cat.rfind(","), cat.rfind(" "))
+        s = (cat[:dau] if dau > 60 else cat).rstrip(" ,;")
+        s = re.sub(
+            r"(?:\s+(?:thì|và|nên|mà|với|hoặc|khi|của|nhưng|rồi|hay|là|để))+$",
+            "",
+            s,
+            flags=re.I,
+        ).rstrip(" ,;") + "…"
     elif not s.endswith((".", "!", "?", "…")):
         s += "."
     return s

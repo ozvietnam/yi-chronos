@@ -714,4 +714,50 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(passedAfterReset.fpFingerCount).toBe(1);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("gắn đủ 4 Ngăn kéo Truy Xuất 3 Lớp (decisions/0059) và applyQuickDemo xóa sạch 7 trường chi tiết cũ", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const drawers = host.querySelectorAll(".ntt-shell");
+    expect(drawers.length).toBe(4);
+    expect(Array.from(drawers).map((d) => d.getAttribute("data-station"))).toEqual([
+      "face",
+      "palm",
+      "fp",
+      "voice",
+    ]);
+
+    // Kiểm mở hộp đọc sách gốc ngay trong trạm 1 không gọi mạng
+    drawers[0].querySelector(".ntt-btn-sources").click();
+    await nextTick();
+    drawers[0].querySelector(".ntt-open-book-btn").click();
+    await nextTick();
+    expect(document.body.querySelector('[role="dialog"] a.ntt-pdf-cta')?.getAttribute("href")).toContain(
+      "/api/library/restored-books/",
+    );
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    await nextTick();
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull();
+
+    // Đặt tùy chọn chi tiết cũ rồi bấm thử nhanh 1 chạm -> phải đặt lại sạch (P3-1 từ #2133)
+    const handSel = host.querySelector('select[aria-label="Chọn bàn tay đo"]');
+    const breathInput = host.querySelector('input[aria-label="Nhịp thở mỗi phút"]');
+    handSel.value = "left";
+    handSel.dispatchEvent(new Event("change"));
+    breathInput.value = "20";
+    breathInput.dispatchEvent(new Event("input"));
+    await nextTick();
+
+    host.querySelectorAll("button.lsm-quick-btn")[0].click();
+    await nextTick();
+    expect(handSel.value).toBe("");
+    expect(breathInput.value).toBe("");
+    expect(host.querySelector("button.lsm-png-btn")?.textContent).toContain("Chia sẻ");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

@@ -225,7 +225,7 @@ export function drawMirrorCardToCanvas(canvas, report, options = {}) {
     const station = STATION_ITEMS[i];
     const active = Boolean(stationFlags[station.key]);
     const chipX = left + i * (chipW + chipGap);
-    const dimColor = "rgba(240,230,213,0.45)";
+    const dimColor = "rgba(240,230,213,0.55)";
 
     drawRoundedRect(ctx, chipX, chipRowY, chipW, chipH, 17);
     ctx.fillStyle = "#16110d";
@@ -337,7 +337,7 @@ export function drawMirrorCardToCanvas(canvas, report, options = {}) {
 
   // Footer
   const rawDate = report.generatedAt ? new Date(report.generatedAt) : new Date();
-  const dateStr = options.dateLabel || (Number.isNaN(rawDate.getTime()) ? "" : rawDate.toLocaleDateString("vi-VN"));
+  const dateStr = sanitizeCardText(options.dateLabel) || (Number.isNaN(rawDate.getTime()) ? "" : rawDate.toLocaleDateString("vi-VN"));
   ctx.fillStyle = "#bfa98b";
   ctx.font = `400 18px ${FONT_FAMILY}`;
   const footer = [

@@ -649,3 +649,40 @@ it("P0 user thật: ẩn urn:yi:*, mở BookSourceModal qua yi:open-book-source,
     window.removeEventListener("yi:open-book-source", onBook);
   }
 });
+
+it("hiện thẻ mời 1 chạm Phòng Tự Soi (decisions/0060) khi chưa có tóm tắt, kèm Truy Xuất 3 Lớp và link sách gốc", async () => {
+  const { clearLocalMirrorSummary, consumeOpenLocalMirrorTab } = await import("../utils/localMirrorBridge.js");
+  clearLocalMirrorSummary();
+  const opened = await mountPanel();
+  expect(host.querySelector('[data-test="ht-local-mirror-bridge"]')).toBeNull();
+  const invite = host.querySelector('[data-test="ht-local-mirror-invite"]');
+  expect(invite).not.toBeNull();
+  expect(invite.textContent).toContain("Ghép sắc diện & thần khí hôm nay vào lá số gốc");
+  expect(invite.textContent).toContain("Không gửi ảnh lên máy chủ");
+  expect(invite.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-|Cheirognomy|FACS/);
+
+  const trace = invite.querySelector("details.ht-bridge-trace");
+  expect(trace).not.toBeNull();
+  expect(trace.hasAttribute("open")).toBe(false);
+  expect(trace.textContent).toContain("Dáng vẻ 10%");
+  expect(trace.textContent).toContain("Thói quen & lòng thành 40%");
+  const links = Array.from(trace.querySelectorAll("a.ht-bridge-pdf-link"));
+  expect(links).toHaveLength(3);
+  for (const a of links) {
+    expect(a.getAttribute("href")).toMatch(/^\/api\/library\/restored-books\/[a-z0-9-]+\/export-pdf$/);
+    expect(a.getAttribute("target")).toBe("_blank");
+    expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  }
+
+  const cta = invite.querySelector('[data-test="ht-local-mirror-invite-btn"]');
+  expect(cta).not.toBeNull();
+  cta.click();
+  await flush();
+  expect(opened).toContain("nhan-tuong");
+  expect(consumeOpenLocalMirrorTab()).toBe(true);
+  expect(consumeOpenLocalMirrorTab()).toBe(false);
+  clearLocalMirrorSummary();
+
+  const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");
+  expect(src).toMatch(/\.ht-bridge-invite-btn\s*\{[^}]*min-height:\s*44px/);
+});

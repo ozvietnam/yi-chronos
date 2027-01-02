@@ -1249,6 +1249,15 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   outline: 2px solid var(--read-han);
   outline-offset: 2px;
 }
+@media (max-width: 980px) {
+  .workspace > section,
+  .workspace > div,
+  .workspace [id],
+  .workspace :target,
+  .workspace :focus-visible {
+    scroll-margin-top: 72px;
+  }
+}
 @media print {
   body:has(.ht-shell),
   .app-shell:has(.ht-shell),

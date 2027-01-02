@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from "vue";
 import { isOwner } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
 import { muiDangNhap } from "../lib/dongHo.js";
@@ -48,6 +48,9 @@ const copyStatus = ref("");
 const wiki = ref(null);
 const tasks = ref([]);
 const selectedCung = ref(null);
+const kmModalRef = ref(null);
+const kmModalCloseRef = ref(null);
+let kmPrevFocusEl = null;
 
 // Collapsible state — bàn 3x3 và wiki cards default collapsed (insight-first UX)
 const showDetailBan = ref(false);
@@ -81,8 +84,10 @@ onBeforeUnmount(() => {
   alive = false;
   personalSeq += 1;
   castSeq += 1;
+  document.removeEventListener("keydown", onKmModalKeydown);
 });
 onMounted(async () => {
+  document.addEventListener("keydown", onKmModalKeydown);
   try {
     const [wikiR, tasksR, founderR] = await Promise.all([
       fetch("/api/ky-mon/wiki"),
@@ -334,13 +339,46 @@ function formatCachCucDetail(raw) {
     .replace(/\s+[甲乙丙丁戊己庚辛壬癸](?=[,)\s]|$)/g, "");
 }
 
+const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function onKmModalKeydown(e) {
+  if (!selectedCung.value) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeCungParadigm();
+    return;
+  }
+  if (e.key === "Tab" && kmModalRef.value) {
+    const items = [...kmModalRef.value.querySelectorAll(FOCUSABLE_SEL)];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !kmModalRef.value.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !kmModalRef.value.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
 function openCungParadigm(cungVn) {
   if (!wiki.value?.cung?.[cungVn]) return;
+  kmPrevFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   selectedCung.value = { name: cungVn, ...wiki.value.cung[cungVn] };
+  nextTick(() => {
+    kmModalCloseRef.value?.focus();
+  });
 }
 
 function closeCungParadigm() {
   selectedCung.value = null;
+  const prev = kmPrevFocusEl;
+  kmPrevFocusEl = null;
+  if (prev && typeof prev.focus === "function" && prev.isConnected) {
+    nextTick(() => prev.focus());
+  }
 }
 
 // Lo Thu 9 cung layout (3x3 grid):
@@ -970,7 +1008,12 @@ const catHungClass = (label) => {
         <h3 class="km-grid-title">Bàn Kỳ Môn (Lạc Thư cửu cung)</h3>
         <div class="km-grid">
         <div v-for="cell in cungGrid" :key="cell.cung_vn" class="km-cell" :class="{ 'km-trung': cell.is_trung }">
-          <div class="km-cell-header km-cell-clickable" @click="openCungParadigm(cell.cung_vn)"
+          <div class="km-cell-header km-cell-clickable"
+               :role="wiki?.cung?.[cell.cung_vn] ? 'button' : undefined"
+               :tabindex="wiki?.cung?.[cell.cung_vn] ? 0 : undefined"
+               @click="openCungParadigm(cell.cung_vn)"
+               @keydown.enter.prevent="openCungParadigm(cell.cung_vn)"
+               @keydown.space.prevent="openCungParadigm(cell.cung_vn)"
                :title="`Bấm để xem quẻ Kinh Dịch ứng với cung ${cell.cung_vn}`">
             <span class="km-cell-num">{{ cell.lo_thu_num }}</span>
             <span class="km-cell-cung">{{ cell.cung_vn }} {{ cell.cung_zh }}</span>
@@ -1021,10 +1064,17 @@ const catHungClass = (label) => {
 
     <!-- Cung paradigm modal — show on click cung header -->
     <div v-if="selectedCung" class="km-modal-overlay" @click="closeCungParadigm">
-      <div class="km-modal" @click.stop>
-        <button class="km-modal-close" @click="closeCungParadigm" aria-label="Đóng">✕</button>
+      <div
+        ref="kmModalRef"
+        class="km-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="km-cung-modal-title"
+        @click.stop
+      >
+        <button ref="kmModalCloseRef" type="button" class="km-modal-close" @click="closeCungParadigm" aria-label="Đóng">✕</button>
         <header class="km-modal-header">
-          <h3>Cung {{ selectedCung.name }} <span class="km-modal-zh">{{ selectedCung.zh }}</span></h3>
+          <h3 id="km-cung-modal-title">Cung {{ selectedCung.name }} <span class="km-modal-zh">{{ selectedCung.zh }}</span></h3>
           <div class="km-modal-meta">
             <span>{{ selectedCung.direction }}</span>
             <span class="km-dot">·</span>

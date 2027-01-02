@@ -1,0 +1,26 @@
+{
+  "book_id": "luc-hao-tang-san-boc-dich-trung-bien-c33-67-pd",
+  "title_vi": "Tăng San Bốc Dịch · Biện Ngụy Trung Biên Từ Chương 33 Đến 67 (Dã Hạc Lão Nhân)",
+  "title_orig": "Tang San Boc Dich Trung Bien Chuong 33 den 67 (Thanh Khang Hy 1690)",
+  "author": "Dã Hạc Lão Nhân · Lý Ngã Bình hiệu đính (Thanh, 1690)",
+  "year": "Khang Hy 29 (1690)",
+  "subject": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32729,
+  "notes_vi": "Phục dựng trọn bộ 10 trang công sản trung biên Tăng San Bốc Dịch từ chương 33 đến chương 67 tiếp nối ngay sau mục Tị Không: 1.403 dòng sạch, 47.297 ký tự thô và bỏ thẻ, 44.834 ký tự không trắng, 38.150 chữ Hán gốc gồm 38.051 chữ thông dụng và 99 lượt chữ dị thể mở rộng B tại mã thập lục phân 0x28ffd phân bố trên 86 dòng từ dòng 18 đến dòng 1362, 0 chữ mở rộng A, 0 chữ tương thích, 0 vùng dùng riêng, 0 nhãn thẻ sót và 0 cặp Can Chi nghịch cực. Bao quát nửa sau Thiên Kim Phú Biện Ngụy, chuyên chương Thiên Thời, cùng trọn Quyển Ba từ Thân Mệnh, Chung Thân Tài Phúc, Công Danh, Thọ Nguyên, Xu Tỵ, Phụ Mẫu, Huynh Đệ, Phu Phụ, Tử Tự, Học Nghiệp, Trị Kinh, Diên Sư đến lộ trình Khoa Cử và Quan Chức."
+}

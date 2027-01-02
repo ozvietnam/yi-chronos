@@ -366,6 +366,48 @@ def phong_thuy_tet_phuong_vi_2027(
     return {"status": "ok", **res}
 
 
+_TAM_HINH_SUU_MUI_TUAT: frozenset[str] = frozenset({"Sửu", "Mùi", "Tuất"})
+_TAM_HINH_DAN_TY_THAN: frozenset[str] = frozenset({"Dần", "Tỵ", "Thân"})
+_TU_HINH_BRANCHES: frozenset[str] = frozenset({"Thìn", "Ngọ", "Dậu", "Hợi"})
+
+
+def _xong_dat_luu_y_hinh_hai(host_branch: str, guest_branch: str, year_branch: str) -> list[str]:
+    """Liệt kê cảnh báo Hình / Hại / Trực Thái Tuế cho tuổi khách mà bộ lọc mặc định Lục Xung không loại."""
+    from engine.bat_tu.luu_nien import LUC_HAI
+
+    notes: list[str] = []
+    # Lưu ý: `engine/phong_thuy/xong_dat.py` CHỈ loại cứng Lục Xung để giữ bất biến 3.600/216.000 cặp
+    # (test_xong_dat.py & test_dot182_xong_dat_216k.py); các quan hệ Hình/Hại/Thái Tuế được gắn nhãn rõ tại đây.
+    if guest_branch == year_branch:
+        notes.append(f"Trực Thái Tuế năm ({year_branch})")
+    if guest_branch != year_branch and {guest_branch, year_branch} <= _TAM_HINH_SUU_MUI_TUAT:
+        if host_branch in _TAM_HINH_SUU_MUI_TUAT and host_branch not in {guest_branch, year_branch}:
+            notes.append("Đủ bộ Tam Hình (Sửu–Mùi–Tuất)")
+        else:
+            notes.append(f"Tương Hình năm ({guest_branch}–{year_branch})")
+    if guest_branch != year_branch and {guest_branch, year_branch} <= _TAM_HINH_DAN_TY_THAN:
+        if host_branch in _TAM_HINH_DAN_TY_THAN and host_branch not in {guest_branch, year_branch}:
+            notes.append("Đủ bộ Tam Hình (Dần–Tỵ–Thân)")
+        else:
+            notes.append(f"Tương Hình năm ({guest_branch}–{year_branch})")
+    if {guest_branch, year_branch} == {"Tý", "Mão"}:
+        notes.append("Tương Hình năm (Tý–Mão)")
+    if frozenset({guest_branch, year_branch}) in LUC_HAI:
+        notes.append(f"Lục Hại năm ({guest_branch}–{year_branch})")
+    if guest_branch == host_branch and guest_branch in _TU_HINH_BRANCHES:
+        notes.append(f"Tự Hình với chủ nhà ({guest_branch})")
+    elif guest_branch != host_branch and {guest_branch, host_branch} == {"Tý", "Mão"}:
+        notes.append("Tương Hình với chủ nhà (Tý–Mão)")
+    elif guest_branch != host_branch and (
+        {guest_branch, host_branch} <= _TAM_HINH_SUU_MUI_TUAT
+        or {guest_branch, host_branch} <= _TAM_HINH_DAN_TY_THAN
+    ):
+        notes.append(f"Tương Hình với chủ nhà ({guest_branch}–{host_branch})")
+    if frozenset({guest_branch, host_branch}) in LUC_HAI:
+        notes.append(f"Lục Hại với chủ nhà ({guest_branch}–{host_branch})")
+    return list(dict.fromkeys(notes))
+
+
 @router.get("/xong-dat")
 def phong_thuy_xong_dat(
     host_year: int = Query(..., ge=1900, le=2100, description="Năm sinh âm/dương đại diện gia chủ"),
@@ -376,7 +418,7 @@ def phong_thuy_xong_dat(
     include_base_rate: bool = Query(False),
     caller: dict = Depends(optional_caller),
 ) -> dict[str, object]:
-    """Gợi ý tuổi Xông Đất / Mở Hàng đầu xuân không Lục Xung, tùy chọn kèm tỷ lệ nền 3.600 cặp."""
+    """Gợi ý tuổi Xông Đất / Mở Hàng đầu xuân không Lục Xung, kèm nhãn lưu ý Hình/Hại/Thái Tuế."""
     rate_limit_caller(caller, bucket="phong-thuy-xong-dat", limit=60, window_sec=60)
     from engine.phong_thuy.xong_dat import audit_xong_dat_base_rates, recommend_xong_dat_for_host
 
@@ -387,6 +429,16 @@ def phong_thuy_xong_dat(
             min_guest_year=min_guest_year,
             max_guest_year=max_guest_year,
             top_k=top_k,
+        )
+        host_branch = str(res["host"]["branch"])
+        year_branch = str(res["target_can_chi"]).split()[-1]
+        for guest_row in res.get("top_guests", []):
+            guest_branch = str(guest_row["guest"]["branch"])
+            guest_row["luu_y_hinh_hai"] = _xong_dat_luu_y_hinh_hai(host_branch, guest_branch, year_branch)
+        res["luu_y_pham_vi_loc"] = (
+            "Bộ lọc mặc định chỉ loại Lục Xung (bất biến 3.600 cặp); "
+            "tuổi dính Tam Hình/Tương Hình (vd. Sửu–Mùi–Tuất), Lục Hại, Tự Hình hoặc Trực Thái Tuế "
+            "vẫn có thể xuất hiện và được gắn nhãn tại trường luu_y_hinh_hai."
         )
         if include_base_rate:
             res["base_rate_3600"] = audit_xong_dat_base_rates(target_year)
