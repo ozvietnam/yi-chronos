@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -852,12 +854,82 @@ def is_public_domain_manifest(manifest: dict[str, Any]) -> bool:
     return bool(manifest.get("public_domain") is True and spdx == "PUBLIC-DOMAIN")
 
 
-def list_books(public_only: bool = False) -> list[dict[str, Any]]:
-    """List restored books with metadata (chỉ PUBLIC-DOMAIN khi public_only=True)."""
-    root = _resolve_library_root()
-    if not root.exists():
-        return []
-    books = []
+_LIST_BOOKS_LOCK = threading.Lock()
+_LIST_BOOKS_CACHE: dict[tuple[str, str], tuple[tuple[Any, ...], tuple[dict[str, Any], ...]]] = {}
+_LIST_BOOKS_JSON_CACHE: dict[tuple[str, str, bool], tuple[float, tuple[Any, ...], bytes]] = {}
+_LIST_BOOKS_FILL_LOCKS: dict[tuple[str, str], threading.Lock] = {}
+_LIST_BOOKS_JSON_SIG_TTL_SEC = 5.0
+
+
+def clear_list_books_cache() -> None:
+    """Xoá bộ đệm danh sách sách phục dựng (phục vụ kiểm thử hoặc làm mới chủ động)."""
+    with _LIST_BOOKS_LOCK:
+        _LIST_BOOKS_CACHE.clear()
+        _LIST_BOOKS_JSON_CACHE.clear()
+
+
+def _get_fill_lock(cache_key: tuple[str, str]) -> threading.Lock:
+    with _LIST_BOOKS_LOCK:
+        lock = _LIST_BOOKS_FILL_LOCKS.get(cache_key)
+        if lock is None:
+            lock = threading.Lock()
+            _LIST_BOOKS_FILL_LOCKS[cache_key] = lock
+        return lock
+
+
+def _safe_stat_sig(path: str) -> tuple[int, int] | None:
+    try:
+        st = os.stat(path)
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def _dir_tree_signature(root: Path, doc_gg_root: Path) -> tuple[Any, ...]:
+    """Vân tay nhẹ theo `stat` (mtime_ns, size) của từng sách + `doc_gg` để tránh đọc lại hàng trăm manifest JSON."""
+    book_sigs: list[tuple[Any, ...]] = []
+    try:
+        with os.scandir(root) as it:
+            for entry in it:
+                try:
+                    if not entry.is_dir():
+                        continue
+                except OSError:
+                    continue
+                p = entry.path
+                c_sig = _safe_stat_sig(os.path.join(p, "content.md"))
+                if c_sig is None:
+                    continue
+                m_sig = _safe_stat_sig(os.path.join(p, "manifest.json"))
+                has_pages = os.path.exists(os.path.join(p, "pages"))
+                book_sigs.append((entry.name, c_sig, m_sig, has_pages))
+    except OSError:
+        return ((), ())
+    book_sigs.sort()
+
+    dg_sigs: list[tuple[Any, ...]] = []
+    try:
+        if doc_gg_root.exists():
+            with os.scandir(doc_gg_root) as it:
+                for entry in it:
+                    try:
+                        if not entry.is_dir():
+                            continue
+                    except OSError:
+                        continue
+                    p = entry.path
+                    s_sig = _safe_stat_sig(os.path.join(p, "sach.json"))
+                    t_sig = _safe_stat_sig(os.path.join(p, "trang.jsonl"))
+                    if s_sig is not None or t_sig is not None:
+                        dg_sigs.append((entry.name, s_sig, t_sig))
+            dg_sigs.sort()
+    except OSError:
+        pass
+    return (tuple(book_sigs), tuple(dg_sigs))
+
+
+def _scan_books(root: Path) -> list[dict[str, Any]]:
+    books: list[dict[str, Any]] = []
     for d in sorted(root.iterdir()):
         if not d.is_dir():
             continue
@@ -888,8 +960,6 @@ def list_books(public_only: bool = False) -> list[dict[str, Any]]:
         school_hint = manifest.get("school") if isinstance(manifest.get("school"), str) else None
         subj = resolve_subject(bid, school_hint=school_hint)
         is_pd = is_public_domain_manifest(manifest)
-        if public_only and not is_pd:
-            continue
         license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
         maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
         is_ref_stub = subj["subject_id"] == REFERENCE_SUBJECT_ID
@@ -919,6 +989,129 @@ def list_books(public_only: bool = False) -> list[dict[str, Any]]:
             "restored_at": manifest.get("ts") or 0,
         })
     return books
+
+
+def list_books(public_only: bool = False) -> list[dict[str, Any]]:
+    """List restored books with metadata (chỉ PUBLIC-DOMAIN khi public_only=True).
+
+    Có bộ đệm thread-safe theo vân tay `(mtime_ns, size)` của `content.md`, `manifest.json`,
+    `pages/` và `doc_gg/` để tránh đọc & parse lại hàng trăm tệp JSON trên mỗi request.
+    """
+    root = _resolve_library_root()
+    if not root.exists():
+        return []
+    doc_gg_root = _resolve_doc_gg_root()
+    cache_key = (str(root.resolve()), str(doc_gg_root.resolve()) if doc_gg_root.exists() else "")
+    sig = _dir_tree_signature(root, doc_gg_root)
+
+    with _LIST_BOOKS_LOCK:
+        cached = _LIST_BOOKS_CACHE.get(cache_key)
+        if cached is not None and cached[0] == sig:
+            items = cached[1]
+        else:
+            items = None
+
+    if items is None:
+        fill_lock = _get_fill_lock(cache_key)
+        with fill_lock:
+            with _LIST_BOOKS_LOCK:
+                cached = _LIST_BOOKS_CACHE.get(cache_key)
+                if cached is not None and cached[0] == sig:
+                    items = cached[1]
+            if items is None:
+                scanned = _scan_books(root)
+                frozen = tuple(scanned)
+                with _LIST_BOOKS_LOCK:
+                    _LIST_BOOKS_CACHE[cache_key] = (sig, frozen)
+                items = frozen
+
+    if public_only:
+        return [dict(b) for b in items if b["public_domain"]]
+    return [dict(b) for b in items]
+
+
+def get_list_books_response_bytes(
+    public_only: bool = True,
+    *,
+    sig_ttl_sec: float = _LIST_BOOKS_JSON_SIG_TTL_SEC,
+) -> bytes:
+    """Trả payload JSON UTF-8 đã nhớ đệm cho `/api/library/restored-books/list`.
+
+    Bỏ qua bước `jsonable_encoder` + `json.dumps` lặp lại trên ~1 MB dữ liệu danh mục
+    ở mỗi request. Kiểm lại vân tay `(mtime_ns, size)` tối đa mỗi `sig_ttl_sec` giây
+    (HTTP response vốn đã gắn `max-age=300`) để tránh hàng nghìn syscall `stat` đồng thời.
+    """
+    root = _resolve_library_root()
+    if not root.exists():
+        return json.dumps(
+            {
+                "status": "ok",
+                "total_books": 0,
+                "total_chars": 0,
+                "total_pages": 0,
+                "categories": {},
+                "books": [],
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode("utf-8")
+
+    doc_gg_root = _resolve_doc_gg_root()
+    base_key = (str(root.resolve()), str(doc_gg_root.resolve()) if doc_gg_root.exists() else "")
+    json_key = (base_key[0], base_key[1], bool(public_only))
+    now = time.monotonic()
+
+    if sig_ttl_sec > 0:
+        with _LIST_BOOKS_LOCK:
+            cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
+            if cached_json is not None and (now - cached_json[0]) < sig_ttl_sec:
+                return cached_json[2]
+
+    sig = _dir_tree_signature(root, doc_gg_root)
+
+    with _LIST_BOOKS_LOCK:
+        cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
+        if cached_json is not None and cached_json[1] == sig:
+            _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig, cached_json[2])
+            return cached_json[2]
+
+    fill_lock = _get_fill_lock(base_key)
+    with fill_lock:
+        now = time.monotonic()
+        with _LIST_BOOKS_LOCK:
+            cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
+            if cached_json is not None and cached_json[1] == sig:
+                _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig, cached_json[2])
+                return cached_json[2]
+            cached_items = _LIST_BOOKS_CACHE.get(base_key)
+            items = cached_items[1] if (cached_items is not None and cached_items[0] == sig) else None
+        if items is None:
+            items = tuple(_scan_books(root))
+            with _LIST_BOOKS_LOCK:
+                _LIST_BOOKS_CACHE[base_key] = (sig, items)
+        selected = [b for b in items if b["public_domain"]] if public_only else list(items)
+        by_category: dict[str, list[dict[str, Any]]] = {}
+        total_chars = 0
+        total_pages = 0
+        for b in selected:
+            by_category.setdefault(b["category"], []).append(b)
+            total_chars += b["chars"]
+            total_pages += b["total_pages"]
+        raw = json.dumps(
+            {
+                "status": "ok",
+                "total_books": len(selected),
+                "total_chars": total_chars,
+                "total_pages": total_pages,
+                "categories": by_category,
+                "books": selected,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        with _LIST_BOOKS_LOCK:
+            _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig, raw)
+        return raw
 
 
 def get_book_content(book_id: str, page: int | None = None, public_only: bool = False) -> dict[str, Any]:

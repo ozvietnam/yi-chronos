@@ -5313,28 +5313,24 @@ def yi_lexicon_current_week(response: Response) -> dict:
 # Anh đọc trực tiếp trên live — content.md đã embedded vào image
 
 @app.get("/api/library/restored-books/list")
-def yi_library_restored_books_list(request: Request, response: Response) -> dict:
+def yi_library_restored_books_list(request: Request) -> Response:
     """List restored books (khách chỉ thấy PUBLIC-DOMAIN; chủ trang thấy toàn kho)."""
-    from engine.yi_library.restored_books import list_books
+    from engine.yi_library.restored_books import get_list_books_response_bytes
 
     is_owner = _is_owner_safe(request)
-    books = list_books(public_only=not is_owner)
-    # Group by category
-    by_category: dict[str, list] = {}
-    for b in books:
-        by_category.setdefault(b["category"], []).append(b)
-    total_chars = sum(b["chars"] for b in books)
-    total_pages = sum(b["total_pages"] for b in books)
-    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
-    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
-    return {
-        "status": "ok",
-        "total_books": len(books),
-        "total_chars": total_chars,
-        "total_pages": total_pages,
-        "categories": by_category,
-        "books": books,
-    }
+    raw = get_list_books_response_bytes(public_only=not is_owner)
+    return Response(
+        content=raw,
+        media_type="application/json",
+        headers={
+            "Vary": _PRIVATE_VARY_HEADERS["Vary"],
+            "Cache-Control": (
+                "private, no-store"
+                if is_owner
+                else "public, max-age=300, stale-while-revalidate=600"
+            ),
+        },
+    )
 
 
 _RESTORED_LEXICON_DROP_KEYS = frozenset({"sourceFile", "pinStatus", "w01SourceId"})
