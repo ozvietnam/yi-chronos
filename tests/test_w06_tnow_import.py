@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from engine.yi_wiki.strata12 import render_image_schema_svg
+from engine.yi_wiki.strata12 import render_image_schema_svg, route_progressive_reading
 from engine.yi_wiki.strata12_packs import get_merged_monographs
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 from engine.yi_wiki.strata12_research import (
@@ -234,3 +234,44 @@ def test_w06_tich_hop_search_lexicon_560_va_ratchet_strict():
     assert report["diamond_monographs_count"] == report["monographs_total"]
     assert report["published_cards_count"] >= 197
     assert report["grounded_schools_count"] == 12
+
+
+def test_w06_63_compiled_rule_cards_complete_44_monographs():
+    doc = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+    all_cards = doc.get("rule_cards") or []
+    assert len(all_cards) >= 96
+
+    by_slug: dict[str, list[dict]] = {}
+    seen_ids: set[str] = set()
+    w06_quotes: set[str] = set()
+    w06_count = 0
+
+    for card in all_cards:
+        cid = card["card_id"]
+        assert cid not in seen_ids, cid
+        seen_ids.add(cid)
+        by_slug.setdefault(card["monograph_slug"], []).append(card)
+        if not cid.startswith("card-w06-"):
+            continue
+        w06_count += 1
+        assert card["source_license_spdx"] == "PUBLIC-DOMAIN", cid
+        assert card["exact_span_verified"] is True, cid
+        assert card["status"] == "published", cid
+        assert card["when_ast"] != {"op": "HAS_KEY", "field": "school_active"}, cid
+        q_norm = re.sub(r"\s+", "", str(card.get("source_quote_zh") or ""))
+        assert len(q_norm) >= 4 and q_norm not in w06_quotes, cid
+        w06_quotes.add(q_norm)
+        for field in ("primary_statement_vi", "reversed_statement_vi", "why_root_vi"):
+            txt = str(card.get(field) or "")
+            assert txt.strip() and not _CJK_RE.search(txt), (cid, field)
+        for sc in card.get("demo_scenarios") or []:
+            routed = route_progressive_reading(card["school"], sc["facts"], [card], is_paid_reading=True)
+            assert routed["tier"] == "TIER_1_12STRATA", (cid, sc["id"])
+            assert bool(routed["tier1_cards"][0]["is_reversed"]) == bool(sc["expect_reversed"]), (cid, sc["id"])
+
+    assert w06_count >= 63
+    w06_slugs = {m["slug"] for m in _load_w06_monographs()}
+    for slug in w06_slugs:
+        assert len(by_slug.get(slug) or []) >= 3, f"Chuyên khảo W06 thiếu >= 3 thẻ AST: {slug}"
+    for mono in doc["monographs"]:
+        assert len(by_slug.get(mono["slug"]) or []) >= 1, f"Thiếu thẻ AST cho {mono['slug']}"
