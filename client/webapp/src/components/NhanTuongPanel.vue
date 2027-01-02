@@ -108,6 +108,13 @@ const numericPersonId = computed(() => {
   return /^[1-9]\d*$/.test(s) ? Number(s) : "";
 });
 
+const singleImageRequestTick = ref(0);
+async function openSingleImageFromHero() {
+  inputMode.value = "local";
+  await nextTick();
+  singleImageRequestTick.value += 1;
+}
+
 const soulmateUserId = computed(() => {
   const raw = currentUser.value?.user_id ?? currentUser.value?.id;
   return raw !== null && raw !== undefined ? raw : "";
@@ -903,7 +910,7 @@ onBeforeUnmount(() => {
           type="button"
           class="nt-hero-3d-ghost"
           data-test="nt-hero-single-img-btn"
-          @click="inputMode = 'local'"
+          @click="openSingleImageFromHero"
         >
           Chọn 1 Ảnh Dựng Đầu 3D &amp; Soi Nhãn Thần
         </button>
@@ -934,6 +941,7 @@ onBeforeUnmount(() => {
     <!-- Phòng Tự Soi 100% cục bộ trên trình duyệt khách (ADR-0057) -->
     <LocalSelfMirrorStudio
       v-if="inputMode === 'local'"
+      :single-image-trigger="singleImageRequestTick"
       @open-hoi-tu="emit('open-page', 'hoi-tu')"
     />
 

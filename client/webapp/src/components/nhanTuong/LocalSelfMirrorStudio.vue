@@ -48,6 +48,13 @@ import { currentUser, isAuthenticated, sessionToken } from "../../stores/authSto
 import { activePerson } from "../../stores/userDataStore.js";
 import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 
+const props = defineProps({
+  singleImageTrigger: {
+    type: Number,
+    default: 0,
+  },
+});
+
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
@@ -1227,6 +1234,7 @@ onBeforeUnmount(() => {
     <!-- Trạm 1: Khuôn mặt (Face-ID Oval 32 vạch sáng · chỉnh tay cất gọn trong ngăn nâng cao) -->
     <div v-show="activeStation === 'face'" class="lsm-station">
       <FaceIdGuidedScanner
+        :single-image-trigger="props.singleImageTrigger"
         @scan-complete="onFaceScanComplete"
         @fallback-manual="faceScanAdvancedOpen = true"
       />
@@ -2232,85 +2240,25 @@ onBeforeUnmount(() => {
   .lsm-ok {
     display: none !important;
   }
-  .lsm-deep-portrait {
-  margin: 12px 0;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.3));
-  background: var(--read-bg-soft, #16110d);
-}
-.lsm-dp-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 10px;
-  font-size: calc(0.96rem * var(--reading-scale, 1));
-  color: var(--read-han, #e8be5a);
-}
-.lsm-dp-badge {
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: calc(0.75rem * var(--reading-scale, 1));
-  border: 1px solid var(--read-jade-soft, #9ecbb3);
-  color: var(--read-jade-soft, #9ecbb3);
-}
-.lsm-dp-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
-}
-.lsm-dp-card {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.22));
-  background: var(--read-surface, #1c1611);
-}
-.lsm-dp-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px;
-}
-.lsm-dp-title-row h4 {
-  margin: 0;
-  font-size: calc(0.88rem * var(--reading-scale, 1));
-  color: var(--read-text, #f0e6d5);
-}
-.lsm-dp-weight {
-  font-size: calc(0.75rem * var(--reading-scale, 1));
-  color: var(--read-han, #e8be5a);
-  font-weight: 600;
-}
-.lsm-dp-lead {
-  margin: 4px 0 6px;
-  font-size: calc(0.78rem * var(--reading-scale, 1));
-  color: var(--read-text-soft, #e0d2bc);
-  font-style: italic;
-}
-.lsm-dp-para {
-  margin: 0 0 6px;
-  font-size: calc(0.84rem * var(--reading-scale, 1));
-  line-height: 1.5;
-  color: var(--read-text, #f0e6d5);
-}
-.lsm-dp-cues {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 6px;
-}
-.lsm-dp-cue {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: calc(0.75rem * var(--reading-scale, 1));
-  background: var(--read-bg-soft, #16110d);
-  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.22));
-  color: var(--read-text-soft, #e0d2bc);
-}
-.lsm-shell {
+  .lsm-deep-portrait,
+  .lsm-dp-card {
+    background: #fff !important;
+    color: #1f1b16 !important;
+    border: 1px solid #d1c7b7 !important;
+    break-inside: avoid;
+  }
+  .lsm-dp-head,
+  .lsm-dp-title-row h4,
+  .lsm-dp-weight,
+  .lsm-dp-lead,
+  .lsm-dp-para,
+  .lsm-dp-badge,
+  .lsm-dp-cue {
+    color: #1f1b16 !important;
+    background: transparent !important;
+    border-color: #d1c7b7 !important;
+  }
+  .lsm-shell {
     border: none !important;
     background: #fff !important;
     color: #1f1b16 !important;

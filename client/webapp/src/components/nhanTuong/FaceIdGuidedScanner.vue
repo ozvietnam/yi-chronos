@@ -10,7 +10,7 @@
  *   128×160, xóa trắng toàn bộ pixel mỗi khung hình.
  * - Mọi bộ đệm tọa độ 3D (Float32Array) đều ghi đè 0 ngay khi đóng, quét lại hoặc bấm xóa tượng.
  */
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import {
   FACE_SCAN_ANGLES,
   SCAN_HEIGHT,
@@ -40,6 +40,14 @@ const props = defineProps({
   adapterFactory: {
     type: Function,
     default: null,
+  },
+  singleImageAdapterFactory: {
+    type: Function,
+    default: null,
+  },
+  singleImageTrigger: {
+    type: Number,
+    default: 0,
   },
   minFrames3d: {
     type: Number,
@@ -666,10 +674,23 @@ function openSingleImagePicker() {
   singleImageInputRef.value?.click?.();
 }
 
+watch(
+  () => props.singleImageTrigger,
+  (next, prev) => {
+    if (next > 0 && next !== prev) {
+      openSingleImagePicker();
+    }
+  },
+);
+
 async function onSingleImageSelected(event) {
   const file = event?.target?.files?.[0];
   if (event?.target) event.target.value = "";
   if (!file || typeof Image === "undefined") return;
+  if (file.type && (!file.type.startsWith("image/") || file.type === "image/svg+xml")) {
+    errorMsg.value = "Chỉ nhận tệp ảnh thông thường (JPG, PNG, WebP) — không nhận tệp SVG hoặc tệp lạ.";
+    return;
+  }
 
   errorMsg.value = "";
   fallbackNotice.value = "";
@@ -691,20 +712,31 @@ async function onSingleImageSelected(event) {
     });
     if (isUnmounted || mySession !== scanSession) return;
 
-    const res = await createSingleImage3dAdapter();
-    if (!res.ok || !res.adapter) {
+    const factory = typeof props.singleImageAdapterFactory === "function"
+      ? props.singleImageAdapterFactory
+      : createSingleImage3dAdapter;
+    const res = await factory();
+    if (isUnmounted || mySession !== scanSession) {
+      res?.adapter?.close?.();
+      return;
+    }
+    if (!res?.ok || !res.adapter) {
       fallbackNotice.value = "Chưa mở được bộ dựng 3D trên thiết bị này — chuyển sang chế độ chỉnh thủ công an toàn bên dưới.";
       emit("fallback-manual");
       return;
     }
     imgAdapter = res.adapter;
-    rawFrame = imgAdapter.detectImage(imgEl);
-    if (!rawFrame?.ok) {
+    const det = imgAdapter.detectImage(imgEl);
+    if (!det?.ok || !det.frame) {
       errorMsg.value = "Chưa nhận diện rõ khuôn mặt trong ảnh — thử chọn ảnh chính diện đủ sáng hơn nhé.";
       return;
     }
+    rawFrame = det.frame;
 
-    const canonical = transformToCanonicalSkull(rawFrame.landmarksBuffer || rawFrame.landmarks, rawFrame.matrixBuffer, {
+    const matForAlign = rawFrame.euler?.valid !== false && rawFrame.matrixBuffer
+      ? rawFrame.matrixBuffer
+      : [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const canonical = transformToCanonicalSkull(rawFrame.landmarksBuffer || rawFrame.landmarks, matForAlign, {
       asFloat32: true,
     });
     if (!canonical) {
@@ -712,7 +744,24 @@ async function onSingleImageSelected(event) {
       return;
     }
 
-    const metrics18 = compute18Metrics3d(canonical, rawFrame.blendshapes || null, null);
+    let blendMap = null;
+    if (
+      Array.isArray(rawFrame.blendshapeNames) &&
+      rawFrame.blendshapeScores &&
+      typeof rawFrame.blendshapeScores.length === "number"
+    ) {
+      blendMap = {};
+      const n = Math.min(rawFrame.blendshapeNames.length, rawFrame.blendshapeScores.length);
+      for (let i = 0; i < n; i += 1) {
+        const key = rawFrame.blendshapeNames[i];
+        const val = Number(rawFrame.blendshapeScores[i]);
+        if (typeof key === "string" && key && Number.isFinite(val)) {
+          blendMap[key] = val;
+        }
+      }
+    }
+
+    const metrics18 = compute18Metrics3d(canonical, blendMap, null);
     const viewerCopy = new Float32Array(canonical);
     canonical.fill(0);
 
