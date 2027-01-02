@@ -51,8 +51,8 @@
         "pair_id": "bat_quai_day_da_vs_nhau_mon",
         "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
         "title_vi": "Lòng bàn tay cân nở đều đặn ↔ Bàn tay mỏi gầy do lao lực",
-        "positive_signal_vi": "Tỉ lệ dài–rộng lòng bàn tay cân đối, các gò xung quanh nổi êm và lòng tay thả lỏng.",
-        "caution_signal_vi": "Lòng bàn tay căng mỏng hoặc hằn bóng sâu do thiếu sáng đều hay làm việc tay liên tục.",
+        "positive_signal_vi": "Tỉ lệ dài rộng lòng bàn tay cân đối, các gò xung quanh nổi êm và sắc da hồng ấm cho thấy cơ bàn tay được thả lỏng, tuần hoàn ngoại vi thông suốt giúp bạn duy trì thao tác công việc bền sức suốt ngày dài.",
+        "caution_signal_vi": "Lòng bàn tay căng mỏng, góc gò hằn bóng lõm sâu thường phản ánh lịch làm việc gõ phím hoặc cầm nắm kéo dài chưa có giờ nghỉ cổ tay — dễ kéo theo mỏi vai cổ nếu cố gắng thêm giờ.",
         "confounders_vi": [
           "Đèn rọi một bên tạo bóng lõm giả",
           "Tư thế khum lòng tay quá sâu",
@@ -65,8 +65,8 @@
         "pair_id": "can_mac_am_mem_vs_cung_te",
         "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
         "title_vi": "Gân khớp linh hoạt ấm mềm ↔ Cứng mỏi do căng thẳng dài ngày",
-        "positive_signal_vi": "Các khớp ngón co duỗi êm, độ uốn tự nhiên nhẹ nhàng và da tay ấm ẩm.",
-        "caution_signal_vi": "Cơ bàn tay co cứng, lạnh đầu ngón hoặc gân mu bàn tay nổi rõ vì rét và mệt.",
+        "positive_signal_vi": "Các khớp ngón co duỗi êm ái, độ cong thả lỏng tự nhiên và lòng bàn tay ấm ẩm cho thấy hệ thần kinh tự chủ đang cân bằng tốt, tạo phong thái ứng xử uyển chuyển và dễ hợp tác.",
+        "caution_signal_vi": "Cơ bàn tay co cứng, đầu ngón lạnh hoặc gân mu bàn tay nổi căng rõ thường đi kèm lạnh điều hòa, thiếu nước hoặc áp lực tinh thần tích tụ thầm lặng cần được thả lỏng sớm.",
         "confounders_vi": [
           "Phòng điều hòa lạnh hoặc vừa rửa nước lạnh",
           "Thiếu ngủ, mất nước",
@@ -79,8 +79,8 @@
         "pair_id": "nep_manh_tu_nhien_vs_tho_nhap",
         "pillar_id": "ngon_tay_va_khop_21_diem_3d",
         "title_vi": "Nếp tay thanh gọn hài hòa ↔ Chai sạn do cầm nắm lao động",
-        "positive_signal_vi": "Đường nét gọn rõ, khoảng mở các ngón tự nhiên không gượng ép.",
-        "caution_signal_vi": "Da bàn tay thô dày, nếp phụ chằng chịt do đặc thù công việc tay chân lâu năm.",
+        "positive_signal_vi": "Các nếp gấp lòng bàn tay gọn rõ, khoảng mở các ngón hài hòa phản ánh thói quen cử động tay khoan thai, hỗ trợ sự điềm tĩnh khi viết lách, tính toán và giữ nhịp sinh hoạt điều độ.",
+        "caution_signal_vi": "Da tay chai dày hoặc nếp nhỏ đan ngang chằng chịt gắn liền với tính chất lao động chân tay cường độ cao hay thói quen siết nắm căng thẳng — chỉ là dấu vết công việc chứ tuyệt đối không luận vận số.",
         "confounders_vi": [
           "Nghề nghiệp rèn, mộc, thể thao xà đơn hoặc làm vườn",
           "Da tay khô nứt mùa hanh lạnh",
@@ -93,8 +93,8 @@
         "pair_id": "moc_3d_chuan_goc_vs_do_tay_lech",
         "pillar_id": "ranh_gioi_do_3d_va_ty_le_ngon",
         "title_vi": "Mốc không gian chuẩn góc ↔ Đo thủ công lặp lại thấp (~46%)",
-        "positive_signal_vi": "Hai mươi mốt khớp không gian ba chiều mở phẳng giúp giữ ổn định tỉ lệ ngón bất biến góc xoay.",
-        "caution_signal_vi": "Nghiêng bàn tay hay tự đo tay bằng thước làm biến dạng chiều dài chiếu ngón trỏ và áp út.",
+        "positive_signal_vi": "Đủ hai mươi mốt khớp không gian ba chiều mở phẳng song song ống kính giúp triệt tiêu sai số nghiêng tay, bảo toàn tỉ lệ tham khảo trung tính ngay tại trình duyệt mà không lưu ảnh.",
+        "caution_signal_vi": "Nghiêng bàn tay quá hai mươi lăm độ hoặc tự đo thủ công bằng thước thường làm phép đo mất ổn định với độ lặp lại rất thấp (~46%), dễ dẫn tới tự suy diễn sai lệch hoàn toàn.",
         "confounders_vi": [
           "Góc nghiêng lòng bàn tay lớn hơn hai mươi lăm độ",
           "Tự đo thủ công bằng thước thường (sai số lặp lại cao)",
@@ -164,10 +164,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Tỉ lệ chiều dài trên chiều ngang lòng bàn tay đang nằm trong khoảng cân đối (từ 1,02 đến 1,38), gợi nhịp sinh hoạt hài hòa giữa sự ổn định và linh hoạt. Nét cân này chỉ đóng vai trò điểm nhắc giữ nếp nghỉ ngơi điều độ, luôn xếp dưới khí sắc, ánh mắt và tâm hành (Hình < Khí < Thần < Tâm).",
-      "reversed_statement_vi": "Khi bàn tay bị nghiêng quá hai mươi lăm độ, ánh sáng chưa đều hoặc cơ thể đang thiếu ngủ và căng thẳng, tỉ lệ lòng bàn tay tạm thời mất độ chuẩn phối cảnh; hãy thả lỏng tay ngang ống kính dưới ánh sáng ban ngày rồi quan sát lại.",
-      "why_root_vi": "Ma Y Thần Tướng ví sự hài hòa ba phần thân–mặt với độ cân xứng các gò quanh lòng bàn tay như phép tự quán tổng thể, không gán định mệnh cố định từ một dáng tay.",
-      "bai_duong_ban_tay_60s_vi": "Mở nhẹ hai lòng bàn tay ngang ngực, hít sâu bốn nhịp và xòe gập các đốt ngón chậm rãi trong sáu mươi giây để giải phóng lực căng cổ tay.",
+      "primary_statement_vi": "Tỉ lệ chiều dài trên chiều ngang lòng bàn tay nằm trong khoảng cân đối (1,02 đến 1,38), cho thấy cấu trúc bàn tay phân bổ hài hòa giữa lực nắm chắc và độ linh hoạt khi xoay cổ tay. Cơ chế đời sống của nét cân này bộc lộ ở nhịp làm việc hằng ngày: người có khung tay cân thường dễ chuyển đổi giữa việc cần sự tỉ mỉ kéo dài như soạn tài liệu, thao tác kỹ thuật và lúc xử lý nhanh ở hiện trường mà ít bị mỏi cục bộ. Vẫn luôn giữ đúng thứ bậc Hình < Khí < Thần < Tâm: nét dáng tay chỉ nhắc ta giữ nếp nghỉ ngơi điều độ, không bao giờ ấn định vận trình sang hèn.",
+      "reversed_statement_vi": "Khi bàn tay bị nghiêng quá hai mươi lăm độ so với mặt ống kính, ánh sáng hắt từ một phía tạo bóng rìa sâu hoặc bạn đang thiếu ngủ dưới sáu tiếng và chịu căng thẳng cao, phép chiếu hình học sẽ kéo dài hay ép hẹp tỉ lệ lòng bàn tay một cách giả tạo. Đừng vội kết luận về nếp sống hay tính cách; hãy mở phẳng lòng tay dưới ánh sáng ban ngày đều rồi quan sát lại sau một giấc ngủ đủ.",
+      "why_root_vi": "Ma Y Thần Tướng ví sự hài hòa ba tầng thân mặt với độ đầy cân đối của các gò quanh lòng bàn tay ('thân diện tam đình câu quân điều, chưởng diện bát quái tất phong doanh'). Nhân quả cốt lõi nằm ở thói quen giữ sự cân xứng giữa giờ lao động tập trung và khoảng thả lỏng cổ tay, tránh lao lực kéo dài làm cạn sức bền.",
+      "bai_duong_ban_tay_60s_vi": "Mở nhẹ hai lòng bàn tay ngang ngực trong tư thế thẳng lưng, hít sâu bốn nhịp rồi xòe gập các đốt ngón chậm rãi suốt sáu mươi giây để giải phóng áp lực gân cổ tay.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -263,10 +263,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Gò lòng bàn tay êm dày và sắc hồng ấm tự nhiên gợi trạng thái tuần hoàn ngoại vi thông thoáng cùng nền tảng thể lực vững vàng. Đây là tín hiệu tích cực cho sinh lực hiện tại, không thay thế đánh giá y tế và không cố định thành tài vận trọn đời.",
-      "reversed_statement_vi": "Ánh sáng xiên lệch, tay lạnh vì điều hòa hoặc giấc ngủ ngắn dễ làm sắc da bàn tay kém tươi nhuận tạm thời; hãy làm ấm hai bàn tay và kiểm tra lại dưới ánh sáng đều.",
-      "why_root_vi": "Cổ thư gọi vùng gò đệm nâng lòng tay là Tam Phong và Bát Quái, nhấn mạnh sự đầy đặn linh hoạt của cơ tay khỏe mạnh hơn là phô trương hình thức bên ngoài.",
-      "bai_duong_ban_tay_60s_vi": "Xoa ấm hai lòng bàn tay vào nhau ba mươi giây rồi vuốt nhẹ từng đốt ngón từ gốc ra đầu ngón.",
+      "primary_statement_vi": "Các gò quanh lòng bàn tay (đặc biệt vùng mô cái và mô út) êm dày, giữ được sắc hồng ấm tự nhiên chứng tỏ tuần hoàn ngoại vi thông suốt và cơ bàn tay không bị co rút vì quá tải. Trong sinh hoạt và công việc dài hơi, bàn tay có độ đệm cơ khỏe giúp bạn thao tác bàn phím, cầm dụng cụ hoặc viết lách bền bỉ mà ít đau mỏi cổ tay vào cuối buổi, từ đó giữ được sự điềm tĩnh khi xử lý việc gấp. Ghi nhận này phản ánh nền sinh lực hiện tại để bạn tiếp tục giữ nhịp vận động – dinh dưỡng tốt, hoàn toàn không thay thế khám y khoa hay bói tài vận.",
+      "reversed_statement_vi": "Ngồi lâu trong phòng điều hòa lạnh, vừa rửa nước mát, ánh đèn vàng ám màu hoặc thức khuya nhiều đêm liền sẽ khiến da lòng bàn tay nhợt xám và các gò trông xẹp tạm thời. Đừng suy diễn sắc tay nhất thời thành điềm hao hụt sức khỏe dài hạn; chỉ cần xoa ấm hai lòng bàn tay, uống ngụm nước ấm và xem lại dưới ánh sáng tự nhiên.",
+      "why_root_vi": "Cổ thư Bát Thủ Túc gọi vùng gò đệm nâng đỡ lòng bàn tay là Tam Phong và Bát Quái, ví sắc ấm mịn như biểu hiện của khí huyết điều hòa và sức làm việc dẻo dai. Về mặt nhân quả thực tế, chăm ngủ đủ giấc và giữ ấm tay chính là cách giữ bền nền thể lực để tinh thần luôn minh mẫn.",
+      "bai_duong_ban_tay_60s_vi": "Xoa ấm hai lòng bàn tay vào nhau trong ba mươi giây đến khi thấy hơi ấm lan đều, sau đó vuốt nhẹ từ cổ tay ra từng đầu ngón tay để kích hoạt tuần hoàn.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -364,10 +364,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Tỉ lệ chiều dài ngón cái so với ngón trỏ (Long–Hổ tương xứng trong khoảng 0,58 đến 0,88) cùng cổ tay cân nối thể hiện nhịp nâng đỡ hài hòa giữa chủ động quyết định và khả năng phối hợp.",
-      "reversed_statement_vi": "Khi thiếu tọa độ chiều sâu ba chiều, ngón cái khép sát vào lòng bàn tay hoặc mệt mỏi do thiếu ngủ, số đo tương quan ngón cái–ngón trỏ dễ bị rút ngắn giả tạo.",
-      "why_root_vi": "Ma Y Thần Tướng lấy hình tượng Long (ngón trỏ–cạnh trong) và Hổ (ngón cái–gò ngoài) tương ứng nâng nhau, đề cao tính cân bằng thay vì phô dài một đốt đơn lẻ.",
-      "bai_duong_ban_tay_60s_vi": "Xoay tròn cổ tay chậm năm vòng mỗi chiều, sau đó mở căng ngón cái tạo góc tự nhiên với ngón trỏ trong mười nhịp thở.",
+      "primary_statement_vi": "Tỉ lệ chiều dài ngón cái trên ngón trỏ nằm trong khoảng cân xứng (0,58 đến 0,88) cùng cổ tay cân nối êm cho thấy sự phối hợp nhịp nhàng giữa lực đối chiếu của ngón cái và tầm định hướng của ngón trỏ. Ứng chiếu vào cách hành xử đời thường, sự nâng đỡ cân bằng giữa hai lực này gợi nhắc mẫu làm việc vừa biết chủ động chốt việc khi cần, vừa lắng nghe ý kiến đồng đội thay vì độc đoán hoặc chần chừ quá lâu. Vẫn luôn lấy thái độ tôn trọng và lời nói nhất quán ở tầng Tâm (40%) làm chuẩn đánh giá bản thân.",
+      "reversed_statement_vi": "Khi thiếu tọa độ không gian ba chiều đầy đủ, ngón cái khép sát vào cạnh lòng bàn tay lúc chụp hoặc bạn đang mỏi gồng vì thiếu ngủ và căng thẳng, góc chiếu làm ngón cái trông ngắn bất thường so với ngón trỏ. Vì vậy cần giữ tay mở phẳng tự nhiên và nghỉ ngơi đủ trước khi xem bất kỳ tỉ lệ tương quan nào.",
+      "why_root_vi": "Ma Y Thần Tướng mượn cặp hình tượng Long (cạnh ngón trỏ dẫn hướng) và Hổ (ngón cái nâng đỡ) tương ứng nhau ('long hổ tương thôn, chưởng hậu bối hậu') để đề cao tinh thần phối hợp cương – nhu cân bằng. Một quyết định bền vững luôn cần cả ý chí dứt khoát lẫn sự cân nhắc thấu đáo trước sau.",
+      "bai_duong_ban_tay_60s_vi": "Xoay tròn cổ tay thật chậm năm vòng mỗi chiều, sau đó mở rộng ngón cái tạo góc thoải mái với ngón trỏ và giữ yên trong mười nhịp thở sâu.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -463,10 +463,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Độ mở năm đầu ngón chuẩn hóa theo bề ngang lòng bàn tay đang giữ nhịp khép mở tự nhiên, khớp đốt kín gọn. Cổ thư xem sự kín khít này là ẩn dụ của thói quen giữ nhịp tiêu dùng và công việc có chừng mực.",
-      "reversed_statement_vi": "Khi vừa mang vác nặng, khớp ngón đang giãn thưa do căng cơ bàn tay hoặc giấc ngủ thiếu giờ, việc đốt tay hở khe chỉ phản ánh đặc thù lao động và mệt mỏi sinh lý chứ không phải định kiến hao tài.",
-      "why_root_vi": "Cảnh báo 'không nên lộ gân thô hay hở đốt ngón' trong cổ văn vốn nhằm nhắc cân bằng giữa làm việc chăm chỉ và tích lũy bền sức.",
-      "bai_duong_ban_tay_60s_vi": "Đặt ngửa bàn tay lên bàn phẳng, khép nhẹ năm ngón vào nhau rồi hít chậm ba nhịp để thả lỏng các khe khớp.",
+      "primary_statement_vi": "Độ mở năm đầu ngón chuẩn hóa theo chiều ngang lòng bàn tay nằm trong dải cân đối (0,90 đến 1,85), các đốt ngón khép mở tự nhiên không bị kéo lệch. Trong ngôn ngữ ẩn dụ của cổ học, khoảng khép gọn vừa phải nhắc đến nếp sống có kỷ luật trong việc quản lý thời gian, lời hứa và kế hoạch chi tiêu cá nhân: không phung phí sức lực dàn trải, cũng không co cụm khép kín cơ hội hợp tác mới. Đây chỉ là gương soi nhắc thói quen điều độ hằng ngày, hoàn toàn không dự báo chuyện giàu nghèo cố định.",
+      "reversed_statement_vi": "Nếu bạn vừa khuân vác nặng, cầm nắm dụng cụ suốt nhiều giờ khiến cơ gian cốt giãn căng hoặc đầu ngón tay co giật nhẹ vì thiếu ngủ và áp lực công việc, khe giữa các ngón trông thưa rộng hơn hẳn lúc thư giãn. Tuyệt đối không dùng tình trạng mỏi khớp tạm thời sau giờ lao động để gán thành lời đồn hao hụt tiền bạc.",
+      "why_root_vi": "Câu văn 'thủ bối bất nghi thô lộ, cân cốt chỉ tiết bất nghi lậu phùng' trong Ma Y Thần Tướng dùng hình ảnh khớp ngón gọn kín để khuyên người học biết giữ nguồn lực bền bỉ. Nhân quả rõ ràng: làm việc có nhịp nghỉ và chi tiêu có kế hoạch mới thực sự giữ được thành quả lâu dài.",
+      "bai_duong_ban_tay_60s_vi": "Đặt ngửa hai bàn tay thư giãn lên mặt bàn phẳng, nhẹ nhàng khép năm ngón chạm vào nhau trong ba nhịp thở sâu để giải phóng độ căng ở các khớp gốc.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -557,10 +557,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Chỉ số gồ khớp và khe ngón đang ở mức rõ nét (từ 0,45 trở lên). Thay vì suy diễn sang tinh thần trì trệ như văn cổ, hãy xem đây là lời nhắc chăm chút tư thế làm việc tay và giữ tinh thần tỉnh táo, tập trung cao hơn hình dáng khớp.",
-      "reversed_statement_vi": "Độ gồ đốt ngón bị khuếch đại khi bàn tay đang mỏi do việc chân tay nặng, nghiêng góc chụp lớn hơn hai mươi lăm độ hoặc thiếu ngủ; không lấy nét này để đánh giá năng lực hay ý chí.",
-      "why_root_vi": "Nhắc lại quy tắc bất biến Hình < Khí < Thần < Tâm: người làm việc kỹ thuật hay nghề thủ công thường có đốt ngón nổi rõ nhưng tinh thần vẫn rất minh mẫn.",
-      "bai_duong_ban_tay_60s_vi": "Ngâm tay nước ấm hoặc xoa nhẹ các khớp ngón, duỗi thẳng cánh tay ra trước rồi gập mở nhịp nhàng hai mươi lần.",
+      "primary_statement_vi": "Chỉ số nổi đốt khớp và khoảng hở giữa các đốt ngón hiện ở mức cao (từ 0,45 trở lên). Ở đời sống thực tế, nét khớp nổi rõ rất phổ biến ở người lao động tay chân, người tập thể lực, nhạc công hay kỹ thuật viên thao tác nhiều với dụng cụ; tuy nhiên nếu bạn làm việc văn phòng mà khớp vẫn hay sưng căng, đây là lời nhắc rà lại tư thế gõ phím và tần suất nghỉ giải lao cổ tay. Ta giữ nguyên tắc bất biến Hình < Khí < Thần < Tâm: tinh thần minh mẫn và chữ tín luôn trọng hơn mọi đường gờ đốt ngón.",
+      "reversed_statement_vi": "Góc nghiêng bàn tay vượt hai mươi lăm độ, vừa vận động cầm nắm nặng hoặc cơ thể đang thiếu ngủ dưới sáu tiếng khiến khớp bàn tay hơi phù nhẹ sẽ làm chỉ số gồ khớp tăng mạnh. Không bao giờ suy diễn độ nổi khớp thành trì trệ tinh thần hay tính cách cứng nhắc; nếu khớp đau nhức hay sưng nóng kéo dài, hãy thăm khám bác sĩ chuyên khoa.",
+      "why_root_vi": "Mặc dù cổ bản có câu nặng lời về khớp phùng gắn với lúc thần khí mỏi mệt, triết lý thực chứng tách hẳn hình dáng khớp cơ học khỏi phẩm chất trí tuệ. Người có đôi tay thô ráp vì chăm chỉ mưu sinh vẫn có thể sở hữu đôi mắt sáng và tấm lòng quảng đại đáng kính.",
+      "bai_duong_ban_tay_60s_vi": "Rửa tay bằng nước ấm hoặc xoa đều từng khớp đốt ngón, duỗi thẳng nhẹ cánh tay về trước rồi gập mở bàn tay chậm rãi hai mươi lần không dùng sức gồng.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -651,10 +651,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Đường gân trên tay hiện rõ gợi lời nhắc nhẹ của cổ nhân: dù bên ngoài giữ vẻ ung dung, hãy tự lắng nghe nhịp nghĩ bên trong xem mình có đang ôm quá nhiều việc thầm lặng hay không.",
-      "reversed_statement_vi": "Trong phòng lạnh, ánh sáng rọi gắt từ trên xuống hoặc khi thiếu ngủ và căng thẳng cao, gân bàn tay dễ nổi rõ hơn bình thường; hãy giữ ấm và tạm rời màn hình năm phút.",
-      "why_root_vi": "Câu 'thân nhàn mà tâm hay lo' trong Ma Y hướng trực tiếp về việc tự chăm sóc sức khỏe tinh thần và buông bớt áp lực nội tâm.",
-      "bai_duong_ban_tay_60s_vi": "Đặt hai tay buông lỏng lên đùi, hạ thấp vai và thở chậm đều sáu nhịp dài để giảm nhịp căng hệ thần kinh.",
+      "primary_statement_vi": "Đường gân trên mu và cổ tay hiện nét nổi rõ khi quan sát dưới ánh sáng đều. Lấy đây làm một tín hiệu nhắc nhẹ tự quan sát nội tâm: đôi khi bên ngoài ta cố giữ nhịp sinh hoạt bình thản ('thân nhàn'), nhưng bên trong lại âm thầm tích tụ quá nhiều đầu việc chưa kịp chia sẻ hay chốt dứt điểm ('tâm ưu'). Thực hành viết rõ ba việc ưu tiên nhất trong ngày và chủ động bàn giao bớt phần việc không cần tự ôm sẽ giúp cả gân cổ tay lẫn tâm trí dịu xuống rõ rệt.",
+      "reversed_statement_vi": "Ở người có lớp mô dưới da tay mảnh tự nhiên, khi ngồi phòng điều hòa lạnh, gặp luồng sáng gắt chiếu từ trên đỉnh xuống hoặc sau một đêm thiếu ngủ, mạch và gân mu bàn tay nổi hằn rất rõ dù tâm trạng vẫn ổn. Hãy làm ấm tay, thay đổi góc đèn dịu hơn và nghỉ rời màn hình năm phút thay vì lo lắng quá mức.",
+      "why_root_vi": "Câu 'phù cân lộ cốt, thân lạc tâm ưu' trong Ma Y Thần Tướng Bát Thủ Túc không nhằm kết tội ai mà làm gương soi giúp người bận rộn nhận ra gánh nặng tinh thần bị dồn nén. Biết buông bớt lo toan vụn và chia sẻ gánh vác kịp lúc chính là gốc dưỡng thần lâu dài.",
+      "bai_duong_ban_tay_60s_vi": "Đặt hai bàn tay ngửa thoải mái lên đùi, hạ hẳn hai bờ vai xuống thấp và thở ra chậm kéo dài qua miệng trong sáu nhịp để hạ độ gồng dây thần kinh giao cảm.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -740,10 +740,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Độ rõ nếp chỉ lòng bàn tay đạt mức sắc nét (từ 8 trở lên). Nếp da gập là kết quả cơ học từ thói quen co nắm bàn tay: nét gọn nhắc sự điềm tĩnh, còn nhiều vệt ngang gợi lời nhắc quản lý chi tiêu cẩn trọng hơn — tuyệt đối không dự báo tài vận cố định.",
-      "reversed_statement_vi": "Khi ánh sáng tạo bóng rãnh lệch hoặc cơ thể đang mệt mỏi thiếu ngủ, các nếp nhỏ trên da tay trông rối hơn thực tế; cần soi dưới ánh sáng tán đều tự nhiên.",
-      "why_root_vi": "Kết hợp góc nhìn Ma Y về độ tinh mịn của nếp tay với giải phẫu nếp co duỗi cơ học hiện đại để tránh mê tín khi xem chỉ tay.",
-      "bai_duong_ban_tay_60s_vi": "Thoa nhẹ kem dưỡng ẩm hoặc xoa ấm lòng bàn tay để làm dịu độ khô bề mặt da trước khi quan sát lại.",
+      "primary_statement_vi": "Độ rõ các nếp gập trong lòng bàn tay đang đạt ngưỡng sắc nét (từ 8 điểm trở lên). Về mặt sinh cơ học, đường chỉ tay hình thành chủ yếu từ thói quen co nắm bàn tay lặp đi lặp lại trong công việc và sinh hoạt hằng ngày: khi lòng tay thường ở trạng thái thư giãn, nếp chính gọn thanh; khi phải siết nắm hay gồng tay kéo dài, nhiều vệt ngang nhỏ đan dày hơn. Trong tự rèn mình, hãy xem nếp gọn như lời nhắc giữ nhịp hành xử ung dung và quản trị chi tiêu rõ ràng bằng sổ sách thực tế thay vì tin lời bói chỉ tay.",
+      "reversed_statement_vi": "Da tay khô nứt mùa hanh, đèn rọi nghiêng tạo bóng rãnh sâu hoặc lúc bạn vừa gồng nắm đồ vật xong sẽ khiến vô số vệt da nhỏ hiện gắt hơn trạng thái thật. Chỉ cần dưỡng ẩm tay và soi dưới ánh sáng tán đều ban ngày, tránh suy diễn những nếp gấp sinh lý bình thường thành biến động cuộc đời.",
+      "why_root_vi": "Kết hợp cách dùng hình ảnh ẩn dụ trong Ma Y Tướng Chưởng Ngũ Hành ('thủ văn như ti... thủ văn hoành sinh') với giải phẫu nếp co duỗi cơ học hiện đại: không tách đường da tay khỏi thói quen lao động và nếp sinh hoạt có kế hoạch.",
+      "bai_duong_ban_tay_60s_vi": "Thoa một lượng nhỏ kem dưỡng ẩm hoặc dầu nhẹ, xoa ấm đều hai lòng bàn tay rồi mở xòe ngón chậm rãi trong một phút để làm mềm bề mặt da.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -827,10 +827,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Lòng bàn tay mềm dẻo và hồng ấm là biểu hiện của trạng thái thả lỏng thần kinh – cơ tốt và lưu thông ngoại vi đều. Trong cổ thư, hình ảnh 'mềm như gấm bông' tượng trưng cho lối ứng xử uyển chuyển, biết giữ nhịp ổn định cuộc sống.",
-      "reversed_statement_vi": "Khi tay đang nhiễm lạnh hoặc cơ thể thiếu ngủ, độ đàn hồi cơ tay và sắc ấm lòng bàn tay giảm sút nhất thời; hãy sưởi ấm tay và nghỉ ngơi trước khi tự đánh giá.",
-      "why_root_vi": "Cổ văn đặt trạng thái ấm mềm làm chuẩn điều hòa âm dương ở bàn tay, nhắc rằng sự mềm mại điềm tĩnh giúp ứng biến bền hơn căng cứng.",
-      "bai_duong_ban_tay_60s_vi": "Nắm hờ rồi xòe rộng bàn tay mười lần kết hợp thở ra dài bằng miệng giúp tăng lưu thông ấm đầu ngón.",
+      "primary_statement_vi": "Lòng bàn tay khi thả lỏng đạt đồng thời hai trạng thái ấm áp và mềm dẻo đàn hồi, không bị co cứng hay lạnh đầu ngón. Cơ chế đằng sau dấu hiệu này là hệ thần kinh tự chủ đang giữ nhịp cân bằng tốt, máu lưu thông thông suốt ra đầu chi và cơ gấp ngón không bị giữ chặt bởi lo âu kéo dài. Trong giao tiếp công việc và gia đình, trạng thái cơ thể thư thái như vậy giúp bạn xử lý bất đồng mềm mỏng, linh hoạt mà vẫn giữ vững nguyên tắc cốt lõi thay vì phản ứng gắt gỏng.",
+      "reversed_statement_vi": "Chỉ cần ngồi lâu trước luồng gió lạnh điều hòa, uống ít nước trong ngày hoặc vừa trải qua một buổi họp căng thẳng thiếu ngủ, độ ấm và độ mềm cơ lòng bàn tay sẽ sụt xuống ngay lập tức. Vì vậy hãy sưởi ấm tay, uống nước ấm và nghỉ ngơi trước khi đối chiếu lại thay vì gắn trạng thái lạnh tay nhất thời với bất ổn dài lâu.",
+      "why_root_vi": "Ma Y Thần Tướng lấy trạng thái 'ấm như nhuận khí, mềm như gấm bông' làm điểm cân bằng âm dương ở bàn tay ('thủ nhuyễn như miên, y thực tự nhiên'). Nhân quả sâu xa là sự điềm tĩnh nội tâm sinh ra phong thái uyển chuyển, giúp ta mở nhiều đường hợp tác lành mạnh hơn sự căng cứng.",
+      "bai_duong_ban_tay_60s_vi": "Nắm hờ rồi xòe rộng đều hai bàn tay mười lần kết hợp thở ra chậm dài bằng miệng để đưa hơi ấm và cảm giác thả lỏng ra tận mười đầu ngón.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -919,10 +919,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Độ cong thả lỏng tự nhiên của các đốt ngón (từ 6 đến 28 độ khi không gồng) tạo dáng uốn nhẹ như cánh cung, phản ánh phong thái thong dong, tự tin không gượng gạo.",
-      "reversed_statement_vi": "Nếu bàn tay đang nghiêng lệch góc quá hai mươi lăm độ hoặc trạng thái tinh thần căng thẳng, độ cong các đốt ngón sẽ bị gồng cứng hoặc mất chuẩn chiếu trên ống kính.",
-      "why_root_vi": "Băng Giám xem dáng tay hơi cong tự nhiên, ấm mềm là một nét trong chỉnh thể dung mạo hài hòa của toàn thân.",
-      "bai_duong_ban_tay_60s_vi": "Vẩy nhẹ hai cổ tay mười giây như rũ bỏ bụi, sau đó để các ngón thả tự nhiên ở tư thế nghỉ thư giãn.",
+      "primary_statement_vi": "Ở tư thế nghỉ hoàn toàn không gồng, các đốt ngón giữ độ cong tự nhiên từ sáu đến hai mươi tám độ giống như dáng cánh cung thả lỏng cân bằng. Đây là tư thế giải phẫu ít tốn năng lượng cơ nhất của bàn tay, thường đi cùng tâm trạng yên ổn và phong thái tiếp xúc chừng mực: bạn không khép tay phòng thủ quá mức mà cũng không căng cứng phô diễn. Mang sự thong dong này vào cuộc trò chuyện giúp bạn giữ giọng nói êm, nghe kỹ câu hỏi trước khi đưa ra quyết định.",
+      "reversed_statement_vi": "Khi góc bàn tay xoay nghiêng quá hai mươi lăm độ so với mặt phẳng ống kính hoặc khi đầu óc đang dồn áp lực khiến gân co giật gồng nhẹ, độ uốn tự nhiên của khớp ngón sẽ biến dạng hoặc thẳng đơ thiếu tự nhiên. Hãy rũ nhẹ cổ tay cho tan sức gồng rồi đặt bàn tay thoải mái trước camera nếu muốn đo lại.",
+      "why_root_vi": "Băng Giám Chương 3 dạy dáng tay ấm mềm và uốn nhẹ như cánh cung ('thủ nghi ôn nhuyễn, khúc nhược loan cung') phản ánh sự hài hòa của toàn bộ dung mạo khi nội tâm không bị kích động thái quá. Sức mạnh thật nằm ở độ linh hoạt điềm đạm chứ không ở việc gồng mình chứng tỏ.",
+      "bai_duong_ban_tay_60s_vi": "Vẩy nhẹ hai cổ tay trong mười giây như rũ nước cho gân cẳng tay buông xuống hết, sau đó đặt tay lên mặt bàn để các ngón tự cong về độ nghỉ êm nhất.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -1006,10 +1006,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Quán sát bàn tay phải luôn đặt chung với sắc diện, ánh mắt, giọng nói và cách ứng xử trước–sau; giữ vững kỷ luật Hình < Khí < Thần < Tâm giúp ta không bao giờ phiến diện.",
-      "reversed_statement_vi": "Tuyệt đối tránh tách rời một khớp ngón hay một nếp tay đơn lẻ để vội quy kết tính cách; khi thiếu bối cảnh toàn cục hoặc lúc đang mệt mỏi, hãy dừng lại ở ghi nhận tổng quan nhẹ nhàng.",
-      "why_root_vi": "Chính Ma Y Thần Tướng kết thúc mục Bát Thủ Túc bằng lời dặn '宜与前后兼观' — phải phối hợp trước sau mới không rơi vào thầy bói mù xem voi.",
-      "bai_duong_ban_tay_60s_vi": "Ngồi thẳng lưng, kết hợp kiểm tra ánh mắt, nhịp thở và dáng bàn tay cùng một lúc trong một phút tĩnh tâm.",
+      "primary_statement_vi": "Hệ thống đồng bộ thông tin bàn tay vào bức tranh tổng thể gồm khí sắc da mặt, độ tĩnh ánh mắt, nhịp thở và tâm – ngôn hành hiện tại thay vì đọc tách rời. Về nhân quả nhận thức, chính việc phối chiếu đa kênh này bảo vệ bạn khỏi sai lầm 'thấy một nét rồi suy đoán cả đời người': một người có bàn tay gân guốc vì lao động chăm chỉ nhưng ánh mắt hiền hòa và giữ chữ tín luôn tạo ra thành quả vững chắc hơn hẳn bất kỳ hình dáng tay đẹp nào thiếu rèn luyện.",
+      "reversed_statement_vi": "Bất kỳ khi nào người dùng hoặc ứng dụng tách riêng một khớp đốt ngón hay một vệt da tay ra khỏi bối cảnh ánh sáng, giấc ngủ và ánh mắt để tự phán đoán tính cách, hệ thống sẽ tự khóa suy diễn đó lại. Luôn đọc lại tổng thể bốn tầng từ Hình, Khí đến Thần và Tâm hành trong trạng thái nghỉ ngơi đủ.",
+      "why_root_vi": "Chính cổ thư Ma Y Thần Tướng khép lại phần Bát Thủ Túc bằng nguyên tắc vàng 'nghi dữ tiền hậu kiêm quan' — bắt buộc phải phối hợp trước sau và toàn thân mới tránh được nhận định phiến diện. Đặt bàn tay dưới ánh mắt và tâm hành là ranh giới đạo đức giữ cho cổ học luôn thực chứng và nhân văn.",
+      "bai_duong_ban_tay_60s_vi": "Ngồi thẳng lưng thoải mái, quan sát lần lượt ánh mắt tĩnh trong gương, nhịp thở chậm ở bụng và độ thả lỏng của hai bàn tay trong suốt một phút bình tâm.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -1108,10 +1108,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Tỉ lệ chiều dài ngón trỏ trên ngón áp út đo từ khớp ba chiều (từ 0,88 đến 1,08) chỉ ghi nhận như một chỉ số hình thái nhân trắc tham khảo trung tính, giống như Băng Giám nhấn mạnh tay–thân phải hợp cốt cách và tâm chí chứ không định sẵn địa vị.",
-      "reversed_statement_vi": "Khi người dùng tự đo bằng thước tay không có chuẩn hoặc nghiêng tay quá hai mươi lăm độ, độ tin cậy lặp lại của tỉ lệ ngón trỏ trên ngón áp út chỉ đạt khoảng 46% (theo Hönekopp & Watson 2010), hoàn toàn không đủ cơ sở để suy đoán tính cách hay năng lực.",
-      "why_root_vi": "Ghép sự thận trọng của Băng Giám ('phải phối với xương tốt và thần thái chung') với thực chứng thống kê hiện đại để ngăn việc lạm dụng tỉ lệ hai ngón tay.",
-      "bai_duong_ban_tay_60s_vi": "Đặt ngón tay mở thẳng thoải mái trước máy quay, giữ khoảng cách ổn định bốn mươi xen-ti-mét và thả lỏng lòng bàn tay.",
+      "primary_statement_vi": "Khi đủ hai mươi mốt khớp không gian ba chiều, hệ thống tính tỉ lệ chiều dài ngón trỏ trên ngón áp út (khoảng 0,88 đến 1,08) như một con số nhân trắc tham khảo trung tính, không bị méo khi hơi xoay tay. Giá trị thực tế của bước đo chuẩn này là giúp bạn hiểu đúng ranh giới khoa học: một tỉ lệ hình học giữa hai ngón tay hoàn toàn không quyết định bản lĩnh lãnh đạo, khuynh hướng tính cách hay khả năng thành công; như Băng Giám đã chỉ rõ, mọi dáng vóc tay chân chỉ có ý nghĩa khi đi cùng cốt cách chín chắn và hành động có trách nhiệm.",
+      "reversed_statement_vi": "Nếu bàn tay nghiêng quá hai mươi lăm độ hoặc người dùng tự đo thủ công bằng thước đặt trên giấy không có mốc chuẩn ba chiều, nghiên cứu đối chiếu của Hönekopp và Watson năm 2010 chỉ ra độ lặp lại của phép đo tay thường chỉ quanh mức 46%. Sai số lớn hơn cả biến thiên tự nhiên nên mọi suy luận tính cách từ phép đo thủ công đều vô giá trị.",
+      "why_root_vi": "Ghép trọn sự thận trọng của Băng Giám ('phải phối hợp với cốt cách vững và tâm chí ngay thẳng mới luận đến việc lớn') cùng thực chứng thống kê hiện đại để ngăn chặn hoàn toàn trào lưu gán nhãn tâm lý từ tỉ lệ hai ngón tay.",
+      "bai_duong_ban_tay_60s_vi": "Duỗi thẳng năm ngón một cách thoải mái không ép căng trước ống kính ở khoảng cách khoảng bốn mươi xen-ti-mét để hệ thống thu mốc đo trung thực rồi thả lỏng nghỉ tay.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -1207,10 +1207,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Hai mươi mốt khớp bàn tay ba chiều được tính toán 100% cục bộ trên trình duyệt bằng tọa độ không gian bất biến góc xoay, tự xóa trắng bộ đệm ngay khi xong và không gửi ảnh hay dữ liệu sinh trắc ra ngoài.",
-      "reversed_statement_vi": "Khi thiếu tọa độ không gian ba chiều (chế độ ảnh phẳng một khung, đo thước thủ công hoặc tay nghiêng quá hai mươi lăm độ), hiệu ứng phối cảnh làm co ngắn độ dài ngón nên hệ thống tự khóa suy đoán hình học và chỉ giữ hướng dẫn quan sát nhẹ nhàng.",
-      "why_root_vi": "Như Francis Galton (1892) khẳng định, vân da và nếp tay là cấu trúc sinh học tự nhiên, chỉ hợp lý để nhận diện hình thái khách quan chứ không phán năng lực hay số phận.",
-      "bai_duong_ban_tay_60s_vi": "Giơ bàn tay phẳng song song với mặt ống kính trong ba giây để thu đủ hai mươi mốt khớp không gian ba chiều rồi thả tay nghỉ thoải mái.",
+      "primary_statement_vi": "Mạng hai mươi mốt điểm khớp bàn tay trong không gian ba chiều được xử lý hoàn toàn cục bộ trên trình duyệt của bạn, quy chuẩn hóa góc xoay cổ tay tại chỗ rồi xóa sạch toàn bộ bộ đệm tọa độ và khung hình ngay sau khi tính xong. Cách làm minh bạch và không gửi dữ liệu sinh trắc lên máy chủ giúp bạn an tâm tự soi nhịp sinh hoạt hoặc độ mỏi tay cuối ngày mà vẫn giữ tuyệt đối quyền riêng tư cá nhân.",
+      "reversed_statement_vi": "Khi hệ thống chỉ nhận được một tấm ảnh phẳng thiếu chiều sâu ba chiều, người dùng tự nhập số đo bằng thước tay hoặc bàn tay nghiêng quá hai mươi lăm độ làm các ngón bị hiệu ứng phối cảnh co ngắn giả, mọi suy luận hình học chuyên sâu sẽ tự động đóng lại để tôn trọng tính trung thực của dữ liệu và chỉ giữ lại lời nhắc thư giãn tay nhẹ nhàng.",
+      "why_root_vi": "Ngay từ năm 1892, nhà nghiên cứu tiên phong Francis Galton đã ghi nhận các đường vân gờ ở bàn tay là cấu trúc sinh học tự nhiên, không đủ bằng chứng khoa học để suy diễn phẩm chất di truyền hay định mệnh tương lai. Giữ nguyên ranh giới khoa học và xóa sạch dữ liệu ngay tại máy là cam kết cốt lõi để việc tự soi luôn an toàn.",
+      "bai_duong_ban_tay_60s_vi": "Giơ lòng bàn tay mở phẳng song song mặt ống kính khoảng ba giây để trình duyệt nhận đủ hai mươi mốt mốc không gian tại máy, sau đó buông tay nghỉ hoàn toàn thoải mái.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
