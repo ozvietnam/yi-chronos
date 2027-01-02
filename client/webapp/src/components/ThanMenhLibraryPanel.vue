@@ -58,7 +58,7 @@ async function toggle() {
       <template v-else-if="dongCung || khacCung">
         <!-- ── Đồng cung ── -->
         <div v-if="dongCung" class="tml-sec">
-          <h5 class="tml-sec-title">① Thân Mệnh <b>đồng cung</b> — Thân và Mệnh chung một cung</h5>
+          <h3 class="tml-sec-title">① Thân Mệnh <b>đồng cung</b> — Thân và Mệnh chung một cung</h3>
           <blockquote v-if="dongCung.nguyen_tac" class="tml-principle">
             "{{ dongCung.nguyen_tac.text }}"
             <cite>— {{ dongCung.nguyen_tac.source }}</cite>
@@ -77,7 +77,7 @@ async function toggle() {
 
         <!-- ── Khác cung ── -->
         <div v-if="khacCung" class="tml-sec">
-          <h5 class="tml-sec-title">② Thân <b>khác cung</b> Mệnh — Thân đóng ở một trong 6 cung</h5>
+          <h3 class="tml-sec-title">② Thân <b>khác cung</b> Mệnh — Thân đóng ở một trong 6 cung</h3>
           <p class="tml-intro">{{ khacCung.intro }}</p>
           <div class="tml-vitri-grid">
             <article
@@ -85,7 +85,7 @@ async function toggle() {
               class="tml-vitri"
               :class="{ empty: v.chua_co_nguon }"
             >
-              <h6>Thân cư {{ v.palace }}</h6>
+              <h4>Thân cư {{ v.palace }}</h4>
               <template v-if="(v.y_nghia || []).length">
                 <p v-for="(y, i) in v.y_nghia" :key="i" class="tml-vitri-text">
                   {{ y.text }}
@@ -172,7 +172,7 @@ async function toggle() {
   background: var(--read-surface);
 }
 .tml-vitri.empty { opacity: 0.7; }
-.tml-vitri h6 {
+.tml-vitri h4 {
   margin: 0 0 5px; font-size: calc(12.5px * var(--reading-scale, 1)); font-weight: 700;
   color: var(--read-han);
 }

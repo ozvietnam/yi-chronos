@@ -101,14 +101,14 @@ async function toggle() {
         <p v-if="!filtered.length" class="vsl-note">Không có sao khớp "{{ kw }}".</p>
 
         <article v-if="selected" class="vsl-detail">
-          <h5>
+          <h3>
             {{ selected.sao_vi }}
             <span v-if="selected.sao_zh" class="vsl-zh">{{ selected.sao_zh }}</span>
             <small>{{ selectedTotalCount }} trích có nguồn</small>
-          </h5>
+          </h3>
 
           <template v-if="selected.items.length">
-            <h6 class="vsl-sub">Định nghĩa chung</h6>
+            <h4 class="vsl-sub">Định nghĩa chung</h4>
             <div v-for="(it, i) in selected.items" :key="'d' + i" class="vsl-item">
               <p class="vsl-dich">{{ it.dich }}</p>
               <div class="vsl-meta">
@@ -122,7 +122,7 @@ async function toggle() {
           </template>
 
           <template v-if="selected.cung_items.length">
-            <h6 class="vsl-sub">Theo cung an</h6>
+            <h4 class="vsl-sub">Theo cung an</h4>
             <div v-for="(it, i) in selected.cung_items" :key="'c' + i" class="vsl-item">
               <p class="vsl-dich"><span class="vsl-cung-tag">{{ it.cung }}</span>{{ it.dich }}</p>
               <div class="vsl-meta">
@@ -136,7 +136,7 @@ async function toggle() {
           </template>
 
           <template v-if="selected.ket_hop_items.length">
-            <h6 class="vsl-sub">Kết hợp với sao khác</h6>
+            <h4 class="vsl-sub">Kết hợp với sao khác</h4>
             <div v-for="(it, i) in selected.ket_hop_items" :key="'k' + i" class="vsl-item">
               <p class="vsl-dich">{{ it.dich }}</p>
               <div class="vsl-meta">
@@ -204,12 +204,12 @@ async function toggle() {
   border-radius: 10px; padding: 12px 14px;
   background: var(--read-surface);
 }
-.vsl-detail h5 {
+.vsl-detail h3 {
   margin: 0 0 10px; font-size: calc(15px * var(--reading-scale, 1)); font-weight: 700;
   color: var(--read-heading); display: flex; align-items: baseline; gap: 8px;
 }
 .vsl-zh { color: var(--read-han); font-weight: 500; font-size: calc(13px * var(--reading-scale, 1)); }
-.vsl-detail h5 small {
+.vsl-detail h3 small {
   margin-left: auto; font-weight: 400;
   font-size: calc(11px * var(--reading-scale, 1)); color: var(--read-text-faint);
 }

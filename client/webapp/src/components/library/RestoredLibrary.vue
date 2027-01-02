@@ -557,7 +557,7 @@ watch(search, () => {
           Không có đầu sách khớp bộ lọc hiện tại.
         </div>
         <div v-for="(books_in_cat, cat) in groupedBooks" :key="cat" class="rlib-cat">
-          <h4>{{ cat }}</h4>
+          <h3>{{ cat }}</h3>
           <ul>
             <li v-for="b in books_in_cat" :key="b.book_id"
                 role="button"
@@ -739,7 +739,7 @@ watch(search, () => {
   font-size: calc(0.84rem * var(--reading-scale));
   font-style: italic;
 }
-.rlib-cat h4 {
+.rlib-cat h3 {
   margin: 0.55rem 0.3rem 0.3rem;
   color: var(--read-han, #d9b977);
   font-size: calc(0.78rem * var(--reading-scale));

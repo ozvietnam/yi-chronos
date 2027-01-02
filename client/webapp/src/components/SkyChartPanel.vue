@@ -506,7 +506,7 @@ onMounted(() => {
 
       <section class="aspect-board">
         <header>
-          <h4>Góc lớn</h4>
+          <h3>Góc lớn</h3>
           <span>{{ sky.aspects.length }} góc lớn</span>
         </header>
         <p v-if="sky.aspects.length === 0" class="empty">Không có góc lớn nào trong sai số cho phép.</p>
@@ -921,7 +921,7 @@ onMounted(() => {
   margin-bottom: 10px;
 }
 
-.aspect-board h4 {
+.aspect-board h3 {
   margin: 0;
   color: var(--read-text-soft);
   font-size: 0.88rem;

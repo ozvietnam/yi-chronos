@@ -199,7 +199,7 @@ function toggleExpand(age) {
               </div>
             </template>
 
-            <h5>Vị trí thiên thể</h5>
+            <h3>Vị trí thiên thể</h3>
             <ul class="bodies">
               <li v-for="b in r.chart.bodies" :key="b.name">
                 <span class="bn">{{ bodyVi(b.name) }}</span>
@@ -210,7 +210,7 @@ function toggleExpand(age) {
             </ul>
 
             <template v-if="topAspects(r.chart).length">
-              <h5>Góc sát nhất</h5>
+              <h3>Góc sát nhất</h3>
               <ul class="aspects">
                 <li v-for="(a, i) in topAspects(r.chart)" :key="i">
                   <b>{{ bodyVi(a.body_a) }}</b> {{ aspectVi(a.aspect_type) }} <b>{{ bodyVi(a.body_b) }}</b>
@@ -306,7 +306,7 @@ function toggleExpand(age) {
   margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--read-border);
   display: flex; flex-direction: column; gap: 6px;
 }
-.sr-detail h5 {
+.sr-detail h3 {
   margin: 4px 0 2px 0; font-size: 0.74rem;
   color: var(--read-text-dim); text-transform: uppercase; letter-spacing: 0.5px;
 }

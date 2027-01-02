@@ -14,7 +14,7 @@ const ROLE_COLOR = {
   bien:  "var(--read-note-accent)",    // Hướng biến chuyển — ngọc nhạt
   giao:  "var(--read-vermilion-text)", // Mặt đối lập — chu sa
   phuc:  "var(--read-jade)",           // Góc nhìn ngược — ngọc bích
-  bao:   "var(--read-rule)"            // Khung bao — đồng cổ
+  bao:   "var(--read-cite-accent)"     // Khung bao — đồng cổ (đạt WCAG >= 5.2:1 trên paper)
 };
 
 const data = ref(null);
